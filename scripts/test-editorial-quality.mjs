@@ -3,9 +3,17 @@ import fs from 'node:fs';
 import * as path from 'node:path';
 import * as url from 'node:url';
 import vm from 'node:vm';
-import { assessEditorialDraft, selectNarratorQueries, sourcePrompt, sourcesFor, narratorWriteLimit } from '../agents/lib/editorial-quality.mjs';
+import { assessEditorialDraft, scanEditorialCopy, selectNarratorQueries, sourcePrompt, sourcesFor, narratorWriteLimit } from '../agents/lib/editorial-quality.mjs';
 
 const good = `<p class="lede">A useful pest inspection identifies the insect, records where activity occurs and looks for the conditions that keep bringing it back.</p><h2>What should you check first?</h2><p>Review food, water and entry points. <a href="https://www.epa.gov/safepestcontrol/dos-and-donts-pest-control">EPA prevention guidance</a>.</p>`;
+const qualifiedRepair = 'Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.';
+const blanketRepair = 'Every agreement includes <strong>$1,000,000</strong> in damage repair coverage.';
+const badRepairDraft = `${good}<p>${blanketRepair} ${qualifiedRepair}</p>`;
+assert.match(scanEditorialCopy(badRepairDraft).problems.join('\n'), /Every agreement includes \$1,000,000/);
+assert.deepEqual(scanEditorialCopy(`<p>${qualifiedRepair}</p><p>Fire ant treatment has a $150 minimum. Request a free termite inspection. A closing WDO letter is a paid service.</p>`).problems, []);
+assert.match(scanEditorialCopy('<p>Schedule a free <strong>WDO</strong> report.</p>').problems.join('\n'), /closing WDO reports are paid/);
+assert.match(scanEditorialCopy('<p>Fire ant treatment is $150 for most yards.</p>').problems.join('\n'), /typical price/);
+assert.match(scanEditorialCopy('<p>Ask about our 30-day guarantee.</p>').problems.join('\n'), /guarantee/);
 assert.equal(assessEditorialDraft(good, { keyword: 'pest control' }).pass, true);
 for (const [label, html] of [
   ['missing citation', good.replace(/<a[\s\S]*?<\/a>/, '')],
@@ -99,9 +107,49 @@ async function runNarrator({html=good,force=false,protectAt,existingScore=null,h
 const valid=await runNarrator();
 assert.equal(valid.calls.filter(c=>c.method==='import-content').length,1,'duplicate keywords produce only one import');
 assert.equal(valid.calls.find(c=>c.method==='import-content').req.query,'q');
-for(const settings of [{html:good.replace('useful','pet-safe')},{html:good.replace('useful','pet-safe'),force:true},{html:good.replace('useful','pet-safe'),hand:false},{html:good.replace('useful','pet&nbsp;safe'),force:true},{html:good.replace('useful','pet-<strong>safe</strong>'),hand:false}]){
+for(const settings of [{html:good.replace('useful','pet-safe')},{html:good.replace('useful','pet-safe'),force:true},{html:good.replace('useful','pet-safe'),hand:false},{html:good.replace('useful','pet&nbsp;safe'),force:true},{html:good.replace('useful','pet-<strong>safe</strong>'),hand:false},{html:badRepairDraft,force:true},{html:badRepairDraft,hand:false}]){
  const r=await runNarrator(settings);assert.equal(r.calls.filter(c=>c.method==='import-content').length,0,'failed gate never imports');
 }
+
+// Run the actual pull agent with in-memory I/O for city and custom targets.
+const pullEntries = [
+ { slug: 'blocked-city', type: 'city', query: 'city', target: '/blocked-city', html: badRepairDraft },
+ { slug: 'blocked-service', type: 'custom', query: 'service', target: '/blocked-service', html: `${good}<p>Schedule a free <strong>WDO</strong> report.</p>` },
+ { slug: 'blocked-metadata', type: 'custom', query: 'metadata', target: '/blocked-metadata', html: good, description: 'Our 30-day guarantee' },
+ { slug: 'valid-service', type: 'custom', query: 'valid', target: '/valid-service', html: `${good}<p>${qualifiedRepair}</p>` },
+];
+const pullFiles = [], pullState = [], pullFindings = [];
+const pullContext = vm.createContext({
+ process: { cwd: () => process.cwd(), env: { NEURONWRITER_API_KEY: 'test-only' }, argv: ['node', 'test'] },
+ console: { log() {} },
+ async fetch(_url, options) {
+  const item = pullEntries.find(x => x.query === JSON.parse(options.body).query);
+  return { ok: true, async json() { return { html: item.html + good.repeat(12), description: item.description }; } };
+ },
+});
+const pullMocks = {
+ 'node:url': { pathToFileURL: url.pathToFileURL },
+ 'node:path': { default: path },
+ 'node:fs': { default: { readFileSync: () => JSON.stringify({ entries: pullEntries }), mkdirSync() {}, writeFileSync: (file) => pullFiles.push(path.basename(file)) } },
+ './lib/supabase.mjs': { logAgentRun() {}, writeFinding: (...args) => pullFindings.push(args) },
+ './lib/kv.mjs': { stateGet: () => false, stateSet: (key) => pullState.push(key) },
+ './lib/agent-gate.mjs': { gateOrSkip: () => ({ allowed: true }) },
+ './lib/editorial-quality.mjs': { scanEditorialCopy },
+};
+const pullAgent = new vm.SourceTextModule(fs.readFileSync('agents/neuronwriter-pull.mjs', 'utf8'), { context: pullContext });
+await pullAgent.link(key => {
+ const exports = pullMocks[key];
+ return new vm.SyntheticModule(Object.keys(exports), function () {
+  for (const [name, value] of Object.entries(exports)) this.setExport(name, value);
+ }, { context: pullContext });
+});
+await pullAgent.evaluate();
+await pullAgent.namespace.run();
+assert.deepEqual(pullFiles, ['valid-service.scrubbed.html']);
+assert.deepEqual(pullState, ['neuronwriter:pulled:valid-service']);
+assert.match(pullFindings[0][4], /blocked-city.*Every agreement includes \$1,000,000/);
+assert.match(pullFindings[1][4], /blocked-service.*free WDO report/);
+assert.match(pullFindings[2][4], /blocked-metadata.*guarantee/);
 const limited=await runNarrator({multi:true,maxWrites:'1'});
 assert.equal(limited.calls.filter(c=>c.method==='import-content').length,1,'candidate limit applies in the real narrator');
 assert.ok(!sourcesFor('temperature planning').some(s=>s.id==='uc-ants'),'partial word ant does not match unrelated terms');

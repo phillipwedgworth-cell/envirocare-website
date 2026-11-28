@@ -63,20 +63,36 @@ export function sourcePrompt(keyword) {
   return sourcesFor(keyword).map(s => `- ${s.title}: ${s.url}\n  Supported point ONLY: ${s.supports}`).join('\n');
 }
 
-export function assessEditorialDraft(html, { keyword = '', title = '', metaTitle, metaDescription, allowLeadingH1 = false } = {}) {
-  const problems = [];
-  if (metaTitle !== undefined && (!String(metaTitle).trim() || metaTitle.length > 60)) problems.push('meta title must contain 1–60 characters');
-  if (metaDescription !== undefined && (!String(metaDescription).trim() || metaDescription.length > 155)) problems.push('meta description must contain 1–155 characters');
+const repairFigure = /(?:\$\s*1(?:\.0)?\s*(?:m\b|million\b)|\b1,000,000\b)/i;
+const approvedRepairClaim = /repair coverage of up to \$1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement/i;
+const blanketRepairClaim = /\b(?:includes?|comes? with|backed by|(?:all|every|each) (?:plans?|agreements?|homes?|customers?))\b/i;
+const freeWdo = /\b(?:free|complimentary)\s+(?:on-site\s+)?(?:closing\s+)?(?:WDO|wood[- ]destroying organism) (?:inspection|report|letter)\b|\b(?:WDO|wood[- ]destroying organism) (?:report|letter)\s+(?:is|are)\s+(?:free|complimentary|provided at no charge)\b/i;
+
+export function scanEditorialCopy(html, { title, metaTitle, metaDescription } = {}) {
   const unknown = new Set();
   const visible = [title, metaTitle, metaDescription, html].map(value => visibleText(value, unknown)).join('\n');
-  // Keep block boundaries for contextual carve-outs, and also check a compact
-  // view so a line break cannot split a prohibited phrase. Inline tags add no
-  // spaces: pet-<strong>safe</strong> renders as pet-safe.
   const rules = compileRules();
-  const scans = [visible, visible.replace(/\s+/g, ' ')].map(text => scanText(text, rules));
-  for (const reason of new Set(scans.flatMap(scan => scan.blocking.map(hit => hit.reason)))) problems.push(`compliance: ${reason}`);
-  if (unknown.size) problems.push(`use literal text for unsupported HTML character references: ${[...unknown].join(', ')}`);
-  if (/<script\b|<iframe\b|\bon[a-z]+\s*=/i.test(html)) problems.push('active HTML is not permitted');
+  const scans = [visible, visible.replace(/\s+/g, ' ')].map(value => scanText(value, rules));
+  const problems = new Set(scans.flatMap(scan => scan.blocking.map(hit => `compliance: ${hit.reason} ("${hit.match}")`)));
+  // A qualifier in another paragraph or sentence cannot repair a blanket claim.
+  // Look for the approved disclosure and the figure in the same rendered sentence.
+  for (const sentence of visible.split(/\n|(?<=[.!?])\s+/)) {
+    const amount = sentence.match(repairFigure);
+    if (amount && (!approvedRepairClaim.test(sentence) || blanketRepairClaim.test(sentence))) {
+      problems.add(`compliance: repair coverage must be qualified in the same sentence ("${sentence.trim().slice(0, 190)}")`);
+    }
+    const wdo = sentence.match(freeWdo);
+    if (wdo) problems.add(`compliance: closing WDO reports are paid ("${wdo[0]}")`);
+  }
+  if (unknown.size) problems.add(`use literal text for unsupported HTML character references: ${[...unknown].join(', ')}`);
+  if (/<script\b|<iframe\b|\bon[a-z]+\s*=/i.test(html)) problems.add('active HTML is not permitted');
+  return { problems: [...problems], warnings: scans.flatMap(scan => scan.warnings || []) };
+}
+
+export function assessEditorialDraft(html, { keyword = '', title = '', metaTitle, metaDescription, allowLeadingH1 = false } = {}) {
+  const { problems, warnings } = scanEditorialCopy(html, { title, metaTitle, metaDescription });
+  if (metaTitle !== undefined && (!String(metaTitle).trim() || metaTitle.length > 60)) problems.push('meta title must contain 1–60 characters');
+  if (metaDescription !== undefined && (!String(metaDescription).trim() || metaDescription.length > 155)) problems.push('meta description must contain 1–155 characters');
   // NeuronWriter editor content carries its own <h1> title first (the narrator's
   // system prompt says "Start with one <h1>"), so for that caller one leading
   // <h1> may precede the lede. Blog bodies never get this: the page renders its
@@ -94,7 +110,7 @@ export function assessEditorialDraft(html, { keyword = '', title = '', metaTitle
   const allowed = new Set(sourcesFor(keyword).map(s => canonicalSource(s.url)));
   if (!external.some(h => allowed.has(canonicalSource(h)))) problems.push('cite at least one relevant verified source from the supplied source list');
   if (external.some(h => !allowed.has(canonicalSource(h)))) problems.push('external citation is outside the relevant verified source list');
-  return { pass: problems.length === 0, problems, warnings: scans.flatMap(scan => scan.warnings || []), citations: external };
+  return { pass: problems.length === 0, problems, warnings, citations: external };
 }
 
 // One editor per normalized keyword per run. Prefer READY rows, then newest;
