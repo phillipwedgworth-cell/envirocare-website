@@ -382,7 +382,11 @@ export default function CityPage({ slug }: { slug: string }) {
                 <a href={LOCAL_TERMITE_PAGES[city.slug] ?? "/services/termite-control"} className="prog-link">Learn more →</a></div></div>
             {!city.hidePrograms?.includes('mosquito') && (
             <div className="prog-card"><div className="prog-art prog-art-3"><div className="prog-art-grid"></div></div>
-              <div className="prog-body"><div className="prog-name">Mosquito Control</div><div className="prog-desc">{city.programCopy?.mosquito?.description ?? '30-day yard barrier March–October. Make your outdoor space livable again.'}</div>
+              <div className="prog-body"><div className="prog-name">Mosquito Control</div>
+                <div className="prog-desc">
+                  {city.programCopy?.mosquito?.description ?? '30-day yard barrier March–October. Make your outdoor space livable again.'}
+                  {city.slug === 'huntsville' && <> See <a href="/huntsville-mosquito-control" style={{ color: 'var(--green-dk)', fontWeight: 700 }}>mosquito control in Huntsville</a> for the schedule and pricing.</>}
+                </div>
                 <ul className="prog-features">{(city.programCopy?.mosquito?.features ?? ['March–October coverage', '30-day refresh', 'Applied according to label directions once dry']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
                 <a href="/services/mosquito" className="prog-link">Learn more →</a></div></div>
             )}
