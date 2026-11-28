@@ -5,8 +5,8 @@ import CityPage from '@/components/pages/CityPage';
 export const metadata: Metadata = withOpenGraph({
   alternates: { canonical: '/auburn' },
   openGraph: { url: 'https://www.envirocarellc.com/auburn', images: ['/og/og-auburn.png'] },
-  title: 'Pest Control Auburn AL | Termite & Mosquito | EnviroCare',
-  description: 'Auburn pest control — bi-monthly service, Sentricon termite protection, mosquito treatment. Serving Auburn and Opelika. Call (334) 332-3321.',
+  title: 'Pest Control Auburn AL | Termite & Pest Service | EnviroCare',
+  description: 'Auburn pest control — bi-monthly service and Sentricon termite protection with a free termite inspection. Serving Auburn and Opelika. Call (334) 332-3321.',
 });
 
 export default function AuburnPage() {
