@@ -36,7 +36,7 @@ export const ENVIROCARE_ORGANIZATION_SCHEMA = {
   },
   image: 'https://www.envirocarellc.com/og-image.png',
   description:
-    'Family-owned, fourth-generation Alabama pest control and termite company led by the Wedgworth family. The Wedgworth family\'s Alabama pest-control history began in Alexander City in 1958. EnviroCare provides bi-monthly pest control, Sentricon® termite protection with up to $1,000,000 in EnviroCare damage repair coverage, subject to inspection and approval and subject to the terms of the agreement on qualifying homes, and mosquito and tick yard treatment from four Alabama offices: Birmingham, Alabaster, Alexander City / Lake Martin, and Huntsville.',
+    'Family-owned, fourth-generation Alabama pest control and termite company led by the Wedgworth family. The Wedgworth family\'s Alabama pest-control history began in Alexander City in 1958. EnviroCare provides bi-monthly pest control, Sentricon® termite protection with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes, subject to inspection and approval and subject to the terms of the agreement on qualifying homes, and mosquito and tick yard treatment from four Alabama offices: Birmingham, Alabaster, Alexander City / Lake Martin, and Huntsville.',
   // Do not put foundingDate: 1958 on this Organization. 1958 is the start of the
   // Wedgworth family's Alabama pest-control history, not the formation date of
   // the later EnviroCare, LLC legal entity.

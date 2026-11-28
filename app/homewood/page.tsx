@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     images: ["/og/og-homewood.png"],
     title: "Pest Control Homewood AL | Termite & Mosquito | EnviroCare",
     description:
-      "Family-owned pest, termite, mosquito & tick service across Homewood. No-drill Sentricon® with up to $1M EnviroCare coverage.",
+      "Family-owned pest, termite, mosquito & tick service across Homewood. No-drill Sentricon® with up to $1M EnviroCare coverage available on qualifying homes.",
     url: "https://www.envirocarellc.com/homewood",
     type: "website",
   },
