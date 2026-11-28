@@ -10,18 +10,18 @@ import ComboPage, { type ComboContent } from "@/components/ComboPage";
 export const metadata: Metadata = {
   title: "Mosquito Control in Huntsville, AL | EnviroCare",
   description:
-    "Mosquito control in Huntsville AL — Tennessee Valley humidity demands a seasonal yard treatments, March–October, $45/month for an average-size yard. Call (256) 937-7676.",
+    "Mosquito control in Huntsville AL — Tennessee Valley humidity calls for seasonal yard treatments, eight from March–October, $45/month for an average-size yard. Call (256) 937-7676.",
   alternates: { canonical: "./" },
   openGraph: { url: 'https://www.envirocarellc.com/huntsville-mosquito-control',
     title: "Mosquito Control in Huntsville, AL | EnviroCare",
-    description: "Mosquito control in Huntsville AL — Tennessee Valley humidity demands a seasonal yard treatments, March–October, $45/month for an average-size yard. Call (256) 937-7676.",
+    description: "Mosquito control in Huntsville AL — Tennessee Valley humidity calls for seasonal yard treatments, eight from March–October, $45/month for an average-size yard. Call (256) 937-7676.",
     images: ['/og-image.png'],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: "Mosquito Control in Huntsville, AL | EnviroCare",
-    description: "Mosquito control in Huntsville AL — Tennessee Valley humidity demands a seasonal yard treatments, March–October, $45/month for an average-size yard. Call (256) 937-7676.",
+    description: "Mosquito control in Huntsville AL — Tennessee Valley humidity calls for seasonal yard treatments, eight from March–October, $45/month for an average-size yard. Call (256) 937-7676.",
     images: ['/og-image.png'],
   },
 };
