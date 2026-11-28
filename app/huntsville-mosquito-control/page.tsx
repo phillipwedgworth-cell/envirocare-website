@@ -6,22 +6,26 @@
 // ─────────────────────────────────────
 import type { Metadata } from "next";
 import ComboPage, { type ComboContent } from "@/components/ComboPage";
+import { PRICING } from "@/data/pricing";
+
+const mosquitoMonthly = PRICING.addOns.mosquito.monthly;
+const mosquitoTickMonthly = PRICING.addOns.mosquitoTick.monthly;
+const description = `Mosquito control in Huntsville, AL. Eight yard treatments from March through October, $${mosquitoMonthly}/month for an average-size yard. Call (256) 937-7676.`;
 
 export const metadata: Metadata = {
   title: "Mosquito Control in Huntsville, AL | EnviroCare",
-  description:
-    "Mosquito control in Huntsville AL — Tennessee Valley humidity calls for seasonal yard treatments, eight from March–October, $45/month for an average-size yard. Call (256) 937-7676.",
+  description,
   alternates: { canonical: "./" },
   openGraph: { url: 'https://www.envirocarellc.com/huntsville-mosquito-control',
     title: "Mosquito Control in Huntsville, AL | EnviroCare",
-    description: "Mosquito control in Huntsville AL — Tennessee Valley humidity calls for seasonal yard treatments, eight from March–October, $45/month for an average-size yard. Call (256) 937-7676.",
+    description,
     images: ['/og-image.png'],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: "Mosquito Control in Huntsville, AL | EnviroCare",
-    description: "Mosquito control in Huntsville AL — Tennessee Valley humidity calls for seasonal yard treatments, eight from March–October, $45/month for an average-size yard. Call (256) 937-7676.",
+    description,
     images: ['/og-image.png'],
   },
 };
@@ -31,14 +35,14 @@ const c: ComboContent = {
   h1: "Mosquito Control in Huntsville,",
   h1Accent: "Built for the Tennessee Valley.",
   intro: [
-    "Huntsville's growth has a side effect nobody puts in the relocation brochure: stormwater ponds and neighborhood drainage areas may create mosquito habitat under suitable conditions. Add Beaverdam Creek, the Hampton Cove water features, and Aldridge Creek through south Huntsville, and the season runs hard from March to October.",
-    "EnviroCare's Huntsville office on Old Madison Pike has run mosquito routes across Madison County since the program existed — Providence to Big Cove, Jones Valley to Research Park. Our local team performs generally eight scheduled seasonal treatments from March through October.",
+    "EnviroCare provides seasonal mosquito control for Huntsville-area homes, with eight scheduled yard treatments from March through October. The program focuses on shaded places where mosquitoes rest, such as foliage, fence lines and areas under decks.",
+    `An average-size yard is $${mosquitoMonthly} per month with equal ACH payments across the year. Request a yard inspection for a firm price based on your property.`,
   ],
   anglesHeading: "Huntsville's mosquito map, street by street",
   localAngles: [
     {
       title: "Retention ponds in new subdivisions",
-      body: "Providence, MidCity-area developments, and the subdivisions feeding Research Park all drain into engineered ponds — potential mosquito habitat near residential yards. Our program targets resting areas on your property; it cannot stop mosquitoes arriving from elsewhere.",
+      body: "Standing water in ponds and drainage areas can contribute to mosquito activity in nearby yards. Treatments focus on resting areas on your property. Mosquitoes can still move in from outside the treated area.",
     },
     {
       title: "Beaverdam & Aldridge Creek corridors",
@@ -46,7 +50,7 @@ const c: ComboContent = {
     },
     {
       title: "Hampton Cove water features",
-      body: "The Cove's lakes, golf-course water, and Flint River frontage can affect mosquito activity in nearby yards. Tick coverage is also available for wooded lots — the wooded lots carry both.",
+      body: "Water features and shaded landscaping can influence mosquito activity in nearby yards. If you also find ticks along wooded edges, ask about the Mosquito + Tick option during your inspection.",
     },
     {
       title: "Monte Sano shade lines",
@@ -55,24 +59,32 @@ const c: ComboContent = {
   ],
   price: {
     label: "Huntsville Mosquito Program",
-    amount: "$45/month",
+    amount: `$${mosquitoMonthly}/month`,
     sub: "8 seasonal treatments · monthly ACH payments across the year",
     bullets: [
       "Barrier treatment of resting + harborage zones",
       "Standing-water inspection every visit",
       "Ask our team about concerns after rain or a treatment",
-      "Mosquito + Tick option includes tick and chigger yard coverage ($65/month)",
+      `Mosquito + Tick option includes tick and chigger yard coverage ($${mosquitoTickMonthly}/month)`,
       "Firm yard-specific price confirmed after inspection",
     ],
   },
   faqs: [
     {
-      q: "How bad is mosquito season in Huntsville really?",
-      a: "Mosquito activity in the Tennessee Valley is affected by temperature, rainfall and standing water. Our recurring program generally provides eight treatments March through October. It aims to reduce mosquito activity, not eliminate every mosquito.",
+      q: "How often do you treat for mosquitoes?",
+      a: "We schedule one yard treatment per month during the season, for eight treatments in all.",
+    },
+    {
+      q: "Which months do you treat for mosquitoes in Huntsville?",
+      a: "The treatment season runs from March through October. Monthly ACH payments are spread evenly across the year.",
+    },
+    {
+      q: "How much does mosquito control cost in Huntsville?",
+      a: `An average-size yard is $${mosquitoMonthly} per month on ACH. We confirm the price for your yard after an inspection.`,
     },
     {
       q: "Do you treat Hampton Cove and Big Cove?",
-      a: "Yes — they're among our heaviest routes, dispatched from the Old Madison Pike office. Wooded Cove lots usually pair the mosquito barrier with bundled tick control, since both pests share the same habitat.",
+      a: "Call our Huntsville team at (256) 937-7676 to confirm service for your address in Hampton Cove or Big Cove. Mention any heavily shaded areas or tick activity when you request an inspection.",
     },
     {
       q: "When can kids and pets go back outside?",
