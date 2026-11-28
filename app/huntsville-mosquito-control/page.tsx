@@ -10,7 +10,7 @@ import { PRICING } from "@/data/pricing";
 
 const mosquitoMonthly = PRICING.addOns.mosquito.monthly;
 const mosquitoTickMonthly = PRICING.addOns.mosquitoTick.monthly;
-const description = "Seasonal mosquito control for homes and businesses in Huntsville. See the service schedule and request an inspection for a quote.";
+const description = `Seasonal mosquito control for Huntsville homes and businesses: eight treatments March–October, $${mosquitoMonthly}/month for an average-size yard. Call (256) 937-7676.`;
 
 export const metadata: Metadata = {
   title: "Mosquito Control in Huntsville, AL | EnviroCare",
@@ -36,7 +36,7 @@ const c: ComboContent = {
   h1Accent: "Built for the Tennessee Valley.",
   intro: [
     "EnviroCare provides seasonal mosquito control for Huntsville-area homes, with eight scheduled yard treatments from March through October. The program focuses on shaded places where mosquitoes rest, such as foliage, fence lines and areas under decks.",
-    "We also provide seasonal mosquito control for commercial properties in the Huntsville area.",
+    "We also provide seasonal mosquito control for commercial properties in the Huntsville area. Service is dispatched from our Huntsville office at 7027 Old Madison Pike NW, Suite 108, (256) 937-7676.",
     `An average-size residential yard is $${mosquitoMonthly} per month with equal ACH payments across the year. Request a yard inspection for a firm price based on your property.`,
   ],
   anglesHeading: "Huntsville's mosquito map, street by street",
