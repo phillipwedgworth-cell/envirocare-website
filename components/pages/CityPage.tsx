@@ -369,25 +369,29 @@ export default function CityPage({ slug }: { slug: string }) {
       <section className="programs" id="programs">
         <div className="container">
           <div className="section-eyebrow">Our Core Services</div>
-          <h2 className="section-title">Four Pillars of <span>Total Protection</span></h2>
-          <p className="section-sub">{city.servicesIntro ?? <>Choose the programs your {city.name} home needs — pest, termite, mosquito, and tick protection, each with its own scope, from the same family-owned team.</>}</p>
+          <h2 className="section-title">{city.hidePrograms?.length ? <>Our Programs in <span>{city.name}</span></> : <>Four Pillars of <span>Total Protection</span></>}</h2>
+          <p className="section-sub">{city.servicesIntro ?? (city.hidePrograms?.length ? <>Choose the programs your {city.name} home needs — pest control and termite protection, each with its own scope, from the same family-owned team.</> : <>Choose the programs your {city.name} home needs — pest, termite, mosquito, and tick protection, each with its own scope, from the same family-owned team.</>)}</p>
           <div className="prog-grid">
             <div className="prog-card"><div className="prog-art prog-art-1"><div className="prog-art-grid"></div></div>
               <div className="prog-body"><div className="prog-name">Pest Control</div><div className="prog-desc">{city.programCopy?.pest?.description ?? 'Bi-monthly perimeter service against ants, roaches, spiders & 30+ pests.'}</div>
                 <ul className="prog-features">{(city.programCopy?.pest?.features ?? ['30+ pests covered', 'Free re-services', 'Familiar local team']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
                 <a href="/services/pest-control" className="prog-link">Learn more →</a></div></div>
             <div className="prog-card"><div className="prog-art prog-art-2"><div className="prog-art-grid"></div></div>
-              <div className="prog-body"><div className="prog-name">Termite Protection</div><div className="prog-desc">{city.programCopy?.termite?.description ?? 'Sentricon® Always Active™ bait stations, no drilling — with $1M EnviroCare repair coverage.'}</div>
-                <ul className="prog-features">{(city.programCopy?.termite?.features ?? ['$1M EnviroCare coverage', 'No drilling, no tanks', 'WDO letters as low as $125']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
+              <div className="prog-body"><div className="prog-name">Termite Protection</div><div className="prog-desc">{city.programCopy?.termite?.description ?? 'Sentricon® Always Active™ bait stations, no drilling — with $1M EnviroCare repair coverage available on qualifying homes.'}</div>
+                <ul className="prog-features">{(city.programCopy?.termite?.features ?? ['$1M EnviroCare coverage on qualifying homes', 'No drilling, no tanks', 'WDO letters as low as $125']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
                 <a href={LOCAL_TERMITE_PAGES[city.slug] ?? "/services/termite-control"} className="prog-link">Learn more →</a></div></div>
+            {!city.hidePrograms?.includes('mosquito') && (
             <div className="prog-card"><div className="prog-art prog-art-3"><div className="prog-art-grid"></div></div>
               <div className="prog-body"><div className="prog-name">Mosquito Control</div><div className="prog-desc">{city.programCopy?.mosquito?.description ?? '30-day yard barrier March–October. Make your outdoor space livable again.'}</div>
                 <ul className="prog-features">{(city.programCopy?.mosquito?.features ?? ['March–October coverage', '30-day refresh', 'Applied according to label directions once dry']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
                 <a href="/services/mosquito" className="prog-link">Learn more →</a></div></div>
+            )}
+            {!city.hidePrograms?.includes('tick') && (
             <div className="prog-card"><div className="prog-art prog-art-4"><div className="prog-art-grid"></div></div>
               <div className="prog-body"><div className="prog-name">Tick Control</div><div className="prog-desc">{city.programCopy?.tick?.description ?? 'Targeted yard treatments to break the tick lifecycle. Critical for wooded properties.'}</div>
                 <ul className="prog-features">{(city.programCopy?.tick?.features ?? ['Lone Star, Dog & Deer ticks', 'Harborage-zone targeting', 'Runs with your mosquito visit']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
                 <a href="/services/tick-control" className="prog-link">Learn more →</a></div></div>
+            )}
           </div>
           <p className="section-sub" style={{ marginTop: '2rem' }}>Own or manage a business in {city.name}? See our <a href="/services/commercial" style={{ color: 'var(--green-dk)', fontWeight: 700 }}>commercial pest control</a>{city.commercialDescription ?? ' programs for restaurants, offices, warehouses, and data facilities.'}</p>
         </div>

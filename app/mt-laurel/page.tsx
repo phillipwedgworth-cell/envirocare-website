@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     images: ["/og/og-mt-laurel.png"],
     title: "Pest Control Mt Laurel AL | Termite, Mosquito & Tick",
     description:
-      "Family-owned pest, termite, mosquito & tick service for Mt Laurel's wooded village. No-drill Sentricon® with up to $1M EnviroCare coverage.",
+      "Family-owned pest, termite, mosquito & tick service for Mt Laurel's wooded village. No-drill Sentricon® with up to $1M EnviroCare coverage available on qualifying homes.",
     url: "https://www.envirocarellc.com/mt-laurel",
     type: "website",
   },
@@ -34,7 +34,7 @@ const config: DeepCityConfig = {
   pressureCards: [
     { emoji: "🐾", title: "Ticks straight off the woods", body: "Mt Laurel's preserved woodland and foothill setting bring deer, ticks, and heavy tick pressure right to the property line. We treat the wooded edges and transition zones where ticks quest — bundled with mosquito in the Mosquito + Tick plan." },
     { emoji: "🦟", title: "Mosquitoes in Dunnavant Valley", body: "Shaded valley lots and creek drainage keep mosquito pressure high March through October. The 30-day yard barrier keeps trails, porches, and play areas usable through the season." },
-    { emoji: "🪵", title: "Termites in moist, wooded soil", body: "The shaded, damp soil around Mt Laurel keeps Eastern subterranean termites active. Sentricon® protects without drilling, with up to $1,000,000 in EnviroCare damage repair coverage subject to the terms of the agreement." },
+    { emoji: "🪵", title: "Termites in moist, wooded soil", body: "The shaded, damp soil around Mt Laurel keeps Eastern subterranean termites active. Sentricon® protects without drilling, with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes subject to the terms of the agreement." },
     { emoji: "🐜", title: "Carpenter ants from the tree line", body: "Wooded lots send carpenter and odorous house ants into fascia, soffit, and trim. Bi-monthly exterior service covers the whole nuisance-ant family year-round." },
     { emoji: "🕷️", title: "Spiders & the everyday 30+", body: "Garages, porches, and stone foundations in the Village harbor spiders and seasonal invaders. All are covered under the bi-monthly perimeter program with free re-service." },
   ],

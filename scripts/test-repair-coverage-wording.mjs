@@ -28,6 +28,12 @@ const SKIP = [/data[\\/]compliance\.ts$/, /scripts[\\/]/];
 const FIG = /1,000,000|\$1M\b|1 million/g;
 const BAD = /\b(includes?|comes? with|every (plan|agreement|home|customer)|all (plans|agreements)|each (plan|agreement)|with every|backed by|you get|you receive|covers repairs)\b/i;
 const OK = /qualifying|available|retreatment-only|can include|may receive|repair agreement/i;
+// Blind spot found 2026-11-28: "Sentricon® with up to $1M EnviroCare coverage"
+// reads as included but contains none of the BAD verbs. A figure introduced by
+// "with (up to)" counts as BAD on its own. So does a short string literal that
+// is just the figure (a feature bullet such as '$1M EnviroCare coverage').
+const WITH_BEFORE = /\bwith\s+(?:up\s+to\s+)?(?:\$|\$\{)?$/i;
+const SHORT_LITERAL = /['"`]([^'"`\n]{0,60})['"`]/g;
 
 function* walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -62,7 +68,15 @@ for (const file of files) {
     const s = readFileSync(file, 'utf8');
     for (const m of s.matchAll(FIG_ALL)) {
       const ctx = s.slice(Math.max(0, m.index - 140), m.index + m[0].length + 90);
-      if (BAD.test(ctx) && !OK.test(ctx)) problems.push(`${file}: …${ctx.replace(/\s+/g, ' ').slice(0, 200)}…`);
+      const lead = s.slice(Math.max(0, m.index - 20), m.index);
+      const bad = BAD.test(ctx) || WITH_BEFORE.test(lead);
+      if (bad && !OK.test(ctx)) problems.push(`${file}: …${ctx.replace(/\s+/g, ' ').slice(0, 200)}…`);
+    }
+    for (const lit of s.matchAll(SHORT_LITERAL)) {
+      const t = lit[1];
+      if (new RegExp(FIG.source).test(t) && /coverage/i.test(t) && !OK.test(t) && !/\?\s*$/.test(t)) {
+        problems.push(`${file}: bare coverage bullet '${t}'`);
+      }
     }
   }
 }

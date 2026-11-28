@@ -169,10 +169,10 @@ export const SERVICES: Service[] = [
     metaDescription: 'Termite control across Alabama with the Sentricon® bait system — usually no drilling, no tank trucks. Free termite inspection; Sentricon® is quoted after inspection in EnviroCare service areas.',
     heroEyebrow: 'Sentricon® Certified Specialist',
     heroTagline: 'Termite Control Across Alabama — Sentricon® Protection',
-    heroSubhead: 'Sentricon® Always Active™ bait stations protect your Alabama home from subterranean termites — with up to $1,000,000 in EnviroCare damage repair coverage, subject to inspection and approval and subject to the terms of the agreement. Usually no drilling, no tank trucks, no concrete cutting.',
+    heroSubhead: 'Sentricon® Always Active™ bait stations protect your Alabama home from subterranean termites — with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes, subject to inspection and approval and subject to the terms of the agreement. Usually no drilling, no tank trucks, no concrete cutting.',
     features: [
       'Sentricon® Always Active™ termite control system',
-      'Up to $1,000,000 EnviroCare damage repair coverage',
+      'Up to $1,000,000 EnviroCare damage repair coverage on qualifying homes',
       'Annual termite inspection and station service',
       'WDO letters as low as $125 (separate, paid service)',
       'Usually no drilling, no tank trucks',
@@ -181,12 +181,12 @@ export const SERVICES: Service[] = [
     includes: [
       { title: 'Initial Installation', desc: 'Sentricon® bait stations placed around your home\'s perimeter. Usually no drilling, no mess, no disruption to landscaping.' },
       { title: 'Ongoing Monitoring', desc: 'Stations checked annually. Bait is always active — termites encountering the bait carry the lethal dose back to the colony.' },
-      { title: '$1M Damage Repair Coverage', desc: 'Backed by EnviroCare directly. Qualifying homes may receive up to $1,000,000 in termite damage repair coverage provided by EnviroCare, subject to the terms of the agreement — inspection, approval, exclusions and renewal requirements apply.' },
+      { title: '$1M Damage Repair Coverage for Qualifying Homes', desc: 'Backed by EnviroCare directly. Qualifying homes may receive up to $1,000,000 in termite damage repair coverage provided by EnviroCare, subject to the terms of the agreement — inspection, approval, exclusions and renewal requirements apply.' },
       { title: 'Real Estate WDO Letter', desc: 'Wood-Destroying Organism inspection letters as low as $125 — a separately quoted, paid service for refinancing or selling a home.' },
     ],
     wedgePoints: [
       { lead: 'Bait stations, not trenches', body: 'Sentricon® bait stations are generally installed in the soil around the house without drilling the slab. Some liquid treatment plans require drilling where soil access is limited. The right method depends on the property and what the inspection finds.' },
-      { lead: '$1M is real coverage', body: 'Real EnviroCare-backed damage repair coverage, subject to the terms of the agreement — written down, not a vague promise. The agreement spells out what qualifies, the exclusions, and the inspection and renewal obligations, so you can read exactly what is covered before you sign.' },
+      { lead: '$1M is real coverage on qualifying homes', body: 'Real EnviroCare-backed damage repair coverage, subject to the terms of the agreement — written down, not a vague promise. The agreement spells out what qualifies, the exclusions, and the inspection and renewal obligations, so you can read exactly what is covered before you sign.' },
       { lead: 'No slab drilling for the stations', body: 'Sentricon® stations go in the ground around the perimeter, so the slab, patio, and driveway are generally left alone. Site access and utilities are confirmed at the inspection.' },
     ],
     faqs: [
@@ -230,7 +230,7 @@ export const SERVICES: Service[] = [
     slug: 'mosquito',
     relatedLinks: [{ href: '/faq/mosquito', label: 'the mosquito service FAQ', note: 'Wondering how the 30-day barrier actually works, or when the season starts? We answer the questions we get most in' }],
     intro: [
-      'From late spring through fall, mosquitoes are the reason a lot of Alabama families stop using their own backyard. Our warm, humid weather and frequent rain create exactly the standing water mosquitoes need to breed, so even a tidy yard can turn into a hatching ground. EnviroCare\'s seasonal mosquito program is built to push the population way down so you can get your evenings back — across Birmingham, Huntsville, Lake Martin, and Auburn.',
+      'From late spring through fall, mosquitoes are the reason a lot of Alabama families stop using their own backyard. Our warm, humid weather and frequent rain create exactly the standing water mosquitoes need to breed, so even a tidy yard can turn into a hatching ground. EnviroCare\'s seasonal mosquito program is built to push the population way down so you can get your evenings back — across Birmingham, Huntsville and Lake Martin.',
       'Mosquitoes don\'t need much: a bottle cap of standing water is enough to breed, and our climate keeps the cycle going roughly March through October. They rest during the heat of the day in shaded, humid spots — under decks, in dense shrubs, along fence lines, and in tall grass — then come out for you at dusk. Our service targets both the adult mosquitoes resting in those harborage areas and the breeding sites where the next generation is developing.',
       'We treat your property on a recurring schedule through the season — about eight treatments from March through October — and each visit knocks the active population back down and disrupts the breeding cycle before it rebuilds. One honest note: no legitimate company can promise to eliminate every mosquito, because they fly in from neighboring yards and common areas. What our program reliably does is significantly reduce the mosquito pressure on your property so the yard is comfortable and usable again. Every treatment uses EPA-registered products applied strictly according to label directions.',
       'Pricing is simple and predictable: the mosquito program is $45 a month for an average-size yard, covering eight treatments March through October, and ACH spreads it evenly across the year. Your firm price comes after a free inspection, because yard size drives it. If your yard backs up to woods, a field, or tall grass, ask about Mosquito + Tick — the same program plus tick and chigger coverage — at about $65 per month. The tick add-on does not cover fleas; fleas are a separate interior-access service.',
@@ -569,7 +569,7 @@ export const SERVICES: Service[] = [
       { q: 'Do you provide documentation for health inspections?', a: 'Yes. We keep service records and pest activity logs to support health inspections, audits, and compliance requirements.' },
       { q: 'What types of businesses do you service?', a: 'Restaurants and food service, retail, offices, warehouses, medical and assisted-living facilities, and property management / multi-family communities, among others.' },
       { q: 'What about your products around customers and staff?', a: 'We use only EPA-registered products applied according to label directions, and we schedule and apply them with your customers and employees in mind.' },
-      { q: 'Do you handle commercial termite protection?', a: 'Yes. Sentricon® Always Active™ bait stations, installed and monitored by a Sentricon® Certified Specialist, with up to $1,000,000 in EnviroCare-backed damage repair coverage, subject to the terms of the agreement. Priced after inspection.' },
+      { q: 'Do you handle commercial termite protection?', a: 'Yes. Sentricon® Always Active™ bait stations, installed and monitored by a Sentricon® Certified Specialist, with up to $1,000,000 in EnviroCare-backed damage repair coverage available on qualifying homes, subject to the terms of the agreement. Priced after inspection.' },
       { q: 'What if pests come back between scheduled visits?', a: 'Call and we come back out. Re-service between scheduled visits is included on commercial accounts.' },
     ],
   },

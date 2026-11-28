@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     images: ["/og/og-trussville.png"],
     title: "Pest Control Trussville AL | Termite, Mosquito & Tick",
     description:
-      "Family-owned pest, termite, mosquito & tick service across Trussville. No-drill Sentricon® with up to $1M EnviroCare coverage.",
+      "Family-owned pest, termite, mosquito & tick service across Trussville. No-drill Sentricon® with up to $1M EnviroCare coverage available on qualifying homes.",
     url: "https://www.envirocarellc.com/trussville",
     type: "website",
   },
