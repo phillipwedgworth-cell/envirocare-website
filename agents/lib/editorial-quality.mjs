@@ -77,6 +77,13 @@ export function assessEditorialDraft(html, { keyword = '', title = '', metaTitle
   for (const reason of new Set(scans.flatMap(scan => scan.blocking.map(hit => hit.reason)))) problems.push(`compliance: ${reason}`);
   if (unknown.size) problems.push(`use literal text for unsupported HTML character references: ${[...unknown].join(', ')}`);
   if (/<script\b|<iframe\b|\bon[a-z]+\s*=/i.test(html)) problems.push('active HTML is not permitted');
+  // Truncation (2026-11-29): a draft that stops mid-sentence still scores on
+  // keyword coverage. The writer checks stop_reason; this catches the shape no
+  // matter which caller produced it -- the body must end on a closed block and
+  // every <p> must be closed.
+  const body = String(html).trim();
+  const opens = (body.match(/<p\b/gi) || []).length, closes = (body.match(/<\/p>/gi) || []).length;
+  if (body && (!/<\/(?:p|ul|ol|table|div|section|blockquote|h[1-6]|figure|dl|details)>$/i.test(body) || opens !== closes)) problems.push('draft ends mid-block or has an unclosed paragraph (truncated?)');
   // NeuronWriter editor content carries its own <h1> title first (the narrator's
   // system prompt says "Start with one <h1>"), so for that caller one leading
   // <h1> may precede the lede. Blog bodies never get this: the page renders its

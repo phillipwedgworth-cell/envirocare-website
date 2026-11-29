@@ -210,6 +210,22 @@ const cases = [
   ["Active customers do not get a free yearly WDO letter.", false, "the ruling itself, negated"],
   ["The free termite inspection is not a WDO letter.", false, "llms-full.txt:70, no yearly word"],
   ["Sentricon stations are checked every year at no extra visit fee", false, "no free-word, no letter"],
+  // --- free WDO, any frequency (2026-11-29 Neuron cleanup): must FLAG. First two were auto-written into NeuronWriter drafts on Nov 29; third was live in data/page-refresh.ts:513 ---
+  ["Termite pricing is confirmed after a free WDO inspection, because every structure is different.", true, "Narrator draft 39a2710bc0fbe010"],
+  ["Termite protection is quoted on its own after a free WDO inspection.", true, "Narrator draft 39a2710bc0fbe010 FAQ"],
+  ["For termite protection, the process begins with a free WDO inspection before any Sentricon station installation.", true, "page-refresh.ts:513 (/liberty-park)"],
+  ["Your WDO report is free with every termite agreement.", true, "WDO report is free"],
+  // --- free WDO, any frequency: must NOT flag ---
+  ["The termite inspection is free; a WDO report for a real-estate sale is a separate paid service.", false, "approved split wording"],
+  ["Is a free termite inspection the same as a WDO letter for a Huntsville closing?", false, "huntsville-termite-control FAQ question"],
+  ["The letter confirms the home is free of termites and other wood-destroying insects.", false, "free of = absence, not price"],
+  // --- $1M implied for every customer (Phillip, Nov 27 2026: ~8% of agreements carry it): must FLAG ---
+  ["Qualifying Sentricon customers receive up to $1,000,000 in damage repair coverage, subject to the terms of the agreement.", true, "Narrator draft 39a2710bc0fbe010"],
+  ["Sentricon termite protection from EnviroCare includes up to $1,000,000 in damage repair coverage, subject to the terms of the agreement.", true, "Narrator draft 2e74c97624871c97"],
+  ["EnviroCare is a Sentricon Certified Specialist, and coverage includes up to $1,000,000 in damage repair coverage, subject to the terms of the agreement.", true, "Narrator draft eb323a5e72196c7d"],
+  ["Eligible Sentricon agreements include up to $1,000,000 in damage repair coverage, subject to the terms of the agreement.", true, "Narrator draft c2824e2f5de9a87c"],
+  // --- $1M: must NOT flag ---
+  ["Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.", false, "Phillip's approved wording"],
 ];
 
 let pass = 0;

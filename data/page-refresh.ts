@@ -510,7 +510,7 @@ const PAGE_REFRESH_JSON = {
       },
       {
         "q": "What is the pest control process for a Liberty Park home?",
-        "a": "Every new service starts with a property walk to identify active pest pressure, entry points, and conditions that make the home attractive to pests. From there, bi-monthly exterior treatment addresses the foundation, eaves, and landscaping edge. If a pest problem appears between scheduled visits, we return and re-treat at no extra charge. For termite protection, the process begins with a free WDO inspection before any Sentricon station installation."
+        "a": "Every new service starts with a property walk to identify active pest pressure, entry points, and conditions that make the home attractive to pests. From there, bi-monthly exterior treatment addresses the foundation, eaves, and landscaping edge. If a pest problem appears between scheduled visits, we return and re-treat at no extra charge. For termite protection, the process begins with a free termite inspection before any Sentricon station installation."
       },
       {
         "q": "Do you provide commercial pest control services near Vestavia Hills?",
