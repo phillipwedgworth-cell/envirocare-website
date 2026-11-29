@@ -66,7 +66,7 @@ assert.equal(coveredBy('termite treatment inspection cost birmingham',existingTo
 // the gate sits before import-content for hand drafts, auto drafts and FORCE;
 // none of these tests uses credentials, sends email or changes an editor.
 async function runNarrator({html=good,force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages}={}) {
- const calls=[];const findings=[];const logs=[];
+ const calls=[];const findings=[];const logs=[];const costs=[];
  const env={NEURONWRITER_API_KEY:'test-only',ANTHROPIC_API_KEY:'test-only',NARRATOR_SLEEP_MS:'0',...(maxWrites?{NARRATOR_MAX_WRITES:maxWrites}:{}),...(force?{NARRATOR_FORCE:'1'}:{}),...(protectAt?{NARRATOR_PROTECT_AT:protectAt}:{})};
  const context=vm.createContext({console:{log(){},warn(){},error(){}},process:{env,argv:['node','narrator','fill'],exit(code){throw Error(`exit ${code}`);}},setTimeout(cb){cb();},URL,fetch:async (target,opts)=>{
   const method=String(target).split('/').pop();const req=JSON.parse(opts.body);calls.push({method,req});
@@ -89,12 +89,12 @@ async function runNarrator({html=good,force=false,protectAt,existingScore=null,h
   'node:path':asModule('path',{dirname:path.dirname,join:path.join}),
   'node:url':asModule('url',{fileURLToPath:url.fileURLToPath}),
   './lib/compliance.mjs':asModule('compliance',{COMPLIANCE_SYSTEM:'',userPrompt(){return 'Write a draft.';}}),
-  './lib/run-log.mjs':asModule('run-log',{async logRunREST(...args){logs.push(args);},async logFindingREST(f){findings.push(f);}}),
+  './lib/run-log.mjs':asModule('run-log',{async logRunREST(...args){logs.push(args);},async logFindingREST(f){findings.push(f);},async logCostREST(...args){costs.push(args);}}),
   './lib/knowledge.mjs':asModule('knowledge',{knowledgeBlock(){return '';}}),
   './lib/editorial-quality.mjs':asModule('quality',{assessEditorialDraft,sourcePrompt,selectNarratorQueries,narratorWriteLimit}),
  };
  const mod=new vm.SourceTextModule(fs.readFileSync('agents/neuronwriter-narrator.mjs','utf8'),{context,identifier:new URL('../agents/neuronwriter-narrator.mjs',import.meta.url).href,initializeImportMeta(meta){meta.url=new URL('../agents/neuronwriter-narrator.mjs',import.meta.url).href;}});
- await mod.link(key=>{if(!modules[key])throw Error(`unexpected import ${key}`);return modules[key];});await mod.evaluate();return {calls,findings,logs};
+ await mod.link(key=>{if(!modules[key])throw Error(`unexpected import ${key}`);return modules[key];});await mod.evaluate();return {calls,findings,logs,costs};
 }
 const valid=await runNarrator();
 assert.equal(valid.calls.filter(c=>c.method==='import-content').length,1,'duplicate keywords produce only one import');
@@ -138,6 +138,7 @@ const neverSaved=await runNarrator({getContent:{},getQuery:readyHere,hand:false}
 assert.equal(neverSaved.calls.filter(c=>c.method==='import-content').length,1,'a verified never-saved editor gets one validated first draft');
 assert.ok(neverSaved.calls.some(c=>c.method==='get-content'&&c.req.revision_type==='all'),'never-saved check reads autosaves before treating {} as empty');
 assert.notEqual(neverSaved.logs[0][1],'error','a never-saved editor is not reported as a provider failure');
+assert.ok(neverSaved.costs.length>=1&&neverSaved.costs[0][0]==='neuronwriter-narrator','every auto-written draft logs its model spend to agent_costs (was unlogged before 2026-11-29)');
 for(const settings of [{getContentAll:{content:good}},{getContentAll:{content:''}},{getQuery:{status:'ready',project:'someone-else'}},{getQuery:{status:'in progress',project:'9d0bec3a70f4743c'}},{getQuery:{}}]){
  const r=await runNarrator({getContent:{},getQuery:readyHere,hand:false,...settings});
  assert.equal(r.calls.filter(c=>c.method==='import-content'||c.method==='messages').length,0,'{} with an autosave, another project, or a not-ready analysis stays an unknown read');

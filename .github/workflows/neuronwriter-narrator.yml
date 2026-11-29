@@ -6,11 +6,11 @@
 #   - push to active HTML drafts, manifest, or narrator code -> FILL
 #   - review-only directories and documentation do not start FILL
 #   - Monday 13:00 UTC -> SCORE (read every query score, email ranking; no tokens, no quota)
-#   - Monday 14:00 UTC -> FILL (write/push/lift drafts)
+#   - Mon–Fri 14:00 UTC -> FILL (write/push/lift drafts; weekdays since 2026-11-29)
 #   - manual button    -> input "mode" (fill or score), defaults to fill
 #
 # FILL considers unique EXISTING NeuronWriter keywords in priority order, protects good editors,
-# and attempts at most max_writes candidates (default 3), then reads the
+# and attempts at most max_writes candidates (default 5), then reads the
 # score, rewrites once if below floor. It does NOT create new queries, so it never hits the
 # monthly new-query quota. New-city queries must be created in NeuronWriter first; their drafts
 # are already staged in agents/neuronwriter-content/.
@@ -32,8 +32,8 @@ on:
         default: "false"
         required: false
       max_writes:
-        description: "Maximum candidate attempts (1–40); default 3"
-        default: "3"
+        description: "Maximum candidate attempts (1–40); default 5"
+        default: "5"
         required: false
   push:
     branches:
@@ -50,7 +50,7 @@ on:
       - ".github/workflows/neuronwriter-narrator.yml"
   schedule:
     - cron: "0 13 * * 1"   # score: weekly (was daily — 2026-09-27 consolidation)
-    - cron: "0 14 * * 1"
+    - cron: "0 14 * * 1-5" # fill: weekdays (was Mondays only — 2026-11-29, "constantly working")
 
 jobs:
   narrator:
@@ -67,7 +67,7 @@ jobs:
         run: node --experimental-vm-modules --no-warnings scripts/test-editorial-quality.mjs
       - name: Run narrator
         env:
-          NARRATOR_MAX_WRITES: ${{ inputs.max_writes || '3' }}
+          NARRATOR_MAX_WRITES: ${{ inputs.max_writes || '5' }}
           NARRATOR_FORCE: ${{ inputs.force == 'true' && '1' || '' }}
           NEURONWRITER_API_KEY: ${{ secrets.NEURONWRITER_API_KEY }}
           NEURONWRITER_PROJECT: 9d0bec3a70f4743c

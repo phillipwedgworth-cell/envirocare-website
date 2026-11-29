@@ -26,7 +26,7 @@ import { criticLoop, isExternallyBlocked } from './lib/critic.mjs';
 import { appendWeeklyResult } from './lib/notion.mjs';
 
 const AGENT_NAME = 'neuronwriter-qa';
-const WORKER_MODEL = 'claude-haiku-4-5-20251001';
+const WORKER_MODEL = process.env.NWQA_MODEL || 'claude-sonnet-5-5'; // upgraded from Haiku 4.5 2026-11-29
 const SCORE_PASS = 70;
 // Concurrency cap: 3 parallel NeuronWriter queries keeps total runtime ~2-3 min for 14 pages.
 const CONCURRENCY = 3;

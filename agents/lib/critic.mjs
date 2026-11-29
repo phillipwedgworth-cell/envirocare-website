@@ -29,7 +29,7 @@ const MAX_LOOPS = 3;
 // for a one-off deep review). A low Anthropic cap will catch any Opus creep fast.
 // Upgraded 2026-09-05: the critic judges compliance and synthesizes site-review
 // recommendations. Haiku produced duplicate/over-graded recs (Aug 24). ~$3/mo delta.
-const CRITIC_MODEL = process.env.CRITIC_MODEL || "claude-sonnet-4-6";
+const CRITIC_MODEL = process.env.CRITIC_MODEL || "claude-sonnet-5-5"; // upgraded 2026-11-29
 const CRITIC_TEMPERATURE = 0.4;
 
 const CRITIC_SYSTEM = `You are the Chief Strategy Officer reviewing AI-generated recommendations for EnviroCare Pest Control.
