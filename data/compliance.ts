@@ -278,7 +278,9 @@ export const BANNED_PATTERNS: BannedTerm[] = [
   // Phillip 2026-11-25: fire ant is "$150 minimum" / "as low as $150". "$150 for most
   // yards" / "$150 covers most yards" reads as the typical price, which it is not.
   // PR #342 fixed the "for" form only; ~37 "covers" copies survived until 2026-11-27.
-  { pattern: '\\$\\s?150\\s+(?:covers|for)\\s+most\\s+yard|covers\\s+most\\s+yards?\\s+for\\s+\\$\\s?150',
+  // Widened 2026-11-27: the fire-ant page title said "$150 Most Yards" (no verb) and
+  // passed, so the verb is now optional.
+  { pattern: '\\$\\s?150\\s+(?:(?:covers|for)\\s+)?most\\s+yard|covers\\s+most\\s+yards?\\s+for\\s+\\$\\s?150',
     reason: 'fire ant "$150 for/covers most yards" reads as the typical price (Phillip 2026-11-25)',
     approvedInstead: '$150 minimum, or as low as $150; larger properties quoted by size' },
 
@@ -328,6 +330,25 @@ export const BANNED_PATTERNS: BannedTerm[] = [
   { pattern: '(?=[^.!?\\n]*\\b(free|complimentary|no[\\s-]charge)\\b)(?=[^.!?\\n]*\\b((per|a|each|every)\\s+year|annual(ly)?|yearly)\\b)(?=[^.!?\\n]*\\b(wdo|wood[\\s-]destroying|wood[\\s-]infestation|letters?|(active|existing|current)\\s+(customers?|accounts?))\\b)[^.!?\\n]*?\\b(free|complimentary|no[\\s-]charge)\\b[^.!?\\n]{0,40}', notIf: 'do(es)?\\s+not|don.t|never|no\\s+longer|is\\s+not|isn.t|banned',
     reason: 'free yearly WDO letter - Phillip Nov 17 2026: active customers do not get a free WDO letter; it is a separate paid service',
     approvedInstead: 'A WDO letter is a separate, paid service, as low as $125. The free termite inspection is not a WDO letter.' },
+  // FREE WDO INSPECTION, any frequency (2026-11-29 Neuron cleanup). The rule above only
+  // fires when a YEARLY word is present, so "termite pricing is confirmed after a free
+  // WDO inspection" passed every gate: the Narrator auto-wrote it into two NeuronWriter
+  // drafts on Nov 29 and it was live in data/page-refresh.ts. The termite inspection is
+  // free; a WDO report is paid, as low as $125 (Phillip, Nov 17 2026).
+  // NOTE: keep pattern and notIf on ONE line -- see the comment on the WDO-form rule.
+  { pattern: '\\b(free(?!\\s+(of|from)\\b)|complimentary|no[\\s-]charge)\\b[^.!?\\n]{0,40}\\b(wdo|wood[\\s-]destroying)\\b|\\b(wdo|wood[\\s-]destroying(\\s+organism)?)\\s+(inspections?|reports?|letters?)\\s+(is|are)\\s+(free|complimentary)\\b', notIf: 'not\\s+(a\\s+)?(wdo|wood)|never\\s+(call|say)|is\\s+not\\s+free|paid|\\$\\s?125|banned|do(es)?\\s+not\\s+(say|claim|write|get|include|receive)|the\\s+same\\s+as',
+    reason: 'free WDO inspection/report - Phillip Nov 17 2026: the termite inspection is free; a WDO report is a separate paid service (as low as $125)',
+    approvedInstead: 'a free termite inspection (a WDO report for a real-estate sale is a separate paid service, as low as $125)' },
+  // $1M AS IF EVERY CUSTOMER GETS IT (2026-11-29 Neuron cleanup). Phillip, Nov 27 2026:
+  // about 8% of termite agreements carry repair coverage; most are retreatment-only.
+  // "Qualifying Sentricon customers receive up to $1,000,000", "Sentricon termite
+  // protection from EnviroCare includes up to $1,000,000" and "coverage includes up to
+  // $1,000,000" all passed every gate (the file-level qualifier rule is satisfied by
+  // "subject to the terms of the agreement") and the Narrator wrote all three on Nov 29.
+  // NOTE: keep pattern and notIf on ONE line -- see the comment on the WDO-form rule.
+  { pattern: '\\b(qualifying|eligible|all|every|each)\\s+(sentricon\\s*(®|\\(r\\))?\\s+)?(termite\\s+)?(customers?|homeowners?|homes?|agreements?|plans?)\\s+(receive|receives|get|gets|include|includes|come\\s+with|are\\s+covered)\\b[^.]{0,40}\\$1(,000,000|M|\\.0M|\\s*million)\\b|\\b(protection|program|service|plan|coverage|sentricon\\s*(®|\\(r\\))?)\\s+(from\\s+envirocare\\s+)?(includes?|comes?\\s+with)\\s+(up\\s+to\\s+)?\\$1(,000,000|M|\\.0M|\\s*million)\\b', notIf: 'repair agreement|if your agreement|only (on|where|if|when)|not every|retreatment|do(es)?\\s+not\\s+(say|claim|write)|banned',
+    reason: '$1M repair coverage implied for every customer - Phillip Nov 27 2026: about 8% of agreements carry repair coverage; most are retreatment-only',
+    approvedInstead: 'Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.' },
 
   // "FOUNDED 1958" -- the company was not. EnviroCare LLC began 1993 and
   // incorporated 2005; 1958 is when the FAMILY started, as Wedgworth Pest Control.

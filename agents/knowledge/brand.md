@@ -47,7 +47,7 @@
 - AI-generated images that could be mistaken for real photos must carry a visible "Illustration" label
 
 ## Strongest Differentiators (in order of impact)
-1. **Sentricon® Certified Specialist** — up to $1,000,000 in EnviroCare damage repair coverage, subject to the terms of the agreement. This is EnviroCare's OWN coverage — never attribute it to the manufacturer.
+1. **Sentricon® Certified Specialist** — repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement (Phillip, Nov 27 2026: ~8% of agreements carry it; most are retreatment-only). This is EnviroCare's OWN coverage — never attribute it to the manufacturer.
 2. **Since 1958** — predates most competitors. Say "since 1958", not "68 years".
 3. **Four generations of ownership** — same family, same values. NEVER write "third generation."
 4. **Lake Martin presence** — service through the Alexander City office; no exclusivity claim.

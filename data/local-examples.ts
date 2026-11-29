@@ -38,7 +38,7 @@ export const LOCAL_EXAMPLES: Record<string, LocalExample[]> = {
       situation: 'Winged insects on a windowsill in spring, and the house is older',
       where: 'Twickenham, Five Points, Blossomwood and Monte Sano homes on crawlspaces or original brick',
       approach:
-        'A free termite inspection first: crawlspace, sill plates, porches and anywhere wood meets soil, looking for mud tubes and damaged wood, and identifying whether the swarmers are termites or ants. If termites are active, Sentricon® Always Active™ bait stations go in around the perimeter — no drilling into original masonry — and are serviced on schedule, with up to $1,000,000 in EnviroCare damage repair coverage, subject to the terms of the agreement.',
+        'A free termite inspection first: crawlspace, sill plates, porches and anywhere wood meets soil, looking for mud tubes and damaged wood, and identifying whether the swarmers are termites or ants. If termites are active, Sentricon® Always Active™ bait stations go in around the perimeter — no drilling into original masonry — and are serviced on schedule, with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes, subject to the terms of the agreement.',
       href: '/huntsville-termite-control',
       linkText: 'Termite control in Huntsville',
     },
@@ -72,7 +72,7 @@ export const LOCAL_EXAMPLES: Record<string, LocalExample[]> = {
       situation: 'A new house, and the builder’s termite pretreatment is aging out',
       where: 'Town Madison, Clift Farm and the US-72 corridor',
       approach:
-        'We inspect, explain how long the original pretreatment was meant to protect the house, and quote Sentricon® monitoring so protection does not lapse — with up to $1,000,000 in EnviroCare damage repair coverage, subject to the terms of the agreement.',
+        'We inspect, explain how long the original pretreatment was meant to protect the house, and quote Sentricon® monitoring so protection does not lapse — with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes, subject to the terms of the agreement.',
       href: '/madison-termite-control',
       linkText: 'Termite protection in Madison',
     },
@@ -90,7 +90,7 @@ export const LOCAL_EXAMPLES: Record<string, LocalExample[]> = {
       situation: 'Termite swarmers or mud tubes in an older Birmingham house',
       where: 'Forest Park, Crestwood, Highland Park and Southside homes on crawlspaces',
       approach:
-        'A free inspection of the crawlspace, piers and sill plates, then Sentricon® Always Active™ bait stations around the house — no drilling into original brick or tile — serviced on schedule, with up to $1,000,000 in EnviroCare damage repair coverage, subject to the terms of the agreement.',
+        'A free inspection of the crawlspace, piers and sill plates, then Sentricon® Always Active™ bait stations around the house — no drilling into original brick or tile — serviced on schedule, with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes, subject to the terms of the agreement.',
       href: '/birmingham-termite-control',
       linkText: 'Termite control in Birmingham',
     },

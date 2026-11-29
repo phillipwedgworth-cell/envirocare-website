@@ -46,7 +46,7 @@ const ROOT = process.cwd();
 const POSTS = path.join(ROOT, 'data/blog-posts.ts');
 const IMG_DIR = path.join(ROOT, 'public/images/blog');
 const MANIFEST = path.join(ROOT, 'agents/.blog-drafts-manifest.json');
-const MODEL = process.env.CONTENT_REFRESH_MODEL || 'claude-sonnet-4-6';
+const MODEL = process.env.CONTENT_REFRESH_MODEL || 'claude-opus-5-5'; // Claude slot of the provider rotation; upgraded 2026-11-29
 const MIN_SCORE = 70, MAX_SCORE = 92, MIN_WORDS = 600;
 const args = process.argv.slice(2);
 const argVal = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -98,9 +98,18 @@ const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').repla
 async function modelDuplicate(anthropic, keyword, posts) {
   const list = posts.map((p) => `${p.slug}: ${p.title}`).join('\n');
   const { text } = await complete(anthropic, 'You decide whether a blog already answers a search. Reply with ONLY the slug of the post that already answers it, or NONE.',
-    `Search: "${keyword}"\n\nExisting posts:\n${list}\n\nIf one existing post would satisfy someone making this search, reply with its slug. Otherwise reply NONE.`, { tokens: 60 });
-  const m = String(text).trim().match(/[a-z0-9]+(?:-[a-z0-9]+)+/);
-  return m && posts.some((p) => p.slug === m[0]) ? m[0] : null;
+    `Search: "${keyword}"\n\nExisting posts:\n${list}\n\nIf one existing post would satisfy someone making this search, reply with its slug. Otherwise reply NONE.`, { tokens: 400 });
+  // FAIL CLOSED (2026-11-29, Vercel Agent review on #363). With 60 tokens an
+  // empty or truncated reply (e.g. a model that spends the budget on thinking)
+  // matched nothing and returned null, which the caller reads as "not a
+  // duplicate" and publishes. Only an explicit NONE clears the topic; anything
+  // that is neither NONE nor a known slug throws, so the keyword is skipped
+  // and retried instead of becoming a second post on the same topic.
+  const reply = String(text || '').trim();
+  const slug = (reply.match(/[a-z0-9]+(?:-[a-z0-9]+)+/g) || []).find((t) => posts.some((p) => p.slug === t));
+  if (slug) return slug;
+  if (/\bNONE\b/i.test(reply)) return null;
+  throw new Error(`duplicate check inconclusive (reply: ${JSON.stringify(reply.slice(0, 80))})`);
 }
 
 // ── ledger (Supabase memory) ────────────────────────────────────────────────

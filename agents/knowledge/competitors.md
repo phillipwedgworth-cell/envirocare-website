@@ -17,7 +17,7 @@
   - Corporate-style site, heavy on automation/scheduling
   - Call center, not always local technician
 - **Steal this**: Online scheduling UX is clean; their "Get a Free Inspection" CTA is above the fold
-- **Beat them on**: Lake Martin exclusivity, lower starting price, same technician promise, 1958 founding (we're 30 years newer than them but have better local story)
+- **Beat them on**: Lake Martin presence (no exclusivity claim), lower starting price, familiar local team, family pest-control history since 1958 (we're 30 years newer than them but have better local story)
 
 ## Terminix
 - **URL**: https://www.terminix.com

@@ -11,7 +11,7 @@ export const metadata: Metadata = withOpenGraph({
   openGraph: {
     title: "Pest Control Ross Bridge AL | Termite, Mosquito & Tick",
     description:
-      "Family-owned pest, termite, mosquito & tick service for the Ross Bridge resort community. No-drill Sentricon® with up to $1M EnviroCare coverage.",
+      "Family-owned pest, termite, mosquito & tick service for the Ross Bridge resort community. No-drill Sentricon® with up to $1M EnviroCare coverage available on qualifying homes.",
     url: "https://www.envirocarellc.com/ross-bridge",
     type: "website",
   },
@@ -48,7 +48,7 @@ const config: DeepCityConfig = {
   ],
   faqs: [
     { q: "How much is termite treatment in Ross Bridge?", a: "EnviroCare termite protection in Ross Bridge is priced after a free on-site termite inspection. It uses Sentricon baiting with no drilling, with EnviroCare damage repair coverage up to $1,000,000 subject to the terms of the agreement." },
-    { q: "My Ross Bridge home is newer — do I still need termite protection?", a: "Yes. Newer homes sit on graded, disturbed soil that subterranean termites find first, and a slab gives no warning before damage starts. Sentricon® is the right way to lock in protection, with up to $1,000,000 in EnviroCare coverage." },
+    { q: "My Ross Bridge home is newer — do I still need termite protection?", a: "Yes. Newer homes sit on graded, disturbed soil that subterranean termites find first, and a slab gives no warning before damage starts. Sentricon® is the right way to lock in protection, with up to $1,000,000 in EnviroCare coverage available on qualifying homes." },
     { q: "Is there mosquito control in Ross Bridge?", a: "Yes. EnviroCare treats Ross Bridge yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Most homeowners see a clear seasonal reduction in mosquito activity." },
     { q: "What does bi-monthly pest control cover in Ross Bridge?", a: "EnviroCare's bi-monthly plan is $35 per month and covers 30+ common household pests including most ants, spiders, roaches, and rodents, with re-service between regular visits at no extra charge. Fire ant, flea, and tick are priced separately." },
     { q: "Which office serves Ross Bridge?", a: "Our Alabaster office at 2025 Butler Rd. Call (205) 940-6360 and we'll confirm your address is on our route." }

@@ -3,10 +3,10 @@ import ClusterAreaPage, { type ClusterConfig } from '@/components/pages/ClusterA
 export const metadata = {
   alternates: { canonical: '/lake-martin-area' },
   title: "Lake Martin Area Pest Control & Termite Service | EnviroCare",
-  description: "Pest, termite and mosquito control around Lake Martin: Alexander City, Dadeville, Eclectic, Auburn and Opelika. Free termite inspection. (256) 234-6162.",
+  description: "Pest, termite and mosquito control around Lake Martin; pest and termite service in Auburn and Opelika. Free termite inspection. (256) 234-6162.",
   openGraph: {
     title: "Lake Martin Area Pest Control & Termite Service | EnviroCare",
-    description: "Pest, termite and mosquito control around Lake Martin: Alexander City, Dadeville, Eclectic, Auburn and Opelika. Free termite inspection. (256) 234-6162.",
+    description: "Pest, termite and mosquito control around Lake Martin; pest and termite service in Auburn and Opelika. Free termite inspection. (256) 234-6162.",
     url: 'https://www.envirocarellc.com/lake-martin-area',
     images: ['/og-image.png'],
     type: 'website',
@@ -14,7 +14,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "Lake Martin Area Pest Control & Termite Service | EnviroCare",
-    description: "Pest, termite and mosquito control around Lake Martin: Alexander City, Dadeville, Eclectic, Auburn and Opelika. Free termite inspection. (256) 234-6162.",
+    description: "Pest, termite and mosquito control around Lake Martin; pest and termite service in Auburn and Opelika. Free termite inspection. (256) 234-6162.",
     images: ['/og-image.png'],
   },
 };
@@ -26,7 +26,7 @@ const cfg: ClusterConfig = {
   "intro": [
     "This is where it all started: the Wedgworth family opened the Alexander City office in 1958, and four generations later the same family still runs the routes around Lake Martin — from downtown Alex City to the waterfront communities at Willow Point, The Ridge, StillWaters, and The Heritage.",
     "Waterfront homes get a program built for the lake: no-drill Sentricon® termite protection with the free inspection covering the home, crawlspace, dock, pier, and boathouse, plus the 30-day mosquito barrier suited to shoreline living.",
-    "The same crew runs east to Auburn and Opelika — Lee County homes get the identical family-owned service, with a direct Auburn line at (334) 332-3321."
+    "The same team runs east to Auburn and Opelika for pest control and Sentricon® termite protection (mosquito service is not offered there), with a direct Auburn line at (334) 332-3321."
   ],
   "pestAngle": "Lake moisture drives everything here: shoreline mosquito pressure March through October, termites in damp waterfront soil, fire ants in sandy lake lots, and ticks along the wooded edges.",
   "cities": [

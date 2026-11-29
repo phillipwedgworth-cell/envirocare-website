@@ -25,8 +25,14 @@ import { remember, recall } from './lib/memory.mjs';
 import { createMessage } from './lib/llm-with-logging.mjs';
 
 const AGENT = 'neuronwriter-optimize';
-const MODEL = 'claude-sonnet-4-6';
+const MODEL = process.env.OPTIMIZE_MODEL || 'claude-opus-5-5'; // upgraded 2026-11-29
 const SCORE_PASS = 70;
+// Bounded runs (2026-11-29). The old --all run tried every target and was killed
+// by the job timeout before it logged or opened a PR. Each run now does at most
+// OPTIMIZE_MAX_PAGES targets inside OPTIMIZE_BUDGET_MS, starting at a rotating
+// offset so successive scheduled runs cover the whole list.
+const MAX_PAGES = Number(process.env.OPTIMIZE_MAX_PAGES || 4);
+const BUDGET_MS = Number(process.env.OPTIMIZE_BUDGET_MS || 25 * 60 * 1000);
 const MAX_PASSES = 3;   // "whatever it takes" — capped so cost/time stay sane (~$0.05/page/pass)
 const SITE_BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.envirocarellc.com';
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -124,11 +130,18 @@ async function run() {
   // 'started': the watchdog treats 'running' as in-flight (IN_FLIGHT_GRACE_H)
   // and FAILED once stale; any other status reads as FAILED mid-run.
   await logAgentRun(AGENT, 'running', { note: 'a run that is killed (timeout/cancel) leaves only this row' });
-  const targets = targetsData.targets;
+  const all = targetsData.targets;
+  const day = Math.floor(Date.now() / 86_400_000);
+  const offset = all.length ? (day * MAX_PAGES) % all.length : 0;
+  const targets = [...all.slice(offset), ...all.slice(0, offset)];
+  const started = Date.now();
+  let attempted = 0;
   mkdirSync(OUT_DIR, { recursive: true });
   const summary = [];
 
   for (const t of targets) {
+    if (attempted >= MAX_PAGES) break;
+    if (Date.now() - started > BUDGET_MS) { process.stdout.write(`  ⏱ time budget reached after ${attempted} page(s)\n`); break; }
     const url = pageToUrl(t.page), slug = pageToSlug(t.page);
     try {
       const { html, text } = await fetchLiveText(url);
@@ -145,6 +158,7 @@ async function run() {
         continue;
       }
 
+      attempted++;
       let draft = '', finalScore = baseScore, p = 0;
       for (p = 1; p <= MAX_PASSES; p++) {
         draft = await rewrite({ keyword: t.keyword, baseText: text, terms, pass: p, lastScore: finalScore, priorTerms });

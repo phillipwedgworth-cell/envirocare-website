@@ -11,7 +11,7 @@ export const metadata: Metadata = withOpenGraph({
   openGraph: {
     title: "Pest Control Cahaba Heights AL | Termite & Mosquito",
     description:
-      "Family-owned pest, termite, mosquito & tick service for Cahaba Heights — Dolly Ridge to Overton. No-drill Sentricon® with up to $1M EnviroCare coverage.",
+      "Family-owned pest, termite, mosquito & tick service for Cahaba Heights — Dolly Ridge to Overton. No-drill Sentricon® with up to $1M EnviroCare coverage available on qualifying homes.",
     url: "https://www.envirocarellc.com/cahaba-heights",
     type: "website",
   },
@@ -48,7 +48,7 @@ const config: DeepCityConfig = {
   ],
   faqs: [
     { q: "How much is termite treatment in Cahaba Heights?", a: "EnviroCare termite protection in Cahaba Heights is priced after a free on-site termite inspection. It uses Sentricon baiting with no drilling, with EnviroCare damage repair coverage up to $1,000,000 subject to the terms of the agreement." },
-    { q: "Can you protect a Cahaba Heights home from termites without drilling?", a: "Yes. Sentricon® Always Active™ uses in-ground bait stations around the home — no drilling, no trenching — with up to $1M in EnviroCare damage coverage subject to the terms of the agreement. The inspection is free." },
+    { q: "Can you protect a Cahaba Heights home from termites without drilling?", a: "Yes. Sentricon® Always Active™ uses in-ground bait stations around the home — no drilling, no trenching — with up to $1M in EnviroCare damage coverage available on qualifying homes subject to the terms of the agreement. The inspection is free." },
     { q: "Is there mosquito control in Cahaba Heights?", a: "Yes. EnviroCare treats Cahaba Heights yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Most homeowners see a clear seasonal reduction in mosquito activity." },
     { q: "What does bi-monthly pest control cover in Cahaba Heights?", a: "EnviroCare's bi-monthly plan is $35 per month and covers 30+ common household pests including most ants, spiders, roaches, and rodents, with re-service between regular visits at no extra charge. Fire ant, flea, and tick are priced separately." },
     { q: "Do you serve Dolly Ridge, Overton, and the Cahaba Heights village?", a: "Yes — all of Cahaba Heights. Call (205) 991-2882 and we'll confirm your address is on our route." }

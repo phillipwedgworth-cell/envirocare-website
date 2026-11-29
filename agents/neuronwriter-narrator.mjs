@@ -22,7 +22,8 @@ const PROJECT  = process.env.NEURONWRITER_PROJECT || "9d0bec3a70f4743c";
 const KEY      = process.env.NEURONWRITER_API_KEY;
 
 const ANTHROPIC_KEY = process.env.ANTHROPIC_API_KEY;
-const MODEL = process.env.NARRATOR_MODEL || "claude-sonnet-4-6";
+// Upgraded 2026-11-29 (Phillip: "need higher model"). Override with NARRATOR_MODEL.
+const MODEL = process.env.NARRATOR_MODEL || "claude-opus-5-5";
 
 const SCORE_FLOOR = Number(process.env.NARRATOR_SCORE_FLOOR || 65); // score-ready line (keyword coverage only)
 const SHIP_GOOD   = Number(process.env.NARRATOR_SHIP_GOOD   || 70); // "strong" mark
@@ -44,7 +45,7 @@ import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { COMPLIANCE_SYSTEM, userPrompt } from "./lib/compliance.mjs";
-import { logRunREST, logFindingREST } from "./lib/run-log.mjs";
+import { logRunREST, logFindingREST, logCostREST } from "./lib/run-log.mjs";
 import { knowledgeBlock } from "./lib/knowledge.mjs";
 import { assessEditorialDraft, sourcePrompt, selectNarratorQueries, narratorWriteLimit } from "./lib/editorial-quality.mjs";
 
@@ -200,16 +201,23 @@ async function writeDraft(keyword, terms, lift = false) {
   if (lift) prompt += `\n\nThis is a revision to improve SEO coverage. Work in MORE of the related terms `
     + `naturally and add depth (a richer FAQ, a short locally-specific section), while keeping every `
     + `compliance rule. Do not keyword-stuff. Aim for the 70-80 coverage range.`;
+  const t0 = Date.now();
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
-      model: MODEL, max_tokens: 4000, system: COMPLIANCE_SYSTEM + getKnowledge(),
+      model: MODEL, max_tokens: 8000, system: COMPLIANCE_SYSTEM + getKnowledge(),
       messages: [{ role: "user", content: prompt }],
     }),
   });
   const j = await res.json();
   if (!res.ok) throw new Error(`Anthropic ${res.status}: ${JSON.stringify(j).slice(0,200)}`);
+  await logCostREST("neuronwriter-narrator", MODEL, j.usage, { durationMs: Date.now() - t0 });
+  // 2026-11-29: run 46264105212 imported "data center pest control service
+  // report" cut off mid-sentence -- the call hit max_tokens and nothing looked
+  // at stop_reason, so half an article went into the editor as "score-ready".
+  // A truncated draft is never imported; the existing editor stays as it was.
+  if (j.stop_reason === "max_tokens") throw new Error("editor unchanged: draft truncated at max_tokens (8000)");
   const html = stripFences((j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n"));
   if (!html) throw new Error("empty draft from model");
   return html;

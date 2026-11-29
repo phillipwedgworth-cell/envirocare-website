@@ -32,7 +32,7 @@ const c: ComboContent = {
   h1Accent: "Protect the House, Not Just Treat It.",
   intro: [
     "Birmingham has a lot of older homes, and central Alabama's warm, humid climate lets Eastern subterranean termites stay active most of the year. Standard homeowner's insurance policies generally exclude termite damage.",
-    "The Wedgworth family's Alabama pest-control history began in Alexander City in 1958. Today, EnviroCare serves Birmingham from its 16th Ave S office as a Sentricon® Certified Specialist, with up to $1,000,000 in EnviroCare damage repair coverage, subject to inspection and approval and subject to the terms of the agreement.",
+    "The Wedgworth family's Alabama pest-control history began in Alexander City in 1958. Today, EnviroCare serves Birmingham from its 16th Ave S office as a Sentricon® Certified Specialist, with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes, subject to inspection and approval and subject to the terms of the agreement.",
   ],
   anglesHeading: "Why Birmingham homes are termite targets",
   localAngles: [
@@ -59,7 +59,7 @@ const c: ComboContent = {
     sub: "priced after a free termite inspection",
     bullets: [
       "Sentricon® Always Active™ bait stations",
-      "Up to $1,000,000 EnviroCare damage repair coverage",
+      "Up to $1,000,000 EnviroCare damage repair coverage on qualifying homes",
       "Annual inspection + station service",
       "WDO letters as low as $125",
       "Free termite inspection to start — no obligation",

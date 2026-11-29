@@ -17,28 +17,9 @@
 
 import { supabase } from './supabase.mjs';
 
-// USD cost per million tokens (update when Anthropic changes pricing)
-const COST_PER_MTOK = {
-  'claude-opus-4-8':           { input: 15.00, output: 75.00 },
-  'claude-opus-4-7':           { input: 15.00, output: 75.00 },
-  'claude-sonnet-4-6':         { input:  3.00, output: 15.00 },
-  'claude-haiku-4-5-20251001': { input:  0.80, output:  4.00 },
-  'claude-haiku-4-5':          { input:  0.80, output:  4.00 },
-};
-
-// Unknown model: bill at Sonnet rates and say so, rather than recording $0.
-// A wrong-but-visible estimate gets corrected; a silent zero was invisible
-// for six weeks (1,492 calls, $0.00 total, Sep 4 2026).
-const FALLBACK_RATES = { input: 3.00, output: 15.00 };
-function computeCost(model, inputTokens, outputTokens) {
-  let rates = COST_PER_MTOK[model];
-  if (!rates) {
-    console.warn(`[llm-with-logging] no rate card for model "${model}" — billing at Sonnet rates; add it to COST_PER_MTOK`);
-    rates = FALLBACK_RATES;
-  }
-  return (inputTokens / 1_000_000) * rates.input +
-         (outputTokens / 1_000_000) * rates.output;
-}
+// Rate card lives in model-rates.mjs (shared with the raw-REST cost logger).
+import { computeCost as rateCost } from './model-rates.mjs';
+const computeCost = (m, i, o) => rateCost(m, i, o, 'llm-with-logging');
 
 export async function createMessage(anthropic, params, { agentName, runId = null, role = 'worker' } = {}) {
   const t0 = Date.now();

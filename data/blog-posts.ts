@@ -738,7 +738,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>Yes. Sentricon is labeled for subterranean termites, including Formosan termites. Because their colonies are larger, it can take longer.</p>
 
 <h3>How long do I keep the stations in?</h3>
-<p>For as long as you want the house protected. Even after a colony is gone, a new one can move into the same ground, and the stations are how that gets caught early. Termite protection is ongoing. Renewal keeps monitoring of every bait station in place, and for qualifying homes it keeps up to $1,000,000 in termite damage repair coverage provided by EnviroCare in place, subject to the terms of the agreement.</p>
+<p>For as long as you want the house protected. Even after a colony is gone, a new one can move into the same ground, and the stations are how that gets caught early. Termite protection is ongoing. Renewal keeps monitoring of every bait station in place. Where the agreement includes it, renewal also keeps EnviroCare damage repair coverage in force, up to $1,000,000 on qualifying homes, subject to inspection and approval and subject to the terms of the agreement.</p>
 
 <h3>Do I need an inspection first?</h3>
 <p>Yes. Every termite control program starts with a free termite inspection by one of our Certified Sentricon Specialists, so the station layout fits the house and any current activity is documented. The program is quoted in writing after that inspection, never over the phone.</p>
@@ -2932,6 +2932,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>A builder's home warranty and a termite agreement are separate documents with separate terms. Do not assume one covers the other; read each one.</p>
 
+<p><strong>Recently bought the home?</strong> Ask the seller or closing team for the termite agreement and the last service record. If you cannot confirm who maintains the stations, <a href="/quote">request a free termite inspection</a> and we will tell you what is installed and what service options are available.</p>
 <h2>What happens to the coverage when the house sells?</h2>
 
 <p>Stations in the ground do not automatically mean you are covered. Coverage lives in the agreement, not the plastic, and agreements do not follow the deed on their own. If you bought a home in <a href="/vestavia-hills">Vestavia Hills</a>, Pelham, or Alabaster with stations already installed, call and ask whether the bond is current, whether it is transferable, and when the last inspection was performed. A lapsed system is worse than no system, because the homeowner believes they are protected while nobody has opened a station in three years. If you are still under contract, our guide to the <a href="/blog/termite-inspection-before-buying-home-alabama">termite inspection before buying a home</a> covers what to ask for before closing.</p>
@@ -3096,6 +3097,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>Pull out your paperwork and carefully review what you are holding. Look for the words "retreatment only." Then find the coverage limit, and read the exclusions — that is where repair bonds quietly shrink: damage in areas with wood-to-soil contact, moisture conditions the homeowner did not correct, additions built after the bond was written, detached structures. If your Highland Lakes home got a sunroom in 2020 and the bond dates to 2015, that sunroom may not be covered at all.</p>
 
+<p><strong>Have a termite agreement you are trying to compare?</strong> Bring a copy to your <a href="/quote">free termite inspection</a> and ask us which structures the proposed agreement covers, what happens if termites come back, and what renewal requires.</p>
 <h2>Benefits of a termite bond in Alabama</h2>
 
 <p>The benefit of having a termite bond goes beyond the paperwork. Alabama sits in the heart of the southeastern termite belt — a humid climate that creates an ideal environment for termites to thrive year-round. Eastern subterranean termites and Formosan subterranean termites are both active here, and without preventative measures in place, a colony can feed undetected for years before signs of termites appear on the surface. A current termite bond means someone is watching.</p>

@@ -14,6 +14,8 @@
 // once its last success ages past schedule + grace (the Morning Brief
 // blind spot: it failed daily for weeks while the watchdog reported green).
 
+import { computeCost } from "./model-rates.mjs";
+
 const PROJECT_REF = "dyoujmyleihcpqgeifre"; // same fallback ref morning-brief already hardcodes
 
 export async function logRunREST(agentName, status, output) {
@@ -93,6 +95,36 @@ export async function logFindingREST({ agent_name, category = "info", severity =
     return res.ok;
   } catch (e) {
     console.error(`[${agent_name}] agent_findings log failed: ${e.message}`);
+    return false;
+  }
+}
+
+
+// Dependency-free agent_costs writer for raw-fetch agents (Neuron Narrator).
+// Before 2026-11-29 the Narrator called the Messages API with fetch and logged
+// nothing, so its spend never reached agent_costs. Awaited; never throws.
+export async function logCostREST(agentName, model, usage, { role = "worker", durationMs = null } = {}) {
+  const key = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_KEY;
+  if (!key) return false;
+  const base = (process.env.SUPABASE_URL || `https://${PROJECT_REF}.supabase.co`)
+    .trim().replace(/\/+$/, "");
+  const inputTokens = usage?.input_tokens ?? 0;
+  const outputTokens = usage?.output_tokens ?? 0;
+  const usd = computeCost(model, inputTokens, outputTokens, agentName);
+  try {
+    const res = await fetch(`${base}/rest/v1/agent_costs`, {
+      method: "POST",
+      headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify([{
+        agent_name: agentName, model, role,
+        input_tokens: inputTokens, output_tokens: outputTokens,
+        cost_usd: usd, usd_cost: usd, duration_ms: durationMs,
+      }]),
+    });
+    if (!res.ok) console.warn(`[${agentName}] agent_costs log failed: ${res.status}`);
+    return res.ok;
+  } catch (e) {
+    console.warn(`[${agentName}] agent_costs log failed: ${e.message}`);
     return false;
   }
 }
