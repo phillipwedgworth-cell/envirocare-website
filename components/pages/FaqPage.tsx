@@ -81,7 +81,7 @@ export default function FaqPage() {
             </details>
             <details className="faq-item">
               <summary className="faq-q">Do you bundle services?</summary>
-              <div className="faq-a">Yes — convenience bundling. You get one tech and one invoice for combined services like Pest + Mosquito (from $69/mo) or the Complete bundle (pest + termite + mosquito, from ~$100/mo). We don't discount bundles — we keep individual prices low instead. {ACH_TERMS}</div>
+              <div className="faq-a">Yes — convenience bundling. You get one plan and one invoice for combined services like Pest + Mosquito (from $69/mo) or the Complete bundle (pest + termite + mosquito, from ~$100/mo). We don't discount bundles — we keep individual prices low instead. {ACH_TERMS}</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">Is there a setup fee?</summary>
