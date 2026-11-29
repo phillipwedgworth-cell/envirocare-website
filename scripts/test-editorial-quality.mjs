@@ -28,6 +28,10 @@ for(const field of ['title','metaTitle','metaDescription']) {
 }
 assert.equal(assessEditorialDraft(good.replace('food, water','food &amp; water'),{keyword:'pest control'}).pass,true,'ordinary escaped editorial text remains valid');
 assert.equal(assessEditorialDraft(good+'<p>&UnsupportedReference;</p>',{keyword:'pest control'}).pass,false,'unhandled named entities fail closed rather than disappearing from the compliance scan');
+// Truncated body (2026-11-29, NeuronWriter a33b8b0ec561ea64 ended "...IPM in Buildings</a>").
+assert.equal(assessEditorialDraft(good.replace(/<\/p>$/,''),{keyword:'pest control'}).pass,false,'a draft cut off mid-paragraph fails');
+assert.equal(assessEditorialDraft(good+'<p>Then the',{keyword:'pest control'}).pass,false,'an unclosed trailing paragraph fails');
+assert.equal(assessEditorialDraft(good+'<ul><li>One</li></ul>',{keyword:'pest control'}).pass,true,'a body ending on a closed list passes');
 assert.equal(assessEditorialDraft(good,{keyword:'mosquito control'}).pass,false,'topic-specific sources are required when available');
 assert.equal(assessEditorialDraft(good,{keyword:'silverfish'}).pass,false,'a citation must be in the relevant topic list');
 assert.ok(sourcePrompt('data center ipm').includes('not EPA certification'));
@@ -65,13 +69,13 @@ assert.equal(coveredBy('termite treatment inspection cost birmingham',existingTo
 // Execute the actual narrator in a VM with fake editor/LLM endpoints. This verifies
 // the gate sits before import-content for hand drafts, auto drafts and FORCE;
 // none of these tests uses credentials, sends email or changes an editor.
-async function runNarrator({html=good,force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages}={}) {
+async function runNarrator({html=good,stopReason='end_turn',force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages}={}) {
  const calls=[];const findings=[];const logs=[];const costs=[];
  const env={NEURONWRITER_API_KEY:'test-only',ANTHROPIC_API_KEY:'test-only',NARRATOR_SLEEP_MS:'0',...(maxWrites?{NARRATOR_MAX_WRITES:maxWrites}:{}),...(force?{NARRATOR_FORCE:'1'}:{}),...(protectAt?{NARRATOR_PROTECT_AT:protectAt}:{})};
  const context=vm.createContext({console:{log(){},warn(){},error(){}},process:{env,argv:['node','narrator','fill'],exit(code){throw Error(`exit ${code}`);}},setTimeout(cb){cb();},URL,fetch:async (target,opts)=>{
   const method=String(target).split('/').pop();const req=JSON.parse(opts.body);calls.push({method,req});
   let out;
-  if(String(target).includes('anthropic.com'))out={content:[{type:'text',text:html}]};
+  if(String(target).includes('anthropic.com'))out={content:[{type:'text',text:html}],stop_reason:stopReason};
   else if(method==='list-queries')out=[{id:'q',keyword:'pest control',updated:'2026-10-20',...(listedScore!==undefined?{content_score:listedScore}:{})},{id:'older',keyword:' pest  control ',updated:'2026-01-01'},...(multi||handPages?[{id:'second',keyword:'general pest control',updated:'2026-10-20'}]:[])];
   else if(method==='get-content'){
     if(readFails)return {ok:false,status:503,text:async()=>'{"error":"unavailable"}'};
@@ -139,6 +143,12 @@ assert.equal(neverSaved.calls.filter(c=>c.method==='import-content').length,1,'a
 assert.ok(neverSaved.calls.some(c=>c.method==='get-content'&&c.req.revision_type==='all'),'never-saved check reads autosaves before treating {} as empty');
 assert.notEqual(neverSaved.logs[0][1],'error','a never-saved editor is not reported as a provider failure');
 assert.ok(neverSaved.costs.length>=1&&neverSaved.costs[0][0]==='neuronwriter-narrator','every auto-written draft logs its model spend to agent_costs (was unlogged before 2026-11-29)');
+// 2026-11-29: run 46264105212 imported "data center pest control service report"
+// cut off mid-sentence because the writer never read stop_reason. A max_tokens
+// draft must not reach import-content, and its spend is still logged.
+const truncatedRun=await runNarrator({getContent:{},getQuery:readyHere,hand:false,stopReason:'max_tokens'});
+assert.equal(truncatedRun.calls.filter(c=>c.method==='import-content').length,0,'a max_tokens draft is never imported');
+assert.ok(truncatedRun.costs.length>=1,'a truncated call still logs its spend');
 for(const settings of [{getContentAll:{content:good}},{getContentAll:{content:''}},{getQuery:{status:'ready',project:'someone-else'}},{getQuery:{status:'in progress',project:'9d0bec3a70f4743c'}},{getQuery:{}}]){
  const r=await runNarrator({getContent:{},getQuery:readyHere,hand:false,...settings});
  assert.equal(r.calls.filter(c=>c.method==='import-content'||c.method==='messages').length,0,'{} with an autosave, another project, or a not-ready analysis stays an unknown read');

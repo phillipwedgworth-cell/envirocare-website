@@ -32,6 +32,13 @@ const LEAKED = [
   ["unqualified $1M alone", "Termite damage accelerates in late summer heat. Coverage up to $1,000,000 is included."],
   ["retired mosquito billing", "Mosquito service is $45 per treatment, billed per service across a nine-visit season."],
   ["derived tick price", "Add tick protection for $20 per month."],
+  // Was the "qualified $1M" GOOD fixture until 2026-11-29. Phillip, Nov 27 2026: ~8% of
+  // agreements carry repair coverage, so "service includes up to $1M" reads as every
+  // customer -- the shape test:repair-coverage already bans on the site.
+  ["$1M as if every agreement includes it", "Termite service includes up to $1,000,000 in damage repair coverage, subject to the terms of the agreement, and is priced after a free on-site inspection."],
+  // Narrator, Nov 29 2026 (NeuronWriter drafts 39a2710bc0fbe010, 2e74c97624871c97, d7f3561c4bca777b).
+  ["qualifying customers receive $1M", "Qualifying Sentricon customers receive up to $1,000,000 in damage repair coverage, subject to the terms of the agreement."],
+  ["free WDO inspection", "Termite pricing is confirmed after a free WDO inspection, subject to the terms of the agreement."],
 ];
 for (const [label, text] of LEAKED) {
   const r = scanText(text, rules);
@@ -40,7 +47,7 @@ for (const [label, text] of LEAKED) {
 
 // 3. Approved copy must stay clean, or the guard is noise and gets ignored.
 const GOOD = [
-  ["qualified $1M", "Termite service includes up to $1,000,000 in damage repair coverage, subject to the terms of the agreement, and is priced after a free on-site inspection."],
+  ["qualified $1M", "Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement. Termite service is priced after a free on-site inspection."],
   ["plain service copy", "Our licensed technicians treat the exterior perimeter on a bi-monthly schedule, and re-service between scheduled visits is included at no extra charge."],
   ["current mosquito billing", "Mosquito service is $45 per month for an average-size yard, with eight treatments March through October and equal monthly ACH payments across the year."],
 ];

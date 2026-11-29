@@ -213,6 +213,11 @@ async function writeDraft(keyword, terms, lift = false) {
   const j = await res.json();
   if (!res.ok) throw new Error(`Anthropic ${res.status}: ${JSON.stringify(j).slice(0,200)}`);
   await logCostREST("neuronwriter-narrator", MODEL, j.usage, { durationMs: Date.now() - t0 });
+  // 2026-11-29: run 46264105212 imported "data center pest control service
+  // report" cut off mid-sentence -- the call hit max_tokens and nothing looked
+  // at stop_reason, so half an article went into the editor as "score-ready".
+  // A truncated draft is never imported; the existing editor stays as it was.
+  if (j.stop_reason === "max_tokens") throw new Error("editor unchanged: draft truncated at max_tokens (8000)");
   const html = stripFences((j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n"));
   if (!html) throw new Error("empty draft from model");
   return html;
