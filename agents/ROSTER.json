@@ -10,7 +10,6 @@
     "ingest-seo.yml":             { "job": "rankings",    "agents": {} },
     "morning-brief.yml":          { "job": "daily-brief", "agents": { "morning-brief": 30 } },
     "neuronwriter-narrator.yml":  { "job": "content",     "agents": { "neuronwriter-narrator": 96 } },
-    "neuronwriter-optimize.yml":  { "job": "content",     "agents": { "neuronwriter-optimize": 144 } },
     "neuronwriter-pull.yml":      { "job": "content",     "agents": { "neuronwriter-pull": 192 } },
     "seo-intel.yml":              { "job": "rankings",    "agents": { "local-falcon-ingest": 100, "competitor-watcher": 100, "keyword-opportunity": 100 } },
     "seo-snapshot.yml":           { "job": "rankings",    "agents": { "seo-snapshot": 192 } },

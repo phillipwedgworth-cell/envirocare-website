@@ -49,7 +49,7 @@ import { compileRules, scanText } from '../scripts/lib/compliance-rules.mjs';
 const AGENT = 'content-refresh';
 const ROOT = process.cwd();
 const PROJECT = NW_PROJECT;
-const MODEL = process.env.CONTENT_REFRESH_MODEL || 'claude-sonnet-4-6';
+const MODEL = process.env.CONTENT_REFRESH_MODEL || 'claude-opus-5-5'; // Claude slot of the provider rotation; upgraded 2026-11-29
 const BAND_LOW = 70, BAND_CEIL = 85, MIN_GAIN = 3, MIN_AFTER = 65;
 const COOLDOWN_DAYS = Number(process.env.CONTENT_REFRESH_COOLDOWN_DAYS || 28);
 const STORE = path.join(ROOT, 'data/page-refresh.ts');
