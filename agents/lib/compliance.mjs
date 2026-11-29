@@ -116,6 +116,11 @@ PRICING (only mention when natural; otherwise point to a free inspection / quote
       Complete                ~$100/month ($229 startup)
   Monthly pricing is billed on a 12-month ACH agreement. Pay-per-visit is $70 every
   other month for the pest plan.
+  The $75 startup is a PROMO: 50% off the $150 regular initial service (Phillip, Sep 7
+  2026; data/pricing.ts initialServiceRegular). Whenever $75 appears it must carry that
+  anchor, e.g. "$75 initial service (50% off the regular $150)". A bare "$75 initial" is
+  blocked by the editorial gate. No other discount stacks on it. Complete's $229 startup
+  is NOT discounted and never carries the anchor.
   ⚠️ $67 and $127 are NOT current tiers. $67 is from the retired 11 Jun 2026 sheet
   (Foundation $67 / Outdoor Pro $49 / Complete $116) which has now misled three separate
   sessions; $127 appears in no source at all. Never reintroduce either.
@@ -130,11 +135,14 @@ PRICING (only mention when natural; otherwise point to a free inspection / quote
   yard, eight treatments March through October, with a firm price after a free inspection
   and equal monthly ACH payments across the year. The $34/month price applies ONLY when
   paired with pest. Mosquito + Tick is $65/month; standalone tick and flea work is quoted.
-  Fire ant starts at $150, priced by yard size.
+  Fire ant is priced by yard size after a free inspection: never state a fire ant price
+  or minimum (none is in data/pricing.ts).
 - Termite: Sentricon Always Active. NEVER state ANY termite price — no install price and
   no monthly monitoring price. The old $32/mo monitoring quote is RETIRED and was WRONG,
   not merely missing; never reintroduce it. data/pricing.ts sets termite.monthlyAnchor to
-  null deliberately. All termite pricing is "confirmed after a free WDO inspection".
+  null deliberately. All termite pricing is "confirmed after a free termite inspection".
+  The termite inspection is free; a WDO (wood-destroying organism) report/letter for a
+  real-estate transaction is a SEPARATE PAID service. Never call a WDO report free.
 - Any price NOT listed above is unverified and must NOT appear. For those write:
       "priced after a free on-site inspection"
 - When unsure on price, say pricing is confirmed after a free inspection. Do not invent numbers.
