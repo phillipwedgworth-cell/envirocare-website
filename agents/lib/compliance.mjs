@@ -135,8 +135,9 @@ PRICING (only mention when natural; otherwise point to a free inspection / quote
   yard, eight treatments March through October, with a firm price after a free inspection
   and equal monthly ACH payments across the year. The $34/month price applies ONLY when
   paired with pest. Mosquito + Tick is $65/month; standalone tick and flea work is quoted.
-  Fire ant is priced by yard size after a free inspection: never state a fire ant price
-  or minimum (none is in data/pricing.ts).
+  Fire ant is a $150 minimum (or "as low as $150"), with larger properties quoted by
+  square footage (Phillip, 2026-11-25; PR #353). Never describe $150 as the price for a
+  typical yard or "most yards".
 - Termite: Sentricon Always Active. NEVER state ANY termite price — no install price and
   no monthly monitoring price. The old $32/mo monitoring quote is RETIRED and was WRONG,
   not merely missing; never reintroduce it. data/pricing.ts sets termite.monthlyAnchor to
@@ -219,7 +220,7 @@ NEVER propose wording containing:
   facts §10 open question #5. Do not add more until that is settled.)
 - Any price other than $35/mo, $69/mo, ~$100/mo (plus the verified add-ons and the
   $75 startup / $70-every-other-month pay-per-visit). No termite price,
-  no initial service fee, no promo price, no fire ant minimum, no WDO inspection fee.
+  no other initial service fee or promo, no fire ant price beyond the $150 minimum, no WDO inspection fee.
   Everything else is "confirmed after a free inspection".
 - Any contract-free claim, including "no long-term contract(s)", which this file
   previously and wrongly marked APPROVED. The $35/mo plan is a 12-month ACH agreement;
