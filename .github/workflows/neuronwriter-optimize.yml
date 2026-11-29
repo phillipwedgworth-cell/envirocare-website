@@ -8,20 +8,12 @@ name: NeuronWriter Optimize
 
 on:
   # SCHEDULE RETIRED — 2026-09-24. Every scheduled run since 2026-08-04 was
-  # CANCELLED by timeout-minutes: 40 (eight Tuesdays in a row). Each run paid
+  # CANCELLED by timeout-minutes: 20 (eight Tuesdays in a row). Each run paid
   # for ~24 model calls (agent_costs: 189 calls, Jul 28 – Sep 22) and was killed
   # before logAgentRun, so agent_runs shows nothing after Jul 7 and no draft
   # ever reached a PR. Retired per the fleet spec rather than raising the
   # timeout: it was spending money every week with zero output. Code unchanged;
   # manual runs still work from the Actions tab.
-  #
-  # SCHEDULE RESTORED — 2026-11-29 (Phillip: agents "constantly working").
-  # The agent is now bounded: OPTIMIZE_MAX_PAGES (4) rewrites per run inside a
-  # 25-minute budget, rotating through the target list, so a run always reaches
-  # logAgentRun and the PR step. Job timeout raised to 40 as a backstop only.
-  # Tue + Thu 15:20 UTC (after Monday QA, clear of the 14:00 Narrator fill).
-  schedule:
-    - cron: "20 15 * * 2,4"
   workflow_dispatch: {}      # run on demand from the Actions tab
 
 permissions:

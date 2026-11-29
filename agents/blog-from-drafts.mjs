@@ -46,7 +46,7 @@ const ROOT = process.cwd();
 const POSTS = path.join(ROOT, 'data/blog-posts.ts');
 const IMG_DIR = path.join(ROOT, 'public/images/blog');
 const MANIFEST = path.join(ROOT, 'agents/.blog-drafts-manifest.json');
-const MODEL = process.env.CONTENT_REFRESH_MODEL || 'claude-sonnet-4-6';
+const MODEL = process.env.CONTENT_REFRESH_MODEL || 'claude-opus-5-5'; // Claude slot of the provider rotation; upgraded 2026-11-29
 const MIN_SCORE = 70, MAX_SCORE = 92, MIN_WORDS = 600;
 const args = process.argv.slice(2);
 const argVal = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
