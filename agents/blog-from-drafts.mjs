@@ -266,7 +266,7 @@ async function run() {
   const lessons = await recall(AGENT, { type: 'lesson', limit: 8 });
   const rows = await nw('list-queries', { project: NW_PROJECT, status: 'ready' });
   const cands = (Array.isArray(rows) ? rows : [])
-    .filter((q) => (ONLY ? (q.query || q.id) === ONLY : !(q.tags || []).some((t) => /optimi[sz]e/i.test(t))))
+    .filter((q) => (ONLY ? (q.query || q.id) === ONLY : !(q.tags || []).some((t) => /optimi[sz]e|^needs-(rewrite|phillip)$/i.test(t))))
     .sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
   const report = []; let shipped = 0, tried = 0;
 

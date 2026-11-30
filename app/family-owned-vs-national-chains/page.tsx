@@ -70,7 +70,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How does EnviroCare\'s termite protection compare to the big chains?',
-    a: 'EnviroCare is a Sentricon® Certified Specialist. Sentricon® Always Active™ uses in-ground bait stations around your home — no drilling into slabs or historic masonry, and no tank trucks. Qualifying homes carry up to $1,000,000 in EnviroCare repair coverage. Many chains still lead with liquid-barrier treatments that require drilling. Every EnviroCare termite quote starts with a free on-site termite inspection.',
+    a: 'EnviroCare is a Sentricon® Certified Specialist. Sentricon® Always Active™ uses in-ground bait stations around your home — no drilling into slabs or historic masonry, and no tank trucks. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement. Many chains still lead with liquid-barrier treatments that require drilling. Every EnviroCare termite quote starts with a free on-site termite inspection.',
   },
   {
     q: 'Is EnviroCare cheaper than the national pest control companies?',
