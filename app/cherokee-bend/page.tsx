@@ -147,7 +147,7 @@ const jsonLd = {
       },
       areaServed: { "@type": "Place", name: "Cherokee Bend, AL" },
       name: "Pest Control Cherokee Bend",
-      description: "Bi-monthly perimeter pest control, Sentricon® termite protection (usually no drilling, with up to $1M EnviroCare repair coverage available on qualifying homes), and seasonal mosquito and tick yard service for Cherokee Bend homes.",
+      description: "Bi-monthly perimeter pest control, Sentricon® termite protection (usually no drilling, with up to $1M EnviroCare repair coverage available on qualifying homes, subject to the terms of the agreement), and seasonal mosquito and tick yard service for Cherokee Bend homes.",
     },
     {
       "@type": "FAQPage",

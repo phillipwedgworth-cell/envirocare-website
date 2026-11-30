@@ -147,7 +147,7 @@ const jsonLd = {
       },
       areaServed: { "@type": "Place", name: "Mountain Brook Village, AL" },
       name: "Pest Control Mountain Brook Village",
-      description: "Bi-monthly perimeter pest control, Sentricon® termite protection (usually no drilling, with up to $1M EnviroCare repair coverage available on qualifying homes), and seasonal mosquito and tick yard service for homes around Mountain Brook Village.",
+      description: "Bi-monthly perimeter pest control, Sentricon® termite protection (usually no drilling, with up to $1M EnviroCare repair coverage available on qualifying homes, subject to the terms of the agreement), and seasonal mosquito and tick yard service for homes around Mountain Brook Village.",
     },
     {
       "@type": "FAQPage",
