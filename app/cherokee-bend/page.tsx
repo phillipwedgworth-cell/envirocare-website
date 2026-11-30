@@ -80,7 +80,7 @@ const cfg: NeighborhoodConfig = {
     },
     {
       q: "Can you protect a Cherokee Bend home from termites without drilling?",
-      a: "Yes. Sentricon® Always Active™ uses in-ground bait stations around the perimeter — no drilling through slabs, patios, or crawlspace walls. Qualifying homes carry up to $1,000,000 in EnviroCare damage coverage, and the inspection is free.",
+      a: "Yes. Sentricon® Always Active™ uses in-ground bait stations around the perimeter — no drilling through slabs, patios, or crawlspace walls. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement, and the inspection is free.",
     },
     {
       q: "What about kids and pets?",

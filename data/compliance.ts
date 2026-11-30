@@ -345,8 +345,10 @@ export const BANNED_PATTERNS: BannedTerm[] = [
   // protection from EnviroCare includes up to $1,000,000" and "coverage includes up to
   // $1,000,000" all passed every gate (the file-level qualifier rule is satisfied by
   // "subject to the terms of the agreement") and the Narrator wrote all three on Nov 29.
+  // "carry" added 2026-11-30 (Phillip, via cleanup PR): "Qualifying homes carry up to $1 million" was on 17
+  // live spots; read as every qualifying home already has coverage. Now the approved sentence.
   // NOTE: keep pattern and notIf on ONE line -- see the comment on the WDO-form rule.
-  { pattern: '\\b(qualifying|eligible|all|every|each)\\s+(sentricon\\s*(®|\\(r\\))?\\s+)?(termite\\s+)?(customers?|homeowners?|homes?|agreements?|plans?)\\s+(receive|receives|get|gets|include|includes|come\\s+with|are\\s+covered)\\b[^.]{0,40}\\$1(,000,000|M|\\.0M|\\s*million)\\b|\\b(protection|program|service|plan|coverage|sentricon\\s*(®|\\(r\\))?)\\s+(from\\s+envirocare\\s+)?(includes?|comes?\\s+with)\\s+(up\\s+to\\s+)?\\$1(,000,000|M|\\.0M|\\s*million)\\b', notIf: 'repair agreement|if your agreement|only (on|where|if|when)|not every|retreatment|do(es)?\\s+not\\s+(say|claim|write)|banned',
+  { pattern: '\\b(qualifying|eligible|all|every|each)\\s+(sentricon\\s*(®|\\(r\\))?\\s+)?(termite\\s+)?(customers?|homeowners?|homes?|agreements?|plans?)\\s+(receive|receives|get|gets|include|includes|come\\s+with|carry|carries|are\\s+covered)\\b[^.]{0,40}\\$1(,000,000|M|\\.0M|\\s*million)\\b|\\b(protection|program|service|plan|coverage|sentricon\\s*(®|\\(r\\))?)\\s+(from\\s+envirocare\\s+)?(includes?|comes?\\s+with)\\s+(up\\s+to\\s+)?\\$1(,000,000|M|\\.0M|\\s*million)\\b', notIf: 'repair agreement|if your agreement|only (on|where|if|when)|not every|retreatment|do(es)?\\s+not\\s+(say|claim|write)|banned',
     reason: '$1M repair coverage implied for every customer - Phillip Nov 27 2026: about 8% of agreements carry repair coverage; most are retreatment-only',
     approvedInstead: 'Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.' },
 
