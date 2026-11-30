@@ -26,7 +26,7 @@ const BASE = 'https://www.envirocarellc.com';
 const PATH = '/termite-protection-alabama';
 const TITLE = 'Alabama Termite Protection Guide: Bonds, Sentricon & WDO';
 const DESC =
-  'Termite bonds, retreatment vs repair coverage, Sentricon®, inspection costs, WDO letters, new construction and lake homes in Alabama, from EnviroCare Pest Services.';
+  'Termite bonds, retreatment vs repair coverage, Sentricon®, inspection costs, WDO letters, new construction and lake homes in Alabama from EnviroCare.';
 
 export const metadata: Metadata = withOpenGraph({
   title: TITLE,

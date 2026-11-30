@@ -190,7 +190,7 @@ const jsonLd = {
         "name": "Meadow Brook, AL"
       },
       "name": "Pest Control Meadow Brook",
-      "description": "Bi-monthly perimeter pest control, Sentricon® termite protection (no drilling, up to $1M EnviroCare coverage), and seasonal mosquito and tick yard service for Meadow Brook homes."
+      "description": "Bi-monthly perimeter pest control, Sentricon® termite protection (usually no drilling, with up to $1M EnviroCare repair coverage available on qualifying homes), and seasonal mosquito and tick yard service for Meadow Brook homes."
     },
     {
       "@type": "FAQPage",
