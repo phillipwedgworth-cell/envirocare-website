@@ -122,10 +122,19 @@ export function assessEditorialDraft(html, { keyword = '', title = '', metaTitle
 
 // One editor per normalized keyword per run. Prefer READY rows, then newest;
 // stable ID breaks ties so API response ordering cannot change the selection.
+// An editor tagged NARRATOR-SKIP in NeuronWriter is never written, lifted or
+// replaced by the Narrator, at any score and even with FORCE. Added 2026-12-01
+// (Phillip: "ok"): GPT and people park website SECTIONS in editors (162 words,
+// score 4-30), and the Narrator treated those as low-scoring drafts and replaced
+// one (86f9b90f1d09e67a, Dec 1 fill run 46576158624). Tag the editor to keep it.
+export const NARRATOR_SKIP_TAG = 'NARRATOR-SKIP';
+export const isNarratorSkipped = (q) =>
+  Array.isArray(q?.tags) && q.tags.some(t => String(t).trim().toUpperCase() === NARRATOR_SKIP_TAG);
+
 export function selectNarratorQueries(rows, priorities = []) {
   const rank = new Map(priorities.map((k, i) => [norm(k), i]));
   const byKeyword = new Map();
-  const valid = rows.filter(q => (q.query || q.id) && norm(q.keyword));
+  const valid = rows.filter(q => (q.query || q.id) && norm(q.keyword) && !isNarratorSkipped(q));
   const ordered = [...valid].sort((a, b) =>
     Number(b.status === 'ready') - Number(a.status === 'ready') ||
     String(b.updated || '').localeCompare(String(a.updated || '')) ||
