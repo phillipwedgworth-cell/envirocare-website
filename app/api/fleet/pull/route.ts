@@ -41,6 +41,17 @@ export async function GET(req: NextRequest) {
 
   const q = req.nextUrl.searchParams;
 
+  // Fieldster endpoint discovery (read-only GETs). Preview only.
+  if (q.get("mode") === "fprobe" && process.env.VERCEL_ENV === "preview") {
+    const fk = (process.env.FIELDSTER_API_TOKEN || process.env.FIELDSTER_API_KEY || "").trim();
+    const res: any = {};
+    for (const path of (q.get("paths") || "").split(",").filter(Boolean)) {
+      const r = await fetch(`https://envirocare.key7app.com/api/${path.replace(/^\/+/, "")}`, { headers: { "Key7-Authentication": fk, accept: "application/json" } });
+      res[path] = { status: r.status, body: (await r.text()).slice(0, Number(q.get("n") || 1500)) };
+    }
+    return NextResponse.json(res);
+  }
+
   // Endpoint discovery (read-only GETs) for one vehicle. Preview only.
   if (q.get("mode") === "probe" && process.env.VERCEL_ENV === "preview") {
     const id = q.get("vehicle") || "";
