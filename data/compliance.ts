@@ -60,6 +60,19 @@ export const BANNED_PATTERNS: BannedTerm[] = [
   // entry in scan-source-compliance.mjs: allow entries are anchored to a substring
   // and rot the moment the copy is reworded — 7 of that list's 14 anchors were
   // already dead when this was written, which is what let these hits through.
+  // TEMPLATED CITY-PAGE COPY, 2026-12-01. Rendering /mountain-brook for scoring showed three
+  // defects that no rule caught, and the same template carried them to ~13 other pages:
+  //   1. "with EnviroCare damage repair coverage up to $1,000,000 subject to the terms of the
+  //      agreement" (and "coverage runs up to") -- no qualifying-home / repair-agreement limit,
+  //      so it reads as every Sentricon job (Nov 27 ruling: ~8% of agreements carry it).
+  //   2. "Quarterly interior on request" on the Pest Control plan card -- interior treatment
+  //      is NOT part of pest plans (DeepCityPage template + /birmingham + /mountain-brook).
+  //   3. "on-site WDO inspection ... always free" (/pricing) -- the free one is the TERMITE
+  //      inspection; WDO reports are paid (as low as $125).
+  // NOTE: keep pattern and notIf on ONE line -- see the comment on the WDO-form rule.
+  { pattern: '\\b(damage\\s+)?repair\\s+coverage\\s+(runs\\s+)?up\\s+to\\s+\\$1(,000,000|M\\b|\\s*million)', notIf: 'qualifying|repair agreement|if your agreement|retreatment-only|not every|do(es)?\\s+not\\s+(say|claim|write)|banned', reason: 'repair coverage stated without the qualifying-home / repair-agreement limit - Phillip Nov 27 2026: about 8% of agreements carry repair coverage', approvedInstead: 'Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.' },
+  { pattern: '\\binterior\\s+(service\\s+|treatment\\s+)?on\\s+request\\b', notIf: 'not\\s+included|quoted\\s+separately|banned', reason: 'interior treatment is not included in pest plans (free re-service between visits is)', approvedInstead: 'Interior service quoted separately' },
+  { pattern: '\\bon-site\\s+WDO\\s+inspection\\b', notIf: 'paid|\\$125|separately\\s+(quoted|priced)|banned', reason: 'the free inspection is the termite inspection; WDO reports are a paid service (as low as $125)', approvedInstead: 'free on-site termite inspection' },
   { pattern: 'pet[\\s-]?safe',        notIf: 'do(es)?\\s+not\\s+(claim|state|promise|offer|market|advertise)|never\\s+(say|claim|promise|write)|banned', reason: 'safety claim',  approvedInstead: 'EPA-registered, applied per label directions' },
   { pattern: 'kid[\\s-]?safe',        notIf: 'do(es)?\\s+not\\s+(claim|state|promise|offer|market|advertise)|never\\s+(say|claim|promise|write)|banned', reason: 'safety claim',  approvedInstead: 'EPA-registered, applied per label directions' },
   { pattern: 'child[\\s-]?safe',      notIf: 'do(es)?\\s+not\\s+(claim|state|promise|offer|market|advertise)|never\\s+(say|claim|promise|write)|banned', reason: 'safety claim',  approvedInstead: 'EPA-registered, applied per label directions' },

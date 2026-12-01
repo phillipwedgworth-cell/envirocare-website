@@ -34,7 +34,7 @@ const config: DeepCityConfig = {
   pressureCards: [
     { emoji: "🪵", title: "Termites near the Cahaba", body: "Vestavia Hills sits along the Cahaba River watershed — heavy clay soil stays damp, and that moisture is what Eastern subterranean termites move through to reach your foundation. Sentricon® interrupts them before they reach the structure, no drilling required." },
     { emoji: "🦟", title: "Mosquitoes in Cahaba Heights", body: "The creek corridors running through Cahaba Heights, Vestavia East, and Rocky Ridge feed mosquito populations from March through October. The 30-day yard barrier makes the backyard usable again through the season." },
-    { emoji: "🐜", title: "Ant control across the ridge", body: "Odorous house, carpenter, and Argentine ants are among the most common calls in Vestavia. The bi-monthly program covers the whole nuisance-ant family; fire ants on disturbed Liberty Park clay are treated separately by yard size." },
+    { emoji: "🐜", title: "Ant control across the ridge", body: "Odorous house, carpenter, and Argentine ants are common in Vestavia. The bi-monthly program covers the whole nuisance-ant family; fire ants on disturbed Liberty Park clay are treated separately by yard size." },
     { emoji: "🕷️", title: "Spiders on wooded lots", body: "Vestavia's tree line and undeveloped green corridors bring brown recluse and black widows into garages and crawlspaces. We treat the harborage zones at the foundation and in wall voids." },
     { emoji: "🪲", title: "Fall invaders off Rocky Ridge", body: "The ridge above Rocky Ridge and Vestavia East funnels Asian lady beetles, stink bugs, and boxelder bugs onto south-facing walls every October. Bi-monthly exterior service seals the most common entry points." },
     { emoji: "🐾", title: "Ticks in the greenways", body: "The wooded lots and greenways in Cahaba Heights carry Lone Star and American dog ticks. Tick and chigger coverage bundles with mosquito in the Mosquito + Tick plan." },
@@ -45,7 +45,7 @@ const config: DeepCityConfig = {
       body: (
         <>
           Vestavia&apos;s clay soil and Cahaba-watershed moisture make subterranean termites a year-round concern. EnviroCare protects with the{" "}
-          <Link href="/services/termite-control" style={{ color: G, fontWeight: 600 }}>Sentricon® baiting system</Link> — installed around the home with no drilling into your foundation or slab. Sentricon® is priced after a free on-site termite inspection. EnviroCare's damage repair coverage runs up to $1,000,000, subject to the terms of the agreement.{" "}
+          <Link href="/services/termite-control" style={{ color: G, fontWeight: 600 }}>Sentricon® baiting system</Link> — installed around the home with no drilling into your foundation or slab. Sentricon® is priced after a free on-site termite inspection. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.{" "}
           <Link href="/services/wdo-letters" style={{ color: G, fontWeight: 600 }}>Termite-letter (WDO) inspections</Link> for Vestavia home sales are available for closings.
         </>
       ),
@@ -73,7 +73,7 @@ const config: DeepCityConfig = {
       title: "Ant Control in Vestavia Hills",
       body: (
         <>
-          Odorous house ants, carpenter ants, and Argentine ants are among Vestavia&apos;s most common calls. The bi-monthly pest plan covers 30+ pests including most household ants — and rodents — with re-service if they return between visits, at no extra charge. All products are EPA-registered and applied per label directions.{" "}
+          Odorous house ants, carpenter ants, and Argentine ants are common in Vestavia Hills. The bi-monthly pest plan covers 30+ pests including most household ants — and rodents — with re-service if they return between visits, at no extra charge. All products are EPA-registered and applied per label directions.{" "}
           <Link href="/services/fire-ant" style={{ color: G, fontWeight: 600 }}>Fire ants</Link> on disturbed Liberty Park clay are priced separately by treated area.
         </>
       ),
@@ -89,7 +89,7 @@ const config: DeepCityConfig = {
     },
   ],
   faqs: [
-    { q: "How much is termite treatment in Vestavia Hills?", a: "EnviroCare termite protection in Vestavia Hills is priced after a free on-site termite inspection. It uses the Sentricon baiting system with no drilling, with EnviroCare damage repair coverage up to $1,000,000 subject to the terms of the agreement." },
+    { q: "How much is termite treatment in Vestavia Hills?", a: "EnviroCare termite protection in Vestavia Hills is priced after a free on-site termite inspection. It uses the Sentricon baiting system with no drilling. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement." },
     { q: "Is there mosquito control in Vestavia Hills?", a: "Yes. EnviroCare treats Vestavia yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Most homeowners see a clear seasonal reduction in mosquito activity." },
     { q: "Do you do tick control in Vestavia Hills?", a: "Yes — the mosquito-plus-tick program adds tick and chigger coverage for $65 per month. It targets the wooded edges and Cahaba Heights greenways where ticks wait for hosts." },
     { q: "What does bi-monthly pest control cover in Vestavia Hills?", a: "EnviroCare's bi-monthly plan is $35 per month and covers 30+ common household pests including most ants, spiders, roaches, and rodents, with re-service between regular visits at no extra charge. Fire ant, flea, and tick are priced separately." },

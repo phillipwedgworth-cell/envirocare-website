@@ -123,6 +123,18 @@ const c: ComboContent = {
         "EnviroCare's Sentricon® protection agreements include ongoing station service. Most are retreatment-only; repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement. What a bond does and does not cover is explained in our termite bond guide.",
       ],
     },
+    {
+      heading: "How to compare Birmingham termite control companies",
+      paras: [
+        "Before you sign a termite agreement, ask for the inspection findings and a sample agreement. If two quotes differ, compare these four details side by side.",
+      ],
+      list: [
+        "Inspection scope: which parts of the foundation, crawlspace or slab edge could the technician inspect? Ask them to identify inaccessible areas and explain what they observed.",
+        "Treatment and follow-up: which treatment is proposed for your home, who checks it after installation, and how often those visits occur. With a baiting system, ask how station service is documented.",
+        "Retreatment and repair: if activity returns, who provides additional treatment? Separately, does the agreement cover qualifying damage repairs? Read the eligibility terms, exclusions and claim procedures before comparing the price.",
+        "Renewal and transfer: put the initial charge and the annual renewal on separate lines. If you may sell the house, ask whether the agreement transfers and whether a transfer fee applies.",
+      ],
+    },
   ],
   areaServed: [
     { name: "Birmingham", href: "/birmingham" },

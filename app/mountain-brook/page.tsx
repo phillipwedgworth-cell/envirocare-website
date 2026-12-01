@@ -91,7 +91,7 @@ const jsonLd = {
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
       ],
       description:
-        "Family-owned pest control, termite, mosquito, tick, and commercial service in Mountain Brook, Alabama, from a family doing pest control in Alabama since 1958. Sentricon® baiting with no drilling and up to $1,000,000 in EnviroCare damage repair coverage, subject to the terms of the agreement. EPA-registered products applied to label directions.",
+        "Family-owned pest control, termite, mosquito, tick, and commercial service in Mountain Brook, Alabama, from a family doing pest control in Alabama since 1958. Sentricon® baiting with no drilling. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement. EPA-registered products applied to label directions.",
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Pest & Termite Control in Mountain Brook",
@@ -108,8 +108,11 @@ const jsonLd = {
       "@type": "FAQPage",
       speakable: { "@type": "SpeakableSpecification", cssSelector: [".mb-summary", ".mb-faq"] },
       mainEntity: [
-        { "@type": "Question", name: "How much is termite treatment in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "EnviroCare termite protection in Mountain Brook is priced after a free on-site termite inspection. It uses the Sentricon baiting system with no drilling, with EnviroCare damage repair coverage up to $1,000,000 subject to the terms of the agreement." } },
-        { "@type": "Question", name: "Is there mosquito control in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "Yes. EnviroCare treats Mountain Brook yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Most homeowners see a clear seasonal reduction in mosquito activity." } },
+        { "@type": "Question", name: "How much is termite treatment in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "EnviroCare termite protection in Mountain Brook is priced after a free on-site termite inspection. It uses the Sentricon baiting system with no drilling. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement." } },
+        { "@type": "Question", name: "Is there mosquito control in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "Yes. EnviroCare treats Mountain Brook yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Treatments reduce and knock down mosquito activity; they do not remove every mosquito." } },
+        { "@type": "Question", name: "When are mosquito visits scheduled in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "EnviroCare schedules eight seasonal mosquito treatments from March through October. Monthly ACH billing spreads the cost evenly over the year. Plan pricing and agreement terms are on our Birmingham mosquito control page." } },
+        { "@type": "Question", name: "What does the mosquito technician look for in a Mountain Brook yard?", acceptedAnswer: { "@type": "Answer", text: "Shaded shrubs near a patio can shelter adult mosquitoes, and a saucer beneath a planter can hold water where larvae develop. Show the technician where you notice mosquitoes first, such as under the deck, beside the play set or near the back steps, so they can assess the places you use most." } },
+        { "@type": "Question", name: "What should I check in my yard after rain?", acceptedAnswer: { "@type": "Answer", text: "Empty and scrub water-holding containers. Look inside folded covers and check downspout extensions for trapped water. If mosquitoes keep gathering near the same sitting area, note the location for your next visit." } },
         { "@type": "Question", name: "Who does commercial pest control in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "EnviroCare provides commercial pest control in Mountain Brook for offices, restaurants, retail, HOA common areas, and country-club facilities, with documented, inspection-ready service. Call (205) 991-2882." } },
         { "@type": "Question", name: "What does bi-monthly pest control cover in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "EnviroCare's bi-monthly plan is $35 per month and covers 30+ common household pests including most ants, spiders, roaches, and rodents, with re-service between regular visits at no extra charge. Fire ant, flea, and tick are priced separately." } },
         { "@type": "Question", name: "Do you serve Crestline, English Village, and Cahaba Village?", acceptedAnswer: { "@type": "Answer", text: "Yes — all of Mountain Brook, including Crestline, English Village, Mountain Brook Village, Cahaba Village, and Cherokee Bend. Call (205) 991-2882 and we'll confirm your address is on our route." } },
@@ -245,7 +248,7 @@ export default function MountainBrookPage() {
               concern. EnviroCare protects Mountain Brook homes with the{" "}
               <Link href="/services/termite-control" style={{ color: G, fontWeight: 600 }}>Sentricon® baiting system</Link>{" "}
               — installed around the home with no drilling into your foundation or slab, and priced after a free
-              on-site WDO inspection. EnviroCare's damage repair coverage runs up to $1,000,000, subject to the terms of the agreement.{" "}
+              on-site termite inspection. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.{" "}
               <Link href="/services/wdo-letters" style={{ color: G, fontWeight: 600 }}>Termite-letter (WDO) inspections</Link>{" "}
               for Mountain Brook home sales are also available for closings.
             </Sub>
@@ -253,9 +256,9 @@ export default function MountainBrookPage() {
             <Sub title="Mosquito Control in Mountain Brook">
               Shaded, wooded lots along the Shades Creek corridor hold mosquito pressure from spring into fall.{" "}
               <Link href="/services/mosquito" style={{ color: G, fontWeight: 600 }}>Mosquito control</Link>{" "}
-              treats every 30 days, March through October — eight treatments at $45 a month, spread evenly across the year by ACH. Treatments target resting and breeding areas around the property and
-              typically reduce activity noticeably within the season. We never guarantee elimination, but most
-              homeowners see a clear difference in how usable the yard becomes.
+              treats every 30 days, March through October — eight treatments at $45 a month, spread evenly across the year by ACH. Treatments target resting and breeding areas around the property to reduce and knock down
+              mosquito activity. No treatment removes every mosquito, because they fly in from Shades Creek and
+              neighboring yards, so emptying standing water between visits matters too.
             </Sub>
 
             <Sub title="Tick Control in Mountain Brook">
@@ -268,7 +271,7 @@ export default function MountainBrookPage() {
             </Sub>
 
             <Sub title="Ant Control in Mountain Brook">
-              Odorous house ants, carpenter ants, and Argentine ants are among the most common calls in the 35213
+              Odorous house ants, carpenter ants, and Argentine ants are common in the 35213
               and 35223 ZIPs. EnviroCare&apos;s bi-monthly pest plan covers 30+ pests including most household ants,
               with re-service if they return between regular visits — at no extra charge. All products are
               EPA-registered and applied according to label directions.{" "}
@@ -296,7 +299,7 @@ export default function MountainBrookPage() {
             <p style={{ color: "#4b5563", maxWidth: 620, margin: "0 auto 3rem" }}>Pay per visit, or equal monthly payments on a 12-month ACH agreement.</p>
           </div>
           <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))", gap: "1.25rem" }}>
-            <Plan name="Pest Control" price="$35" unit="/month" features={["Bi-monthly perimeter service", "30+ Alabama pests covered", "Free re-services", "Quarterly interior on request"]} />
+            <Plan name="Pest Control" price="$35" unit="/month" features={["Bi-monthly perimeter service", "30+ Alabama pests covered", "Free re-services", "Interior service quoted separately"]} />
             <Plan name="Sentricon® Termite" price="Quote" unit="after inspection" features={["In-ground bait stations", "No drilling required", "Up to $1M EnviroCare coverage on qualifying homes", "Priced after a free termite inspection"]} featured />
             <Plan name="Mosquito Yard" price="$45" unit="/month" features={["30-day yard barrier", "March – October (8 visits)", "Targets resting & breeding zones", "Tick add-on available"]} />
             <Plan name="Mosquito + Tick" price="$65" unit="/month" features={["Mosquito + tick + chigger", "30-day yard barrier", "Best for wooded estate lots", "March – October"]} />
@@ -342,9 +345,12 @@ export default function MountainBrookPage() {
               </Link>
               , where the older commercial buildings and tight lots change what we look for.
             </p>
-            <Faq q="How much is termite treatment in Mountain Brook?" a="EnviroCare termite protection in Mountain Brook is priced after a free on-site termite inspection. It uses the Sentricon baiting system with no drilling, with EnviroCare damage repair coverage up to $1,000,000 subject to the terms of the agreement." />
+            <Faq q="How much is termite treatment in Mountain Brook?" a="EnviroCare termite protection in Mountain Brook is priced after a free on-site termite inspection. It uses the Sentricon baiting system with no drilling. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement." />
             <Faq q="Is EnviroCare a local Mountain Brook exterminator?" a="Yes. EnviroCare is a family-owned, professional pest control company and local exterminator serving Mountain Brook and the Birmingham area from our 16th Ave S office — the Wedgworth family has done pest control in Alabama since 1958 — with comprehensive pest control solutions for homes and businesses." />
-            <Faq q="Is there mosquito control in Mountain Brook?" a="Yes. EnviroCare treats Mountain Brook yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Most homeowners see a clear seasonal reduction in mosquito activity." />
+            <Faq q="Is there mosquito control in Mountain Brook?" a="Yes. EnviroCare treats Mountain Brook yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Treatments reduce and knock down mosquito activity; they do not remove every mosquito." />
+            <Faq q="When are mosquito visits scheduled in Mountain Brook?" a="EnviroCare schedules eight seasonal mosquito treatments from March through October. Monthly ACH billing spreads the cost evenly over the year. Plan pricing and agreement terms are on our Birmingham mosquito control page." />
+            <Faq q="What does the mosquito technician look for in a Mountain Brook yard?" a="Shaded shrubs near a patio can shelter adult mosquitoes, and a saucer beneath a planter can hold water where larvae develop. Show the technician where you notice mosquitoes first, such as under the deck, beside the play set or near the back steps, so they can assess the places you use most." />
+            <Faq q="What should I check in my yard after rain?" a="Empty and scrub water-holding containers. Look inside folded covers and check downspout extensions for trapped water. If mosquitoes keep gathering near the same sitting area, note the location for your next visit." />
             <Faq q="Who does commercial pest control in Mountain Brook?" a="EnviroCare provides commercial pest control in Mountain Brook for offices, restaurants, retail, HOA common areas, and country-club facilities, with documented, inspection-ready service. Call (205) 991-2882." />
             <Faq q="What does bi-monthly pest control cover in Mountain Brook?" a="EnviroCare's bi-monthly plan is $35 per month and covers 30+ common household pests including most ants, spiders, roaches, and rodents, with re-service between regular visits at no extra charge. Fire ant, flea, and tick are priced separately." />
             <Faq q="Do you serve Crestline, English Village, and Cahaba Village?" a="Yes — all of Mountain Brook, including Crestline, English Village, Mountain Brook Village, Cahaba Village, and Cherokee Bend. Call (205) 991-2882 and we'll confirm your address is on our route." />

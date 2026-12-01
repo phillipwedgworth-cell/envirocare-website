@@ -325,7 +325,7 @@ export default function PricingContent() {
           <p style={{ fontSize: 14.5, color: "rgba(14,26,15,0.78)", lineHeight: 1.65, margin: 0 }}>
             Published &ldquo;From&rdquo; rates are based on standard property sizes with straightforward monthly billing.
             Pest control is bimonthly (treatment every other month) with zero hidden cancellation fees. Alabama regulates
-            termite treatment, so an on-site WDO inspection is required before we provide your exact Sentricon® quote —
+            termite treatment, so an on-site termite inspection is required before we provide your exact Sentricon® quote —
             based on linear footage and foundation type. That inspection is always free.
           </p>
         </div>

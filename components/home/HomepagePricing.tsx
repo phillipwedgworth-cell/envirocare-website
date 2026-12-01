@@ -22,7 +22,7 @@ const PLANS: Plan[] = [
     name: 'Pest Control',
     description: 'Regular care for the place you call home.',
     bullets: [
-      'Exterior treatment every other month; interior treatment on request',
+      'Exterior treatment every other month; interior service quoted separately',
       '30+ covered pests, including mice and rats',
       'Free re-service for covered pests between scheduled visits',
       'EPA-registered products applied per label directions',

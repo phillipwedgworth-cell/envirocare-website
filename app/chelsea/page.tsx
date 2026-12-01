@@ -48,7 +48,7 @@ const config: DeepCityConfig = {
   ],
   faqs: [
     { q: "Do you do new-construction termite pre-treat in Chelsea?", a: "Yes. EnviroCare installs Sentricon® for new Chelsea homes — locking in protection before damage starts, no drilling, up to $1,000,000 in coverage subject to the terms of the agreement. We coordinate around the build." },
-    { q: "How much is termite treatment in Chelsea?", a: "Termite protection is priced after a free on-site termite inspection, using Sentricon baiting with no drilling and EnviroCare damage repair coverage up to $1,000,000 subject to the terms of the agreement." },
+    { q: "How much is termite treatment in Chelsea?", a: "Termite protection is priced after a free on-site termite inspection, using Sentricon baiting with no drilling. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement." },
     { q: "Is there mosquito control in Chelsea?", a: "Yes. EnviroCare treats Chelsea yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Most homeowners see a clear seasonal reduction in mosquito activity." },
     { q: "What does bi-monthly pest control cover in Chelsea?", a: "EnviroCare's bi-monthly plan is $35 per month and covers 30+ common household pests including most ants, spiders, roaches, and rodents, with re-service between regular visits at no extra charge. Fire ant, flea, and tick are priced separately." },
     { q: "Do you serve Chelsea Park, Foothills, and Westover?", a: "Yes — all of Chelsea. Call (205) 940-6360 and we'll confirm your address is on our route." },
