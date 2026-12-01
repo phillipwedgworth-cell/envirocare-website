@@ -14,6 +14,7 @@ import { bouncieVehicles, bouncieTrips } from "@/lib/fleet/bouncie";
 import { fordGet } from "@/lib/fleet/fordpro";
 import { sbSelect } from "@/lib/fleet/supabase-rest";
 import { reverseGeocode } from "@/lib/fleet/geo";
+import { pullDay, previousBusinessDay } from "@/lib/fleet/pull";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -81,9 +82,23 @@ export async function GET(req: NextRequest) {
     }
     return NextResponse.json(res);
   }
+  // Default (cron): build the previous business day's rows from the APIs and
+  // write them to Supabase. ?day=YYYY-MM-DD re-runs one date; ?write=0 returns
+  // the rows without writing (preview use only — rows hold customer names).
+  if (!q.get("start")) {
+    const day = q.get("day") || previousBusinessDay();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return NextResponse.json({ error: "day must be YYYY-MM-DD" }, { status: 400 });
+    const write = !(q.get("write") === "0" && process.env.VERCEL_ENV === "preview");
+    try {
+      return NextResponse.json({ ok: true, ...(await pullDay(day, { write })) });
+    } catch (e: any) {
+      return NextResponse.json({ ok: false, error: e?.message || String(e) }, { status: 500 });
+    }
+  }
+
   const start = q.get("start"); // ISO UTC
   const end = q.get("end");
-  if (!start || !end) return NextResponse.json({ error: "start and end (ISO UTC) required in raw mode" }, { status: 400 });
+  if (!start || !end || process.env.VERCEL_ENV !== "preview") return NextResponse.json({ error: "raw mode is preview-only and needs start and end" }, { status: 400 });
   const gps = q.get("gps") === "1";
 
   const out: any = { at: new Date().toISOString(), window: { start, end }, env: {}, ford: {}, bouncie: {}, fieldster: {} };
