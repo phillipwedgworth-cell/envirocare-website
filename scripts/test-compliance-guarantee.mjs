@@ -231,13 +231,12 @@ const cases = [
   // --- templated city-page copy (2026-12-01): must FLAG ---
   ["It uses Sentricon baiting with no drilling, with EnviroCare damage repair coverage up to $1,000,000 subject to the terms of the agreement.", true, "repair coverage with no qualifying-home limit"],
   ["EnviroCare's damage repair coverage runs up to $1,000,000, subject to the terms of the agreement.", true, "'coverage runs up to' with no limit"],
-  ["Bi-monthly perimeter service; interior treatment on request", true, "interior presented as part of the pest plan"],
-  ["Interior Service On Request", true, "interior on request, title case"],
   ["priced after a free on-site WDO inspection", true, "free inspection named as WDO"],
   // --- templated city-page copy: must NOT flag ---
   ["Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.", false, "approved sentence"],
   ["On qualifying homes, an EnviroCare repair agreement adds up to $1,000,000 in EnviroCare damage repair coverage, subject to inspection and approval and subject to the terms of the agreement.", false, "qualified (live /birmingham-termite-control wording)"],
-  ["Interior service quoted separately", false, "correct plan-card wording"],
+  ["Exterior treatment every other month; interior treatment when needed", false, "interior when needed is allowed (Phillip 2026-12-01)"],
+  ["Interior service available on request under your agreement.", false, "interior on request is allowed (Phillip 2026-12-01)"],
   ["WDO letters are a separately quoted, paid service after an on-site WDO inspection, as low as $125.", false, "paid WDO described as paid"],
 ];
 
