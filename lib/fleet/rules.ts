@@ -1,5 +1,5 @@
 // Rules for the daily technician report. docs/fleet-report-rules.md explains each one.
-// Minimum minutes are proposed defaults; change them here and every report follows.
+// Minimum minutes set by Phillip 12/1/2026; change them here and every report follows.
 import { metersBetween } from "@/lib/fleet/geo";
 
 export const VISIT_M = 150;       // rule 1: a truck reading within 150 m of the job's Fieldster pin = at the job
@@ -14,10 +14,10 @@ export function minimumMinutes(service: string): number {
   if (/INITIAL/.test(s)) return 30;
   if (/SENTRICON INSTALL/.test(s)) return 45;
   if (/TERMITE INSPECTION/.test(s)) return 20;
-  if (/SENTRICON/.test(s)) return 10;
-  if (/^(GPQ|EPQ)\b/.test(s) || /QUARTERLY/.test(s)) return 15;
-  if (/^(GPM|EPM|GPB)\b/.test(s) || /MONTHLY/.test(s)) return 10;
-  return 10;
+  if (/SENTRICON/.test(s)) return 20;
+  if (/^(GPQ|EPQ)\b/.test(s) || /QUARTERLY/.test(s)) return 20;
+  if (/^(GPM|EPM|GPB)\b/.test(s) || /MONTHLY/.test(s)) return 15;
+  return 15;
 }
 
 export type Pt = { at: Date; lat: number; lon: number };
@@ -50,8 +50,10 @@ export function jobFlags(j: { service: string; done: boolean; visits: Visit[]; a
   if (j.done && !j.visits.length && !j.engineOnUnknown) red.push("done, no truck within 500 m");
   if (j.visits.length && total < min) red.push(`short: ${total} of ${min} min`);
   if (j.visits.length && total >= min * LONG_FACTOR) check.push(`long: ${total} min`);
-  const inside = (t?: Date | null) => !t || j.visits.some((v) => t.getTime() >= v.arrive.getTime() - 5 * 60000 && t.getTime() <= v.leave.getTime() + 5 * 60000);
-  if (j.visits.length && (!inside(j.appIn) || !inside(j.appOut))) red.push("app time while truck elsewhere");
+  const TOL = 10 * 60000; // finishing the ticket in the truck right after leaving is normal
+  const within = (t?: Date | null) => !t || j.visits.some((v) => t.getTime() >= v.arrive.getTime() - TOL && t.getTime() <= v.leave.getTime() + TOL);
+  if (j.appIn && !within(j.appIn)) red.push("app check-in while truck elsewhere");
+  if (j.visits.length && j.appOut && within(j.appIn) && !within(j.appOut)) check.push("app check-out more than 10 min after truck left");
   if (j.done && j.pest && j.chemicals === 0) red.push("pest job, no chemicals");
   return { minimum: min, minutes: total, red, check };
 }
