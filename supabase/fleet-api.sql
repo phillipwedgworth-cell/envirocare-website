@@ -29,3 +29,4 @@ alter table public.fleet_jobs add column if not exists source           text;
 alter table public.fleet_jobs add column if not exists mobile_time_in   text;  -- tech's own check-in (Fieldster mobile)
 alter table public.fleet_jobs add column if not exists mobile_time_out  text;
 alter table public.fleet_jobs add column if not exists detail_error     integer; -- HTTP status when Fieldster's job detail failed
+alter table public.fleet_jobs add column if not exists rule_flags       text[];  -- RED/CHECK reasons from lib/fleet/rules.ts

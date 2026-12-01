@@ -14,6 +14,7 @@ import { bouncieVehicles, bouncieTrips } from "@/lib/fleet/bouncie";
 import { sbSelect, sbInsert, sbDelete } from "@/lib/fleet/supabase-rest";
 import { metersBetween, reverseGeocode } from "@/lib/fleet/geo";
 import { cleanEnv } from "@/lib/env-url";
+import { jobVisits, jobFlags, PIN_OFF_M, type Pt } from "@/lib/fleet/rules";
 
 const KM_TO_MI = 0.621371;
 const TZ = "America/Chicago";
@@ -126,6 +127,7 @@ export async function pullDay(day: string, { write = true } = {}) {
   const byVin = new Map(tracked.filter((t: any) => t.vin).map((t: any) => [t.vin, t]));
   const notes: string[] = [];
   const stops: any[] = [], events: any[] = [];
+  const positionsByTech = new Map<string, Pt[]>(); // Ford trucks: every 2-minute reading, engine on or off (rules 1-2)
 
   let jobs: Job[] = [];
   try { jobs = await fieldsterJobs(day); } catch (e: any) { notes.push(`Fieldster: ${e.message}`); }
@@ -171,9 +173,10 @@ export async function pullDay(day: string, { write = true } = {}) {
       }
       let trail: { at: Date; lat: number; lon: number }[] = [];
       try {
-        trail = (await sbSelect("fleet_positions",
-          `truck_key=eq.${encodeURIComponent(truck.truck_key)}&at=gte.${start.toISOString()}&at=lt.${end.toISOString()}&ignition=eq.ON&order=at.asc&select=at,lat,lon`))
-          .map((p: any) => ({ at: new Date(p.at), lat: p.lat, lon: p.lon }));
+        const all = (await sbSelect("fleet_positions",
+          `truck_key=eq.${encodeURIComponent(truck.truck_key)}&at=gte.${start.toISOString()}&at=lt.${end.toISOString()}&order=at.asc&select=at,lat,lon,ignition`));
+        positionsByTech.set(String(truck.tech).toLowerCase(), all.map((p: any) => ({ at: new Date(p.at), lat: p.lat, lon: p.lon })));
+        trail = all.filter((p: any) => p.ignition === "ON").map((p: any) => ({ at: new Date(p.at), lat: p.lat, lon: p.lon }));
       } catch { /* fleet_positions not created yet (supabase/fleet-api.sql) */ }
       if (!trail.length) notes.push(`${truck.label}: no 2-minute position trail for ${day}, so engine-on stops are not visible`);
       for (const st of dwellStops(trail)) if (ctDate(st.arrive) === day) await addStop(truck, "fordpro_api_trail", st.arrive, st.leave, st.lat, st.lon, "engine on");
@@ -214,10 +217,24 @@ export async function pullDay(day: string, { write = true } = {}) {
     }
   } catch (e: any) { notes.push(`Bouncie: ${e.message}`); }
 
+  // Rules 1, 2, 5, 6, 7 (lib/fleet/rules.ts): time at each job and its flags.
+  const ruled = new Map<string, any>();
+  for (const j of jobs) {
+    const pts = positionsByTech.get(String(j.route).split(" ")[0].toLowerCase());
+    if (!pts || !isFinite(j.lat)) continue; // Bouncie trucks and Lex: minutes come from engine-off stops only (rule 3)
+    let visits = jobVisits(pts, j);
+    if (!visits.length) visits = jobVisits(pts, j, PIN_OFF_M);
+    const at = (t?: string | null) => (t ? new Date(`${day}T${t}${ctOffset(new Date(`${day}T12:00:00Z`))}`) : null);
+    const pest = !/SENTRICON|TERMITE/i.test(j.service);
+    ruled.set(j.appt, jobFlags({ service: j.service, done: true, visits, appIn: at(j.time_in), appOut: at(j.time_out), pest,
+      chemicals: j.chemicals ? j.chemicals.length : null }));
+  }
+
   const jobRows = jobs.map((j) => ({
     report_date: day, appt: j.appt, customer: j.customer, tech: j.route, status: j.status, address: `${j.customer} — ${j.address}`,
     service_type: null, primary_service: j.service, gps_visited: stops.some((s) => s.fieldster_appt === j.appt),
-    gps_minutes: stops.filter((s) => s.fieldster_appt === j.appt).reduce((n, s) => n + (s.minutes || 0), 0) || null,
+    gps_minutes: ruled.get(j.appt)?.minutes ?? (stops.filter((s) => s.fieldster_appt === j.appt).reduce((n, s) => n + (s.minutes || 0), 0) || null),
+    rule_flags: ruled.get(j.appt) ? [...ruled.get(j.appt).red.map((x: string) => `RED: ${x}`), ...ruled.get(j.appt).check.map((x: string) => `CHECK: ${x}`)] : null,
     chemicals: j.chemicals ?? null, has_chemicals: j.chemicals ? j.chemicals.length > 0 : null, pulled_at: pulledAt,
     mobile_time_in: j.time_in ?? null, mobile_time_out: j.time_out ?? null, detail_error: j.detail_error ?? null,
     customer_number: j.customer_number, route: j.route, appt_time: j.time, production_value: j.value, lat: j.lat, lon: j.lon, source: "fieldster_api",
@@ -234,7 +251,7 @@ export async function pullDay(day: string, { write = true } = {}) {
       await sbInsert("fleet_jobs", jobRows, { onConflict: "report_date,appt", merge: true });
     } catch {
       // Columns from supabase/fleet-api.sql not added yet: store the base columns only.
-      const base = jobRows.map(({ customer_number, route, appt_time, production_value, lat, lon, source, mobile_time_in, mobile_time_out, detail_error, ...rest }) => rest);
+      const base = jobRows.map(({ customer_number, route, appt_time, production_value, lat, lon, source, mobile_time_in, mobile_time_out, detail_error, rule_flags, ...rest }) => rest);
       await sbInsert("fleet_jobs", base, { onConflict: "report_date,appt", merge: true });
       notes.push("fleet_jobs extra columns missing; stored base columns only");
     }
