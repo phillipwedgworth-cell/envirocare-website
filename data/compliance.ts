@@ -351,6 +351,16 @@ export const BANNED_PATTERNS: BannedTerm[] = [
   { pattern: '\\b(qualifying|eligible|all|every|each)\\s+(sentricon\\s*(®|\\(r\\))?\\s+)?(termite\\s+)?(customers?|homeowners?|homes?|agreements?|plans?)\\s+(receive|receives|get|gets|include|includes|come\\s+with|carry|carries|are\\s+covered)\\b[^.]{0,40}\\$1(,000,000|M|\\.0M|\\s*million)\\b|\\b(protection|program|service|plan|coverage|sentricon\\s*(®|\\(r\\))?)\\s+(from\\s+envirocare\\s+)?(includes?|comes?\\s+with)\\s+(up\\s+to\\s+)?\\$1(,000,000|M|\\.0M|\\s*million)\\b', notIf: 'repair agreement|if your agreement|only (on|where|if|when)|not every|retreatment|do(es)?\\s+not\\s+(say|claim|write)|banned',
     reason: '$1M repair coverage implied for every customer - Phillip Nov 27 2026: about 8% of agreements carry repair coverage; most are retreatment-only',
     approvedInstead: 'Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.' },
+  // REPAIR COVERAGE AS A FEATURE OF EVERY SENTRICON JOB (2026-11-30). Same Nov 27 ruling
+  // (about 8% of agreements carry repair coverage). These passed every gate because they
+  // use no "qualifying ... receive" verb: the Sentricon meta description said "usually no
+  // drilling, EnviroCare damage repair coverage", the Birmingham termite page said
+  // "backed by EnviroCare damage repair coverage", and nine city Service schemas said
+  // "(no drilling, up to $1M EnviroCare coverage)".
+  // NOTE: keep pattern and notIf on ONE line -- see the comment on the WDO-form rule.
+  { pattern: '\\bbacked\\s+by\\s+(envirocare\\s+)?(termite\\s+)?(damage\\s+)?repair\\s+coverage\\b|\\bno\\s+drilling,\\s+(envirocare\\s+)?(damage\\s+)?repair\\s+coverage\\b|\\bno\\s+drilling,\\s+up\\s+to\\s+\\$1(,000,000|M|\\s*million)\\s+(envirocare\\s+)?coverage\\)', notIf: 'qualifying|repair agreement|if your agreement|only (on|where|if|when)|not every|do(es)?\\s+not\\s+(say|claim|write)|banned',
+    reason: 'repair coverage presented as part of every Sentricon job - Phillip Nov 27 2026: about 8% of agreements carry repair coverage; most are retreatment-only',
+    approvedInstead: 'usually no drilling, with up to $1M EnviroCare repair coverage available on qualifying homes (or: repair agreements available)' },
 
   // "FOUNDED 1958" -- the company was not. EnviroCare LLC began 1993 and
   // incorporated 2005; 1958 is when the FAMILY started, as Wedgworth Pest Control.

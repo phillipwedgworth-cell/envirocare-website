@@ -191,7 +191,7 @@ const jsonLd = {
         "name": "Highland Lakes, AL"
       },
       "name": "Pest Control Highland Lakes",
-      "description": "Bi-monthly perimeter pest control, Sentricon® termite protection (no drilling, up to $1M EnviroCare coverage), and seasonal mosquito and tick yard service for Highland Lakes homes."
+      "description": "Bi-monthly perimeter pest control, Sentricon® termite protection (usually no drilling, with up to $1M EnviroCare repair coverage available on qualifying homes, subject to the terms of the agreement), and seasonal mosquito and tick yard service for Highland Lakes homes."
     },
     {
       "@type": "FAQPage",

@@ -10,18 +10,18 @@ import ComboPage, { type ComboContent } from "@/components/ComboPage";
 export const metadata: Metadata = {
   title: "Termite Control in Birmingham, AL | EnviroCare",
   description:
-    "Termite control in Birmingham, AL: a free inspection, then Sentricon® baiting with usually no drilling, backed by EnviroCare damage repair coverage. (205) 991-2882.",
+    "Birmingham, AL termite control: a free inspection, then Sentricon® baiting, usually with no drilling. Repair agreements available. (205) 991-2882.",
   alternates: { canonical: "./" },
   openGraph: { url: 'https://www.envirocarellc.com/birmingham-termite-control',
     title: "Termite Control in Birmingham, AL | EnviroCare",
-    description: "Termite control in Birmingham, AL: a free inspection, then Sentricon® baiting with usually no drilling, backed by EnviroCare damage repair coverage. (205) 991-2882.",
+    description: "Birmingham, AL termite control: a free inspection, then Sentricon® baiting, usually with no drilling. Repair agreements available. (205) 991-2882.",
     images: ['/og-image.png'],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: "Termite Control in Birmingham, AL | EnviroCare",
-    description: "Termite control in Birmingham, AL: a free inspection, then Sentricon® baiting with usually no drilling, backed by EnviroCare damage repair coverage. (205) 991-2882.",
+    description: "Birmingham, AL termite control: a free inspection, then Sentricon® baiting, usually with no drilling. Repair agreements available. (205) 991-2882.",
     images: ['/og-image.png'],
   },
 };

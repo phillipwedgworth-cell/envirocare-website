@@ -192,7 +192,7 @@ const jsonLd = {
         "name": "Indian Springs Village, AL"
       },
       "name": "Pest Control Indian Springs Village",
-      "description": "Bi-monthly perimeter pest control, Sentricon® termite protection (no drilling, up to $1M EnviroCare coverage), and seasonal mosquito and tick yard service for Indian Springs Village homes."
+      "description": "Bi-monthly perimeter pest control, Sentricon® termite protection (usually no drilling, with up to $1M EnviroCare repair coverage available on qualifying homes, subject to the terms of the agreement), and seasonal mosquito and tick yard service for Indian Springs Village homes."
     },
     {
       "@type": "FAQPage",
