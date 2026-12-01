@@ -384,6 +384,12 @@ JSON-LD block that contradicts it.
   figure such as "$30/month" or "$43.33/month" — $45 and $65 ARE the monthly
   prices now, so a second one contradicts them
 - **Tick and flea are quoted, never priced on-page** (`listOnPricingPage: false`)
+- **Interior on the bi-monthly pest plan (Phillip, 2026-12-01):** "for bimonthly yes if
+  needed or need a respray." Visits are exterior-first; interior treatment is done when
+  needed, and re-service between visits is at no extra charge. Correct wording: "interior
+  treatment when needed" / "interior service available on request". Do not promise interior
+  at every visit. This REPLACES the earlier agent rule "interior is NOT included in pest
+  plans", which PR #369 briefly enforced on the site the same day.
 - **Termite is never a flat number.** Always "priced at inspection" or
   "subject to inspection"
 

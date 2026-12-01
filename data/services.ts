@@ -86,7 +86,7 @@ export const SERVICES: Service[] = [
     includes: [
       { title: 'Perimeter Treatment', desc: 'Targeted application around the foundation, door frames, and entry points where pests enter.' },
       { title: 'Eaves & Webbing', desc: 'Spider web knockdown and eave treatment that discourages wasps from building, at every visit. Active nests are an add-on.' },
-      { title: 'Re-Service Between Visits', desc: 'If covered pests come back between scheduled visits, we return at no extra charge. Interior service is quoted separately.' },
+      { title: 'Interior Treatment When Needed', desc: 'Visits focus on the exterior. If pests are active inside, your technician treats inside as needed, and if covered pests come back between scheduled visits, we return at no extra charge.' },
       { title: 'EPA-Registered', desc: 'EPA-registered products applied per label directions.' },
     ],
     wedgePoints: [

@@ -132,9 +132,11 @@ PRICING (only mention when natural; otherwise point to a free inspection / quote
   sessions; $127 appears in no source at all. Never reintroduce either.
 - The pest plan is BI-MONTHLY (every other month, six visits a year) — never "quarterly".
   It covers 30+ Alabama pests with re-service between scheduled visits at no extra charge,
-  and EXCLUDES fire ant, flea, tick and mosquito (separate add-ons). Interior treatment is
-  NOT included in the pest plan: never write "interior service included" or "we treat inside
-  at no extra charge" (free re-service between visits IS included).
+  and EXCLUDES fire ant, flea, tick and mosquito (separate add-ons). Visits are
+  EXTERIOR-FIRST (perimeter, entry points, eaves); interior treatment is done WHEN NEEDED,
+  and re-service between visits is at no extra charge (Phillip 2026-12-01: "for bimonthly
+  yes if needed or need a respray"). Write "interior treatment when needed" or "interior
+  service available on request"; do not promise an interior treatment at every visit.
   Wasps/hornets (ruled 2026-10-12): routine visits include eave treatment that discourages
   building; treating an ACTIVE nest is an add-on for pest customers at an additional charge.
   Never say nest removal is included or nests are treated on routine visits. Carpenter bees:
