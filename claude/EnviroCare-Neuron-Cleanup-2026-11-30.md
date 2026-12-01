@@ -66,6 +66,6 @@ No other agent, GPT/Codex or content-refresh PRs were opened or updated in the w
 ## NOT CHECKED
 
 - **The 224 NEEDS-REWRITE editors**, for direct edits since the sweep. The sweep read them about 18 hours earlier, and blog-from-drafts skips them. Reading them needs one get-content call each.
-- **Today's scheduled Narrator score/fill runs.** They had not fired by 19:55 UTC. The next pass should confirm they ran.
+- **Today's scheduled Narrator score/fill runs.** They had not fired by 19:55 UTC. **Update, Dec 1 03:16 UTC: they never fired.** GitHub's scheduler dropped most of Monday's cron runs. Morning Brief, Agent Watchdog and both Narrator crons have no Nov 30 run; only Ingest SEO and Collections suppression ran, at about 00:10 UTC Dec 1 (gh api actions/runs?event=schedule). This is not a code bug: the workflow is `active`. Monday produced no Narrator drafts and no weekly score email. Re-running is a manual `workflow_dispatch` (fill or score), which is Phillip's call.
 - **Originality and plagiarism:** no tool is available for this.
 - **Whether external citation URLs resolve:** I checked domains against the allowlist only.
