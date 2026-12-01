@@ -86,12 +86,12 @@ export const SERVICES: Service[] = [
     includes: [
       { title: 'Perimeter Treatment', desc: 'Targeted application around the foundation, door frames, and entry points where pests enter.' },
       { title: 'Eaves & Webbing', desc: 'Spider web knockdown and eave treatment that discourages wasps from building, at every visit. Active nests are an add-on.' },
-      { title: 'Interior Service On Request', desc: 'Interior service available between visits — just call.' },
+      { title: 'Re-Service Between Visits', desc: 'If covered pests come back between scheduled visits, we return at no extra charge. Interior service is quoted separately.' },
       { title: 'EPA-Registered', desc: 'EPA-registered products applied per label directions.' },
     ],
     wedgePoints: [
       { lead: 'Pay per visit', body: 'Pay as you go, every other month — we earn your business every time. Monthly plans use a 12-month ACH billing agreement with equal, averaged payments.' },
-      { lead: 'Local technician', body: 'A local technician who gets to know your home — your dog\'s name, your gate code — visit after visit when scheduling allows.' },
+      { lead: 'Familiar local team', body: 'A familiar local team from your nearby office that gets to know your home: your dog\'s name, your gate code.' },
       { lead: 'Familiar local team', body: 'A local crew that knows your area, with urgent issues prioritized.' },
     ],
     faqs: [
