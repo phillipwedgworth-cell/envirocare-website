@@ -57,6 +57,14 @@ const picked=selectNarratorQueries(rows,['data center ipm plan']);
 assert.deepEqual(picked.map(q=>q.id),['dc','ready']);
 assert.deepEqual(selectNarratorQueries(rows.slice(0,2)).map(q=>q.id),['new']);
 assert.deepEqual(selectNarratorQueries([...rows].reverse(),['data center ipm plan']).map(q=>q.id),['dc','ready']);
+// NARRATOR-SKIP (2026-12-01): a tagged editor is never selected, whatever its status,
+// recency or priority; an untagged editor for the same keyword may still be.
+const skipRows=[
+ {id:'parked',keyword:'mosquito control mountain brook al',status:'ready',updated:'2026-12-01',tags:['narrator-skip']},
+ {id:'other',keyword:'mosquito control mountain brook al',status:'waiting',updated:'2026-01-01',tags:[]},
+ {id:'solo',keyword:'best termite control company birmingham al',status:'ready',updated:'2026-12-01',tags:['Optimize','NARRATOR-SKIP']},
+];
+assert.deepEqual(selectNarratorQueries(skipRows,['best termite control company birmingham al']).map(q=>q.id),['other'],'NARRATOR-SKIP editors are never selected');
 
 // Load only the writer's pure token/matching functions. Importing the module
 // itself would execute live agents and is deliberately avoided in this test.
