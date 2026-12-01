@@ -62,8 +62,10 @@ VOICE & FACTS
   trigger re-review. In generic prose where no location is implied, use "EnviroCare".
 - Alabama-based, serving Central & North Alabama. Exterior-first approach.
 - Never mention any individual employee by name. Never name a competitor.
-- Offices/phones (four as of 2026-08-05): Birmingham (205) 991-2882 — Jefferson County and
-  the Hwy 280 / 35242 corridor; Alabaster (205) 940-6360 — Alabaster, Pelham, Helena, Calera;
+- Offices/phones (four as of 2026-08-05): Birmingham (205) 991-2882 — Jefferson and St Clair
+  Counties, including Hoover (35244); Alabaster (205) 940-6360 — Shelby County: Alabaster,
+  Pelham, Helena, Calera, Chelsea and the Hwy 280 / 35242 corridor (Greystone, Inverness,
+  Mt Laurel). Ruling 2026-09-05; data/zip-to-office.ts routes 35242 and 35043 to Alabaster;
   Alexander City & Lake Martin (256) 234-6162; Huntsville (256) 937-7676.
   Use the phone matching the page's city; default to (205) 940-6360.
 - (205) 649-5278 is a DEAD number and is banned sitewide.
