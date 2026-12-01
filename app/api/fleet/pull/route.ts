@@ -11,6 +11,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { skipIfDuplicateProject } from "@/lib/cron-guard";
 import { fordVehicles, fordTrips } from "@/lib/fleet/fordpro";
 import { bouncieVehicles, bouncieTrips } from "@/lib/fleet/bouncie";
+import { fordGet } from "@/lib/fleet/fordpro";
+import { sbSelect } from "@/lib/fleet/supabase-rest";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -29,7 +31,7 @@ function authorized(req: NextRequest) {
 
 /** Scrub anything that looks like a token before returning JSON. */
 function scrub(o: any) {
-  return JSON.parse(JSON.stringify(o, (k, v) => (/token|secret|authorization/i.test(k) ? "[x]" : v)));
+  return JSON.parse(JSON.stringify(o, (k, v) => (/^(access_?token|token|secret|authorization)$/i.test(k) ? "[x]" : v)));
 }
 
 export async function GET(req: NextRequest) {
@@ -38,6 +40,24 @@ export async function GET(req: NextRequest) {
   if (!authorized(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const q = req.nextUrl.searchParams;
+
+  // Endpoint discovery (read-only GETs) for one vehicle. Preview only.
+  if (q.get("mode") === "probe" && process.env.VERCEL_ENV === "preview") {
+    const id = q.get("vehicle") || "";
+    const s = q.get("start") || "", e = q.get("end") || "";
+    const paths = (q.get("paths") || "").split(",").filter(Boolean);
+    const res: any = {};
+    for (const raw of paths) {
+      const path = raw.replace("{id}", encodeURIComponent(id)).replace("{s}", encodeURIComponent(s)).replace("{e}", encodeURIComponent(e));
+      try {
+        const r = await fordGet(path);
+        res[path] = { status: r.status, body: JSON.stringify(r.data).slice(0, Number(q.get("n") || 700)) };
+      } catch (err: any) {
+        res[path] = { error: err?.message || String(err) };
+      }
+    }
+    return NextResponse.json(res);
+  }
   const start = q.get("start"); // ISO UTC
   const end = q.get("end");
   if (!start || !end) return NextResponse.json({ error: "start and end (ISO UTC) required in raw mode" }, { status: 400 });
@@ -47,7 +67,8 @@ export async function GET(req: NextRequest) {
   for (const k of ENV_NAMES) out.env[k] = !!(process.env[k] || "").trim();
 
   try {
-    const vehicles = await fordVehicles();
+    const untracked = new Set((await sbSelect("fleet_trucks", "tracked=eq.false&select=vin")).map((r: any) => r.vin));
+    const vehicles = (await fordVehicles()).filter((v: any) => !untracked.has(v.vin));
     out.ford.vehicles = vehicles;
     out.ford.trips = {};
     for (const v of vehicles) {
