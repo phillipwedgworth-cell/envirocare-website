@@ -13,6 +13,7 @@ import { fordVehicles, fordTrips } from "@/lib/fleet/fordpro";
 import { bouncieVehicles, bouncieTrips } from "@/lib/fleet/bouncie";
 import { fordGet } from "@/lib/fleet/fordpro";
 import { sbSelect } from "@/lib/fleet/supabase-rest";
+import { reverseGeocode } from "@/lib/fleet/geo";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -40,6 +41,17 @@ export async function GET(req: NextRequest) {
   if (!authorized(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const q = req.nextUrl.searchParams;
+
+  // Reverse-geocode a list of "lat,lon;lat,lon" points. Preview only.
+  if (q.get("mode") === "revgeo" && process.env.VERCEL_ENV === "preview") {
+    const res: Record<string, string | null> = {};
+    for (const p of (q.get("pts") || "").split(";").filter(Boolean)) {
+      const [la, lo] = p.split(",").map(Number);
+      res[p] = await reverseGeocode(la, lo);
+      await new Promise((r) => setTimeout(r, 1100));
+    }
+    return NextResponse.json(res);
+  }
 
   // Fieldster endpoint discovery (read-only GETs). Preview only.
   if (q.get("mode") === "fprobe" && process.env.VERCEL_ENV === "preview") {
