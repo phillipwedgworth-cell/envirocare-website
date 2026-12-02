@@ -82,6 +82,23 @@ assert.equal(coveredBy('emergency pest control alabama',existingTopics),'emergen
 assert.equal(coveredBy('termite treatment alabama',existingTopics),'termite-treatment-cost-alabama','termite treatment remains a meaningful topic match');
 assert.equal(coveredBy('termite treatment inspection cost birmingham',existingTopics),'birmingham-termite-treatment-inspection-cost','a specific full match wins over an earlier 60% match');
 
+// replacePost (2026-12-02, PR #374): an existing DOUBLE-quoted updatedAt was not
+// matched, so a second updatedAt was inserted and the old date won at runtime.
+{
+  const rpStart=writerSource.indexOf('function replacePost('),rpEnd=writerSource.indexOf('\n}\n',rpStart)+3;
+  assert.ok(rpStart>=0&&rpEnd>rpStart,'replacePost exists in the writer');
+  const rec=(upd,body='<p class="lede">x</p>')=>`export const BLOG_POSTS = [\n  {\n    slug: 'a',\n    excerpt: 'old',\n    publishedAt: '2026-05-20',\n${upd}    author: 'EnviroCare Pest Services',\n    metaDescription: "old",\n    body: \`\n${body}\n\`,\n  },\n];\n`;
+  const runRp=(src,p)=>{const files={posts:src};const fakeFs={readFileSync:()=>files.posts,writeFileSync:(_,t)=>{files.posts=t;}};
+    vm.runInNewContext(`${writerSource.slice(rpStart,rpEnd)}\nreplacePost('a',p);`,{fs:fakeFs,POSTS:'posts',q1:(s)=>String(s),today:()=>'2026-12-02',p});return files.posts;};
+  const p={excerpt:'new',metaDescription:'new',body:'<p class="lede">y</p>'};
+  for (const upd of ['    updatedAt: "2026-10-29",\n',"    updatedAt: '2026-10-29',\n",'']) {
+    const out=runRp(rec(upd),p);
+    assert.equal((out.match(/updatedAt:/g)||[]).length,1,`exactly one updatedAt after an upgrade (existing: ${JSON.stringify(upd.trim())})`);
+    assert.ok(out.includes("updatedAt: '2026-12-02'"),'the upgrade date is the one kept');
+  }
+  assert.throws(()=>runRp(rec(''),{...p,body:'<p class="lede">y</p><h1>Title again</h1>'}),/<h1>/,'an upgrade whose body carries an <h1> is refused');
+}
+
 // Execute the actual narrator in a VM with fake editor/LLM endpoints. This verifies
 // the gate sits before import-content for hand drafts, auto drafts and FORCE;
 // none of these tests uses credentials, sends email or changes an editor.
@@ -223,6 +240,12 @@ assert.equal(assessEditorialDraft(withH1,{keyword:'pest control',allowLeadingH1:
 assert.equal(assessEditorialDraft(withH1,{keyword:'pest control'}).pass,false,'blog bodies still must open with the lede');
 assert.equal(assessEditorialDraft(`<h1>A</h1><h1>B</h1>${good}`,{keyword:'pest control',allowLeadingH1:true}).pass,false,'only one leading H1 is skipped');
 assert.equal(assessEditorialDraft(`<h1>Pest Control</h1><p>${'word '.repeat(20)}</p>`+good.replace(/^<p class="lede">[\s\S]*?<\/p>/,''),{keyword:'pest control',allowLeadingH1:true}).pass,false,'the paragraph after the H1 must be marked as the lede');
+// 2026-12-02 (PR #374): an <h1> AFTER the lede doubled the page H1 and passed,
+// because only the start of the body was checked.
+const midH1=good.replace('<h2>','<h1>Pest Control Guide</h1><h2>');
+assert.equal(assessEditorialDraft(midH1,{keyword:'pest control'}).pass,false,'a blog body with an <h1> after the lede fails');
+assert.ok(assessEditorialDraft(midH1,{keyword:'pest control'}).problems.some(p=>/no <h1> in the body/.test(p)),'the failure names the body H1');
+assert.equal(assessEditorialDraft(`<h1>Pest Control</h1>${midH1}`,{keyword:'pest control',allowLeadingH1:true}).pass,false,'an editor draft with a second H1 later in the body fails');
 const h1Auto=await runNarrator({html:withH1,hand:false});
 assert.equal(h1Auto.calls.filter(c=>c.method==='import-content').length,1,'an auto draft that follows the H1-first system prompt is not blocked by the lede gate');
 // A reviewed hand draft replaces an unprotected editor unless it scores lower

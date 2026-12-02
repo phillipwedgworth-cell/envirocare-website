@@ -82,6 +82,49 @@ if (existsSync(BUILD)) {
 }
 
 const rules = compileRules();
+
+// City facts read from their sources, not transcribed: hidePrograms per city
+// record in data/cities.ts, and the service-city numbers (Auburn/Opelika) from
+// data/city-offices.ts + data/offices.ts.
+const cityHidden = new Map();
+{
+  const citySrc = readFileSync('data/cities.ts', 'utf8');
+  const starts = [...citySrc.matchAll(/\bslug: '([a-z0-9-]+)'/g)];
+  starts.forEach((m, i) => {
+    const rec = citySrc.slice(m.index, i + 1 < starts.length ? starts[i + 1].index : citySrc.length);
+    const h = rec.match(/hidePrograms:\s*\[([^\]]*)\]/);
+    if (h) cityHidden.set(m[1], [...h[1].matchAll(/'([a-z-]+)'/g)].map((x) => x[1]));
+  });
+  if (!cityHidden.has('opelika') || !cityHidden.has('auburn')) fail('could not read hidePrograms for auburn/opelika from data/cities.ts (record shape changed?)');
+}
+const servicePhone = new Map();
+{
+  const nums = Object.fromEntries([...readFileSync('data/offices.ts', 'utf8').matchAll(/^\s+(\w+): \{ phone: '(\(\d{3}\) \d{3}-\d{4})'/gm)].map((m) => [m[1], m[2]]));
+  for (const m of readFileSync('data/city-offices.ts', 'utf8').matchAll(/^\s+([a-z-]+): \{ key: '(\w+)'/gm)) if (nums[m[2]]) servicePhone.set(m[1], nums[m[2]]);
+  if (servicePhone.get('opelika') !== '(334) 332-3321') fail('could not read the Opelika service-city number from data/city-offices.ts + data/offices.ts');
+}
+// One function for both the real check and its self-test.
+function cityProblems(slug, text) {
+  const out = [];
+  for (const prog of cityHidden.get(slug) || []) {
+    const word = prog === 'tick' ? /\bticks?\b/i : new RegExp(`\\b${prog}(?:es|s)?\\b`, 'i');
+    for (const sentence of text.split(/(?<=[.!?])\s+|\n/)) {
+      if (word.test(sentence) && !/\bnot\b|\bno\b|n't\b/i.test(sentence)) out.push(`${slug} hides ${prog} service, but the copy offers it: "${sentence.trim().slice(0, 140)}"`);
+    }
+  }
+  const cityPhone = servicePhone.get(slug);
+  if (cityPhone) for (const ph of text.match(/\(\d{3}\) \d{3}-\d{4}/g) || []) if (ph !== cityPhone) out.push(`${slug} advertises ${cityPhone}, but the refresh dials ${ph}`);
+  return out;
+}
+// Self-test with the PR #374 Opelika sentences.
+{
+  const bad = 'Wasps nest under eaves, while mosquitoes, fleas, and ticks require separate outdoor control services. To discuss pest control, mosquito control, or another pest concern, call (256) 234-6162.';
+  const good = 'Flea work is quoted separately. Mosquito and tick service is not offered in Opelika or Auburn. Call the Auburn service line at (334) 332-3321.';
+  const b = cityProblems('opelika', bad), g = cityProblems('opelika', good);
+  if (b.length < 4) fail(`self-test: city check found ${b.length} of 4 problems in the PR #374 Opelika copy`);
+  else if (g.length) fail(`self-test: city check flagged correct copy: ${g.join('; ')}`);
+  else ok('city check self-test: hidden mosquito/tick offers and a wrong Opelika number fail; "not offered" passes');
+}
 for (const route of routes) {
   const e = entries[route];
   const tag = `${route}:`;
@@ -119,6 +162,11 @@ for (const route of routes) {
 
   const s = scanText(all, rules);
   if (!s.clean) fail(`${tag} compliance: ${s.blocking.map((b) => `${b.reason} — "${b.match}"`).join('; ')}`);
+
+  // City rules the generic compliance scan cannot know (added 2026-12-02, PR #374:
+  // the /opelika refresh offered mosquito control and dialled (256) 234-6162 while
+  // the page hides mosquito/tick and advertises the Auburn line).
+  for (const prob of cityProblems(pageRoute.replace(/^\//, ''), all)) fail(`${tag} ${prob}`);
 
   if (failed === failedBefore) ok(`${route} ${[e.figure ? 'image' : '', copy ? `${copy.split(/\s+/).length} words, NW ${e.neuron.before}->${e.neuron.after}` : ''].filter(Boolean).join(' + ')}`);
 }

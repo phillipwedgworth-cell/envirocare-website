@@ -254,8 +254,14 @@ function replacePost(slug, p) {
   rec = rec.replace(/\n    excerpt: (?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"),/, () => `\n    excerpt: '${q1(p.excerpt)}',`)
     .replace(/\n    metaDescription: (?:'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"),/, () => `\n    metaDescription: '${q1(p.metaDescription)}',`)
     .replace(/body: `[\s\S]*?`,/, () => `body: \`\n${p.body.trim()}\n\`,`);
-  if (/\n    updatedAt: '[^']*',/.test(rec)) rec = rec.replace(/\n    updatedAt: '[^']*',/, `\n    updatedAt: '${today()}',`);
-  else rec = rec.replace(/(\n    publishedAt: '[^']*',)/, `$1\n    updatedAt: '${today()}',`);
+  // Either quote style (2026-12-02): older records use double quotes, and the
+  // single-quote-only match inserted a SECOND updatedAt that overrode this one
+  // (PR #374). Any existing updatedAt lines are dropped, then one is written.
+  rec = rec.replace(/\n    updatedAt: (?:'[^']*'|"[^"]*"),/g, '');
+  rec = rec.replace(/(\n    publishedAt: (?:'[^']*'|"[^"]*"),)/, `$1\n    updatedAt: '${today()}',`);
+  if (!rec.includes(`\n    updatedAt: '${today()}',`)) throw new Error(`post ${slug}: could not set updatedAt (no publishedAt line)`);
+  // The page renders the title as the H1; a body <h1> would double it.
+  if (/<h1\b/i.test(rec.slice(rec.indexOf('body: `')))) throw new Error(`post ${slug}: body contains an <h1>`);
   fs.writeFileSync(POSTS, src.slice(0, start) + rec + src.slice(end));
 }
 

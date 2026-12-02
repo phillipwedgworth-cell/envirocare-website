@@ -105,6 +105,11 @@ export function assessEditorialDraft(html, { keyword = '', title = '', metaTitle
   // <h1> may precede the lede. Blog bodies never get this: the page renders its
   // own H1 from the title, and a body H1 would double it.
   const leadIn = allowLeadingH1 ? String(html).replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>/i, '') : String(html);
+  // 2026-12-02: the check above only looked at the START of the body, so an <h1>
+  // placed after the lede passed. PR #374 shipped two blog bodies that way
+  // (data-center handover, prepare-home), each rendering two H1s. After the one
+  // permitted leading H1 is removed, no <h1> may remain anywhere.
+  if (/<h1\b/i.test(leadIn)) problems.push(allowLeadingH1 ? 'only one <h1>, at the very start of the draft' : 'no <h1> in the body: the page renders the title as the H1');
   const lede = leadIn.match(/^\s*<p\b[^>]*class=["'][^"']*\blede\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i);
   const words = strip(lede?.[1]).split(/\s+/).filter(Boolean).length;
   if (!lede || words < 15 || words > 100) problems.push('open with a concise 15–100 word lede answering the search');
