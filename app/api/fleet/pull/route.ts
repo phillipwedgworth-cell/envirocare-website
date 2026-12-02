@@ -14,7 +14,7 @@ import { bouncieVehicles, bouncieTrips } from "@/lib/fleet/bouncie";
 import { fordGet } from "@/lib/fleet/fordpro";
 import { sbSelect } from "@/lib/fleet/supabase-rest";
 import { reverseGeocode } from "@/lib/fleet/geo";
-import { pullDay, previousBusinessDay } from "@/lib/fleet/pull";
+import { pullDay, previousBusinessDay, fieldsterDetails } from "@/lib/fleet/pull";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -55,6 +55,11 @@ export async function GET(req: NextRequest) {
   }
 
   // Fieldster endpoint discovery (read-only GETs). Preview only.
+  // Compact job details for a list of Fieldster ids (preview only, read-only).
+  if (q.get("mode") === "fdet" && process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json(await fieldsterDetails((q.get("ids") || "").split(",").filter(Boolean)));
+  }
+
   if (q.get("mode") === "fprobe" && process.env.VERCEL_ENV === "preview") {
     const fk = (process.env.FIELDSTER_API_TOKEN || process.env.FIELDSTER_API_KEY || "").trim();
     const res: any = {};

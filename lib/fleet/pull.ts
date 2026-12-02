@@ -79,20 +79,37 @@ async function fieldsterJobs(day: string): Promise<Job[]> {
     if (rows.length < 1000) break;
   }
   // The list endpoint has no chemicals or check-in times; each job's detail does
-  // (verified 2026-12-01). Some details answer HTTP 500 (a Fieldster bug) — keep
-  // the job and record the error instead of guessing.
-  for (const j of out) {
-    const r = await fetch(`https://envirocare.key7app.com/api/appointments/${j.id}`, { headers: { "Key7-Authentication": key, accept: "application/json" } });
-    if (!r.ok) { j.detail_error = r.status; continue; }
-    const d = await r.json();
-    j.time_in = d.mobile_time_in ?? null;
-    j.time_out = d.mobile_time_out ?? null;
-    j.locked = d.locked ?? null;
-    j.chemicals = (d.chemicals || []).map((c: any) => ({
-      product: c.chemical?.name, units: c.units, unit: c.unit_of_measure?.name, method: c.equipment?.name, dilution: c.dilution_factor,
-    }));
-  }
+  // (verified 2026-12-01). Fetched 8 at a time: one after another took longer than
+  // the function's time limit on a 165-job day.
+  const det = await fieldsterDetails(out.map((j) => j.id), key);
+  for (const j of out) Object.assign(j, det[j.id] || {});
   return out;
+}
+
+/** Detail fields per appointment id, fetched 8 at a time. Some details answer HTTP
+ *  500 (a Fieldster bug); those keep detail_error and no guessed values. */
+export async function fieldsterDetails(ids: (number | string)[], key?: string) {
+  key = key || cleanEnv("FIELDSTER_API_TOKEN") || cleanEnv("FIELDSTER_API_KEY");
+  const res: Record<string, any> = {};
+  const queue = [...ids];
+  async function worker() {
+    for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
+      try {
+        const r = await fetch(`https://envirocare.key7app.com/api/appointments/${id}`, { headers: { "Key7-Authentication": key!, accept: "application/json" } });
+        if (!r.ok) { res[id] = { detail_error: r.status }; continue; }
+        const d = await r.json();
+        res[id] = {
+          time_in: d.mobile_time_in ?? null, time_out: d.mobile_time_out ?? null, locked: d.locked ?? null,
+          detail_status: d.status ?? null, notes: d.mobile_notes ?? null,
+          chemicals: (d.chemicals || []).map((c: any) => ({
+            product: c.chemical?.name, units: c.units, unit: c.unit_of_measure?.name, method: c.equipment?.name, dilution: c.dilution_factor,
+          })),
+        };
+      } catch (e: any) { res[id] = { detail_error: e?.message || String(e) }; }
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, worker));
+  return res;
 }
 
 /** Nearest job within MATCH_M, preferring the truck's own route over another tech's. */
