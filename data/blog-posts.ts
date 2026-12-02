@@ -248,7 +248,6 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'A data center construction handover should pass the pest inspection map, open entry-point repairs, monitoring history and named responsibilities to the operations team. This guide covers what to inspect, what to document and who owns each open item.',
     publishedAt: '2026-10-28',
     updatedAt: '2026-12-02',
-    updatedAt: "2026-10-29",
     author: 'EnviroCare Pest Services',
     category: 'Commercial',
     readMinutes: 3,
@@ -257,8 +256,6 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription: 'What a data center construction handover should pass to operations: pest inspection map, open entry-point repairs, monitoring records and owners.',
     body: `
 <p class="lede">A data center construction handover should transfer five things to the operations team: the pest inspection map, any unresolved entry-point repairs, the monitoring history, a log of any applications and a clear statement of who is responsible for what. A finished building is not automatically a closed pest-prevention task list. Before the construction team leaves, check what changed during final deliveries, installation and contractor work.</p>
-
-<h1>Data Center Pest Control at Construction Handover</h1>
 
 <h2>Why does the construction-to-operations transition matter?</h2>
 <p>On a typical commercial project, the people who know where a conduit was left unsealed or where a door sweep was never installed are not the people who run the building a year later. Subcontractors move to the next job. Punch lists close. Pest history is often one of the first things lost.</p>
@@ -4271,7 +4268,6 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'A practical Alabama checklist for getting your home ready for pest control: what to clear, how to handle food, pets and fish tanks, and what to do after treatment.',
     publishedAt: '2026-05-20',
     updatedAt: '2026-12-02',
-    updatedAt: "2026-10-29",
     author: 'Kevin Wedgworth',
     category: 'Tips',
     readMinutes: 3,
@@ -4280,8 +4276,6 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription: 'Get your home ready for pest control: clear clutter, store food, handle pets and fish tanks, and follow label directions after treatment. Alabama tips.',
     body: `
 <p class="lede">To prepare your home for pest control, ask for instructions that match your treatment. Clear clutter from the outside walls and baseboards, store food in sealed containers, put away dishes and personal items, and move furniture a few inches from the walls. Keep pets out of treated areas until products dry, tell your technician where you have seen activity, and follow the post-treatment directions they leave.</p>
-
-<h1>How to Prepare Your Home for Pest Control Service</h1>
 
 <p>A pest control treatment works best when the products, and the people applying them, can reach the places pests actually live. Taking the time to prepare usually makes the visit go faster and helps your technician spot the signs that matter. Requirements vary by product and service, so ask our office for preparation instructions that match the treatment you are receiving.</p>
 
