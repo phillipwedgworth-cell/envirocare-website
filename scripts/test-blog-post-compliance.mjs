@@ -77,6 +77,27 @@ function main() {
   const blocked = [];
   const warned = [];
 
+  // Structure (added 2026-12-02, PR #374). `next build` skips type validation,
+  // so a record with the same field twice compiles and the LAST value wins:
+  // blog-from-drafts wrote updatedAt '2026-12-02' above an existing
+  // updatedAt "2026-10-29", and the page kept emitting the October date.
+  // And BlogPostPage renders the title as the <h1>, so a body <h1> doubles it.
+  const structural = [];
+  for (const p of posts) {
+    const bodyStart = p.body.indexOf("body: `");
+    const head = bodyStart >= 0 ? p.body.slice(0, bodyStart) : p.body;
+    const keys = [...head.matchAll(/^ {4}([A-Za-z_$][\w$]*)\s*:/gm)].map((m) => m[1]);
+    const dup = keys.filter((k, i) => keys.indexOf(k) !== i);
+    if (dup.length) structural.push(`${p.slug} (${FILE}:${p.line}): field repeated in one record: ${[...new Set(dup)].join(", ")}`);
+    const body = bodyStart >= 0 ? p.body.slice(bodyStart) : "";
+    if (/<h1\b/i.test(body)) structural.push(`${p.slug} (${FILE}:${p.line}): <h1> in the body (the page already renders the title as the H1)`);
+  }
+  if (structural.length) {
+    console.error(`\nblog-post-compliance: FAIL — ${structural.length} structural problem(s):\n`);
+    for (const s of structural) console.error(`  ${s}`);
+    return 1;
+  }
+
   for (const p of posts) {
     const scan = scanText(p.body, rules);
     if (scan.clean && !(scan.warnings || []).length) continue;
