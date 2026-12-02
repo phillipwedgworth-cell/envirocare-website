@@ -245,35 +245,96 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'data-center-pest-control-construction-handover',
     title: 'Data Center Pest Control: Construction Handover',
-    excerpt: 'A handover checklist for moving from a construction site to an operating facility: open penetrations, receiving procedures, monitoring records and repair ownership.',
+    excerpt: 'A data center construction handover should pass the pest inspection map, open entry-point repairs, monitoring history and named responsibilities to the operations team. This guide covers what to inspect, what to document and who owns each open item.',
     publishedAt: '2026-10-28',
+    updatedAt: '2026-12-02',
     updatedAt: "2026-10-29",
     author: 'EnviroCare Pest Services',
     category: 'Commercial',
     readMinutes: 3,
     heroEmoji: '🏢',
     metaTitle: 'Data Center Pest Control: Construction Handover | EnviroCare',
-    metaDescription: "Prepare data center handover with inspection records, open entry-point repairs, monitoring maps and agreed responsibilities for the operating team.",
+    metaDescription: 'What a data center construction handover should pass to operations: pest inspection map, open entry-point repairs, monitoring records and owners.',
     body: `
-<p class="lede">A data center construction handover should transfer the pest inspection map, unresolved entry-point repairs, monitoring history and service responsibilities to the operations team. A completed building is not automatically a closed pest-prevention task list. Check what changed during the final deliveries and contractor work before the construction team leaves.</p>
+<p class="lede">A data center construction handover should transfer five things to the operations team: the pest inspection map, any unresolved entry-point repairs, the monitoring history, a log of any applications and a clear statement of who is responsible for what. A finished building is not automatically a closed pest-prevention task list. Before the construction team leaves, check what changed during final deliveries, installation and contractor work.</p>
+
+<h1>Data Center Pest Control at Construction Handover</h1>
+
 <h2>Why does the construction-to-operations transition matter?</h2>
-<p>Construction, equipment installation and commissioning involve different people and access patterns. Temporary openings may be closed in phases, loading areas may move and one contractor's final task may create another opening. The operating team needs a record of the actual condition at handover, rather than a plan showing what should eventually be complete.</p>
-<p>The <a href="https://www.epa.gov/sites/default/files/2015-11/documents/ipm_in_buildings.pdf">EPA's guidance on IPM in buildings</a> treats pest prevention as a shared building-management responsibility. The handover workflow below applies that general principle to a facility transition; it is not an EPA data-center standard.</p>
+<p>On a typical commercial project, the people who know where a conduit was left unsealed or where a door sweep was never installed are not the people who run the building a year later. Subcontractors move to the next job. Punch lists close. Pest history is often one of the first things lost.</p>
+<p>Construction, equipment installation and commissioning also involve different people and different access patterns. Temporary openings may be closed in phases. Loading areas may move. One contractor's final task may create a new opening. The operations team needs a record of the building's actual condition at handover, not a plan showing what should eventually be complete.</p>
+<p>Timing matters in a data center. A gap behind a cable tray is easy to fix while the walls are open. Once the asset enters operation, the same fix may require scheduling, escorts and change control. Without this context, simple work gets pushed into the most disruptive phase of the building's life.</p>
+<p>Software does not solve this on its own. Facility management platforms only report what someone entered. If pest findings never made it into the closeout package, no dashboard will show them.</p>
+
+<h2>What risks can pests pose to data center equipment and operations?</h2>
+<p>Rodents are the main concern for most facility teams. University of California IPM guidance notes that house mice can enter through small openings, can arrive in deliveries and can gnaw on wiring (<a href="https://ipm.ucanr.edu/home-and-landscape/house-mouse/">UC IPM: House Mouse</a>).</p>
+<p>During construction, deliveries are constant and openings are everywhere. That is why inspection, exclusion and monitoring belong in the build schedule, not only in the operations budget. We provide rodent control for commercial and governmental buildings. That work starts with an inspection of how animals could get in, not with a product. Our <a href="/blog/data-center-rodent-entry-points">rodent entry-point guide</a> can help organize the building-envelope discussion.</p>
+
+<h2>What does a construction site leave behind?</h2>
+<p>The EPA's general pest-prevention guidance focuses on removing food, water and shelter, closing entry points and following product labels whenever a pesticide is used (<a href="https://www.epa.gov/safepestcontrol/dos-and-donts-pest-control">EPA: Dos and Don'ts of Pest Control</a>). On a large Alabama build, those conditions tend to show up in the same places:</p>
+<ul>
+<li>Break areas and trailers where crews eat, with trash sitting through hot afternoons</li>
+<li>Cardboard, pallets and packing material from equipment deliveries stacked near loading areas</li>
+<li>Standing water on red clay grading, in open trenches and around temporary drainage</li>
+<li>Utility, conduit and pipe penetrations waiting on a permanent closure</li>
+<li>Exterior doors propped open for material movement, and docks without finished seals</li>
+<li>Disturbed soil around the pad where ants and other ground pests resettle</li>
+</ul>
+<p>None of this means the site was poorly managed. It is the normal state of a building under construction. These conditions should be inspected and recorded through the project phases, not discovered after commissioning.</p>
+
+<h2>How can work areas be kept clean during construction?</h2>
+<p>Containment on a construction site is mostly sanitation and housekeeping. Keep food and trash in the break areas and haul it off on a schedule. Break down delivery cardboard instead of leaving it as a box in storage for weeks. Close doors at the end of each shift. Keep any product application away from equipment and finished white space unless the facility has authorized it. Any product used should be an EPA-registered product applied according to label directions.</p>
+
 <h2>What should be inspected before the handover meeting?</h2>
-<p>Walk the accessible building perimeter, receiving areas and authorized interior transitions with the appropriate facility representative. Compare the current condition with outstanding repair notes. Check whether doors close as intended and whether any service penetrations still await an approved permanent closure.</p>
-<p>Do not let an inspection become an improvised repair. Firestops, cable penetrations, doors and equipment interfaces have requirements beyond pest exclusion. The authorized contractor or facility engineer should specify the repair, while the pest provider records the observation and follows up on activity.</p>
-<h2>Which records should operations receive?</h2>
-<ul><li>The current zone and monitoring map, with access-controlled storage where needed.</li><li>A list of installed devices and the person responsible for each inspection.</li><li>Recent activity observations and locations not inspected.</li><li>Open repairs with a named owner and agreed next step.</li><li>Permitted methods, restrictions and the process for authorizing changes.</li><li>The contact and escalation process that will apply after handover.</li></ul>
-<p>A missing record should remain an open item. A verbal assurance that a gap was closed is weaker than a completion record and a follow-up check. Similarly, a device map that has not been updated after a wall or door change may direct the next inspection to the wrong location.</p>
-<h2>How should unresolved items be assigned?</h2>
-<p>Use a short issue register. Each entry needs a location, observation, assigned trade or team, target date and verification method. Separate construction defects from pest activity; they may be linked, but they are not the same task. Closing a building repair does not automatically close an ongoing activity investigation.</p>
-<p>For example, a receiving-door seal may be replaced while monitoring continues near the dock. The repair can be marked complete after inspection, while the monitoring task remains open for the period the facility and provider agree is appropriate.</p>
+<p>Walk the accessible building perimeter, receiving areas and authorized interior transitions with the appropriate facility representative. Compare the current condition with outstanding repair notes. Check whether doors close as intended and whether any service penetrations are still waiting on an approved permanent closure.</p>
+<p>Do not let an inspection turn into an improvised repair. Firestops, cable penetrations, doors and equipment interfaces have requirements beyond pest exclusion. The authorized contractor or facility engineer should specify the repair. The pest provider records the observation and follows up on activity.</p>
+
+<h2>What should a data center handover package include?</h2>
+<p>A useful package gives the facilities team something they can verify, not just a signed statement:</p>
+<ul>
+<li>The current zone and monitoring map, stored with access controls where needed</li>
+<li>A list of installed devices and who is responsible for inspecting each one</li>
+<li>A dated exterior inspection covering docks, roof penetrations and mechanical yards</li>
+<li>A record of exclusion work: which gaps were sealed, and by which trade</li>
+<li>Every application made during construction, with product, location and date</li>
+<li>Recent activity observations, plus locations that were not inspected</li>
+<li>Open repairs with a named owner and an agreed next step</li>
+<li>Permitted methods, restrictions and the process for authorizing changes</li>
+<li>The contact and escalation process that applies after handover</li>
+</ul>
+<p>A missing record should stay an open item. A verbal assurance that a gap was closed is weaker than a completion record and a follow-up check. A device map that was not updated after a wall or door change can send the next inspection to the wrong spot. Someone has to be responsible for accuracy. If your team keeps an asset information model, these records can sit with equipment and maintenance data so the information remains usable.</p>
+
+<h2>Who is responsible for pest control during construction and after handover?</h2>
+<p>The EPA's guidance on IPM in buildings treats pest prevention as a shared building-management responsibility that depends on coordinated roles and documentation (<a href="https://www.epa.gov/sites/default/files/2015-11/documents/ipm_in_buildings.pdf">EPA: IPM in Buildings</a>). That is general building guidance, not a data center standard. Applying it to a facility transition is our editorial approach.</p>
+<p>The EPA also describes IPM as combining monitoring, action thresholds, prevention and control decisions (<a href="https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles">EPA: IPM Principles</a>). On a build, that means monitoring during construction, agreeing ahead of time on what level of activity triggers a response, preventing with exclusion and sanitation, and treating only when monitoring shows a need. A few habits help:</p>
+<p><strong>Treat exclusion as a design requirement.</strong> Sealing standards for penetrations and door hardware are easier to enforce when they are written into the specifications. Adding them late creates change orders and coordination issues.</p>
+<p><strong>Tie inspections to construction sequences.</strong> Schedule them at existing milestones such as dry-in, before ceiling close-up and before commissioning, so they stay off the critical path.</p>
+<p><strong>Name the receiving role.</strong> The record should say who in building management takes over monitoring. Without clear requirements, the work stops when the contractor leaves.</p>
+
+<h2>How can teams verify issues are resolved before handover?</h2>
+<p>Use a short issue register. Each entry needs a location, an observation, an assigned trade or team, a target date and a verification method. Keep construction defects separate from pest activity. They may be linked, but they are different tasks.</p>
+<p>Closing a building repair does not automatically close an activity investigation. For example, a receiving-door seal may be replaced while monitoring continues near the dock. The repair can be marked complete after inspection. The monitoring task stays open for the period the facility and provider agree on. Our <a href="/blog/data-center-pest-control-service-report">service-report guide</a> covers what follow-up documentation should show.</p>
+
 <h2>What changes after operations begins?</h2>
-<p>Confirm the ordinary delivery process, escort arrangements and approved inspection windows. Update responsibilities when temporary contractors leave. The operating team should know where to report a sighting and how to request an inspection without moving devices or applying an unapproved product.</p>
-<p>Revisit the plan after later fit-outs or equipment projects. An operating facility can pass through another construction phase, and the same handover questions become relevant again. The scope and visit frequency should follow that site's circumstances rather than a generic calendar.</p>
-<h2>How do you connect handover with the ongoing service plan?</h2>
-<p>Use the <a href="/blog/data-center-ipm-plan">IPM planning checklist</a> to document the operating arrangement and the <a href="/blog/data-center-pest-control-service-report">service-report guide</a> to define what follow-up should show. Our <a href="/blog/data-center-rodent-entry-points">rodent entry-point guide</a> helps organize the building-envelope discussion.</p>
-<p>EnviroCare Pest Services is a fourth-generation Alabama family business with offices in Birmingham, Alabaster, Huntsville and Alexander City. Local service. Since 1958. Discuss the proposed scope, access and responsibilities through our <a href="/data-center-pest-control">data center pest-control program</a>. Construction-related work is subject to a site-specific agreement, not an automatic inclusion in routine service.</p><p><strong>No One Cares Like EnviroCare.</strong></p>
+<p>Confirm the normal delivery process, escort arrangements and approved inspection windows. Update responsibilities when temporary contractors leave. Operations staff should know where to report a sighting and how to request an inspection without moving devices or applying an unapproved product.</p>
+<p>Revisit the plan after later fit-outs, equipment projects and other deliberate operational changes. An operating facility can go through another construction phase, and the same handover questions come back. Scope and visit frequency should follow that site's circumstances, not a generic calendar. Use our <a href="/blog/data-center-ipm-plan">IPM planning checklist</a> to document the operating arrangement.</p>
+
+<h2>Alabama conditions that shape the plan</h2>
+<p>Central and North Alabama give pests long seasons. Hot, humid summers, heavy rain on red clay and mild winters mean ant, rodent and cockroach activity rarely takes a long break. Sites around Huntsville and Madison County, the Birmingham metro and the Shelby County corridor near Alabaster and Calera all deal with moisture, disturbed soil and plenty of surrounding habitat.</p>
+<p>Subterranean termites are active statewide, so wood-to-soil contact and moisture around the structure are worth noting in any construction inspection. EnviroCare is a Sentricon Certified Specialist. Termite work is quoted after a free termite inspection, never over the phone.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>When should pest control start on a data center project?</h3>
+<p>Ideally before dry-in, while penetrations are still accessible. Starting at commissioning is better than starting after go-live, but more work ends up behind finished walls.</p>
+<h3>Can pest records go into our management software?</h3>
+<p>Yes. Findings and device locations are simple records that fit in most maintenance systems. Keeping them with other closeout data reduces lost context later.</p>
+<h3>How is commercial work priced?</h3>
+<p>Commercial work is priced after a free on-site inspection and walkthrough, because scope depends on the building and what the facility needs documented. Construction-related work is covered by a site-specific agreement. It is not automatically included in routine service.</p>
+
+<h2>Where EnviroCare fits</h2>
+<p>EnviroCare is a fourth-generation Alabama family business. Our family has been doing pest control in Alabama since 1958. Our approach is exterior-first: find how pests get in, close it with the right trade, then monitor. We do not promise response times or results we have not scoped with you. We will inspect, document what we find and explain what a recurring program would include. We have offices in Birmingham (205) 991-2882, Alabaster (205) 940-6360, Huntsville (256) 937-7676 and Alexander City (256) 234-6162.</p>
+<p>If your project is nearing closeout, or your team inherited a building with no pest records, start with a walkthrough. Call (205) 940-6360 to discuss scope, access and responsibilities.</p>
+<p><strong>No One Cares Like EnviroCare.</strong></p>
 `,
   },
   {
@@ -4207,64 +4268,109 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'prepare-home-for-pest-control',
     title: 'How to Prepare Your Home for Pest Control Service',
-    excerpt: 'Ask for preparation instructions that match the treatment you are receiving. Make inspection areas accessible, tell the provider where activity occurs and follow directions for pets, food, belongings and re-entry; requirements vary by product and service.',
+    excerpt: 'A practical Alabama checklist for getting your home ready for pest control: what to clear, how to handle food, pets and fish tanks, and what to do after treatment.',
     publishedAt: '2026-05-20',
+    updatedAt: '2026-12-02',
     updatedAt: "2026-10-29",
     author: 'Kevin Wedgworth',
     category: 'Tips',
     readMinutes: 3,
     heroEmoji: '🏡',
     metaTitle: 'How to Prepare Your Home for Pest Control Service | EnviroCare Alabama',
-    metaDescription: "Ask for treatment-specific preparation and re-entry instructions. Clear inspection access and discuss pets, food and belongings with your provider.",
+    metaDescription: 'Get your home ready for pest control: clear clutter, store food, handle pets and fish tanks, and follow label directions after treatment. Alabama tips.',
     body: `
-<p class="lede">Ask for preparation instructions that match the treatment you are receiving. Make inspection areas accessible, tell the provider where activity occurs and follow directions for pets, food, belongings and re-entry; requirements vary by product and service.</p>
+<p class="lede">To prepare your home for pest control, ask for instructions that match your treatment. Clear clutter from the outside walls and baseboards, store food in sealed containers, put away dishes and personal items, and move furniture a few inches from the walls. Keep pets out of treated areas until products dry, tell your technician where you have seen activity, and follow the post-treatment directions they leave.</p>
 
-<h2>What should you do before the technician arrives?</h2>
-<p>Tell the technician where you have seen activity and make the requested inspection areas accessible. Clear stored items from the areas identified in your preparation instructions. Ask before moving heavy appliances or disconnecting any appliance connections; preparation should match the planned service.</p>
-<p><strong>Reference:</strong> Follow label instructions and ask for product-use information. <a href="https://www.epa.gov/safepestcontrol/dos-and-donts-pest-control">EPA: Pest prevention and pesticide use</a>.</p>
+<h1>How to Prepare Your Home for Pest Control Service</h1>
 
-<h2>Secure Pets and Sensitive Items</h2>
-<p>Follow the technician's product-specific directions for securing pets, protecting aquariums and handling food and water bowls. We use EPA-registered products according to label directions. Keep people and pets out of treated areas for the period specified by the label and technician; drying and re-entry requirements vary.</p>
+<p>A pest control treatment works best when the products, and the people applying them, can reach the places pests actually live. Taking the time to prepare usually makes the visit go faster and helps your technician spot the signs that matter. Requirements vary by product and service, so ask our office for preparation instructions that match the treatment you are receiving.</p>
 
-<h2>Trim Exterior Vegetation</h2>
-<p>Trim vegetation at least 12 inches from your home exterior. Overgrown landscaping touching your house creates bridges for pests to bypass our perimeter barrier.</p>
+<p>This guide covers how to get your home ready, what to do with food, pets and fish tanks, and what to expect afterward. It reflects how we work across Central and North Alabama, from Alabaster and Pelham to Lake Martin and Huntsville.</p>
 
-<h2>Give Access to Key Areas</h2>
-<p>Make sure your technician can access the garage, crawlspace, and outdoor storage buildings. These areas often harbor the heaviest pest populations and are the source of many interior invasions.</p>
+<h2>Why does preparing your home for pest control matter?</h2>
 
-<h2>Store food and clean your home's problem areas</h2>
-<p>Most pest control treatment inside a home focuses on the kitchen, bathrooms, laundry room and garage, because those are the areas where cockroach and ant activity usually starts. Before the visit, store food in sealed containers or the refrigerator, put away pet food, and wipe crumbs off countertops and the area around the stove. Empty the trash. Do not clean around an existing bait placement unless the technician tells you to; bait only works where pests can reach it.</p>
-<p>A quick, thorough cleaning helps the technician see signs of pests instead of crumbs and residue. It is not a substitute for the inspection: tell the technician what you have seen, where and when.</p>
+<p>Most pests come indoors looking for food, water and shelter. The EPA recommends removing those sources, sealing the entry points pests use to get inside and following the product label whenever a pesticide is applied (<a href="https://www.epa.gov/safepestcontrol/dos-and-donts-pest-control">EPA: Pest prevention and pesticide use</a>). Preparing your home for pest control treatment follows the same idea. You take away what attracts pests and open up the hiding spots so the treatment can reach them.</p>
 
-<h2>Clear clutter and move furniture away from the walls</h2>
-<p>Baseboards, cabinet edges and the gaps behind appliances are where many crawling pests hide, so the technician needs to reach them. Move furniture and small appliances a few inches away from the walls where you can do so easily, and clear clutter from under sinks and closet floors. Stacked cardboard in the basement, attic or garage gives pests potential hiding spots and easy access to the house; ask whether those areas will be treated so you know what to remove items from.</p>
-<p>If an area is hard to reach or locked, say so ahead of time. An inaccessible room or crawl space is recorded on the service report rather than assumed to be inspected.</p>
+<p>There is no official list of "three C's," but a useful way to remember prep is clean, clear and close: clean up food sources, clear clutter so the technician can reach hiding spots, and close the gaps pests use to get in.</p>
+
+<h2>How do I prepare the exterior of my home?</h2>
+
+<p>EnviroCare takes an exterior-first approach. The goal is to stop pests at the foundation, eaves, doors and windows before they make it indoors, so the outdoor area around your house is the most important part to prepare.</p>
+
+<ul>
+<li>Trim vegetation at least 12 inches from the exterior of your home. Shrubs, ivy and limbs touching the house create bridges that let ants, roaches and pests like spiders bypass the perimeter treatment.</li>
+<li>Move firewood, planters, toys and yard equipment away from the foundation, and pull mulch back if it is piled high against the siding.</li>
+<li>Unlock side gates and secure dogs so the technician can reach the backyard.</li>
+<li>Point out standing water, a leaky hose faucet or clogged gutters. Red clay holds moisture after a summer storm, and damp low spots near downspouts are where pests gather.</li>
+<li>Make sure your technician can reach the garage and outdoor storage buildings, which often harbor heavy pest activity. If you have a dock, boathouse or outbuilding at Lake Martin or on a wooded lot off Hwy 280, ask ahead whether it is part of your visit.</li>
+</ul>
+
+<p>Routine visits include eave treatment that discourages wasps and hornets from building. Treating an active nest is an add-on at an additional charge, so mention any nest you have found when you schedule.</p>
+
+<h2>Should I clean my house before an exterminator comes?</h2>
+
+<p>Yes, but you do not need to deep-clean the whole house. A quick, thorough cleaning helps the technician see signs of pests instead of crumbs and residue. Most interior pest activity starts in the kitchen, bathrooms, laundry room and garage, so focus there.</p>
+
+<p>Before the visit, store food in sealed containers or the refrigerator, put away pet food, wipe crumbs off countertops and clean the area around the stove. Empty the trash and close outdoor cans with tight lids. Keep your kitchen sink and the cabinet under it clear, because warm, damp spots like these are where cockroach activity usually begins.</p>
+
+<p>One exception: do not clean around an existing bait placement unless the technician tells you to. Bait only works where pests can reach it. And a clean home is not a substitute for the inspection. Tell the technician what you have seen, where and when.</p>
+
+<h2>Should I move furniture away from walls and clear access to cabinets?</h2>
+
+<p>Where you can do so easily, yes. Baseboards, cabinet edges and the gaps behind appliances are where many crawling pests hide. Move furniture and small appliances a few inches away from the walls and clear any clutter from under sinks and closet floors. You do not need to move heavy pieces. Ask before moving heavy appliances or disconnecting any appliance connections.</p>
+
+<p>Stacked cardboard in the attic, basement or garage gives pests hiding spots and easy access to the house. Ask which areas will be treated so you know where to remove items from. If an area is hard-to-reach or locked, say so ahead of time. An inaccessible room is recorded on the service report rather than assumed to be inspected.</p>
+
+<h2>How should I protect food, pets and personal items?</h2>
+
+<p>Put dishes, utensils and small appliances in closed cabinets or cover them. In bathrooms, put away toothbrushes, towels and toiletries. Pick up toys and personal items in rooms that will be treated, and lift shoes and boxes off closet floors so the baseboard is visible.</p>
+
+<p>For pets, follow the technician's product-specific directions. Pick up food and water bowls, toys and bedding from treated areas, and keep people and pets out of those areas for the period specified by the label and technician. Drying and re-entry times vary. If you keep birds, reptiles or other animals indoors, tell the office when you schedule.</p>
+
+<p>If the label or technician directs, cover fish tanks and turn off aquarium air pumps during the application. We use EPA-registered products applied according to label directions. If you have a question about a specific product, ask for its name so you can read the label yourself.</p>
 
 <h2>Help the pest inspection find the source</h2>
-<p>A pest inspection looks for the conditions behind an infestation, not only the insects. Point out leaks, standing water, damp spots under sinks, rodent droppings or gnaw marks, and any mud tubes on the foundation, which call for a separate termite assessment. On the exterior of your home, the technician checks door sweeps, gaps around pipes and other entry points; sealing entry points is often part of the conversation about preventing future infestations.</p>
 
-<h2>Personal items, fish tanks and post-treatment steps</h2>
-<p>Put away toys, toothbrushes and other personal items in rooms that will be treated. If the label or technician directs, cover fish tanks and turn off aquarium air pumps during the application. After the visit, follow the post-treatment directions for re-entry and for cleaning treated baseboards and floors, and keep the service report so you know which products were used.</p>
-<p>Avoid DIY pest products in the days before and after service unless you have discussed them with the pest control company. A store spray can push insects deeper into walls or away from a bait.</p>
+<p>A pest inspection looks for the conditions behind an infestation, not only the insects. Point out leaks, damp spots under sinks, rodent droppings or gnaw marks. On the exterior, the technician checks door sweeps, gaps around pipes and other entry points, and sealing those entry points is often part of the conversation about preventing future infestations. If rodents are the concern, our guide to <a href="/blog/rodents-alabama-homes-fall">mice and rats in Alabama homes in the fall</a> explains where they tend to get in.</p>
+
+<p>Mud tubes on the foundation call for a separate termite assessment. Termite work is quoted after a free termite inspection, never over the phone. A wood-destroying organism report for a real-estate closing is a separate paid service; our <a href="/blog/selling-house-alabama-pest-checklist">checklist for selling a house in Alabama</a> covers that process.</p>
+
+<h2>Avoid DIY pest products around your visit</h2>
+
+<p>Skip DIY pest sprays in the days before and after service unless you have discussed them with your pest control company. A store spray can push insects deeper into walls or away from a bait, which works against the treatment in your home.</p>
+
+<h2>What should I do after pest control treatment?</h2>
+
+<p>Follow the label and the technician's directions for re-entry. Ask which treated surfaces, including baseboards and floors, you can clean and when. Keep the service report so you know which products were used.</p>
+
+<p>Record the pest, location and timing of any activity after service. Seeing more insects does not, on its own, show whether treatment is working. Contact us about persistent or unexpected activity instead of applying another product on top of the treatment.</p>
+
+<p>Before the technician leaves, ask which areas were inspected, what preparation any follow-up needs and which maintenance items are your responsibility. If an area was inaccessible, ask how it will be checked later.</p>
+
+<p>No single visit makes a home permanently pest-free. Alabama's long, humid warm season keeps pressure on a house most of the year, which is why our pest plan is bi-monthly, with six visits a year and re-service between scheduled visits at no extra charge. Visits are exterior-first, with interior treatment when needed. Our post on <a href="/blog/how-often-pest-control-alabama">how often pest control should come in Alabama</a> explains the schedule, and plan details are on our <a href="/pricing">pricing page</a>.</p>
 
 <h2>Frequently asked questions</h2>
-<p><strong>Do I need to leave the house during pest control?</strong> It depends on the product and the area treated. Ask the office before the appointment and follow the label and the technician's re-entry directions.</p>
-<p><strong>Should I clean before or after pest control?</strong> Clean before, so surfaces and problem areas are visible. Afterward, ask which treated surfaces you can clean and when.</p>
-<p><strong>How do I prepare for an exterior-only service?</strong> Unlock gates, move items stacked against the foundation, and trim plants back so the technician can treat the perimeter.</p>
 
-<h2>After Treatment</h2>
-<p>Ask which treated surfaces may be cleaned and when, and follow the product label and technician's instructions. Record the pest, location and timing of any activity after service. More visible insects alone do not establish that treatment is working; contact the provider about persistent or unexpected activity instead of applying another product on top of the treatment.</p>
+<h3>How clean does my house need to be for pest control?</h3>
+<p>Clean enough that food is put away, crumbs are wiped up and baseboards are reachable. You do not need a spotless house, just clear access and no open food sources.</p>
 
-<h2>What should you ask before the technician leaves?</h2>
-<p>Ask which areas were inspected, what preparation is needed for any follow-up and which maintenance items are your responsibility. Keep the service report so you can refer to the actual products and directions. If an area was inaccessible, ask how it will be checked later instead of assuming the whole property was inspected.</p>
-<p>Our <a href="/blog/first-pest-control-visit-what-to-expect">first-visit guide</a> explains the appointment itself. Read <a href="/blog/more-bugs-after-pest-control-treatment">what insect activity after service can mean</a> before adding another product, or see our <a href="/services/pest-control">pest control service</a> page for the overall approach. For directions specific to your appointment, contact the office.</p>
-<p>Questions before your service? Call your nearest EnviroCare office:</p>
-<ul>
-<li>Birmingham — (205) 991-2882</li>
-<li>Alabaster / Shelby County — (205) 940-6360</li>
-<li>Lake Martin / Alex City — (256) 234-6162</li>
-<li>Huntsville — (256) 937-7676</li>
-</ul>
+<h3>Do I need to leave the house during pest control?</h3>
+<p>It depends on the product and the area treated. Ask the office before the appointment and follow the label and the technician's re-entry directions.</p>
+
+<h3>Should I clean before or after pest control?</h3>
+<p>Clean before, so surfaces and problem areas are visible. Afterward, ask which treated surfaces you can clean and when.</p>
+
+<h3>How do I prepare for an exterior-only service?</h3>
+<p>Unlock gates, move items stacked against the foundation and trim plants back so the technician can treat the perimeter.</p>
+
+<h3>What is the worst pest to have in your house?</h3>
+<p>It depends on what you are dealing with. Termites can damage a home's structure quietly, while roaches and rodents spread through living areas quickly. Any of these is worth a professional inspection.</p>
+
+<h2>Questions before your service?</h2>
+
+<p>The family behind EnviroCare has been doing pest control in Alabama since 1958, and the business is family-owned across four generations. Our <a href="/blog/first-pest-control-visit-what-to-expect">first-visit guide</a> walks through the appointment itself. For directions specific to your appointment, call your nearest office: Alabaster and Shelby County (205) 940-6360, Birmingham (205) 991-2882, Alexander City and Lake Martin (256) 234-6162, or Huntsville (256) 937-7676.</p>
+
+<p><strong>No One Cares Like EnviroCare.</strong></p>
 `,
   },
 
