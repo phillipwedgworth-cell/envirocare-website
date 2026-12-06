@@ -1,9 +1,3 @@
-// ─── CLAUDE CODE: DEPLOY THIS FILE ───
-// Repo: phillipwedgworth-cell/envirocare-website (PUBLIC)
-// Path: app/sitemap.ts
-// Commit: fix(sitemap): STATIC_LASTMOD to 2026-09-25
-// Push: main
-// ─────────────────────────────────────
 /**
  * app/sitemap.ts — EnviroCare site sitemap
  * Rebuilt 2026-06-10 (speed/SEO audit): the old map listed redirect SOURCES
@@ -102,71 +96,49 @@ const SERVICE_SLUGS = [
 ];
 
 /**
- * lastmod policy (2026-08-11)
- * --------------------------------------------------------------------------
- * This file used `new Date()` for every entry, so all 156 URLs carried an
- * IDENTICAL lastmod that also changed on every single build. Google discards a
- * lastmod that behaves like that — it is indistinguishable from a build stamp,
- * which is exactly what it was. The signal was worth nothing.
- *
- * Two changes:
- *   1. Blog posts now emit their OWN date (`updatedAt ?? publishedAt`), which is
- *      real per-URL data already sitting in data/blog-posts.ts.
- *   2. Everything without a per-item date uses STATIC_LASTMOD — a hand-maintained
- *      constant, NOT a build stamp. Bump it when the static pages actually change.
- *      A date that stops moving on rebuilds is believable; one that moves nightly
- *      is not.
- *
- * When pest-library entries gain a date field, give them the same treatment as
- * the blog rather than folding them back into the constant.
- *
- * `npm run test:lastmod` fails the suite if this constant falls behind the
- * newest commit touching app/ or components/. Set it to the date you are
- * committing on, not the date of the previous change — the bump commit itself
- * touches app/, so an older date is stale the moment it lands.
+ * lastmod policy: report only known significant content changes.
+ * A site-wide date falsely dates unrelated pages after routine edits.
+ * Omit lastModified for routes without a reliable per-page date.
+ * Blog posts retain their own publishedAt/updatedAt values.
+ * Do not replace missing dates with build or commit timestamps.
  */
-
-const STATIC_LASTMOD = new Date('2026-12-06T00:00:00.000Z');
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = STATIC_LASTMOD;
-
   // Main pages — canonical URLs only
   const mainPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/`, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${BASE_URL}/quote`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/pricing`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE_URL}/about-us`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/service-areas`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/builders`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/faq`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/faq/mosquito`, lastModified: now, changeFrequency: 'monthly', priority: 0.65 },
-    { url: `${BASE_URL}/faq/termite-warranty`, lastModified: now, changeFrequency: 'monthly', priority: 0.65 },
-    { url: `${BASE_URL}/contact-us`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${BASE_URL}/reviews`, lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
-    { url: `${BASE_URL}/find-office`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${BASE_URL}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
-    { url: `${BASE_URL}/family-owned-vs-national-chains`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/best-pest-control-birmingham`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/`, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${BASE_URL}/quote`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/pricing`, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${BASE_URL}/about-us`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/service-areas`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/builders`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/faq`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/faq/mosquito`, changeFrequency: 'monthly', priority: 0.65 },
+    { url: `${BASE_URL}/faq/termite-warranty`, changeFrequency: 'monthly', priority: 0.65 },
+    { url: `${BASE_URL}/contact-us`, changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${BASE_URL}/reviews`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${BASE_URL}/find-office`, changeFrequency: 'yearly', priority: 0.6 },
+    { url: `${BASE_URL}/blog`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE_URL}/family-owned-vs-national-chains`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/best-pest-control-birmingham`, changeFrequency: 'monthly', priority: 0.7 },
     // B2B WDO page for agents/closing attorneys (campaign-plan Track E4) — the
     // homeowner-facing page remains /services/wdo-letters.
-    { url: `${BASE_URL}/wdo-inspection-letters-alabama`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/wdo-letter-checklist-alabama`, lastModified: now, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${BASE_URL}/wdo-inspection-letters-alabama`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/wdo-letter-checklist-alabama`, changeFrequency: 'yearly', priority: 0.7 },
     // Termite hub (2026-11-27): links every termite, Sentricon and WDO page.
-    { url: `${BASE_URL}/termite-protection-alabama`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/what-pest-problem`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${BASE_URL}/pest-calendar`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/termite-protection-alabama`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/what-pest-problem`, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${BASE_URL}/pest-calendar`, changeFrequency: 'monthly', priority: 0.7 },
     // ADDED 2026-07-25 (live-site audit): these five were linked in the global
     // nav/footer and returned 200, but were absent from the sitemap. The header
     // comment above lists /services and /realtor as "redirect SOURCES" — that was
     // true when this file was rebuilt on 2026-06-10, but next.config.ts un-shadowed
     // both the SAME DAY (see the "UN-SHADOWED per SHADOWED-PAGES-RECOMMENDATION.md"
     // block, ~line 178). They are real pages and have been for six weeks.
-    { url: `${BASE_URL}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE_URL}/realtor`, lastModified: now, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${BASE_URL}/special-offers`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${BASE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE_URL}/services`, changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${BASE_URL}/realtor`, changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${BASE_URL}/special-offers`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE_URL}/terms`, changeFrequency: 'yearly', priority: 0.3 },
     // RESOLVED 2026-08-05: /request-quote is gone. It and /quote were two
     // 200-status pages with near-identical titles, both self-canonical, both
     // posting to /api/quote — cannibalization, not two products. /quote survives
@@ -183,28 +155,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePages: MetadataRoute.Sitemap = SERVICE_SLUGS.map((slug) => ({
     url: `${BASE_URL}/services/${slug}`,
-    lastModified: now,
     changeFrequency: 'monthly' as const,
     priority: 0.85,
   }));
 
   const cityPages: MetadataRoute.Sitemap = CITY_SLUGS.map((slug) => ({
     url: `${BASE_URL}/${slug}`,
-    lastModified: now,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
 
   const serviceAreaPages: MetadataRoute.Sitemap = SERVICE_AREA_SLUGS.map((slug) => ({
     url: `${BASE_URL}/service-areas/${slug}`,
-    lastModified: now,
     changeFrequency: 'monthly' as const,
     priority: 0.8,
   }));
 
   const comboPages: MetadataRoute.Sitemap = COMBO_SLUGS.map((slug) => ({
     url: `${BASE_URL}/${slug}`,
-    lastModified: now,
     changeFrequency: 'monthly' as const,
     priority: 0.85,
   }));
@@ -222,10 +190,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const pestLibraryPages: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/pest-library`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/pest-library`, changeFrequency: 'monthly' as const, priority: 0.7 },
     ...getAllPests().map((p) => ({
       url: `${BASE_URL}/pest-library/${p.slug}`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
