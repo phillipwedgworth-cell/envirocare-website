@@ -42,9 +42,6 @@ jobs:
       - name: Compliance gate (a violating draft never becomes a PR)
         if: steps.check.outputs.changed == 'true'
         run: npm run test:source && npm run test:generated
-      - name: Sitemap lastmod = today
-        if: steps.check.outputs.changed == 'true'
-        run: sed -i -E "s/STATIC_LASTMOD = new Date\('[0-9-]+T/STATIC_LASTMOD = new Date('$(date -u +%Y-%m-%d)T/" app/sitemap.ts
       - name: Branch, commit, PR
         if: steps.check.outputs.changed == 'true'
         env:
@@ -53,7 +50,7 @@ jobs:
           BR="content/blog-$(date -u +%Y-%m-%d)"
           git config user.name "envirocare-blog-writer"; git config user.email "agents@envirocarellc.com"
           git checkout -b "$BR"
-          git add data/blog-posts.ts app/sitemap.ts middleware.ts
+          git add data/blog-posts.ts middleware.ts
           TITLES=$(node -e "const m=require('./agents/.blog-writer-manifest.json');console.log(m.posts.map(p=>'- **'+p.title+'** — /blog/'+p.slug+' · '+p.keyword+' · NeuronWriter '+(p.nwScore??'n/a')+' · publishes '+p.publishedAt).join('\n'))")
           git commit -m "content(blog): $(node -e "console.log(require('./agents/.blog-writer-manifest.json').posts.map(p=>p.slug).join(', '))")"
           git push -u origin "$BR"
