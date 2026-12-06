@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }  # gen-route-lastmod needs full history
       - uses: actions/setup-node@v5
         with: { node-version: '22' }
       - run: npm ci || npm install
@@ -37,5 +38,7 @@ jobs:
         run: |
           BR="content/neuronwriter-pull-$(date -u +%Y-%m-%d)"
           git config user.name "envirocare-neuronwriter-pull"; git config user.email "agents@envirocarellc.com"
-          git checkout -b "$BR"; git add data/cities.ts agents/neuronwriter-content; git commit -m "content(cities): load scrubbed NeuronWriter drafts"; git push -u origin "$BR"
+          git checkout -b "$BR"; git add data/cities.ts agents/neuronwriter-content; git commit -m "content(cities): load scrubbed NeuronWriter drafts"
+          node scripts/gen-route-lastmod.mjs && git add data/route-lastmod.json && { git diff --cached --quiet || git commit -m "chore(sitemap): regenerate per-route lastmod"; }
+          git push -u origin "$BR"
           gh pr create --base main --head "$BR" --title "NeuronWriter drafts → site ($(date -u +%b\ %-d))" --body "Scored drafts pulled from NeuronWriter, scrubbed against every compliance lock, loaded into City records. Custom pages got a .scrubbed.html in agents/neuronwriter-content for section placement. Compliance scanner passed. Vercel preview on this PR."

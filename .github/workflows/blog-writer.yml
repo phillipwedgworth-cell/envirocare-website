@@ -56,6 +56,7 @@ jobs:
           git add data/blog-posts.ts app/sitemap.ts middleware.ts
           TITLES=$(node -e "const m=require('./agents/.blog-writer-manifest.json');console.log(m.posts.map(p=>'- **'+p.title+'** — /blog/'+p.slug+' · '+p.keyword+' · NeuronWriter '+(p.nwScore??'n/a')+' · publishes '+p.publishedAt).join('\n'))")
           git commit -m "content(blog): $(node -e "console.log(require('./agents/.blog-writer-manifest.json').posts.map(p=>p.slug).join(', '))")"
+          node scripts/gen-route-lastmod.mjs && git add data/route-lastmod.json && { git diff --cached --quiet || git commit -m "chore(sitemap): regenerate per-route lastmod"; }
           git push -u origin "$BR"
           gh pr create --base main --head "$BR" --title "Blog: $(date -u +%b\ %-d) — $(node -e "console.log(require('./agents/.blog-writer-manifest.json').posts.length)") articles" \
             --body "$(printf 'Written by blog-writer. Compliance scanner passed. Vercel preview builds on this PR — open it, read the two posts, merge if good.\n\n%s\n\nPost-dated so the index releases them one per day after merge.' "$TITLES")"
