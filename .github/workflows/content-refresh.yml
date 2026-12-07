@@ -150,6 +150,7 @@ jobs:
           # one dir per add: a missing dir makes a combined `git add` add NOTHING
           for d in public/images/refresh public/images/blog; do [ -d "$d" ] && git add "$d"; done
           git commit -m "content(refresh): NeuronWriter-scored page refresh $(date -u +%Y-%m-%d)"
+          node scripts/gen-route-lastmod.mjs && git add data/route-lastmod.json && { git diff --cached --quiet || git commit -m "chore(sitemap): regenerate per-route lastmod"; }
           git push -u origin "$BR"
           BODY=$(node -e "
             const m=require('./agents/.content-refresh-manifest.json');

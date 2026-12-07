@@ -21,6 +21,7 @@
     "fieldster:health": "node agents/fieldster-health.mjs",
     "test:zip-routing": "node --no-warnings scripts/test-zip-office-routing.mjs",
     "test:source": "node scripts/scan-source-compliance.mjs",
+    "gen:lastmod": "node scripts/gen-route-lastmod.mjs",
     "test:lastmod": "node scripts/test-sitemap-lastmod.mjs",
     "test:breadcrumbs": "node scripts/test-breadcrumbs.mjs",
     "test:og": "node --no-warnings scripts/test-open-graph.mjs",
