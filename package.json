@@ -23,6 +23,7 @@
     "test:source": "node scripts/scan-source-compliance.mjs",
     "gen:lastmod": "node scripts/gen-route-lastmod.mjs",
     "test:lastmod": "node scripts/test-sitemap-lastmod.mjs",
+    "test:lastmod-attribution": "node scripts/test-route-lastmod-attribution.mjs",
     "test:breadcrumbs": "node scripts/test-breadcrumbs.mjs",
     "test:og": "node --no-warnings scripts/test-open-graph.mjs",
     "test": "node scripts/run-guards.mjs",
