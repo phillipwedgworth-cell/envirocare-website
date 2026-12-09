@@ -694,49 +694,6 @@ const PAGE_REFRESH_JSON = {
     "source": "content-refresh-agent",
     "updatedAt": "2026-12-02"
   },
-  "/services/pest-control": {
-    "provider": "gpt:gpt-5.6-luna",
-    "heading": "Choosing Pest Control in Birmingham, AL for Seasonal Pest Pressure",
-    "paragraphs": [
-      "Pest activity in Birmingham changes with weather, moisture, and how pests find entry points into a home or business. Ants often move indoors during wet periods or when outdoor food sources become scarce. Warm months can bring more mosquito, wasp, hornet, and cockroach activity around patios, eaves, kitchens, and utility penetrations. After heavy rain, millipedes, centipedes, and other occasional invaders may appear along foundations and garage thresholds. Cooler weather can push rats and mice toward wall voids, attics, garages, and storage areas.",
-      "A useful pest control service looks beyond the insect or rodent seen inside. During an inspection, the technician can consider moisture, vegetation touching the structure, gaps around doors, foundation cracks, stored materials, trash areas, and other conditions that support a pest problem. This helps determine whether the home needs routine pest management, a targeted treatment plan, or additional attention to a particular entry point. Residential and commercial properties may require different service details, especially when food preparation areas, storage rooms, dumpsters, or customer areas are involved.",
-      "Homeowners also ask about the hardest household pest to get rid of. There is no single answer because difficulty depends on the species, the source of the infestation, access to nesting areas, sanitation conditions, and how quickly the underlying cause is addressed. Sprays aimed only at visible insects may not resolve activity coming from wall voids, roof lines, landscaping, or neighboring structures. Professional pest control in Birmingham should include clear communication about what was found, where treatment is directed, and what property conditions may contribute to recurring activity.",
-      "Homeowners comparing pest control companies in the Birmingham area can ask whether the company offers a free inspection for the service being considered, which products are used, where applications are made, and what follow-up is available if covered pests return. EnviroCare serves Birmingham, Hoover, Mountain Brook, Vestavia Hills, Homewood, Trussville, and nearby Jefferson and St. Clair County communities. Products are EPA-registered and applied according to label directions. For a pest problem that falls outside routine service, pricing and treatment details are confirmed after an on-site inspection."
-    ],
-    "faqs": [
-      {
-        "q": "How often should pest control be scheduled in Birmingham, AL?",
-        "a": "Many homes benefit from recurring service because Alabama weather supports pest activity across much of the year. The appropriate interval depends on the property, pest pressure, season, and treatment plan. An inspection can help identify a practical schedule."
-      },
-      {
-        "q": "Do pest control companies in Birmingham offer free estimates or inspections?",
-        "a": "Inspection policies vary by service. EnviroCare offers a free on-site inspection for services where an inspection is used to confirm the treatment scope and pricing. Ask what the inspection includes before scheduling."
-      },
-      {
-        "q": "Which smell do termites hate?",
-        "a": "Strong scents are not a dependable method of termite control. Odors may temporarily disturb individual insects without addressing the colony, moisture conditions, or hidden access points. A termite inspection is the appropriate starting point for suspected activity."
-      },
-      {
-        "q": "What should I look for in professional pest control?",
-        "a": "Look for a clear explanation of the pest, treatment locations, product instructions, follow-up process, and any property conditions that may contribute to activity. It is also reasonable to ask whether the company serves both homes and businesses in your part of Birmingham."
-      }
-    ],
-    "neuron": {
-      "queryId": "96c200a1ac6b9d72",
-      "keyword": "pest control birmingham al",
-      "before": 49,
-      "after": 65,
-      "checkedAt": "2026-12-09"
-    },
-    "originality": {
-      "maxCompetitorOverlap": 0,
-      "maxSiteOverlap": 0.006,
-      "competitorsChecked": 27,
-      "checkedAt": "2026-12-09"
-    },
-    "source": "content-refresh-agent",
-    "updatedAt": "2026-12-09"
-  },
   "/greystone": {
     "provider": "gpt:gpt-5.6-luna",
     "heading": "Choosing Pest Control in Greystone, AL for Local Pest Pressure",

@@ -139,6 +139,32 @@ function checkRouteMap() {
     return false;
   }
 
+  // D. every refreshed section moves its page. data/page-refresh.ts keys section
+  // entries '<route>#<section>'; the generator ignored them until 2026-12-09, so
+  // /huntsville-termite-control got new copy on 12-09 while advertising 12-01.
+  // Needs no git history, so it runs in shallow CI clones too.
+  const PR_FILE = "data/page-refresh.ts";
+  if (existsSync(PR_FILE)) {
+    const blk = readFileSync(PR_FILE, "utf8").match(
+      /BEGIN PAGE_REFRESH_JSON \*\/\s*const PAGE_REFRESH_JSON = ([\s\S]*?)\s*(?:as const)?;\s*\/\* END PAGE_REFRESH_JSON/
+    );
+    if (blk) {
+      const behind = [];
+      for (const [key, entry] of Object.entries(JSON.parse(blk[1]))) {
+        const route = key.split("#")[0];
+        const d = entry && entry.updatedAt;
+        if (routes[route] && typeof d === "string" && d > routes[route]) {
+          behind.push(`${key} updated ${d}, but ${route} advertises ${routes[route]}`);
+        }
+      }
+      if (behind.length) {
+        console.error(`\nREFRESH NOT REFLECTED in ${MAP}:\n  ` + behind.join("\n  "));
+        console.error("Fix: node scripts/gen-route-lastmod.mjs && git add " + MAP);
+        return false;
+      }
+    }
+  }
+
   // B. is it current?
   let shallow = "false";
   try {
