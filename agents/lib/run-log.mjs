@@ -18,7 +18,33 @@ import { computeCost } from "./model-rates.mjs";
 
 const PROJECT_REF = "dyoujmyleihcpqgeifre"; // same fallback ref morning-brief already hardcodes
 
-export async function logRunREST(agentName, status, output) {
+// ─── A-5 (2026-12-09): every run row gets a summary and a real start ─────────
+// On 2026-12-09, 16 of 20 agents that ran in the last 14 days had a null
+// summary on EVERY row, and started_at == ended_at on every row, so an "ok"
+// that did nothing could not be told apart from one that did the work
+// (agent_runs, read 2026-12-09). Both writers (this file and
+// lib/supabase.mjs logAgentRun) now use these two helpers.
+
+// A run that passes no summary gets its output's first meaningful line,
+// marked derived so a reader knows the agent did not write it.
+export function defaultSummary(status, output) {
+  const text = output == null ? "" : (typeof output === "string" ? output : JSON.stringify(output));
+  const line = text.split("\n")
+    .map((l) => l.replace(/^[\s#>*|`-]+/, "").replace(/[\s|]+$/, "").trim())
+    .find((l) => l.length > 0) ?? "";
+  return { line: (line || `status=${status}; no output`).slice(0, 200), derived: true };
+}
+
+// The scheduled agents run as one node process per run (GitHub Actions), so
+// process start is run start. A warm serverless instance can outlive one run;
+// an uptime past RUN_START_MAX_S is not trusted and falls back to "now".
+const RUN_START_MAX_S = 6 * 3600;
+export function runStartedAt(nowMs = Date.now(), uptimeS = process.uptime()) {
+  const ok = Number.isFinite(uptimeS) && uptimeS > 0 && uptimeS < RUN_START_MAX_S;
+  return new Date(ok ? nowMs - uptimeS * 1000 : nowMs).toISOString();
+}
+
+export async function logRunREST(agentName, status, output, summary = null) {
   const key = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_KEY;
   if (!key) {
     console.warn(`[${agentName}] no SUPABASE_SERVICE_KEY/SUPABASE_KEY — run not logged to agent_runs`);
@@ -47,8 +73,10 @@ export async function logRunREST(agentName, status, output) {
         // This logger fires once, at the end of a run. Stamp start AND end so
         // readers that filter on started_at (the watchdog's cadence check, ad-hoc
         // audits) see the row. Sep 4 2026: rows with started_at NULL made a
-        // healthy fleet look like 3 agents.
-        started_at: new Date().toISOString(),
+        // healthy fleet look like 3 agents. started_at is the process start
+        // (runStartedAt) so duration is real, not 0.0s.
+        summary: summary ?? defaultSummary(status, output),
+        started_at: runStartedAt(),
         ended_at: new Date().toISOString(),
         created_at: new Date().toISOString(),
       }]),
