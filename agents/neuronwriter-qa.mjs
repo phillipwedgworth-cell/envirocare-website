@@ -187,7 +187,20 @@ RULES:
 - Never suggest optimizing toward 100.
 - Never recommend banned language: same-day, pet-safe, kid-safe, non-toxic, eco-safe, AVAILABLE NOW.
 - Recommendations must name specific missing terms, not generic advice like "improve your content."
-- Under 1,000 words total. No preamble, no sign-off.`;
+- Stay under the word limit given in the task (it scales with the page count). No preamble, no sign-off.`;
+
+// One word cap for the worker AND the critic. Until 2026-12-09 the worker was
+// told "under 1,000 words" while the critic allowed pageCount * 55 (2,035 for
+// 37 pages), and the worker's 4,000-token ceiling could not hold 37 pages of
+// table + sections: the 11-30 and 12-07 runs both ended "[TRUNCATED — worker
+// hit max_tokens]" and escalated (agent_runs, read 2026-12-09).
+export const wordCap = (pageCount) => Math.max(1100, pageCount * 55);
+// Output ceiling for the worker. On Haiku 4.5 a 37-page report used 3,434
+// tokens (11-23). Since the 11-29 switch to Sonnet 5.5, all six worker calls
+// on 11-30 and 12-07 stopped at exactly 4,000 (agent_costs, read 2026-12-09),
+// one of them with no page content at all. 8,000 + 150/page (13,550 at 37
+// pages) leaves room for the full table and every section; capped at 16,000.
+export const workerMaxTokens = (pageCount) => Math.min(16000, 8000 + pageCount * 150);
 
 async function workerDraft(results, feedback = null) {
   if (!anthropic) throw new Error('ANTHROPIC_API_KEY missing');
@@ -208,7 +221,7 @@ async function workerDraft(results, feedback = null) {
   // ("53-point gap" for a 47); the critic then failed all three loops. Give it
   // the exact page list and the gaps, and backfill any page it still skips.
   const pageList = results.map(r => r.page).join(', ');
-  const scope = `PAGES (${results.length}) — the Score Summary and Per-Page Recommendations must each cover every one of these, in this order: ${pageList}\nUse the "Gap to threshold" values exactly as given; never compute your own gap.`;
+  const scope = `PAGES (${results.length}) — the Score Summary and Per-Page Recommendations must each cover every one of these, in this order: ${pageList}\nUse the "Gap to threshold" values exactly as given; never compute your own gap.\nWord limit: under ${wordCap(results.length)} words in total.`;
   const prompt = feedback
     ? `Today: ${today}\nQueries used this run: ${queriesUsed}\n${scope}\n\nRevise the report addressing this critic feedback:\n${feedback}\n\nRAW DATA:\n${dataBlock}`
     : `Today: ${today}\nQueries used this run: ${queriesUsed}\n${scope}\n\nRAW DATA:\n${dataBlock}`;
@@ -218,7 +231,7 @@ async function workerDraft(results, feedback = null) {
   // failed all three loops every week (verified in agent_runs 2026-10-09).
   const resp = await createMessage(anthropic, {
     model: WORKER_MODEL,
-    max_tokens: 4000,
+    max_tokens: workerMaxTokens(results.length),
     system: WORKER_SYSTEM,
     messages: [{ role: 'user', content: prompt }],
   }, { agentName: AGENT_NAME, role: 'worker' });
@@ -270,7 +283,7 @@ const rubricFor = (pageCount) => `
 - Report is complete: not cut off mid-section and no "[TRUNCATED" marker
 - Every page named in the PAGES list in the TASK has its own ### section (sections marked "filled from raw data" count)
 - Any gap figure in the report matches that page's gap in the TASK's PAGES list
-- Under ${Math.max(1100, pageCount * 55)} words (${pageCount} pages are covered), no preamble, no sign-off`;
+- Under ${wordCap(pageCount)} words (${pageCount} pages are covered), no preamble, no sign-off`;
 
 // ─── WRITE ─────────────────────────────────────────────────────────────────
 
