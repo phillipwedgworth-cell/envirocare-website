@@ -4,6 +4,7 @@ import { Phone, CheckCircle, ChevronDown, Shield, Award, Lightbulb, Check, X, Tr
 
 import Header from "@/components/shared/Header";
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
+import { OFFICE_TERMITE_PAGE } from '@/lib/termite-pages';
 /* ── BRAND COLORS (confirmed from logo)
    Green:  #0A7935  (forest green — primary)
    Gold:   #F5A800  (sunflower yellow — accents)
@@ -375,7 +376,18 @@ export default function SentriconProtection() {
               <Phone className="w-5 h-5" /> (205) 940-6360
             </a>
           </div>
-          <p className="text-green-300 text-sm mt-6">4 Alabama offices · Birmingham · Alabaster · Alexander City · Huntsville</p>
+          <p className="text-green-300 text-sm mt-6">
+            {/* Office names link to each office's termite page (lib/termite-pages.ts, 2026-12-09). */}
+            4 Alabama offices ·{" "}
+            {([
+              ["Birmingham", OFFICE_TERMITE_PAGE["birmingham-downtown"].href],
+              ["Alabaster", OFFICE_TERMITE_PAGE.birmingham.href],
+              ["Alexander City", OFFICE_TERMITE_PAGE["lake-martin"].href],
+              ["Huntsville", OFFICE_TERMITE_PAGE.huntsville.href],
+            ] as const).map(([name, href], i) => (
+              <span key={href}>{i > 0 && " · "}<a href={href} className="underline hover:text-white">{name}</a></span>
+            ))}
+          </p>
         </div>
       </section>
 

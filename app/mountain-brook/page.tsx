@@ -250,7 +250,9 @@ export default function MountainBrookPage() {
               — installed around the home with no drilling into your foundation or slab, and priced after a free
               on-site termite inspection. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.{" "}
               <Link href="/services/wdo-letters" style={{ color: G, fontWeight: 600 }}>Termite-letter (WDO) inspections</Link>{" "}
-              for Mountain Brook home sales are also available for closings.
+              for Mountain Brook home sales are also available for closings. Mountain Brook is served by our
+              Birmingham office; inspection details are on the{" "}
+              <Link href="/birmingham-termite-control" style={{ color: G, fontWeight: 600 }}>Birmingham termite control</Link> page.
             </Sub>
 
             <Sub title="Mosquito Control in Mountain Brook">

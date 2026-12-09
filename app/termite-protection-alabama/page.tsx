@@ -21,6 +21,7 @@ import type { Metadata } from 'next';
 import { withOpenGraph } from '@/lib/seo/open-graph';
 import { GREEN, GOLD, INK, CREAM, DEEP, displayFont, bodyFont } from '@/lib/brand';
 import { OFFICES } from '@/data/offices';
+import { OFFICE_TERMITE_PAGE } from '@/lib/termite-pages';
 
 const BASE = 'https://www.envirocarellc.com';
 const PATH = '/termite-protection-alabama';
@@ -285,7 +286,8 @@ export default function TermiteProtectionAlabamaPage() {
             {OFFICE_LIST.map((o) => (
               <li key={o.id}>
                 <strong>{o.name}</strong>: {o.address.street}, {o.address.city}, {o.address.region} {o.address.postalCode} ·{' '}
-                <a href={o.phoneHref} style={a}>{o.phone}</a>
+                <a href={o.phoneHref} style={a}>{o.phone}</a> ·{' '}
+                <a href={OFFICE_TERMITE_PAGE[o.id].href} style={a}>{OFFICE_TERMITE_PAGE[o.id].label}</a>
               </li>
             ))}
           </ul>
