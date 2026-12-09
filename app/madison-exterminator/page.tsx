@@ -4,7 +4,7 @@ import { PRICING } from "@/data/pricing";
 
 const TITLE = "Exterminator in Madison, AL | EnviroCare";
 const DESC =
-  `Looking for an exterminator in Madison AL? Local, fourth-generation company — one-time treatments or bi-monthly plans from $${PRICING.plans.pest.fromMonthly}/mo. Call (256) 937-7676.`;
+  "Looking for an exterminator in Madison, AL? EnviroCare offers recurring pest control, exterior-first treatment and interior service when needed. Request a quote.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -17,10 +17,10 @@ export const metadata: Metadata = {
 const c: ComboContent = {
   eyebrow: "Exterminator · Madison, Alabama",
   h1: "Need an Exterminator in Madison?",
-  h1Accent: "Get a Neighbor, Not a Call Center.",
+  h1Accent: "Local Pest Control and Prevention.",
   intro: [
-    "When people search \"exterminator,\" they usually have a problem right now — a roach in the pantry, a wasp nest over the door, ant trails across the counter before guests arrive. What Madison mostly gets for that search is national franchises routing you through a scripted queue. EnviroCare is the other thing: a fourth-generation Alabama family company, working Madison from our office ten minutes away on Old Madison Pike.",
-    "We handle the immediate problem — identified, treated, explained — and then tell you honestly whether it needs an ongoing plan or genuinely doesn't. A single wasp nest doesn't need a subscription. German roaches in a kitchen do. You'll get the real answer either way.",
+    "EnviroCare serves Madison, Alabama, from its North Alabama office with recurring residential pest control. Whether you notice ants near a kitchen window, roaches around a garage or spiders near an entryway, the first step is identifying the pest and discussing the conditions that contribute to activity.",
+    "Our bi-monthly program focuses on the exterior perimeter, with interior treatment when needed and covered re-service between scheduled visits. If you have a specific pest problem, ask the office to confirm the appropriate service, price and agreement terms for your property."
   ],
   anglesHeading: "What Madison calls us about most",
   localAngles: [
@@ -37,18 +37,18 @@ const c: ComboContent = {
       body: "Wolf spiders and orb weavers follow the insects; the occasional brown recluse follows the clutter. Treatment targets the prey population and harborage lines, which is why it works when web-spraying doesn't.",
     },
     {
-      title: "One-time fix or ongoing plan — your call",
-      body: `One-time treatments for a specific problem are exactly that. If what you actually want is not seeing pests again, the bi-monthly plan (from $${PRICING.plans.pest.fromMonthly}/mo, $${PRICING.plans.pest.startup} initial service, 50% off the $${PRICING.initialServiceRegular} regular price) covers 30+ pests with free re-service between visits.`,
+      title: "What recurring pest service includes",
+      body: "The bi-monthly plan includes scheduled exterior service, interior treatment when needed and covered re-service between visits. Ask which pests are included and which require a separate service before choosing a plan.",
     },
   ],
   price: {
     label: "Exterminator Service — Madison",
     amount: `From $${PRICING.plans.pest.fromMonthly}/mo`,
-    sub: `bi-monthly plan · $${PRICING.plans.pest.startup} initial service (reg. $${PRICING.initialServiceRegular}, 50% off) · one-time treatments also available`,
+    sub: `bi-monthly plan · $${PRICING.plans.pest.startup} initial service (reg. $${PRICING.initialServiceRegular}, 50% off) · ${PRICING.achFootnoteShort}`,
     bullets: [
-      "Same local technicians on every route",
+      "A familiar local team whenever possible",
       "Problem identified and explained, not just sprayed",
-      "One-time service available — no plan required",
+      "Service scope and terms confirmed before treatment",
       "Free re-service between visits on the plan",
       "EPA-registered products applied per label directions",
     ],
@@ -56,11 +56,11 @@ const c: ComboContent = {
   faqs: [
     {
       q: "What's the difference between an exterminator and pest control?",
-      a: "Mostly marketing-era vocabulary. \"Exterminator\" usually means someone who kills what you can see today; modern pest control prevents the next wave by treating the perimeter and conditions. We do both — the urgent fix first, prevention if you want it.",
+      a: "An exterminator is a common name for a pest control provider. Pest management includes identifying pests, addressing contributing conditions and applying appropriate treatments. Ask which services and follow-up visits your plan includes.",
     },
     {
-      q: "Do I have to sign up for a plan to get one visit?",
-      a: "No. One-time treatments are available for a specific problem — priced by the pest and the size of the job when we schedule. If the problem is the kind that recurs, we'll say so and let you decide.",
+      q: "What should I ask before choosing an exterminator in Madison?",
+      a: "Ask which pests are covered, how often visits are scheduled, whether interior treatment is included when needed, what re-service covers, and what the initial and recurring charges are. Termite and seasonal mosquito services are separate from the standard pest plan.",
     },
     {
       q: "How fast can someone come out to Madison?",
@@ -74,6 +74,11 @@ const c: ComboContent = {
   office: { name: "North Alabama Office", phone: "(256) 937-7676", tel: "2569377676", address: "7027 Old Madison Pike Ste 108, Huntsville, AL 35806" },
   cityHub: { name: "Madison Service Area", href: "/madison" },
   servicePage: { name: "Pest Control Service", href: "/services/pest-control" },
+  related: [
+    { name: "Madison recurring pest control", href: "/madison-pest-control" },
+    { name: "Huntsville pest control", href: "/huntsville" },
+    { name: "Huntsville termite inspections and protection", href: "/huntsville-termite-control" },
+  ],
   schemaName: "EnviroCare Exterminator — Madison, AL",
   city: "Madison",
   serviceType: "Pest control",
