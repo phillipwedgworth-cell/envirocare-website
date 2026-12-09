@@ -693,6 +693,131 @@ const PAGE_REFRESH_JSON = {
     },
     "source": "content-refresh-agent",
     "updatedAt": "2026-12-02"
+  },
+  "/services/pest-control": {
+    "provider": "gpt:gpt-5.6-luna",
+    "heading": "Choosing Pest Control in Birmingham, AL for Seasonal Pest Pressure",
+    "paragraphs": [
+      "Pest activity in Birmingham changes with weather, moisture, and how pests find entry points into a home or business. Ants often move indoors during wet periods or when outdoor food sources become scarce. Warm months can bring more mosquito, wasp, hornet, and cockroach activity around patios, eaves, kitchens, and utility penetrations. After heavy rain, millipedes, centipedes, and other occasional invaders may appear along foundations and garage thresholds. Cooler weather can push rats and mice toward wall voids, attics, garages, and storage areas.",
+      "A useful pest control service looks beyond the insect or rodent seen inside. During an inspection, the technician can consider moisture, vegetation touching the structure, gaps around doors, foundation cracks, stored materials, trash areas, and other conditions that support a pest problem. This helps determine whether the home needs routine pest management, a targeted treatment plan, or additional attention to a particular entry point. Residential and commercial properties may require different service details, especially when food preparation areas, storage rooms, dumpsters, or customer areas are involved.",
+      "Homeowners also ask about the hardest household pest to get rid of. There is no single answer because difficulty depends on the species, the source of the infestation, access to nesting areas, sanitation conditions, and how quickly the underlying cause is addressed. Sprays aimed only at visible insects may not resolve activity coming from wall voids, roof lines, landscaping, or neighboring structures. Professional pest control in Birmingham should include clear communication about what was found, where treatment is directed, and what property conditions may contribute to recurring activity.",
+      "Homeowners comparing pest control companies in the Birmingham area can ask whether the company offers a free inspection for the service being considered, which products are used, where applications are made, and what follow-up is available if covered pests return. EnviroCare serves Birmingham, Hoover, Mountain Brook, Vestavia Hills, Homewood, Trussville, and nearby Jefferson and St. Clair County communities. Products are EPA-registered and applied according to label directions. For a pest problem that falls outside routine service, pricing and treatment details are confirmed after an on-site inspection."
+    ],
+    "faqs": [
+      {
+        "q": "How often should pest control be scheduled in Birmingham, AL?",
+        "a": "Many homes benefit from recurring service because Alabama weather supports pest activity across much of the year. The appropriate interval depends on the property, pest pressure, season, and treatment plan. An inspection can help identify a practical schedule."
+      },
+      {
+        "q": "Do pest control companies in Birmingham offer free estimates or inspections?",
+        "a": "Inspection policies vary by service. EnviroCare offers a free on-site inspection for services where an inspection is used to confirm the treatment scope and pricing. Ask what the inspection includes before scheduling."
+      },
+      {
+        "q": "Which smell do termites hate?",
+        "a": "Strong scents are not a dependable method of termite control. Odors may temporarily disturb individual insects without addressing the colony, moisture conditions, or hidden access points. A termite inspection is the appropriate starting point for suspected activity."
+      },
+      {
+        "q": "What should I look for in professional pest control?",
+        "a": "Look for a clear explanation of the pest, treatment locations, product instructions, follow-up process, and any property conditions that may contribute to activity. It is also reasonable to ask whether the company serves both homes and businesses in your part of Birmingham."
+      }
+    ],
+    "neuron": {
+      "queryId": "96c200a1ac6b9d72",
+      "keyword": "pest control birmingham al",
+      "before": 49,
+      "after": 65,
+      "checkedAt": "2026-12-09"
+    },
+    "originality": {
+      "maxCompetitorOverlap": 0,
+      "maxSiteOverlap": 0.006,
+      "competitorsChecked": 27,
+      "checkedAt": "2026-12-09"
+    },
+    "source": "content-refresh-agent",
+    "updatedAt": "2026-12-09"
+  },
+  "/greystone": {
+    "provider": "gpt:gpt-5.6-luna",
+    "heading": "Choosing Pest Control in Greystone, AL for Local Pest Pressure",
+    "paragraphs": [
+      "A useful pest control plan for Greystone starts with the property, not a one-size-fits-all application. Homes near Highway 280, golf-course drainage, wooded buffers, and landscaped common areas can experience different pest issues from one lot to the next. A thorough inspection should identify activity, moisture conditions, likely entry points, harborage areas, and places where pests may travel from vegetation toward the structure. That information helps determine which control methods belong in the treatment plan.",
+      "Three practical principles guide effective pest prevention: remove access, reduce favorable conditions, and monitor for renewed activity. Sealing gaps around doors, utility penetrations, and screens can limit entry. Keeping mulch, dense vegetation, leaf litter, and stored materials from pressing against the foundation can reduce hiding places. Correcting leaks and improving drainage can also make the property less attractive to many insects and rodents. Professional service adds regular inspection and treatment, with follow-up when covered pest activity returns.",
+      "Greystone homeowners may notice odorous house ants, carpenter ants, cockroaches, spiders, silverfish, wasps, rodents, and seasonal invaders around homes and detached structures. An active wasp or hornet nest requires a targeted add-on rather than routine eave treatment. Rodent control focuses on activity signs and likely access routes around the home or business. Every application uses EPA-registered products applied according to label directions. For residential and commercial properties, a reliable pest control company should explain what the service addresses, how often visits occur, what the customer should expect before arrival, and when interior service is appropriate.",
+      "If you are comparing pest control companies serving Greystone and the Birmingham area, ask whether the provider serves your specific neighborhood, documents findings, explains exclusions, and offers a clear process for follow-up. Homeowners should also ask whether service begins outside, how entry points and harborage zones are evaluated, and how seasonal issues such as mosquitoes, fire ants, and stinging insects are handled separately. EnviroCare provides residential pest control and commercial pest management for homes and businesses in and around Greystone, including the Founders, Legacy, and Farms communities. Call (205) 940-6360 to request a free inspection and quote."
+    ],
+    "faqs": [
+      {
+        "q": "What types of pests are common in Greystone, AL?",
+        "a": "Common concerns include household ants, cockroaches, spiders, silverfish, wasps, rodents, termites, mosquitoes, ticks, and fire ants. Wooded lots, drainage areas, turf, and mature landscaping can create different conditions across the community, so an inspection helps identify the active pest and its likely source."
+      },
+      {
+        "q": "How often should pest control treatments be done?",
+        "a": "Routine general pest service is scheduled every other month, with re-service between scheduled visits when covered pest activity returns. Interior treatment is performed when needed. Seasonal services such as mosquito control follow a separate schedule based on the service and time of year."
+      },
+      {
+        "q": "What do termites in Alabama look like?",
+        "a": "Subterranean termite workers are usually small and pale cream to light brown. Soldiers have a darker, more distinct head, while swarmers have wings and may appear near windows, doors, lights, or other openings during swarm season. Discarded wings, shelter tubes, or damaged wood can also indicate activity. A professional termite inspection is the appropriate way to confirm the cause."
+      }
+    ],
+    "neuron": {
+      "queryId": "34cb05aa899eaa26",
+      "keyword": "pest control greystone al",
+      "before": 57,
+      "after": 73,
+      "checkedAt": "2026-12-09"
+    },
+    "originality": {
+      "maxCompetitorOverlap": 0.002,
+      "maxSiteOverlap": 0.002,
+      "competitorsChecked": 28,
+      "checkedAt": "2026-12-09"
+    },
+    "source": "content-refresh-agent",
+    "updatedAt": "2026-12-09"
+  },
+  "/huntsville-termite-control#inspection": {
+    "provider": "gpt:gpt-5.6-luna",
+    "heading": "What to Expect From a Termite Inspection in Huntsville, AL",
+    "paragraphs": [
+      "A professional termite inspection is more than a quick look around the foundation. The technician evaluates accessible portions of the structure, including foundation walls, attached garages, porches, utility entry points, exposed framing, door and window areas, and locations where wood meets or approaches soil. If the home has an accessible crawl space, the inspection can include visible piers, sill plates, floor joists, and other areas where termite evidence may appear. Limited access, stored belongings, finished walls, and other obstructions are noted because they can affect what can be observed.",
+      "Homeowners in Huntsville often ask how much a termite inspection costs. EnviroCare provides a free termite inspection for homeowners considering termite protection. A WDO report or letter prepared for a real-estate transaction is a separate paid service, with its own scope and documentation. If you are buying, selling, or refinancing, ask your lender, agent, or closing representative which document is needed rather than assuming a general inspection and a WDO report serve the same purpose.",
+      "After the inspection, you should receive an explanation of the findings in plain language. That may include evidence of live termites, old mud tubes, damaged or moisture-affected wood, conditions that make entry easier, or areas that could not be inspected. If termites are found, the next step is not automatically the same for every house. Treatment options depend on construction, foundation type, accessibility, activity, and the condition of the property. EnviroCare can explain the available plan and what ongoing service would involve before any agreement is accepted.",
+      "Regular inspections are useful even when there is no visible sign of a termite problem. A quiet inspection can document current conditions and identify drainage, soil, mulch, wood storage, or plumbing concerns that deserve attention. Keep records of previous inspections and termite agreements, especially when maintaining an older Huntsville home or preparing for a future sale. For pest control in Huntsville, AL, EnviroCare can also discuss residential pest control for common concerns such as ants, a cockroach, spiders, rats, and other household pest problems without treating a termite inspection as a substitute for broader pest management."
+    ],
+    "faqs": [
+      {
+        "q": "How often should I schedule a termite inspection in Huntsville?",
+        "a": "An annual inspection is a practical starting point for many homes. A new inspection may also make sense after remodeling, water intrusion, drainage changes, landscaping work near the foundation, or the purchase of a property with limited service records."
+      },
+      {
+        "q": "Are termite inspections required when buying a home in Huntsville?",
+        "a": "A lender, buyer, seller, or real-estate contract may call for a WDO report before closing. Requirements vary by transaction, so confirm the requested document with your lender or closing professional. A general termite inspection and a paid WDO report are not automatically interchangeable."
+      },
+      {
+        "q": "What are the first signs of termites in a home?",
+        "a": "Possible signs include discarded wings near windows or lights, narrow soil tubes, hollow-sounding wood, blistered paint, or damaged areas near plumbing and exterior doors. These signs can have other causes, so an inspection is the appropriate way to identify the source."
+      },
+      {
+        "q": "What happens if termites are found during an inspection?",
+        "a": "The inspector documents the evidence, discusses areas that could not be viewed, and explains treatment options based on the structure and activity. Do-it-yourself contact products may affect exposed insects without addressing a hidden termite colony, so avoid covering evidence before the inspection."
+      }
+    ],
+    "neuron": {
+      "queryId": "39d7064c83f91d87",
+      "keyword": "termite inspection huntsville al",
+      "before": 61,
+      "after": 72,
+      "checkedAt": "2026-12-09"
+    },
+    "originality": {
+      "maxCompetitorOverlap": 0.005,
+      "maxSiteOverlap": 0.002,
+      "competitorsChecked": 28,
+      "checkedAt": "2026-12-09"
+    },
+    "source": "content-refresh-agent",
+    "updatedAt": "2026-12-09"
   }
 } as const;
 /* END PAGE_REFRESH_JSON */
