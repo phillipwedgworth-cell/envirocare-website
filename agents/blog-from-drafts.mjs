@@ -39,7 +39,7 @@ import { COMPLIANCE_SYSTEM } from './lib/compliance.mjs';
 import { checkOriginality } from './lib/originality.mjs';
 import { assessEditorialDraft, sourcePrompt } from './lib/editorial-quality.mjs';
 import { compileRules, scanText } from '../scripts/lib/compliance-rules.mjs';
-import { NW_PROJECT, nw, score, competitorTexts, missingTerms, openQuestions, makeCompleter, parseJson } from './lib/nw-writer.mjs';
+import { NW_PROJECT, nw, nwCallCounts, score, competitorTexts, missingTerms, openQuestions, makeCompleter, parseJson } from './lib/nw-writer.mjs';
 
 const AGENT = 'blog-from-drafts';
 const ROOT = process.cwd();
@@ -162,7 +162,7 @@ ${lessons.map((l) => `- ${l.content}`).join('\n') || '- (none yet)'}
 ${feedback ? `\nYOUR PREVIOUS VERSION FAILED A GATE. Fix exactly this:\n${feedback}\n` : ''}
 Length 900-1400 words of body. Return ONLY JSON:
 {"title":"…","excerpt":"1-2 sentences","metaTitle":"≤60 chars ending ' | EnviroCare'","metaDescription":"≤155 chars","category":"one of: Ants, Fire Ants, Fleas, Local, Mosquitoes, Pests, Real Estate, Roaches, Rodents, Seasonal, Spiders, Termites, Ticks, Tips","heroEmoji":"one emoji","body":"<p class=\\"lede\\">…</p>…"}`;
-  const { provider, text } = await complete(anthropic, COMPLIANCE_SYSTEM, user);
+  const { provider, text } = await complete(anthropic, COMPLIANCE_SYSTEM, user, { validate: parseJson });
   const j = parseJson(text);
   for (const k of ['title', 'excerpt', 'metaTitle', 'metaDescription', 'category', 'body']) if (!j[k]) throw new Error(`${provider} reply missing ${k}`);
   return { provider, ...j, body: String(j.body).replace(/\\/g, '\\\\').replace(/`/g, "'").replace(/\$\{/g, '$ {') }; // backslash first, or \u / \x break the template literal
@@ -370,7 +370,7 @@ async function run() {
       await ledger({ route: `/blog/${slugify(keyword)}`, keyword, query_id: id, status: 'error', reason: e.message.slice(0, 900) });
     }
   }
-  fs.writeFileSync(MANIFEST, JSON.stringify({ date: today(), changed: shipped, report }, null, 2));
+  fs.writeFileSync(MANIFEST, JSON.stringify({ date: today(), changed: shipped, report, nwCalls: { ...nwCallCounts } }, null, 2));
   for (const r of report) console.log(`[${AGENT}] ${r.keyword}: ${r.outcome}${r.score ? ` (NW ${r.score})` : ''}`);
   await logAgentRun(AGENT, report.some((r) => r.outcome.startsWith('error')) ? 'partial' : 'ok', { shipped, report }, `${shipped} post(s) proposed`);
 }
