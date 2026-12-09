@@ -16,7 +16,7 @@ import Link from "next/link";
 // em-dashes and buried the loan types Google never rendered.
 const TITLE = "WDO Letters for Alabama Closings | EnviroCare";
 const DESC =
-  "Order Alabama WDO inspection letters for closings: VA, FHA, conventional and refi accepted, direct scheduling for agents and attorneys. (205) 940-6360.";
+  "Alabama WDO inspection reports for real estate closings. Contact EnviroCare to confirm the fee, property access and scheduling. (205) 940-6360.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -42,15 +42,15 @@ const OFFICES = [
 const FAQS = [
   {
     q: "What is actually in an Alabama WDO report?",
-    a: "Two parts, and Rule 80-10-9-.18 requires both. Part A is the report proper — the inspecting company, the license or permit number of the certified operator, the inspection date, the findings and any recommendations, plus the buyer's acknowledgment line. Part B is the structural diagram together with the consumer information section that sets out the scope and limitations of the inspection. The buyer's acknowledgment on Part A refers to Part A and Part B together, so a file holding only Part A is incomplete. We keep both on file for one year after inspection, as the rule requires.",
+    a: "The Official Alabama Wood Infestation Inspection Report has Part A and Part B. Review both parts, the findings, the scope and limitations, and the signature requirements on the current official form. Rule 80-10-9-.18 requires the inspecting company to retain both parts for one year following inspection.",
   },
   {
     q: "How long does the report cover the property?",
-    a: "Rule 80-10-9-.18 provides that where the report certifies apparent freedom from wood-destroying organisms and an infestation is found within ninety days of issuance, the licensee treats the structure at no charge. That is a specific obligation under the rule and is separate from a lender's acceptance window, which the lender sets — confirm that requirement on each file.",
+    a: "Rule 80-10-9-.18 provides that when an infestation covered by the report's certification is discovered within 90 days of issuance, the rule provides for treatment by the licensee without charge, subject to its specified conditions. That is a specific obligation under the rule and is separate from a lender's acceptance window, which the lender sets — confirm that requirement on each file.",
   },
   {
     q: "Which loan types does your WDO letter satisfy?",
-    a: "We complete the Alabama Department of Agriculture and Industries Official Alabama Wood Infestation Inspection Report, accepted for VA, FHA, conventional, and refinance transactions statewide. VA appraisers see this form constantly; there's no follow-up form fight.",
+    a: "We provide the Official Alabama Wood Infestation Inspection Report for transactions requiring it. Ask your lender or closing agent to confirm the required form, timing and any additional conditions for the specific transaction.",
   },
   {
     q: "How much does a WDO letter cost?",
@@ -58,19 +58,19 @@ const FAQS = [
   },
   {
     q: "How do you handle a closing date?",
-    a: "Tell us the date when you order and we schedule the inspection around it — the letter goes to the agent, lender, and buyer as soon as the inspection is complete. If a file is genuinely tight, say so on the phone and we'll tell you honestly whether we can make it before you commit.",
+    a: "Provide the closing deadline, property access arrangements and authorized recipients when ordering. The office can confirm appointment availability and delivery arrangements before you commit.",
   },
   {
     q: "What happens when the inspection finds activity?",
-    a: "The findings are documented on the form as required, and we quote treatment at the same time — usually Sentricon® — so the parties can negotiate repairs with a real number instead of an unknown. Treatment can typically be arranged fast enough to keep the file moving.",
+    a: "The report documents the findings and inspection limitations. Ask the office about a separate treatment proposal where appropriate. Evidence of infestation or damage may warrant further evaluation; the report does not establish the structural condition of the building.",
   },
   {
     q: "Can the buyer keep termite coverage after closing?",
-    a: "Yes, two ways: an existing Sentricon® system's coverage can transfer with the home, and a new Sentricon® plan can be set up at or after closing — with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes, subject to the terms of the agreement. Either one is a selling point your buyer hears from us, not a surprise.",
+    a: "Ask whether the existing agreement can be transferred and what inspection, approval, fees or renewal terms apply. Most EnviroCare termite agreements are retreatment-only. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.",
   },
   {
     q: "Do you work with the same offices repeatedly?",
-    a: "That's the model. Most of our WDO volume is agents, closing attorneys, and lender processors who order from us on every file because the form is right the first time and the communication is direct. Ask for a direct scheduling contact for your office.",
+    a: "We work with real estate agents, closing attorneys and lenders. Ask the office serving the property about scheduling and coordinating recurring inspection requests.",
   },
 ];
 
@@ -127,9 +127,7 @@ export default function Page() {
             The WDO Letter Your Closing Is Waiting On
           </h1>
           <p style={{ fontSize: "clamp(16px, 2.4vw, 19px)", lineHeight: 1.6, opacity: 0.92, maxWidth: 620, margin: "0 auto 26px" }}>
-            Official Alabama Wood Infestation Inspection Reports, scheduled around your closing date and delivered to every
-            party on the file. Accepted for VA, FHA, conventional, and refinance loans statewide. One licensed,
-            family-owned since 1958, four generations on — and a direct line, not a queue.
+            Official Alabama Wood Infestation Inspection Reports for real estate transactions. Confirm lender requirements, property access and your closing date when you request an inspection. The Wedgworth family's Alabama pest-control history began in Alexander City in 1958.
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
             <a href="tel:2059406360" style={{ background: GOLD, color: INK, padding: "16px 30px", borderRadius: 10, fontWeight: 800, textDecoration: "none", fontSize: 17 }}>
@@ -155,7 +153,7 @@ export default function Page() {
           Built for the people who order these every week
         </h2>
         <p style={{ fontSize: 16, color: "#4b5563", textAlign: "center", maxWidth: 680, margin: "0 auto 36px", lineHeight: 1.65 }}>
-          A WDO letter is a small line item that can hold up a six-figure closing. Our job is making sure it never does.
+          Ordering early and confirming access and lender requirements can help reduce preventable delays.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 16 }}>
           {[
@@ -181,7 +179,7 @@ export default function Page() {
             },
             {
               t: "A direct contact for your office",
-              b: "High-volume offices get a direct scheduling contact — no phone tree, no re-explaining your file. Most of our WDO work is repeat orders from the same closing teams, which tells you what you need to know.",
+              b: "Ask about a scheduling contact for recurring requests, and provide the property address, access arrangements and closing deadline for each file.",
             },
           ].map((c) => (
             <div key={c.t} style={{ background: CREAM, border: "1px solid rgba(14,142,64,0.18)", borderRadius: 12, padding: "22px 20px" }}>
