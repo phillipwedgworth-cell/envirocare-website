@@ -205,6 +205,13 @@ export default function Page() {
             ))}
           </div>
           <p style={{ fontSize: 14, color: "#6b7280", marginTop: 18 }}>
+            Report requirements:{" "}
+            <a href="https://admincode.alaleg.gov/administrative-code/80-10-9-.18" target="_blank" rel="noopener" style={{ color: GREEN, fontWeight: 700 }}>
+              Alabama Administrative Code r. 80-10-9-.18
+            </a>
+            . Confirm lender-specific requirements on each file.
+          </p>
+          <p style={{ fontSize: 14, color: "#6b7280", marginTop: 18 }}>
             Homeowner ordering a letter for your own sale?{" "}
             <Link href="/services/wdo-letters" style={{ color: GREEN, fontWeight: 700 }}>
               Start here instead

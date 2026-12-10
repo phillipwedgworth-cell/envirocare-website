@@ -69,7 +69,7 @@ const PREP = [
 // per-part breakdown is corroborated by the printed state forms in circulation
 // (Part A = the report, Part B = the diagram plus the consumer information
 // section). Physical format deliberately not asserted — it varies by printer.
-// Authoritative rule: https://admincode.legislature.state.al.us/administrative-code/80-10-9-.18
+// Authoritative rule: https://admincode.alaleg.gov/administrative-code/80-10-9-.18
 const PARTS = [
   {
     tag: "Part A",
@@ -259,9 +259,9 @@ export default function Page() {
           </h2>
           <p style={{ fontSize: 16, color: MUT, lineHeight: 1.65, margin: "0 0 26px" }}>
             This is the detail that most often makes a file incomplete without anyone noticing. Rule 80-10-9-.18
-            requires the Official Alabama Wood Infestation Inspection Report as Part A <em>and</em> Part B, and the
-            buyer&rsquo;s acknowledgment on Part A refers to both. A file holding only Part A is missing the half
-            that defines what the inspection did and did not cover.
+            names the Official Alabama Wood Infestation Inspection Report as Part A <em>and</em> Part B, including
+            the scope and limitations of the inspection. A file holding only Part A is missing the half that
+            defines what the inspection did and did not cover.
           </p>
           <div style={{ display: "grid", gap: 12 }}>
             {PARTS.map((p) => (
@@ -274,6 +274,13 @@ export default function Page() {
               </div>
             ))}
           </div>
+          <p style={{ fontSize: 14, color: MUT, lineHeight: 1.6, margin: "16px 0 0" }}>
+            Source:{" "}
+            <a href="https://admincode.alaleg.gov/administrative-code/80-10-9-.18" target="_blank" rel="noopener" style={{ color: GREEN, fontWeight: 700 }}>
+              Alabama Administrative Code r. 80-10-9-.18
+            </a>
+            , Alabama Department of Agriculture and Industries. Review the current official form before each closing.
+          </p>
           <div style={{ borderLeft: `4px solid ${GOLD}`, background: "#FFFDF6", borderRadius: "0 10px 10px 0", padding: "14px 18px", marginTop: 16 }}>
             <strong style={{ display: "block", fontSize: 15, marginBottom: 4 }}>Two practical consequences</strong>
             <span style={{ fontSize: 15, color: MUT, lineHeight: 1.6 }}>
