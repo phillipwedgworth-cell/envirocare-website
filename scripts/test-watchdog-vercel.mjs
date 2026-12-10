@@ -3,7 +3,7 @@
 // PR preview build stayed "Vercel deploy ERROR" after production was READY, and
 // the 24h count was the API page size (20), not the real number of deploys.
 import assert from 'node:assert/strict';
-import { summarizeDeploys } from '../agents/watchdog.mjs';
+import { summarizeDeploys, pickRuntimeDeploy, mergeDeploys } from '../agents/watchdog.mjs';
 
 const NOW = Date.parse('2026-12-10T10:00:00Z');
 const h = (n) => NOW - n * 3.6e6;
@@ -50,4 +50,21 @@ s = summarizeDeploys([
 ], NOW);
 assert.equal(s.total24, 1); assert.equal(s.prod24, 0); assert.equal(s.latestProdState, 'ready');
 
-console.log('watchdog-vercel: PASS — production/preview split, superseded failures, 24h counts');
+// 6. A failed production build inside 24h must not hide the older READY deploy that
+//    is serving the site (Vercel Agent review on PR #393): the runtime check needs it.
+{
+  const window24 = [d({ uid: 'p2', t: h(2), state: 'ERROR', prod: true })];
+  assert.equal(pickRuntimeDeploy(window24), null, 'no READY production in the 24h window → fallback must fetch');
+  const lane = mergeDeploys(window24, [
+    d({ uid: 'p2', t: h(2), state: 'ERROR', prod: true }),
+    d({ uid: 'p1', t: h(40), state: 'READY', prod: true }),
+    d({ uid: 'p0', t: h(60), state: 'READY', prod: true }),
+  ]);
+  assert.equal(lane.length, 3, 'the fallback page overlapping the window is not double-counted');
+  assert.equal(pickRuntimeDeploy(lane).uid, 'p1', 'newest READY production deploy');
+  const s6 = summarizeDeploys(lane, NOW);
+  assert.equal(s6.prod24, 1);
+  assert.equal(s6.openProdError?.uid, 'p2', 'the failed production build is still the open alarm');
+}
+
+console.log('watchdog-vercel: PASS — production/preview split, superseded failures, 24h counts, runtime picks newest READY production');

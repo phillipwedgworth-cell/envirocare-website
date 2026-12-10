@@ -382,6 +382,24 @@ export function summarizeDeploys(deps, now = Date.now()) {
   };
 }
 
+/** Pure: union two deployment lists without double-counting the same deploy. */
+export function mergeDeploys(a, b) {
+  const seen = new Set();
+  return [...a, ...b].filter((d) => {
+    const k = d.uid ?? d.id ?? `${depTime(d)}:${d.url}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+/** Pure: the newest READY production deploy — the one serving the site. */
+export function pickRuntimeDeploy(deps) {
+  return [...deps]
+    .filter((d) => depTarget(d) === 'production' && depState(d) === 'READY')
+    .sort((a, b) => depTime(b) - depTime(a))[0] ?? null;
+}
+
 async function fetchDeploys24h({ token, project, team, now = Date.now() }) {
   const since = now - 24 * 3.6e6;
   const all = [];
@@ -406,11 +424,15 @@ async function vercelCheck(lines, problems) {
   if (!token) { lines.push('vercel   skipped — set VERCEL_TOKEN secret to enable deploy/cost checks'); return; }
   try {
     const { deps, truncated } = await fetchDeploys24h({ token, project, team });
-    // Production lane needs its newest deploy even if it is older than 24h.
+    // The production lane needs its newest deploy AND a READY one for the runtime
+    // check, even if they are older than 24h. A failed production build inside the
+    // window used to satisfy the old "any production deploy?" test, so the runtime
+    // check skipped the older READY deploy that is actually serving the site
+    // (Vercel Agent review on PR #393). Fetch back until a READY one is present.
     let lane = deps;
-    if (!deps.some((d) => depTarget(d) === 'production')) {
-      const r = await fetch(`https://api.vercel.com/v6/deployments?projectId=${project}&teamId=${team}&limit=5&target=production`, { headers: { Authorization: `Bearer ${token}` } });
-      if (r.ok) lane = [...deps, ...((await r.json()).deployments ?? [])];
+    if (!pickRuntimeDeploy(deps)) {
+      const r = await fetch(`https://api.vercel.com/v6/deployments?projectId=${project}&teamId=${team}&limit=20&target=production`, { headers: { Authorization: `Bearer ${token}` } });
+      if (r.ok) lane = mergeDeploys(deps, (await r.json()).deployments ?? []);
     }
     const s = summarizeDeploys(lane);
     const runaway = s.prod24 > DEPLOY_ANOMALY || s.total24 > DEPLOY_ANOMALY_TOTAL;
@@ -436,9 +458,7 @@ async function vercelCheck(lines, problems) {
 // stream (best-effort: it is a stream, so read for a bounded window and parse
 // whatever arrived) and count error/fatal-level entries from the last 24h.
 async function runtimeErrorCheck(lines, problems, { token, project, team, deps }) {
-  const prod = deps.find(d =>
-    (d.target ?? '') === 'production' &&
-    String(d.state ?? d.readyState).toUpperCase() === 'READY');
+  const prod = pickRuntimeDeploy(deps);
   if (!prod) { lines.push('runtime  skipped — no READY production deploy found'); return; }
   const depId = prod.uid ?? prod.id;
   const ctrl = new AbortController();
