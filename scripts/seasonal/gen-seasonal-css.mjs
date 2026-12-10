@@ -28,9 +28,11 @@ const svgOpen = (w, h) => `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' 
 
 // ── Light string tile (Christmas) ────────────────────────────────────────────
 const W = 240, troughs = [30, 90, 150, 210];
-const colors = ["#F5B529", "#D23B45", "#2FA35A", "#FFE3A0"];
+// Brand palette (business-brand-and-compliance): gold #F5A800, green #0E8E40,
+// forest #0A7935, deep #07642B, cream #FEFDF8 — plus a holiday red.
+const colors = ["#F5A800", "#D7263D", "#0E8E40", "#FFF1C2"];
 const tilts = [-8, 6, -4, 9];
-const wire = `<path d='M0 3 ${troughs.map((x) => `Q${x} 19 ${x + 30} 3`).join(" ")}' fill='none' stroke='#1F3B28' stroke-width='1.7' stroke-linecap='round'/>`;
+const wire = `<path d='M0 3 ${troughs.map((x) => `Q${x} 19 ${x + 30} 3`).join(" ")}' fill='none' stroke='#07642B' stroke-width='1.7' stroke-linecap='round'/>`;
 const bulb = (x, c, tilt) =>
   `<g transform='translate(${x} 10.5) rotate(${tilt}) scale(1.22)'><rect x='-2.6' y='0' width='5.2' height='4.6' rx='1' fill='#173022'/>` +
   `<path d='M0 4.2c3.6 0 4.6 4.2 4 7.4-.6 3-2.4 5.4-4 5.4s-3.4-2.4-4-5.4c-.6-3.2.4-7.4 4-7.4z' fill='${c}'/>` +
@@ -43,15 +45,15 @@ const glow = (idx) =>
 // ── Star garland tile (New Year) ─────────────────────────────────────────────
 const STAR = "M0-10 2.9-4 9.5-3.1 4.7 1.5 5.9 8.1 0 5-5.9 8.1-4.7 1.5-9.5-3.1-2.9-4Z";
 const star = (x, y, s, c) =>
-  `<path transform='translate(${x} ${y}) scale(${s})' d='${STAR}' fill='${c}' stroke='#9C7420' stroke-width='${(0.9 / s).toFixed(2)}'/>`;
+  `<path transform='translate(${x} ${y}) scale(${s})' d='${STAR}' fill='${c}' stroke='#B07800' stroke-width='${(0.9 / s).toFixed(2)}'/>`;
 const garland =
-  `${svgOpen(W, 36)}<path d='M0 3 ${troughs.map((x) => `Q${x} 17 ${x + 30} 3`).join(" ")}' fill='none' stroke='#C9A24A' stroke-width='1.5'/>` +
-  troughs.map((x, i) => `<path d='M${x} 10v${i % 2 ? 6 : 10}' stroke='#C9A24A' stroke-width='1'/>`).join("") +
-  troughs.map((x, i) => star(x, i % 2 ? 21 : 25, i % 2 ? 0.62 : 0.82, i % 2 ? "#FFE08A" : "#F5B529")).join("") +
-  [12, 48, 72, 108, 132, 168, 192, 228].map((x, i) => `<circle cx='${x}' cy='${6 + (i % 2 ? 2.5 : 2)}' r='${i % 2 ? 1.8 : 2.3}' fill='${i % 3 ? "#F5B529" : "#FFF3C4"}'/>`).join("") +
+  `${svgOpen(W, 36)}<path d='M0 3 ${troughs.map((x) => `Q${x} 17 ${x + 30} 3`).join(" ")}' fill='none' stroke='#F5A800' stroke-width='1.5'/>` +
+  troughs.map((x, i) => `<path d='M${x} 10v${i % 2 ? 6 : 10}' stroke='#F5A800' stroke-width='1'/>`).join("") +
+  troughs.map((x, i) => star(x, i % 2 ? 21 : 25, i % 2 ? 0.62 : 0.82, i % 2 ? "#FFD45C" : "#F5A800")).join("") +
+  [12, 48, 72, 108, 132, 168, 192, 228].map((x, i) => `<circle cx='${x}' cy='${6 + (i % 2 ? 2.5 : 2)}' r='${i % 2 ? 1.8 : 2.3}' fill='${i % 3 ? "#F5A800" : "#FEFDF8"}'/>`).join("") +
   `</svg>`;
 const gglow = (idx) =>
-  `${svgOpen(W, 36)}${blur(3.4)}${idx.map((i) => `<circle cx='${troughs[i]}' cy='${i % 2 ? 21 : 25}' r='8' fill='#FFD25A' filter='url(#b)'/>`).join("")}</svg>`;
+  `${svgOpen(W, 36)}${blur(3.4)}${idx.map((i) => `<circle cx='${troughs[i]}' cy='${i % 2 ? 21 : 25}' r='8' fill='#F5A800' filter='url(#b)'/>`).join("")}</svg>`;
 
 // ── Evergreen bough (drawn for the top-left corner; CSS mirrors it) ─────────
 function bough() {
@@ -74,41 +76,56 @@ function bough() {
     `<path d='M-2 4C40 18 96 36 196 52' fill='none' stroke='#5E3F1F' stroke-width='4' stroke-linecap='round'/>` +
     `<path d='M58 25C64 38 68 50 71 64M118 41C122 52 124 60 125 68' fill='none' stroke='#5E3F1F' stroke-width='2.2' stroke-linecap='round'/>` +
     `<g fill='none' stroke-linecap='round'>` +
-    `<path d='${layer(19, 15, 0, 0, 1)}' stroke='#123F25' stroke-width='2.4'/>` +
-    `<path d='${layer(16, 13, 9, 2, 0)}' stroke='#1E6338' stroke-width='1.9'/>` +
-    `<path d='${layer(12, 11, -7, 3, -1)}' stroke='#3B8F55' stroke-width='1.4'/>` +
-    `<path d='${layer(7, 7, 15, 4, -2)}' stroke='#7FBF7F' stroke-width='1' opacity='.55'/></g>` +
+    `<path d='${layer(19, 15, 0, 0, 1)}' stroke='#07642B' stroke-width='2.4'/>` +
+    `<path d='${layer(16, 13, 9, 2, 0)}' stroke='#0A7935' stroke-width='1.9'/>` +
+    `<path d='${layer(12, 11, -7, 3, -1)}' stroke='#0E8E40' stroke-width='1.4'/>` +
+    `<path d='${layer(7, 7, 15, 4, -2)}' stroke='#5FBF7F' stroke-width='1' opacity='.6'/></g>` +
+    // snow resting on top of the branch and twigs
+    `<g fill='#FFFFFF'>${[[10,2,11],[26,7,12],[42,12,11],[58,17,12],[74,21,11],[90,25,12],[106,29,11],[122,32,12],[138,35,11],[154,38,11],[170,40,10],[60,31,7],[120,47,7]].map(([x,y,r]) => `<ellipse cx='${x}' cy='${y}' rx='${r}' ry='${(r*0.42).toFixed(1)}'/>`).join('')}</g>` +
+    `<g fill='#DCEBF2'>${[[12,4,8],[28,9,9],[60,19,8],[92,27,8],[124,34,8],[156,40,8]].map(([x,y,r]) => `<ellipse cx='${x}' cy='${y}' rx='${r}' ry='${(r*0.25).toFixed(1)}'/>`).join('')}</g>` +
     cone("translate(92 50) rotate(18)", "#7A5230", "M-5.5-6h11M-6.5 0h13M-5.5 6h11M-3.5 10.5h7") +
     cone("translate(164 60) rotate(-12) scale(.75)", "#86603A", "M-5.5-6h11M-6.5 0h13M-5.5 6h11") +
-    `<g fill='#1B6B3A' stroke='#0F4425' stroke-width='.8'><path d='M44 36c-6-6-15-6-20-2 3 0 4 3 2 4 4 0 5 3 3 4 5 1 11-1 15-6z'/><path d='M48 36c3-8 11-12 17-11-2 2-1 4 1 5-3 1-3 4-1 5-4 3-12 4-17 1z'/></g>` +
-    `<g fill='#C3242F'><circle cx='45' cy='37' r='4.8'/><circle cx='52.5' cy='40' r='4.4'/><circle cx='44' cy='44.5' r='4.2'/><circle cx='146' cy='57' r='4'/><circle cx='152.5' cy='54' r='3.6'/></g>` +
+    `<g fill='#0A7935' stroke='#07642B' stroke-width='.8'><path d='M44 36c-6-6-15-6-20-2 3 0 4 3 2 4 4 0 5 3 3 4 5 1 11-1 15-6z'/><path d='M48 36c3-8 11-12 17-11-2 2-1 4 1 5-3 1-3 4-1 5-4 3-12 4-17 1z'/></g>` +
+    `<g fill='#D7263D'><circle cx='45' cy='37' r='4.8'/><circle cx='52.5' cy='40' r='4.4'/><circle cx='44' cy='44.5' r='4.2'/><circle cx='146' cy='57' r='4'/><circle cx='152.5' cy='54' r='3.6'/></g>` +
     `<g fill='#fff' opacity='.6'><circle cx='43.5' cy='35.5' r='1.4'/><circle cx='51.2' cy='38.6' r='1.2'/><circle cx='42.6' cy='43' r='1.1'/><circle cx='144.8' cy='55.6' r='1'/></g>` +
     `<path d='M71 64v8' stroke='#B8892E' stroke-width='1.2'/><rect x='67.5' y='70.5' width='7' height='4' rx='1' fill='#B8892E'/>` +
-    `<circle cx='71' cy='82.5' r='9' fill='#E9B23A'/><path d='M62.4 81.5h17.2M63.5 85.5h15' stroke='#C48A1E' stroke-width='1.3'/><circle cx='68' cy='79' r='2.6' fill='#FFF3C4' opacity='.85'/>` +
-    `<path d='M125 68v5' stroke='#8E6A2A' stroke-width='1'/><circle cx='125' cy='79' r='6.5' fill='#B71F2B'/><circle cx='123' cy='77' r='1.8' fill='#FFD0D3' opacity='.7'/>` +
+    `<circle cx='71' cy='82.5' r='9' fill='#F5A800'/><path d='M62.4 81.5h17.2M63.5 85.5h15' stroke='#C98A00' stroke-width='1.3'/><circle cx='68' cy='79' r='2.6' fill='#FFF3C4' opacity='.85'/>` +
+    `<path d='M125 68v5' stroke='#8E6A2A' stroke-width='1'/><circle cx='125' cy='79' r='6.5' fill='#D7263D'/><circle cx='123' cy='77' r='1.8' fill='#FFD0D3' opacity='.7'/>` +
     `</svg>`;
 }
 
 // ── Red bow with gold edge ───────────────────────────────────────────────────
 const bow = `${svgOpen(80, 52)}` +
-  `<path d='M40 18C30 4 8 2 6 14c-2 11 18 14 34 6M40 18C50 4 72 2 74 14c2 11-18 14-34 6' fill='#B71F2B' stroke='#E2B04A' stroke-width='1.6'/>` +
-  `<path d='M36 22 24 48l9-4 5 7 2-27M44 22l12 26-9-4-5 7-2-27' fill='#9E1A25' stroke='#E2B04A' stroke-width='1.4'/>` +
-  `<rect x='33' y='13' width='14' height='12' rx='4' fill='#C8303B' stroke='#E2B04A' stroke-width='1.6'/>` +
+  `<path d='M40 18C30 4 8 2 6 14c-2 11 18 14 34 6M40 18C50 4 72 2 74 14c2 11-18 14-34 6' fill='#D7263D' stroke='#F5A800' stroke-width='1.6'/>` +
+  `<path d='M36 22 24 48l9-4 5 7 2-27M44 22l12 26-9-4-5 7-2-27' fill='#B01E32' stroke='#F5A800' stroke-width='1.4'/>` +
+  `<rect x='33' y='13' width='14' height='12' rx='4' fill='#E03447' stroke='#F5A800' stroke-width='1.6'/>` +
   `<path d='M14 10c6 0 14 4 18 8M66 10c-6 0-14 4-18 8' fill='none' stroke='#E25560' stroke-width='1.6' opacity='.7'/></svg>`;
 
 // ── Gold star cluster with confetti (New Year corners) ───────────────────────
 const stars = `${svgOpen(160, 92)}` +
-  `<path d='M26 0v12M64 0v4M96 0v20M128 0v4' fill='none' stroke='#C9A24A' stroke-width='1.1' opacity='.75'/>` +
-  [[26, 22, 1.5, "#F5B529"], [64, 14, 0.9, "#FFE08A"], [48, 46, 1.1, "#E3A21A"], [96, 30, 0.7, "#F5B529"], [128, 12, 0.55, "#FFE08A"], [16, 60, 0.6, "#FFE08A"], [82, 62, 0.5, "#F5B529"]]
+  `<path d='M26 0v12M64 0v4M96 0v20M128 0v4' fill='none' stroke='#F5A800' stroke-width='1.1' opacity='.75'/>` +
+  [[26, 22, 1.5, "#F5A800"], [64, 14, 0.9, "#FFD45C"], [48, 46, 1.1, "#F5A800"], [96, 30, 0.7, "#FFD45C"], [128, 12, 0.55, "#FEFDF8"], [16, 60, 0.6, "#FFD45C"], [82, 62, 0.5, "#F5A800"]]
     .map(([x, y, s, c]) => star(x, y, s, c)).join("") +
-  [[110, 50, "#FFE08A"], [140, 34, "#F5B529"], [40, 76, "#E3A21A"], [150, 60, "#C9A24A"], [8, 36, "#F5B529"], [70, 82, "#FFE08A"]]
+  [[110, 50, "#FFD45C"], [140, 34, "#F5A800"], [40, 76, "#F5A800"], [150, 60, "#FEFDF8"], [8, 36, "#F5A800"], [70, 82, "#FFD45C"]]
     .map(([x, y, c], i) => `<circle cx='${x}' cy='${y}' r='${i % 2 ? 2.2 : 3}' fill='${c}'/>`).join("") +
-  `<path d='M118 70l4-8M134 80l7-3M30 88l5-6' stroke='#E3A21A' stroke-width='2.2' stroke-linecap='round'/></svg>`;
+  `<path d='M118 70l4-8M134 80l7-3M30 88l5-6' stroke='#F5A800' stroke-width='2.2' stroke-linecap='round'/></svg>`;
+
+// ── Falling snow tiles (two layers, different sizes and speeds) ─────────────
+function snowTile(size, n, rMin, rMax, seed0) {
+  let seed = seed0; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  let dots = "";
+  for (let i = 0; i < n; i++) {
+    const x = (rnd() * size).toFixed(1), y = (rnd() * size).toFixed(1), r = (rMin + rnd() * (rMax - rMin)).toFixed(1);
+    dots += `<circle cx='${x}' cy='${y}' r='${r}' fill='#FFFFFF' opacity='${(0.55 + rnd() * 0.45).toFixed(2)}'/>`;
+  }
+  return `${svgOpen(size, size)}${dots}</svg>`;
+}
 
 export const ART = {
   LIGHTS: uri(lights), GLOWA: uri(glow([0, 2])), GLOWB: uri(glow([1, 3])),
   GARLAND: uri(garland), GGLOWA: uri(gglow([0, 2])), GGLOWB: uri(gglow([1, 3])),
   BOUGH: uri(bough()), BOW: uri(bow), STARS: uri(stars),
+  SNOWA: uri(snowTile(180, 16, 1, 2.2, 7)), SNOWB: uri(snowTile(260, 9, 2.2, 3.6, 19)),
 };
 
 export function buildCss() {

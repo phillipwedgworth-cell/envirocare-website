@@ -50,26 +50,25 @@ html[data-season] .sh-header { position: relative; }
   .ec-lights, .ec-garland { transition: none; }
 }
 /* Gold edge under the header while lights are up. */
-html[data-season="christmas"] .sh-header { border-bottom-color: #D9B25C; }
-html[data-season="newyear"] .sh-header { border-bottom-color: #C9A24A; }
+html[data-season] .sh-header { border-bottom-color: #F5A800; }
 
 /* ── Trust banner: evergreen (Christmas) / midnight green with gold (New Year) ── */
 html[data-season="christmas"] .sh-banner {
   background:
-    radial-gradient(circle at 50% -40%, rgba(245,181,41,.20), transparent 55%),
-    linear-gradient(135deg, #123D29 0%, #0B5A2E 55%, #123D29 100%);
-  box-shadow: inset 0 -2px 0 #D9B25C;
+    radial-gradient(circle at 50% -40%, rgba(245,168,0,.22), transparent 55%),
+    linear-gradient(135deg, #0E8E40 0%, #0A7935 50%, #07642B 100%);
+  box-shadow: inset 0 -2px 0 #F5A800;
 }
 html[data-season="newyear"] .sh-banner {
   background:
-    radial-gradient(1.6px 1.6px at 30px 10px, rgba(255,224,138,.9), transparent),
-    radial-gradient(1.2px 1.2px at 140px 22px, rgba(255,255,255,.7), transparent),
-    radial-gradient(1.4px 1.4px at 230px 8px, rgba(245,181,41,.9), transparent),
-    linear-gradient(135deg, #0E2F22 0%, #123D29 50%, #0E2F22 100%);
+    radial-gradient(1.6px 1.6px at 30px 10px, rgba(255,212,92,.95), transparent),
+    radial-gradient(1.2px 1.2px at 140px 22px, rgba(254,253,248,.8), transparent),
+    radial-gradient(1.4px 1.4px at 230px 8px, rgba(245,168,0,.95), transparent),
+    linear-gradient(135deg, #07642B 0%, #0A7935 50%, #07642B 100%);
   background-size: 260px 100%, 260px 100%, 260px 100%, auto;
-  box-shadow: inset 0 -2px 0 #C9A24A;
+  box-shadow: inset 0 -2px 0 #F5A800;
 }
-html[data-season] .sh-banner-gold { color: #FFD66B; }
+html[data-season] .sh-banner-gold { color: #FFD45C; }
 /* Artwork pieces: background images, so the SVG is downloaded once with this file. */
 .ec-art { background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none; }
 .ec-art-bough { background-image: __BOUGH__; aspect-ratio: 200 / 92; }
@@ -84,10 +83,10 @@ html[data-season] .sh-banner-gold { color: #FFD66B; }
 /* ── Homepage hero photograph: framed, with corner boughs and a bow ─────── */
 .ec-hero-frame { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 1; }
 .ec-hero-frame.ec-xmas {
-  box-shadow: inset 0 0 0 7px #1D4D30, inset 0 0 0 9px #D9B25C, inset 0 0 0 10px rgba(255,248,225,.55), inset 0 0 40px rgba(11,48,28,.35);
+  box-shadow: inset 0 0 0 7px #0A7935, inset 0 0 0 10px #F5A800, inset 0 0 0 11px rgba(254,253,248,.7), inset 0 0 40px rgba(7,100,43,.3);
 }
 .ec-hero-frame.ec-ny {
-  box-shadow: inset 0 0 0 6px #123D29, inset 0 0 0 8px #E3B54B, inset 0 0 0 11px #123D29, inset 0 0 0 12px #C9A24A, inset 0 0 40px rgba(14,47,34,.3);
+  box-shadow: inset 0 0 0 6px #07642B, inset 0 0 0 9px #F5A800, inset 0 0 0 12px #07642B, inset 0 0 0 13px #FFD45C, inset 0 0 40px rgba(7,100,43,.3);
 }
 .ec-hero-corner { display: block; position: absolute; top: -2px; width: min(40%, 250px); filter: drop-shadow(0 3px 4px rgba(10,30,18,.35)); }
 .ec-hero-corner-left { left: -2px; }
@@ -102,15 +101,36 @@ html[data-season] .sh-banner-gold { color: #FFD66B; }
 .ec-cap-xmas, .ec-cap-ny { display: none; }
 html[data-season="christmas"] .ec-cap-std, html[data-season="newyear"] .ec-cap-std { display: none; }
 html[data-season="christmas"] .ec-cap-xmas, html[data-season="newyear"] .ec-cap-ny { display: inline; }
-html[data-season] .ec-hero-caption { z-index: 2; background: #133D2BF2; color: #FFF4D4; border: 1px solid #D9B25C; box-shadow: 0 8px 26px rgba(8,30,18,.35); }
-html[data-season] .ec-hero-caption strong { color: #FFD66B; }
-html[data-season] .ec-hero-caption .ec-cap-mark { color: #F5B529; }
+html[data-season] .ec-hero-caption { z-index: 2; background: #0A7935F2; color: #FEFDF8; border: 1.5px solid #F5A800; box-shadow: 0 8px 26px rgba(7,60,28,.35); }
+html[data-season] .ec-hero-caption strong { color: #FFD45C; }
+html[data-season] .ec-hero-caption .ec-cap-mark { color: #F5A800; }
 .ec-cap-ny small { display: block; font-size: .86em; opacity: .9; font-weight: 500; }
 html[data-season] .ec-hero-caption .ec-cap-title { font-family: var(--font-serif), Georgia, serif; font-weight: 700; font-size: 1.12em; letter-spacing: .005em; }
 
+
+/* ── Snow (Christmas only): two drifting layers over the hero photo and the top
+   banner. Moves by transform only (GPU-composited, no layout or repaint), stops
+   for reduced motion and once the header is scrolled. Overlays, pointer-events
+   none, so nothing can be covered for a tap. ─────────────────────────────── */
+.ec-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.ec-snow::before, .ec-snow::after { content: ""; position: absolute; left: 0; right: 0; top: -260px; bottom: 0; will-change: transform; }
+.ec-snow::before { background: __SNOWA__ repeat 0 0 / 180px 180px; animation: ec-snow-a 11s linear infinite; }
+.ec-snow::after  { background: __SNOWB__ repeat 40px 0 / 260px 260px; animation: ec-snow-b 16s linear infinite; opacity: .9; }
+@keyframes ec-snow-a { from { transform: translateY(0); } to { transform: translateY(180px); } }
+@keyframes ec-snow-b { from { transform: translateY(0) translateX(0); } to { transform: translateY(260px) translateX(-26px); } }
+html[data-season="christmas"] .sh-banner::after {
+  content: ""; position: absolute; inset: -180px 0 0 0; pointer-events: none;
+  background: __SNOWA__ repeat 0 0 / 180px 180px; opacity: .75; animation: ec-snow-a 11s linear infinite; will-change: transform;
+}
+html[data-season="christmas"] .sh-banner-inner { position: relative; z-index: 1; }
+.sh-shell[data-scrolled="true"] .sh-banner::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ec-snow::before, .ec-snow::after, html[data-season="christmas"] .sh-banner::after { animation: none; }
+}
+
 @media (max-width: 759px) {
-  .ec-hero-frame.ec-xmas { box-shadow: inset 0 0 0 5px #1D4D30, inset 0 0 0 7px #D9B25C, inset 0 0 26px rgba(11,48,28,.32); }
-  .ec-hero-frame.ec-ny { box-shadow: inset 0 0 0 4px #123D29, inset 0 0 0 6px #E3B54B, inset 0 0 26px rgba(14,47,34,.28); }
+  .ec-hero-frame.ec-xmas { box-shadow: inset 0 0 0 5px #0A7935, inset 0 0 0 7px #F5A800, inset 0 0 26px rgba(7,100,43,.28); }
+  .ec-hero-frame.ec-ny { box-shadow: inset 0 0 0 4px #07642B, inset 0 0 0 6px #F5A800, inset 0 0 26px rgba(7,100,43,.28); }
   .ec-hero-corner { width: 42%; }
   .ec-hero-bow { width: 56px; }
   .ec-lights { height: 28px; background-size: 186px 28px; }
