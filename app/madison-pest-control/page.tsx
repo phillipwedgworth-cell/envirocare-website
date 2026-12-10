@@ -4,7 +4,7 @@ import { PRICING } from "@/data/pricing";
 
 const TITLE = "Pest Control in Madison, AL | EnviroCare";
 const DESC =
-  `Pest control in Madison, AL from $${PRICING.plans.pest.fromMonthly}/mo: bi-monthly perimeter service for 30+ pests, free re-service between visits. (256) 937-7676.`;
+  "Recurring pest control in Madison, AL: exterior service every other month, interior treatment when needed and covered re-service. Request a quote.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -19,22 +19,22 @@ const c: ComboContent = {
   h1: "Pest Control in Madison,",
   h1Accent: "Built for a City That's Still Being Built.",
   intro: [
-    "Madison has doubled in a generation, and most of it is new: Clift Farm and Town Madison rising along I-565, Mill Creek and Heritage-area subdivisions filling in westward, starter streets going vertical off County Line Road. Every one of those builds broke ground on red-clay farmland — and the ants, spiders, roaches, and crickets that lived in that soil didn't leave. They moved into the nearest foundation, which is now somebody's kitchen wall.",
-    "EnviroCare's North Alabama office services Madison on a bi-monthly perimeter program: we treat the outside barrier every other month so pests are stopped before they're inside, and if anything shows up between visits, we come back at no charge. Fourth-generation family company, since 1958 — when you call, you reach a person, not a national queue.",
+    "EnviroCare provides recurring residential pest control in Madison, Alabama, including exterior perimeter service every other month, interior treatment when needed and covered re-service between scheduled visits. The North Alabama team can confirm service availability and provide a quote for your address.",
+    "New construction around Clift Farm, Town Madison and County Line Road and established homes near Mill Creek can present different pest issues. At the first visit, discuss entry points, moisture, the pests you have noticed and the parts of your property that need attention.",
   ],
   anglesHeading: "What pest pressure looks like in Madison specifically",
   localAngles: [
     {
       title: "New-construction ant surges",
-      body: "Grading a lot scatters established ant colonies, and odorous house ants re-colonize along fresh slab edges and irrigation lines. New Clift Farm and Town Madison homes often see trails within the first year — a perimeter barrier plus targeted baiting breaks the cycle instead of chasing it indoors.",
+      body: "If ants appear in a new home, note where you see trails, including slab edges, doors and utility penetrations. Identifying the ant and its entry points helps determine the treatment approach.",
     },
     {
-      title: "Red clay, wet springs, smooth crickets",
-      body: "Madison's clay holds moisture against foundations through the Tennessee Valley's wet spring. That's exactly what camel crickets, millipedes, and earwigs follow into garages and basements. We treat the moisture line they travel, not just the garage floor where you see them.",
+      title: "Moisture around foundations",
+      body: "Check for damp areas near the foundation and garage, especially after rain. Crickets, millipedes and other occasional invaders may be associated with moisture and sheltered entry points. Discuss those conditions during the service visit.",
     },
     {
       title: "Greenway and creek-line spiders",
-      body: "Homes backing the Bradford Creek greenway and Mill Creek corridors get the insect life of the creek — and the wolf spiders and orb weavers that hunt it. Every visit includes knocking down webs at eaves and entries and treating the perimeter that feeds them.",
+      body: "For homes near the Bradford Creek greenway or Mill Creek, note where spiders, webs and insects are appearing. The technician can assess accessible entry points and explain which treatments are included.",
     },
     {
       title: "Transplant-friendly, contract-honest",
@@ -48,7 +48,7 @@ const c: ComboContent = {
     bullets: [
       "Every-other-month exterior perimeter treatment",
       "30+ Alabama pests covered",
-      "Free re-service between visits if anything comes back",
+      "Covered re-service between scheduled visits at no extra charge",
       "Interior treated on request — no extra charge",
       "EPA-registered products applied per label directions",
     ],
@@ -56,15 +56,19 @@ const c: ComboContent = {
   faqs: [
     {
       q: "Why am I seeing ants in a brand-new Madison house?",
-      a: "New construction disturbs the colonies that were already living on the lot, and the survivors relocate along your slab and utility penetrations. It's the most common first-year call we get in Clift Farm and Town Madison. A perimeter treatment plus baiting at the trails resolves it — and the bi-monthly schedule keeps the next colony from moving in.",
+      a: "New construction can disturb pest habitats. Ants may enter a house through small gaps around doors, slabs or utility lines. Note where trails appear and ask the technician to identify the ants and recommend an appropriate approach.",
     },
     {
       q: "Do you treat inside the house or just outside?",
-      a: "The program is exterior-first — stopping pests at the barrier means fewer products used inside your home. If pests show up inside between visits, we come back and treat inside at no extra charge. Just call the office.",
+      a: "The program is exterior-first. Interior treatment is included when needed, and covered re-service between scheduled visits is available at no extra charge. Contact the office to discuss the pest and arrange service.",
     },
     {
       q: "What happens if pests show up between visits?",
-      a: "We come back and re-treat at no charge. Covered re-service between scheduled visits is part of the plan, not an upsell.",
+      a: "Covered re-service between scheduled visits is part of the plan. Contact the office if a covered pest returns and describe where you are seeing activity.",
+    },
+    {
+      q: "Does paying monthly mean I receive a pest control visit every month?",
+      a: `No. The bi-monthly pest plan has six scheduled visits per year. ${PRICING.achTerms} Ask the office to explain the initial service and ongoing charges before signing.`,
     },
     {
       q: "Does the Madison plan cover mosquitoes, fire ants, or termites?",
@@ -74,6 +78,11 @@ const c: ComboContent = {
   office: { name: "North Alabama Office", phone: "(256) 937-7676", tel: "2569377676", address: "7027 Old Madison Pike Ste 108, Huntsville, AL 35806" },
   cityHub: { name: "Madison Service Area", href: "/madison" },
   servicePage: { name: "Pest Control Service", href: "/services/pest-control" },
+  related: [
+    { name: "Madison exterminator and pest identification", href: "/madison-exterminator" },
+    { name: "Pest control pricing and plan details", href: "/pricing" },
+    { name: "Huntsville termite protection", href: "/huntsville-termite-control" },
+  ],
   schemaName: "EnviroCare Pest Control — Madison, AL",
   city: "Madison",
   serviceType: "Pest control",
