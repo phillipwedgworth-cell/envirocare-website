@@ -128,8 +128,15 @@ jobs:
         # weeks of finished NeuronWriter drafts never reached review. Now the
         # failing output is kept and the work is opened as a DRAFT PR (below),
         # so the failing guard is visible and fixable. Still never mergeable red.
+        # The refreshed copy is still UNCOMMITTED here. test:lastmod (check B)
+        # regenerates data/route-lastmod.json and fails if the committed map
+        # differs, so without this line every run that changed a page went red
+        # and opened as [GUARDS FAILING] (Dec 9 2026, run 48192518225 / PR #382).
+        # The generator dates dirty files as today; the post-commit regen below
+        # still runs and only refreshes generatedFrom.
         run: |
           set -o pipefail
+          node scripts/gen-route-lastmod.mjs || echo "::warning::gen-route-lastmod failed; test:lastmod below will show why."
           if (npm run build && npm test) 2>&1 | tee guard-output.txt; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
@@ -146,7 +153,7 @@ jobs:
           BR="content/refresh-$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
           git config user.name "envirocare-content-refresh"; git config user.email "agents@envirocarellc.com"
           git checkout -b "$BR"
-          git add data/page-refresh.ts data/blog-posts.ts
+          git add data/page-refresh.ts data/blog-posts.ts data/route-lastmod.json
           # one dir per add: a missing dir makes a combined `git add` add NOTHING
           for d in public/images/refresh public/images/blog; do [ -d "$d" ] && git add "$d"; done
           git commit -m "content(refresh): NeuronWriter-scored page refresh $(date -u +%Y-%m-%d)"
