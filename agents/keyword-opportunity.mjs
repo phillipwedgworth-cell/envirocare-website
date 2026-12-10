@@ -39,6 +39,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { supabase, logAgentRun, writeFinding, closeUnseenFindings } from "./lib/supabase.mjs";
 import { gateOrSkip } from "./lib/agent-gate.mjs";
 import { createMessage } from "./lib/llm-with-logging.mjs";
+import { loadTracker, openSourcesFor } from "./lib/earned-mentions.mjs";
 
 const AGENT_NAME = "keyword-opportunity";
 const MODEL = process.env.KEYWORD_OPPORTUNITY_MODEL || "claude-sonnet-4-6";
@@ -59,6 +60,17 @@ const SERVICES = [
   [/exterminator|pest control|bug spray/, "/services/pest-control"],
 ];
 const PESTS = /spider|roach|cockroach|ant\b|ants\b|silverfish|cricket|rodent|mouse|mice|rat\b|wasp|hornet|earwig|centipede|millipede|stink bug|lady ?beetle|kudzu/i;
+
+// Market for the earned-mention tracker (agents/knowledge/earned-mentions.json).
+const MARKET_OF = [
+  [/huntsville|madison|harvest|hampton cove|athens|decatur/, "huntsville"],
+  [/alabaster|pelham|helena|calera|chelsea|greystone|mt laurel/, "alabaster"],
+  [/birmingham|hoover|homewood|mountain brook|vestavia|trussville|irondale|leeds|moody|fultondale/, "birmingham"],
+  [/alexander city|alex city|lake martin|dadeville|eclectic|jacksons gap/, "lake-martin"],
+];
+export function marketOf(q) {
+  return MARKET_OF.find(([re]) => re.test(q))?.[1] ?? "statewide";
+}
 
 function targetPage(q) {
   const city = CITIES.find((c) => q.includes(c));
@@ -132,6 +144,10 @@ export async function run() {
 
   const lines = (planText ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
   const spy = await spyfuRanks(rows.map((r) => r.query));
+  // Off-site sources AI answers cite for this market, still open in the tracker.
+  // A page plan alone does not move AI citations; this keeps the off-site work beside it.
+  let tracker = null;
+  try { tracker = loadTracker(); } catch (e) { console.warn(`[${AGENT_NAME}] earned-mention tracker skipped: ${e.message}`); }
   const runStart = new Date().toISOString();
   let wrongPage = 0;
   for (const r of rows) {
@@ -149,6 +165,7 @@ export async function run() {
       query: r.query, position: Number(r.position), impressions: r.impressions, clicks: r.clicks, score: r.score,
       snapshot: snapshot.snapshot_label, plan, model: planText ? MODEL : null,
       spyfu: s ? { rank: s.rank, ranking_url: s.ranking_url, volume: s.search_volume, kd: s.keyword_difficulty, export_date: s.export_date } : null,
+      citation_sources: tracker ? openSourcesFor(tracker, marketOf(r.query)).slice(0, 5) : null,
     });
   }
   // Full candidate list written → anything not re-filed has left the window.

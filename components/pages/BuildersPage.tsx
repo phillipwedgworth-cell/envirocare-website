@@ -70,7 +70,7 @@ export default function BuildersPage() {
             <div className="flow-card">
               <div className="flow-num">3</div>
               <div className="flow-title">WDO Letter At Closing</div>
-              <div className="flow-desc">The Official Alabama Wood Infestation Inspection Report delivered to your closing attorney. Buyer&apos;s lender accepts it. No closing delays from termite paperwork. <a href="/services/wdo-letters">How WDO letters work →</a></div>
+              <div className="flow-desc">The Official Alabama Wood Infestation Inspection Report delivered to your closing attorney, with both Part A and Part B. Confirm the buyer&apos;s lender form requirements ahead of closing so termite paperwork does not hold it up. <a href="/services/wdo-letters">How WDO letters work →</a></div>
             </div>
             <div className="flow-card">
               <div className="flow-num">4</div>
@@ -78,6 +78,24 @@ export default function BuildersPage() {
               <div className="flow-desc">The stations are already in the ground, so your buyer can simply continue Sentricon® monitoring with us, along with <a href="/services/pest-control">residential pest control</a>. They get a trusted vendor from day one; you hand over a home that&apos;s already protected.</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="wedge" id="handover-checklist" style={{background:'var(--white)'}}>
+        <div className="container">
+          <div className="section-eyebrow">For Your Buyers</div>
+          <h2 className="section-title">New-Home Termite <span>Handover Checklist</span></h2>
+          <p className="section-sub">At handover, the buyer should get the termite protection documents along with the keys. Print this list or add it to your closing packet.</p>
+          <ul style={{maxWidth: 820, margin: '0 auto', lineHeight: 1.7, fontSize: 16}}>
+            <li><strong>Provider and contact.</strong> Who installed the termite protection and how to reach them.</li>
+            <li><strong>Installation record.</strong> The install date, the method and the bait product used. Alabama rule 80-10-9-.16 requires a bait-system agreement to name the product and include a diagram showing where the stations are placed.</li>
+            <li><strong>The written termite agreement.</strong> Whether one exists for the buyer, what it covers, and whether it is retreatment-only or includes repair coverage. The top of the front page has to say which.</li>
+            <li><strong>Service schedule.</strong> How and when stations are monitored and when the annual inspection is due. Under the same rule, bait systems are monitored at least every 90 days unless the product label says otherwise, and each annual inspection produces a signed report.</li>
+            <li><strong>Renewal.</strong> Who is responsible for renewing, the renewal fee and how long that fee stays fixed.</li>
+            <li><strong>Before any project.</strong> A patio, addition, landscaping or grading job can disturb stations. Call the provider before the work starts.</li>
+            <li><strong>Three different documents.</strong> The builder&apos;s home warranty, the termite agreement and the closing WDO report each do a different job. Keep all three and read what each one actually provides.</li>
+          </ul>
+          <p className="section-sub" style={{marginTop: 18}}>Source: <a href="https://admincode.alaleg.gov/administrative-code/80-10-9-.16" target="_blank" rel="noopener">Alabama Administrative Code r. 80-10-9-.16</a>, Alabama Department of Agriculture and Industries. The buyer&apos;s own written agreement sets their coverage and obligations.</p>
         </div>
       </section>
 

@@ -19,6 +19,12 @@ const TERMITE_GUIDE_SLUGS = new Set([
   'termite-season-2026-alabama', 'how-to-identify-termites-alabama',
 ]);
 
+const TERMITE_INSPECTION_SLUGS = new Set([
+  'is-sentricon-worth-it',
+  'termite-bond-alabama-explained',
+  'green-caps-in-yard-sentricon',
+]);
+
 export default function BlogPostPage({ slug }: { slug: string }) {
   const post = getPostBySlug(slug);
   if (!post || !isPublished(post)) {
@@ -62,6 +68,18 @@ export default function BlogPostPage({ slug }: { slug: string }) {
         </header>
 
         <div className="bpp-body-wrap">
+          {TERMITE_INSPECTION_SLUGS.has(post.slug) && (
+            <aside className="bpp-inspection" aria-label="Termite inspection options">
+              <Link className="bpp-inspection-button" href="/quote?service=termite">
+                Request a free termite inspection
+              </Link>
+              <p>
+                See what the inspection covers in{' '}
+                <Link href="/birmingham-termite-control">Birmingham</Link> or{' '}
+                <Link href="/huntsville-termite-control">Huntsville</Link>.
+              </p>
+            </aside>
+          )}
           <div className="bpp-body" dangerouslySetInnerHTML={{ __html: post.body }} />
           {TERMITE_GUIDE_SLUGS.has(post.slug) && (
             <p className="bpp-guide-link" style={{ margin: '28px 0 0', padding: '14px 18px', background: '#F3F8F4', borderLeft: '4px solid #0E8E40', borderRadius: 6, fontSize: 16, lineHeight: 1.6 }}>
@@ -116,6 +134,23 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 }
 
 const POST_CSS = `
+.bpp-inspection {
+  margin-bottom: 28px;
+  padding: 16px 18px;
+  background: #F3F8F4;
+  border-radius: 8px;
+}
+.bpp-inspection-button {
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #0A7935;
+  color: #fff;
+  font-weight: 700;
+}
+.bpp-inspection-button:hover { background: #085D29; }
+.bpp-inspection p { margin: 8px 0 0; }
+.bpp-inspection p a { color: #0A7935; text-decoration: underline; }
 .bpp-main {
   font-family: var(--font-sans);
   background: #FEFDF8;
