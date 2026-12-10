@@ -39,9 +39,9 @@ export const metadata: Metadata = withOpenGraph({
 const COVERAGE =
   'up to $1,000,000 in EnviroCare damage repair coverage, subject to inspection and approval and subject to the terms of the agreement';
 
-const RULE_16 = 'https://admincode.legislature.state.al.us/administrative-code/80-10-9-.16';
+const RULE_16 = 'https://admincode.alaleg.gov/administrative-code/80-10-9-.16';
 const EXTENSION_INSPECTION = 'https://www.aces.edu/blog/topics/home-family/schedule-your-termite-annual-inspection-to-avoid-costly-home-damage/';
-const RULE_18 = 'https://admincode.legislature.state.al.us/api/rule/80-10-9-.18';
+const RULE_18 = 'https://admincode.alaleg.gov/administrative-code/80-10-9-.18';
 
 type Link = { href: string; label: string };
 type Section = { id: string; h: string; answer: string; more: string[]; links: Link[] };
@@ -179,7 +179,7 @@ const COMPARISON_QUESTIONS = [
   ['Written coverage', 'Retreatment only, or retreatment with repair coverage? Read the front-page statement.'],
   ['Repair limits and exclusions', 'If repairs are included, what are the dollar limit, eligible damage and excluded conditions?'],
   ['Initial inspection and diagram', 'Which structures and accessible areas were inspected? What evidence or limitations are recorded?'],
-  ['Treatment and monitoring', 'What method and product are proposed? For bait systems, where are stations mapped and how will they be serviced?'],
+  ['Treatment and monitoring', 'What method and product are proposed? For bait systems, the agreement must name the bait product and include a diagram showing where the stations are placed, and stations are monitored at least every 90 days unless the product label says otherwise.'],
   ['Initial and renewal charges', 'What is the total initial charge, renewal fee and period for which the fee is fixed?'],
   ['Inspection records', 'When is reinspection due, and how do I receive the signed annual inspection report?'],
   ['If activity returns', 'How do I report it, what is the response procedure and which obligations are covered?'],
