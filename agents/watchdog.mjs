@@ -341,24 +341,91 @@ export async function ga4Check(lines, problems, opts = {}) {
 // ── Vercel health (VERCEL_TOKEN-gated — graceful skip if absent) ──────────────
 // Non-destructive: reads the deployments API only. Never GET-pings work routes,
 // never triggers the orchestrator. Flags failed deploys + runaway deploy volume.
+//
+// Until 2026-12-10 this read ONE page of 20 deployments and raised "Vercel deploy
+// ERROR" for any failed build in it — preview or production, superseded or not.
+// A failed PR preview from the day before (67f882c on a review branch) kept the
+// alert red after production was READY, and "20 deploys/24h" was just the page
+// size. Now: page through the last 24h, split production from preview, and only
+// count a failure that is still the newest deploy for its target/branch.
+const DEPLOY_ANOMALY_TOTAL = Number(process.env.DEPLOY_ANOMALY_TOTAL || 80); // all targets/24h
+
+const depTime = (d) => Number(d.created ?? d.createdAt ?? 0);
+const depState = (d) => String(d.state ?? d.readyState ?? '').toUpperCase();
+const depTarget = (d) => ((d.target ?? '') === 'production' ? 'production' : 'preview');
+const depBranch = (d) => d.meta?.githubCommitRef ?? d.meta?.branch ?? '(unknown)';
+
+/** Pure: summarize deployments (newest first or any order) as of `now`. */
+export function summarizeDeploys(deps, now = Date.now()) {
+  const dayAgo = now - 24 * 3.6e6;
+  const sorted = [...deps].sort((a, b) => depTime(b) - depTime(a));
+  const last24 = sorted.filter((d) => depTime(d) > dayAgo);
+  const prod = last24.filter((d) => depTarget(d) === 'production');
+  const preview = last24.filter((d) => depTarget(d) === 'preview');
+  // Newest deploy per production / per preview branch. A failure is "open" only
+  // if it is still the newest one for its lane — a later READY replaces it.
+  const newest = new Map();
+  for (const d of sorted) {
+    const lane = depTarget(d) === 'production' ? 'production' : `preview:${depBranch(d)}`;
+    if (!newest.has(lane)) newest.set(lane, d);
+  }
+  const openProdError = [...newest.entries()].find(([k, d]) => k === 'production' && depState(d) === 'ERROR')?.[1] ?? null;
+  const openPreviewErrors = [...newest.entries()]
+    .filter(([k, d]) => k.startsWith('preview:') && depState(d) === 'ERROR' && depTime(d) > dayAgo)
+    .map(([k, d]) => ({ branch: k.slice(8), url: d.url ?? d.uid }));
+  const latestProd = sorted.find((d) => depTarget(d) === 'production') ?? null;
+  return {
+    total24: last24.length, prod24: prod.length, preview24: preview.length,
+    latestProdState: latestProd ? depState(latestProd).toLowerCase() : 'none',
+    openProdError, openPreviewErrors,
+    supersededErrors24: last24.filter((d) => depState(d) === 'ERROR').length - (openProdError ? 1 : 0) - openPreviewErrors.length,
+  };
+}
+
+async function fetchDeploys24h({ token, project, team, now = Date.now() }) {
+  const since = now - 24 * 3.6e6;
+  const all = [];
+  let until = null;
+  for (let page = 0; page < 6; page++) { // ≤600 deployments: far above any real day
+    const u = `https://api.vercel.com/v6/deployments?projectId=${project}&teamId=${team}&limit=100&since=${since}${until ? `&until=${until}` : ''}`;
+    const r = await fetch(u, { headers: { Authorization: `Bearer ${token}` } });
+    if (!r.ok) throw new Error(`API ${r.status}`);
+    const j = await r.json();
+    all.push(...(j.deployments ?? []));
+    const next = j.pagination?.next;
+    if (!next || (j.deployments ?? []).length === 0) return { deps: all, truncated: false };
+    until = next;
+  }
+  return { deps: all, truncated: true };
+}
+
 async function vercelCheck(lines, problems) {
   const token = process.env.VERCEL_TOKEN;
   const project = process.env.VERCEL_PROJECT_ID || 'prj_bD63HstQIuOMn5cEGDK4RAW7yM2F';
   const team    = process.env.VERCEL_TEAM_ID    || 'envirocare-50d39ae8';
   if (!token) { lines.push('vercel   skipped — set VERCEL_TOKEN secret to enable deploy/cost checks'); return; }
   try {
-    const u = `https://api.vercel.com/v6/deployments?projectId=${project}&teamId=${team}&limit=20`;
-    const r = await fetch(u, { headers: { Authorization: `Bearer ${token}` } });
-    if (!r.ok) { lines.push(`vercel   skipped — API ${r.status}`); return; }
-    const deps = (await r.json()).deployments ?? [];
-    const dayAgo = Date.now() - 24 * 3.6e6;
-    const last24 = deps.filter(d => (d.created ?? d.createdAt ?? 0) > dayAgo);
-    const errored = deps.find(d => String(d.state ?? d.readyState).toUpperCase() === 'ERROR');
-    lines.push(`vercel   ${last24.length} deploy(s)/24h${last24.length > DEPLOY_ANOMALY ? ' — RUNAWAY' : ''}; latest=${String(deps[0]?.state ?? deps[0]?.readyState ?? '?').toLowerCase()}`);
-    if (last24.length > DEPLOY_ANOMALY) problems.push(`${last24.length} Vercel deploys/24h`);
-    if (errored) { lines.push(`vercel   FAILED deploy on record: ${errored.url ?? errored.uid}`); problems.push('Vercel deploy ERROR'); }
+    const { deps, truncated } = await fetchDeploys24h({ token, project, team });
+    // Production lane needs its newest deploy even if it is older than 24h.
+    let lane = deps;
+    if (!deps.some((d) => depTarget(d) === 'production')) {
+      const r = await fetch(`https://api.vercel.com/v6/deployments?projectId=${project}&teamId=${team}&limit=5&target=production`, { headers: { Authorization: `Bearer ${token}` } });
+      if (r.ok) lane = [...deps, ...((await r.json()).deployments ?? [])];
+    }
+    const s = summarizeDeploys(lane);
+    const runaway = s.prod24 > DEPLOY_ANOMALY || s.total24 > DEPLOY_ANOMALY_TOTAL;
+    lines.push(`vercel   ${s.total24} deploy(s)/24h (production ${s.prod24}, preview ${s.preview24})${truncated ? ' — count truncated' : ''}${runaway ? ' — RUNAWAY' : ''}; latest production=${s.latestProdState}`);
+    if (s.prod24 > DEPLOY_ANOMALY) problems.push(`${s.prod24} Vercel production deploys/24h`);
+    else if (s.total24 > DEPLOY_ANOMALY_TOTAL) problems.push(`${s.total24} Vercel deploys/24h`);
+    if (s.openProdError) {
+      lines.push(`vercel   PRODUCTION deploy failed and not yet replaced: ${s.openProdError.url ?? s.openProdError.uid}`);
+      problems.push('Vercel production deploy ERROR');
+    }
+    // Preview failures are a PR's problem, not an outage: report, don't alarm.
+    for (const e of s.openPreviewErrors.slice(0, 5)) lines.push(`vercel   preview failing on ${e.branch}: ${e.url}`);
+    if (s.supersededErrors24 > 0) lines.push(`vercel   ${s.supersededErrors24} earlier failed build(s) in 24h already replaced by a newer deploy`);
 
-    await runtimeErrorCheck(lines, problems, { token, project, team, deps });
+    await runtimeErrorCheck(lines, problems, { token, project, team, deps: lane });
   } catch (e) { lines.push(`vercel   skipped — ${e.message}`); }
 }
 
@@ -372,7 +439,7 @@ async function runtimeErrorCheck(lines, problems, { token, project, team, deps }
   const prod = deps.find(d =>
     (d.target ?? '') === 'production' &&
     String(d.state ?? d.readyState).toUpperCase() === 'READY');
-  if (!prod) { lines.push('runtime  skipped — no READY production deploy in the last 20'); return; }
+  if (!prod) { lines.push('runtime  skipped — no READY production deploy found'); return; }
   const depId = prod.uid ?? prod.id;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 10_000);
