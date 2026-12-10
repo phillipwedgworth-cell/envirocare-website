@@ -31,8 +31,9 @@ const c: ComboContent = {
   h1: "Termite Control in Huntsville,",
   h1Accent: "Where New Construction Meets Old Pressure.",
   intro: [
-    "Huntsville homes run from new slab construction along the Research Park corridor, in Providence, and out toward Hampton Cove to older houses near downtown. New construction can still face termite activity, and Eastern subterranean termites are active in North Alabama most of the year, so a free termite inspection is the place to start.",
-    "On the other end of the spectrum, Twickenham, Five Points, and Monte Sano have many historic homes with original foundations. EnviroCare's Huntsville office protects both, with Sentricon® and up to $1,000,000 in EnviroCare damage repair coverage, subject to inspection and approval and subject to the terms of the agreement.",
+    "EnviroCare provides termite inspections and Sentricon® termite protection for Huntsville homeowners. The first termite inspection is free; treatment and the continuing service agreement are quoted after inspection. A WDO report for a real estate closing is a separate paid service.",
+    "Huntsville homes range from new slab construction along the Research Park corridor, in Providence, and out toward Hampton Cove to older houses near downtown. New construction can still face termite activity, so an inspection is a useful starting point.",
+    "On the other end of the spectrum, Twickenham, Five Points, and Monte Sano have many historic homes with original foundations. EnviroCare offers Sentricon® protection for both. Most agreements are retreatment-only. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.",
   ],
   introLinks: [{ name: "Huntsville pest control", href: "/huntsville" }],
   anglesHeading: "Huntsville termite pressure, both ends of the market",
@@ -60,7 +61,7 @@ const c: ComboContent = {
     sub: "Quoted after a termite inspection; WDO closing reports are separate",
     bullets: [
       "Sentricon® Always Active™ bait stations",
-      "Up to $1,000,000 in EnviroCare damage repair coverage, subject to inspection and approval and subject to the terms of the agreement",
+      "Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.",
       "Annual inspection + station service",
       "Ask which inspection documents your agreement includes",
       "Free termite inspection to start — no obligation",
@@ -84,6 +85,10 @@ const c: ComboContent = {
       a: "We discuss accessible inspection areas, visible evidence and any limitations at the property. The time and scope vary. If a lender or realtor needs an Official Alabama Wood Infestation Inspection Report for closing, request that document specifically.",
     },
     {
+      q: "What should I compare in a Huntsville termite bond quote?",
+      a: "Compare the installation charge, annual renewal, station service schedule, retreatment terms, repair eligibility and exclusions. Ask what happens if termite activity is found after installation and whether the agreement can transfer when the house is sold. A termite bond is a written service agreement; its exact terms determine the coverage.",
+    },
+    {
       q: "Is a free termite inspection the same as a WDO letter for a Huntsville closing?",
       a: "No. An initial termite evaluation and the Official Alabama Wood Infestation Inspection Report used in a real estate transaction are different. Tell our Huntsville office what your closing agent or lender requires so the document and any applicable fee are confirmed before scheduling.",
     },
@@ -91,6 +96,12 @@ const c: ComboContent = {
   office: { name: "Huntsville Office", phone: "(256) 937-7676", tel: "2569377676", address: "7027 Old Madison Pike Ste 108, Huntsville, AL 35806" },
   cityHub: { name: "Huntsville Pest Control", href: "/huntsville" },
   servicePage: { name: "Termite Control Service", href: "/services/termite-control" },
+  related: [
+    { name: "Alabama termite protection guide", href: "/termite-protection-alabama" },
+    { name: "What a termite bond covers", href: "/blog/termite-bond-alabama-explained" },
+    { name: "Is Sentricon worth it?", href: "/blog/is-sentricon-worth-it" },
+    { name: "WDO letters for real estate closings", href: "/services/wdo-letters" },
+  ],
   schemaName: "EnviroCare Termite Control — Huntsville, AL",
   city: "Huntsville",
   serviceType: "Termite control",
