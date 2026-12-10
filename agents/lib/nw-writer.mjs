@@ -5,6 +5,7 @@
 // posts). Extracted 2026-10-12 so both agents score, check originality and draft
 // the same way; before that the code lived only inside content-refresh.mjs.
 import { createMessage } from './llm-with-logging.mjs';
+import { logCostREST } from './run-log.mjs';
 import { normalise } from './originality.mjs';
 
 export const NW_BASE = 'https://app.neuronwriter.com/neuron-api/0.5/writer';
@@ -14,7 +15,13 @@ export const NW_PROJECT = process.env.NEURONWRITER_PROJECT || '9d0bec3a70f4743c'
 // never say or does not sell. Strip them before the model ever sees the list.
 export const BANNED_TERM = /orkin|terminix|waynes|cook'?s|rollins|truly nolen|aptive|scout|dane|palisade|clear ?defense|a ?plus|mr\.? ?bugg|stark|prewett|safespray|s ?& ?s|rogue|bed ?bug|wildlife|removal|eliminat|eco|safe|non-?toxic|green|organic|fumigat|tent|same[- ]day|24|emergency|guarantee|warrant|contract|cheap|discount|coupon|lawn|crawl ?space (service|encapsulation)|tuscaloosa|competitor|reviews?\b|bbb|better business|home depot|lowe'?s|home defense|suspend|ortho|raid|spectracide/i;
 
+// Every NeuronWriter call this process made, by method. new-query is the only
+// method that spends a monthly analysis; the PR body reports this measured count
+// instead of asserting "zero analyses" (which was hard-coded until 2026-12-09).
+export const nwCallCounts = {};
+
 export async function nw(method, body) {
+  nwCallCounts[method] = (nwCallCounts[method] || 0) + 1;
   const key = process.env.NEURONWRITER_API_KEY;
   if (!key) throw new Error('NEURONWRITER_API_KEY not set');
   const r = await fetch(`${NW_BASE}/${method}`, { method: 'POST', headers: { 'X-API-KEY': key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -88,15 +95,28 @@ export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 
   const openaiModel = process.env.CONTENT_REFRESH_OPENAI_MODEL || 'gpt-5.6-luna';
   const geminiModel = process.env.CONTENT_REFRESH_GEMINI_MODEL || 'gemini-2.0-flash';
   let rot = 0;
-  return async function complete(anthropic, system, user, { tokens = maxTokens } = {}) {
+  // `validate(text)` may throw; a reply that is empty or fails validation counts as
+  // that provider FAILING and the next one is tried. Until 2026-12-09 an empty
+  // reply was returned as a success, the caller's JSON.parse('') threw
+  // "Unexpected end of JSON input", and the ledger recorded no provider (PR #382:
+  // four pages lost that way in one run).
+  return async function complete(anthropic, system, user, { tokens = maxTokens, validate = null } = {}) {
     const order = providers.map((_, i) => providers[(i + rot) % providers.length]);
     rot++;
     const errs = [];
+    const accept = (provider, text, why = '') => {
+      if (!String(text || '').trim()) throw new Error(`${provider}: empty reply${why ? ` (${why})` : ''}`);
+      if (validate) {
+        try { validate(text); } catch (e) { throw new Error(`${provider}: unusable reply: ${e.message}${why ? ` (${why})` : ''}`); }
+      }
+      return { provider, text };
+    };
     for (const p of order) {
+      const t0 = Date.now();
       try {
         if (p === 'anthropic' && process.env.ANTHROPIC_API_KEY) {
           const res = await createMessage(anthropic, { model, max_tokens: tokens, system, messages: [{ role: 'user', content: user }] }, { agentName: agent, role: 'writer' });
-          return { provider: `claude:${model}`, text: res.content?.map((c) => c.text || '').join('') || '' };
+          return accept(`claude:${model}`, res.content?.map((c) => c.text || '').join('') || '', res.stop_reason ? `stop_reason=${res.stop_reason}` : '');
         }
         if (p === 'openai' && process.env.OPENAI_API_KEY) {
           const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'content-type': 'application/json' },
@@ -104,14 +124,18 @@ export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 
             body: JSON.stringify({ model: openaiModel, max_completion_tokens: tokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }) });
           const d = await r.json();
           if (!r.ok) throw new Error(`openai ${r.status}: ${JSON.stringify(d).slice(0, 160)}`);
-          return { provider: `gpt:${openaiModel}`, text: d?.choices?.[0]?.message?.content || '' };
+          // GPT/Gemini spend was never written to agent_costs (Dec 10 2026 handoff:
+          // 7-day cost showed Claude only). Log it like the Claude path does.
+          await logCostREST(agent, openaiModel, { input_tokens: d?.usage?.prompt_tokens ?? 0, output_tokens: d?.usage?.completion_tokens ?? 0 }, { role: 'writer', durationMs: Date.now() - t0 });
+          return accept(`gpt:${openaiModel}`, d?.choices?.[0]?.message?.content || '', d?.choices?.[0]?.finish_reason ? `finish_reason=${d.choices[0].finish_reason}` : '');
         }
         if (p === 'gemini' && process.env.GEMINI_API_KEY) {
           const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${process.env.GEMINI_API_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ parts: [{ text: user }] }], generationConfig: { maxOutputTokens: tokens } }) });
           const d = await r.json();
           if (!r.ok) throw new Error(`gemini ${r.status}: ${JSON.stringify(d).slice(0, 160)}`);
-          return { provider: `gemini:${geminiModel}`, text: d?.candidates?.[0]?.content?.parts?.map((x) => x.text || '').join('') || '' };
+          await logCostREST(agent, geminiModel, { input_tokens: d?.usageMetadata?.promptTokenCount ?? 0, output_tokens: d?.usageMetadata?.candidatesTokenCount ?? 0 }, { role: 'writer', durationMs: Date.now() - t0 });
+          return accept(`gemini:${geminiModel}`, d?.candidates?.[0]?.content?.parts?.map((x) => x.text || '').join('') || '', d?.candidates?.[0]?.finishReason ? `finishReason=${d.candidates[0].finishReason}` : '');
         }
       } catch (e) { errs.push(e.message); }
     }
@@ -122,5 +146,7 @@ export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 
 /** Pull the first {...} JSON object out of a model reply. */
 export function parseJson(txt) {
   const s = String(txt || '');
-  return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1));
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if (a < 0 || b < a) throw new Error(`reply contains no JSON object (${s.length} chars${s.length ? `: "${s.slice(0, 80).replace(/\s+/g, ' ')}"` : ''})`);
+  return JSON.parse(s.slice(a, b + 1));
 }

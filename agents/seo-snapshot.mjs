@@ -103,8 +103,12 @@ const n2 = (v) => { const x = localFalconNumber(v); return x === null ? null : M
 const pct = (v) => (v == null ? "—" : `${Math.round(v)}%`);
 const mdY = (iso) => { const p = String(iso || "").split("-").map(Number); return p[0] ? `${p[1]}/${p[2]}/${p[0]}` : String(iso || "latest"); };
 
-function buildDigest(runDate, perLocation, findingsCount) {
-  const lines = [`Snapshot ${mdY(runDate)}:`, ""];
+export function buildDigest(runDate, perLocation, findingsCount) {
+  const dates = perLocation.map((l) => String(l.run_date ?? "").slice(0, 10)).filter(Boolean).sort();
+  const span = dates.length && dates[0] !== dates[dates.length - 1]
+    ? ` (Local Falcon runs from ${mdY(dates[0])} to ${mdY(dates[dates.length - 1])}; each market shows its own run date)`
+    : "";
+  const lines = [`Snapshot ${mdY(runDate)}${span}:`, ""];
   for (const loc of perLocation) {
     const kws = loc.keywords;
     const total = kws.length;
@@ -168,7 +172,10 @@ export async function run({ email = true } = {}) {
     // 2026-09-28 the 09-18 run of 4ee47a23 (Alabaster profile) was upserted
     // here as location "Birmingham" because the key had been re-pointed.
     const identity = localFalconRunIdentity(c.key, date, rd.place_id ?? data.place_id ?? null);
-    if (date && !runDate) runDate = date;
+    // Newest run across campaigns, not the first campaign's. Campaigns run on
+    // different schedules; labelling the whole digest with the first one's date
+    // made a Dec 8 snapshot read "Nov 27" while other markets had newer runs.
+    if (date && (!runDate || String(date) > String(runDate))) runDate = date;
     const kws = Array.isArray(rd.by_keyword) ? rd.by_keyword : [];
     const rows = kws
       .filter((k) => k && k.keyword && date)
