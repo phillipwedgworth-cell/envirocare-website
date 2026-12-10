@@ -6,13 +6,13 @@
 // fail on that original code and pass on the fixed code.
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = readFileSync(join(root, "agents/neuronwriter-qa.mjs"), "utf8");
 const targets = JSON.parse(readFileSync(join(root, "agents/neuronwriter-targets.json"), "utf8")).targets;
-const { wordCap, workerMaxTokens } = await import(join(root, "agents/neuronwriter-qa.mjs"));
+const { wordCap, workerMaxTokens } = await import(pathToFileURL(join(root, "agents/neuronwriter-qa.mjs")).href);
 
 let pass = 0;
 const t = (name, fn) => { fn(); pass++; console.log(`  ok   ${name}`); };

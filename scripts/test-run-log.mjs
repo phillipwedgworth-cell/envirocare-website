@@ -6,7 +6,7 @@
 // from overwriting a summary an agent wrote itself.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -19,7 +19,7 @@ globalThis.fetch = async (url, init) => {
   return { ok: true, status: 201, text: async () => "" };
 };
 
-const runLog = await import(join(root, "agents/lib/run-log.mjs"));
+const runLog = await import(pathToFileURL(join(root, "agents/lib/run-log.mjs")).href);
 let pass = 0;
 const t = async (name, fn) => { await fn(); pass++; console.log(`  ok   ${name}`); };
 const lastRow = () => posted.at(-1).body[0];
