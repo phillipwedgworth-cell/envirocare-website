@@ -23,6 +23,7 @@ import { supabase, logAgentRun, writeFinding, closeUnseenFindings } from "./lib/
 import { gateOrSkip } from "./lib/agent-gate.mjs";
 import { createMessage } from "./lib/llm-with-logging.mjs";
 import { localFalconNumber } from "./lib/local-falcon-campaigns.mjs";
+import { loadTracker, staleAlerts } from "./lib/earned-mentions.mjs";
 
 const AGENT_NAME = "competitor-watcher";
 const MODEL = process.env.COMPETITOR_WATCHER_MODEL || "claude-sonnet-4-6";
@@ -123,9 +124,31 @@ ${JSON.stringify({ table, alerts: alerts.slice(0, 20) })}`;
   return res?.content?.map((c) => c.text ?? "").join("").trim();
 }
 
+async function reportEarnedMentions() {
+  try {
+    const tracker = loadTracker();
+    const runStart = new Date().toISOString();
+    const stale = staleAlerts(tracker);
+    for (const a of stale) {
+      await writeFinding(AGENT_NAME, "earned-mention", a.severity, null, a.text, { tracker_id: a.id });
+    }
+    const closed = await closeUnseenFindings(AGENT_NAME, ["earned-mention"], runStart);
+    const live = tracker.rows.filter((r) => r.status === "live" || r.status === "corrected").length;
+    return { rows: tracker.rows.length, live_or_corrected: live, stale: stale.length, closed };
+  } catch (e) {
+    console.warn(`[${AGENT_NAME}] earned-mention tracker skipped: ${e.message}`);
+    return { error: e.message };
+  }
+}
+
 export async function run() {
   const gate = await gateOrSkip(AGENT_NAME);
   if (!gate.allowed) return gate.result;
+
+  // Off-site citation sources (BBB, Birdeye, ContractorsRanked, ...) that AI
+  // answers cite. Runs before the Local Falcon read so it still reports when
+  // lf_visibility is empty. Never fatal: a broken tracker file is a warning.
+  const earned = await reportEarnedMentions();
 
   const groups = await latestTwoRuns();
   if (groups.size === 0) {
@@ -156,7 +179,7 @@ export async function run() {
     console.warn(`[${AGENT_NAME}] digest skipped: ${e.message}`);
   }
   const platforms = [...new Set(table.flatMap((m) => Object.keys(m.platforms)))].sort();
-  const summary = { markets: table.length, platforms, alerts: alerts.length, closed_alerts: closedAlerts, closed_digests: closedDigests, digest: Boolean(text), table };
+  const summary = { markets: table.length, platforms, alerts: alerts.length, closed_alerts: closedAlerts, closed_digests: closedDigests, digest: Boolean(text), earned_mentions: earned, table };
   await logAgentRun(AGENT_NAME, "ok", summary);
   console.log(`[${AGENT_NAME}] ${table.length} markets, ${alerts.length} alerts`);
   return summary;
