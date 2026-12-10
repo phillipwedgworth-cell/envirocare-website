@@ -101,7 +101,7 @@ html[data-season] .sh-banner-gold { color: #FFD45C; }
 .ec-cap-xmas, .ec-cap-ny { display: none; }
 html[data-season="christmas"] .ec-cap-std, html[data-season="newyear"] .ec-cap-std { display: none; }
 html[data-season="christmas"] .ec-cap-xmas, html[data-season="newyear"] .ec-cap-ny { display: inline; }
-html[data-season] .ec-hero-caption { z-index: 2; background: #0A7935F2; color: #FEFDF8; border: 1.5px solid #F5A800; box-shadow: 0 8px 26px rgba(7,60,28,.35); }
+html[data-season] .ec-hero-caption { z-index: 2; background: #07642B; color: #FEFDF8; border: 1.5px solid #F5A800; box-shadow: 0 8px 26px rgba(7,60,28,.35); }
 html[data-season] .ec-hero-caption strong { color: #FFD45C; }
 html[data-season] .ec-hero-caption .ec-cap-mark { color: #F5A800; }
 .ec-cap-ny small { display: block; font-size: .86em; opacity: .9; font-weight: 500; }
