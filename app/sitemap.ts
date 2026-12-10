@@ -147,7 +147,7 @@ const SERVICE_SLUGS = [
  * degrades to the old shared constant rather than to a wrong date or none.
  */
 
-const STATIC_LASTMOD = new Date('2026-12-06T00:00:00.000Z');
+const STATIC_LASTMOD = new Date('2026-12-09T00:00:00.000Z');
 
 const ROUTE_DATES: Record<string, string> = ROUTE_LASTMOD.routes;
 
