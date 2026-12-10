@@ -11,6 +11,9 @@ process.env.OPENAI_API_KEY = "test-not-a-key";
 process.env.GEMINI_API_KEY = "test-not-a-key";
 process.env.NEURONWRITER_API_KEY = "test-not-a-key";
 delete process.env.ANTHROPIC_API_KEY;
+// Cost logging is exercised explicitly in case 7; keep it off elsewhere so a CI
+// SUPABASE_* secret cannot consume a scripted provider response.
+delete process.env.SUPABASE_KEY; delete process.env.SUPABASE_SERVICE_KEY;
 
 const { makeCompleter, parseJson, nw, nwCallCounts } = await import("../agents/lib/nw-writer.mjs");
 
@@ -79,4 +82,20 @@ assert.deepEqual(parseJson("noise " + GOOD + " noise").heading, "H");
   assert.equal(nwCallCounts["new-query"] ?? 0, 0);
 }
 
-console.log("✓ nw-completer: empty/non-JSON replies fall through; errors name providers; NW calls counted");
+// 7. GPT/Gemini spend is written to agent_costs (it never was before Dec 10 2026)
+{
+  process.env.SUPABASE_KEY = "test-not-a-key";
+  process.env.SUPABASE_URL = "https://example.supabase.co";
+  const logged = [];
+  const costOk = (url) => { logged.push(url); return { ok: true, status: 201, json: async () => ({}) }; };
+  const openaiGood = () => json({ choices: [{ message: { content: GOOD }, finish_reason: "stop" }], usage: { prompt_tokens: 1000, completion_tokens: 500 } });
+  const complete = makeCompleter({ agent: "test" });
+  script = [openaiGood, costOk];
+  const r = await complete(null, "sys", "user", { validate: parseJson });
+  assert.match(r.provider, /^gpt:/);
+  assert.equal(logged.length, 1);
+  assert.match(logged[0], /\/rest\/v1\/agent_costs$/);
+  delete process.env.SUPABASE_KEY; delete process.env.SUPABASE_URL;
+}
+
+console.log("✓ nw-completer: empty/non-JSON replies fall through; errors name providers; NW calls counted; GPT/Gemini cost logged");

@@ -5,6 +5,7 @@
 // posts). Extracted 2026-10-12 so both agents score, check originality and draft
 // the same way; before that the code lived only inside content-refresh.mjs.
 import { createMessage } from './llm-with-logging.mjs';
+import { logCostREST } from './run-log.mjs';
 import { normalise } from './originality.mjs';
 
 export const NW_BASE = 'https://app.neuronwriter.com/neuron-api/0.5/writer';
@@ -111,6 +112,7 @@ export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 
       return { provider, text };
     };
     for (const p of order) {
+      const t0 = Date.now();
       try {
         if (p === 'anthropic' && process.env.ANTHROPIC_API_KEY) {
           const res = await createMessage(anthropic, { model, max_tokens: tokens, system, messages: [{ role: 'user', content: user }] }, { agentName: agent, role: 'writer' });
@@ -122,6 +124,9 @@ export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 
             body: JSON.stringify({ model: openaiModel, max_completion_tokens: tokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }) });
           const d = await r.json();
           if (!r.ok) throw new Error(`openai ${r.status}: ${JSON.stringify(d).slice(0, 160)}`);
+          // GPT/Gemini spend was never written to agent_costs (Dec 10 2026 handoff:
+          // 7-day cost showed Claude only). Log it like the Claude path does.
+          await logCostREST(agent, openaiModel, { input_tokens: d?.usage?.prompt_tokens ?? 0, output_tokens: d?.usage?.completion_tokens ?? 0 }, { role: 'writer', durationMs: Date.now() - t0 });
           return accept(`gpt:${openaiModel}`, d?.choices?.[0]?.message?.content || '', d?.choices?.[0]?.finish_reason ? `finish_reason=${d.choices[0].finish_reason}` : '');
         }
         if (p === 'gemini' && process.env.GEMINI_API_KEY) {
@@ -129,6 +134,7 @@ export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 
             body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ parts: [{ text: user }] }], generationConfig: { maxOutputTokens: tokens } }) });
           const d = await r.json();
           if (!r.ok) throw new Error(`gemini ${r.status}: ${JSON.stringify(d).slice(0, 160)}`);
+          await logCostREST(agent, geminiModel, { input_tokens: d?.usageMetadata?.promptTokenCount ?? 0, output_tokens: d?.usageMetadata?.candidatesTokenCount ?? 0 }, { role: 'writer', durationMs: Date.now() - t0 });
           return accept(`gemini:${geminiModel}`, d?.candidates?.[0]?.content?.parts?.map((x) => x.text || '').join('') || '', d?.candidates?.[0]?.finishReason ? `finishReason=${d.candidates[0].finishReason}` : '');
         }
       } catch (e) { errs.push(e.message); }
