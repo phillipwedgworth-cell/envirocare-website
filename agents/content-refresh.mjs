@@ -41,7 +41,7 @@ import path from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { supabase, logAgentRun } from './lib/supabase.mjs';
 import { remember, recall } from './lib/memory.mjs';
-import { NW_PROJECT, BANNED_TERM, nw, readyQueries, score, competitorTexts, missingTerms, openQuestions, makeCompleter } from './lib/nw-writer.mjs';
+import { NW_PROJECT, BANNED_TERM, nw, nwCallCounts, readyQueries, score, competitorTexts, missingTerms, openQuestions, makeCompleter, parseJson } from './lib/nw-writer.mjs';
 import { COMPLIANCE_SYSTEM } from './lib/compliance.mjs';
 import { checkOriginality, normalise } from './lib/originality.mjs';
 import { compileRules, scanText } from '../scripts/lib/compliance-rules.mjs';
@@ -170,9 +170,10 @@ ${lessons.map((l) => `- ${l.content}`).join('\n') || '- (none yet)'}
 ${feedback ? `\nYOUR PREVIOUS DRAFT FAILED A GATE. Fix exactly this:\n${feedback}\n` : ''}
 Rules: 300-600 words of new copy. Original sentences only — never reuse wording from competitor sites or from the page above. No prices, no new phone numbers${office ? ` (the only phone you may use is ${office})` : ''}, no review counts, no competitor names. Plain sentences, no markdown.
 Return ONLY JSON: {"heading": "...", "paragraphs": ["..."], "faqs": [{"q": "...", "a": "..."}]} with 3-5 paragraphs and 1-4 FAQs.`;
-  const { provider, text: txt } = await complete(anthropic, COMPLIANCE_SYSTEM, user);
-  const j = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
-  if (!Array.isArray(j.paragraphs) || !j.paragraphs.length) throw new Error(`draft from ${provider} had no paragraphs`);
+  // validate: a reply with no usable JSON section fails THAT provider and the next is tried.
+  const usable = (t) => { const x = parseJson(t); if (!Array.isArray(x.paragraphs) || !x.paragraphs.length) throw new Error('no paragraphs'); return x; };
+  const { provider, text: txt } = await complete(anthropic, COMPLIANCE_SYSTEM, user, { validate: usable });
+  const j = usable(txt);
   return { provider, heading: String(j.heading || ''), paragraphs: j.paragraphs.map(String), faqs: (j.faqs || []).map((f) => ({ q: String(f.q), a: String(f.a) })) };
 }
 
@@ -302,7 +303,7 @@ async function run() {
     report.push(r);
   }
 
-  fs.writeFileSync(MANIFEST, JSON.stringify({ date: today(), changed, report }, null, 2));
+  fs.writeFileSync(MANIFEST, JSON.stringify({ date: today(), changed, report, nwCalls: { ...nwCallCounts } }, null, 2));
   for (const r of report) console.log(`${r.route.padEnd(34)} ${r.outcome}`);
   await logAgentRun(AGENT, 'success', { changed, report }, `${changed} page(s) changed`);
 }
