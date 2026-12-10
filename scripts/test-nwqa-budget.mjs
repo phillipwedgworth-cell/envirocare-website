@@ -26,6 +26,11 @@ t("worker prompt and critic rubric both use wordCap()", () => {
   assert.ok(/Word limit: under \$\{wordCap\(results\.length\)\}/.test(src), "prompt does not state wordCap");
   assert.ok(/Under \$\{wordCap\(pageCount\)\} words/.test(src), "rubric does not use wordCap");
 });
+t("critic rubric uses the same page count as the worker (errored pages included)", () => {
+  assert.ok(/rubric:\s*rubricFor\(results\.length\)/.test(src),
+    "critic word cap counts only scored pages while the worker's counts all pages");
+  assert.ok(!/rubricFor\(results\.filter\(/.test(src), "critic rubric still filters out errored pages");
+});
 t(`budget holds the current ${targets.length}-page target list (>= 3 tokens per allowed word)`, () =>
   assert.ok(workerMaxTokens(targets.length) >= wordCap(targets.length) * 3,
     `${workerMaxTokens(targets.length)} tokens for a ${wordCap(targets.length)}-word cap`));
@@ -38,4 +43,4 @@ t("word cap per page unchanged: 37 pages -> 2,035 words", () => assert.equal(wor
 t("token ceiling never exceeds 16,000", () => assert.equal(workerMaxTokens(10_000), 16000));
 t("token ceiling grows with page count", () => assert.ok(workerMaxTokens(40) > workerMaxTokens(20)));
 
-console.log(`\n${pass}/9 passed`);
+console.log(`\n${pass}/10 passed`);
