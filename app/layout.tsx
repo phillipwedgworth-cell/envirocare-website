@@ -61,6 +61,9 @@ import {
   SPEAKABLE_HOMEPAGE,
 } from '../lib/seo/organization-schema';
 import './globals.css';
+import './seasonal-base.css';
+import { seasonMode, seasonScript } from '../lib/season';
+import { SEASONAL_CSS_VERSION } from '../lib/seasonal-css-version';
 
 // Mobile viewport — without this, phones render the desktop layout zoomed out,
 // causing element overlap, a cropped logo, and buttons running off-screen.
@@ -307,8 +310,14 @@ const HUNTSVILLE_SCHEMA = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
+    // suppressHydrationWarning: the seasonal script below may add data-season to
+    // <html> before React hydrates. It touches only that one attribute.
+    <html lang="en" className={`${playfair.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
+        {/* Seasonal decorations switch (lib/season.ts). Runs before first paint so
+            the holiday look appears with no flash and no layout shift; without
+            JavaScript the standard site shows. Downloads public/seasonal.css only in season. */}
+        <script dangerouslySetInnerHTML={{ __html: seasonScript(seasonMode(process.env.NEXT_PUBLIC_SEASON_THEME), `/seasonal.css?v=${SEASONAL_CSS_VERSION}`) }} />
         {/* Fonts are now self-hosted via next/font (see top of file) —
             no external Google Fonts stylesheet needed. */}
 

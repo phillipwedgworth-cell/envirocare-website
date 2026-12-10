@@ -1,0 +1,9 @@
+/*
+   Year-round part of the seasonal decorations (2026-12-10). The artwork and the
+   in-season rules are in public/seasonal.css, which the <head> script from
+   lib/season.ts loads only while a season is active. These two rules keep the
+   decoration markup invisible and the hero caption standard the rest of the
+   year, including with JavaScript off.
+*/
+.ec-season { display: none; }
+.ec-cap-xmas, .ec-cap-ny { display: none; }
