@@ -31,12 +31,13 @@ export function SeasonBannerDecor() {
   );
 }
 
-/** Frame, falling snow, corner boughs and bow (Christmas) / gold frame and stars (New Year) over the homepage photo. */
+/** Frame, falling snow, a passing Santa sleigh, corner boughs and bow (Christmas) / gold frame and stars (New Year) over the homepage photo. */
 export function SeasonHeroFrame() {
   return (
     <>
       <span className="ec-season ec-xmas ec-hero-frame" aria-hidden="true">
         <span className="ec-snow" />
+        <span className="ec-santa" />
         <span className="ec-art ec-art-bough ec-hero-corner ec-hero-corner-left" />
         <span className="ec-art ec-art-bough ec-hero-corner ec-hero-corner-right" />
         <span className="ec-art ec-art-bow ec-hero-bow" />

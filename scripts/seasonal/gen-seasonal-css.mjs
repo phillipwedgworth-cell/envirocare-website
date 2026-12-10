@@ -121,11 +121,53 @@ function snowTile(size, n, rMin, rMax, seed0) {
   return `${svgOpen(size, size)}${dots}</svg>`;
 }
 
+
+// ── Santa in his sleigh with two reindeer (original drawing; flies across the
+//    homepage photo now and then). Plain reindeer, no red noses. ─────────────
+function reindeer(x, y, lift) {
+  return `<g transform='translate(${x} ${y})'>` +
+    // antlers
+    `<path d='M30 4c-2-4 0-8 3-9M31 0c-3-1-5 0-6 2M34 4c1-4 5-7 8-6M37 1c2-3 5-3 7-2' fill='none' stroke='#7A4A1C' stroke-width='1.6' stroke-linecap='round'/>` +
+    // body, neck, head
+    `<path d='M4 18c2-6 10-8 18-7l6-5c2-2 6-3 8-1 2 1 3 3 2 5l-5 3c-1 4-3 7-5 9-6 3-16 3-22 1-2-1-3-3-2-5z' fill='#8A5527'/>` +
+    `<circle cx='35' cy='7' r='1.1' fill='#1F1208'/><path d='M39 9.5l2.2.6' stroke='#3A2210' stroke-width='1.4' stroke-linecap='round'/>` +
+    `<path d='M6 17c-3-1-5-3-5-5' stroke='#8A5527' stroke-width='3' stroke-linecap='round'/>` +
+    // legs (galloping)
+    `<path d='M9 22l-5 ${6 - lift} M13 23l2 8M23 22l6 ${5 + lift}M26 21l8 3' fill='none' stroke='#6B4019' stroke-width='2.4' stroke-linecap='round'/>` +
+    // harness
+    `<path d='M22 12c1 4 0 9-2 12' fill='none' stroke='#D7263D' stroke-width='2.2'/><circle cx='21.5' cy='17' r='1.6' fill='#F5A800'/>` +
+    `</g>`;
+}
+const santa = `${svgOpen(230, 80)}<g transform='translate(0 5)'>` +
+  // reins from Santa's hands to each harness
+  `<path d='M72 30C96 25 120 25 139 27M72 31C112 27 152 23 185 23' fill='none' stroke='#F5A800' stroke-width='1.2'/>` +
+  // sleigh, Santa and the gift sack (drawn at x 120-210, shifted left so the reindeer lead)
+  `<g transform='translate(-108 0)'>` +
+  `<path d='M176 30c-4-10 2-20 12-20s14 10 10 20z' fill='#7A4A1C' transform='translate(-58 0)'/>` +
+  `<rect x='126' y='4' width='9' height='8' rx='1.5' fill='#0E8E40'/><path d='M130.5 4v8' stroke='#F5A800' stroke-width='1.6'/>` +
+  `<path d='M140 30c0-10 6-16 15-16s15 6 15 16z' fill='#D7263D'/>` +
+  `<path d='M140 27h30' stroke='#1A1A1A' stroke-width='3'/><rect x='152' y='25' width='6' height='4' fill='#F5A800'/>` +
+  `<path d='M166 20c6 2 10 6 12 10' stroke='#D7263D' stroke-width='5' stroke-linecap='round'/><circle cx='178.5' cy='30.5' r='2.6' fill='#1A1A1A'/>` +
+  `<circle cx='155' cy='8' r='6' fill='#F6C9A6'/>` +
+  `<path d='M148 9c0 7 3 11 7 11s7-4 7-11c-2 2-4 3-7 3s-5-1-7-3z' fill='#FEFDF8'/>` +
+  `<circle cx='157' cy='6.5' r='.9' fill='#1A1A1A'/><circle cx='159' cy='9' r='1.4' fill='#E98A7A'/>` +
+  `<path d='M162 4c-1-5-5-7-9-7-5 0-8 4-12 2 1 4 5 5 8 4z' fill='#D7263D'/>` +
+  `<path d='M150.5 4.5h12' stroke='#FEFDF8' stroke-width='3' stroke-linecap='round'/><circle cx='140' cy='0' r='2.6' fill='#FEFDF8'/>` +
+  `<path d='M120 30h64c10 0 16 6 14 16l-2 8c-1 5-5 8-10 8h-52c-8 0-14-6-14-14z' fill='#C8202F'/>` +
+  `<path d='M120 30h64c6 0 10 2 12 6h-78z' fill='#E03447'/>` +
+  `<path d='M124 48h70' stroke='#F5A800' stroke-width='2.4'/>` +
+  `<path d='M112 70h86c8 0 12-4 12-10' fill='none' stroke='#F5A800' stroke-width='3' stroke-linecap='round'/>` +
+  `<path d='M134 62v8M182 62v8' stroke='#F5A800' stroke-width='2.4'/>` +
+  `</g>` +
+  reindeer(118, 10, 0) + reindeer(166, 6, 3) +
+  `</g></svg>`;
+
 export const ART = {
   LIGHTS: uri(lights), GLOWA: uri(glow([0, 2])), GLOWB: uri(glow([1, 3])),
   GARLAND: uri(garland), GGLOWA: uri(gglow([0, 2])), GGLOWB: uri(gglow([1, 3])),
   BOUGH: uri(bough()), BOW: uri(bow), STARS: uri(stars),
   SNOWA: uri(snowTile(180, 16, 1, 2.2, 7)), SNOWB: uri(snowTile(260, 9, 2.2, 3.6, 19)),
+  SANTA: uri(santa),
 };
 
 export function buildCss() {

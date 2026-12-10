@@ -138,3 +138,28 @@ html[data-season="christmas"] .sh-banner-inner { position: relative; z-index: 1;
   .ec-garland { height: 28px; background-size: 186px 28px; }
   .ec-garland::before, .ec-garland::after { background-size: 186px 28px; }
 }
+
+/* ── Santa (Christmas only): a small sleigh glides across the homepage photo,
+   then stays off-frame for the rest of a 34s cycle. Transform-only animation
+   on a full-width track (translateX(100%) = the photo's width), clipped by the
+   frame; paused once the header is scrolled, removed for reduced motion. ──── */
+.ec-santa { position: absolute; left: 0; right: 0; top: 19%; height: 76px; overflow: hidden; pointer-events: none; }
+.ec-santa::before {
+  content: ""; position: absolute; inset: 0; width: 100%;
+  background: __SANTA__ no-repeat 0 50% / 196px 68px;
+  transform: translate3d(-210px, 0, 0);
+  animation: ec-santa-fly 34s linear 1.2s infinite; will-change: transform;
+}
+@keyframes ec-santa-fly {
+  0%   { transform: translate3d(-210px, 14px, 0); }
+  6%   { transform: translate3d(calc(25% - 52px), -4px, 0); }
+  12%  { transform: translate3d(calc(50% - 105px), 6px, 0); }
+  18%  { transform: translate3d(calc(75% - 158px), -6px, 0); }
+  24%, 100% { transform: translate3d(100%, 4px, 0); }
+}
+html:has(.sh-shell[data-scrolled="true"]) .ec-santa::before { animation-play-state: paused; }
+@media (max-width: 759px) {
+  .ec-santa { top: 31%; height: 56px; }
+  .ec-santa::before { background-size: 124px 43px; }
+}
+@media (prefers-reduced-motion: reduce) { .ec-santa { display: none; } }
