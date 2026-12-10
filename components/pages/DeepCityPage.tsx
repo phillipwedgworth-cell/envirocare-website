@@ -12,6 +12,7 @@ import CityHeroArt from "@/components/CityHeroArt";
 
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
 import RefreshedContent from '@/components/RefreshedContent';
+import { termiteLinkForCity } from '@/lib/termite-pages';
 /**
  * DeepCityPage — shared layout for wealthy-corridor "deep" city pages
  * (Vestavia Hills, Homewood, Hoover, Mt Laurel, Greystone, Chelsea, Trussville…).
@@ -247,6 +248,11 @@ export default function DeepCityPage({ config: c }: { config: DeepCityConfig }) 
             <Plan name="Mosquito Yard" price="$45" unit="/month" features={["30-day yard barrier", "March – October (8 visits)", "Targets resting & breeding zones", "Tick add-on available"]} />
             <Plan name="Mosquito + Tick" price="$65" unit="/month" features={["Mosquito + tick + chigger", "30-day yard barrier", "Best for wooded lots", "March – October"]} />
           </div>
+          {/* Termite destination: lib/termite-pages.ts — this template linked termite nowhere until 2026-12-09. */}
+          <p style={{ maxWidth: 1100, margin: "1.5rem auto 0", textAlign: "center", color: "#4b5563", fontSize: 15 }}>
+            Sentricon® termite protection for {c.name} homes is priced after a free termite inspection.{" "}
+            <Link href={termiteLinkForCity(c.slug).href} style={{ color: F, fontWeight: 600 }}>{termiteLinkForCity(c.slug).label} →</Link>
+          </p>
         </section>
 
         {/* INTERNAL LINKS */}
