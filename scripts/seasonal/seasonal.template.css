@@ -1,0 +1,165 @@
+/*
+   public/seasonal.css — holiday decorations (added 2026-12-10). Loaded only in season.
+
+   Everything here is gated on <html data-season="…">, which the inline script
+   from lib/season.ts sets before first paint (America/Chicago calendar:
+   Christmas Dec 10–26, New Year Dec 27–Jan 5, standard site from Jan 6).
+   Without the attribute — out of season, or with JavaScript off — every rule
+   below is inert and the site looks exactly as it does the rest of the year.
+
+   Rules this file keeps:
+   - Decorations are overlays (absolute) inside boxes that already exist, so
+     turning them on or off cannot shift layout. aria-hidden, pointer-events:none.
+   - Artwork is inline SVG / CSS gradients: no images, fonts or requests.
+   - The only motion is a slow glow on the bulbs, and it stops for
+     prefers-reduced-motion. The lights fade away once the page is scrolled so
+     the sticky header never hangs decorations over content being read.
+   - The artwork (url placeholders) is drawn in gen-seasonal-css.mjs and
+     embedded once here, so it is cached instead of repeated in every page.
+   - Dates live in lib/season.ts, not here.
+*/
+
+.ec-season { display: none; }
+html[data-season="christmas"] .ec-season.ec-xmas,
+html[data-season="newyear"] .ec-season.ec-ny { display: block; }
+
+/* ── Header: hanging lights (Christmas) / gold star garland (New Year) ───── */
+html[data-season] .sh-header { position: relative; }
+.ec-lights, .ec-garland {
+  position: absolute; left: 0; right: 0; top: 100%; height: 36px; z-index: 1;
+  pointer-events: none; background-repeat: repeat-x; background-position: center top;
+  transition: opacity .35s ease, transform .35s ease;
+}
+.ec-lights { background-image: __LIGHTS__; }
+.ec-garland { height: 36px; background-image: __GARLAND__; }
+.ec-lights::before, .ec-lights::after, .ec-garland::before, .ec-garland::after {
+  content: ""; position: absolute; inset: 0; background-repeat: repeat-x; background-position: center top;
+  animation: ec-glow 3.2s ease-in-out infinite alternate;
+}
+.ec-lights::before { background-image: __GLOWA__; }
+.ec-lights::after  { background-image: __GLOWB__; animation-delay: -1.6s; }
+.ec-garland::before { background-image: __GGLOWA__; }
+.ec-garland::after  { background-image: __GGLOWB__; animation-delay: -1.6s; }
+@keyframes ec-glow { from { opacity: .25; } to { opacity: .95; } }
+.sh-shell[data-scrolled="true"] .ec-lights,
+.sh-shell[data-scrolled="true"] .ec-garland { opacity: 0; transform: translateY(-6px); }
+.sh-shell[data-scrolled="true"] .ec-lights::before, .sh-shell[data-scrolled="true"] .ec-lights::after,
+.sh-shell[data-scrolled="true"] .ec-garland::before, .sh-shell[data-scrolled="true"] .ec-garland::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ec-lights::before, .ec-lights::after, .ec-garland::before, .ec-garland::after { animation: none; opacity: .85; }
+  .ec-lights, .ec-garland { transition: none; }
+}
+/* Gold edge under the header while lights are up. */
+html[data-season] .sh-header { border-bottom-color: #F5A800; }
+
+/* ── Trust banner: evergreen (Christmas) / midnight green with gold (New Year) ── */
+html[data-season="christmas"] .sh-banner {
+  background:
+    radial-gradient(circle at 50% -40%, rgba(245,168,0,.22), transparent 55%),
+    linear-gradient(135deg, #0E8E40 0%, #0A7935 50%, #07642B 100%);
+  box-shadow: inset 0 -2px 0 #F5A800;
+}
+html[data-season="newyear"] .sh-banner {
+  background:
+    radial-gradient(1.6px 1.6px at 30px 10px, rgba(255,212,92,.95), transparent),
+    radial-gradient(1.2px 1.2px at 140px 22px, rgba(254,253,248,.8), transparent),
+    radial-gradient(1.4px 1.4px at 230px 8px, rgba(245,168,0,.95), transparent),
+    linear-gradient(135deg, #07642B 0%, #0A7935 50%, #07642B 100%);
+  background-size: 260px 100%, 260px 100%, 260px 100%, auto;
+  box-shadow: inset 0 -2px 0 #F5A800;
+}
+html[data-season] .sh-banner-gold { color: #FFD45C; }
+/* Artwork pieces: background images, so the SVG is downloaded once with this file. */
+.ec-art { background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none; }
+.ec-art-bough { background-image: __BOUGH__; aspect-ratio: 200 / 92; }
+.ec-art-stars { background-image: __STARS__; aspect-ratio: 160 / 92; }
+.ec-art-bow { background-image: __BOW__; aspect-ratio: 80 / 52; }
+
+.ec-banner-art { position: absolute; top: 50%; width: 132px; }
+.ec-banner-left { left: -10px; transform: translateY(-58%); }
+.ec-banner-right { right: -10px; transform: translateY(-58%) scaleX(-1); }
+@media (max-width: 1100px) { html[data-season] .ec-season.ec-banner-art { display: none; } }
+
+/* ── Homepage hero photograph: framed, with corner boughs and a bow ─────── */
+.ec-hero-frame { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 1; }
+.ec-hero-frame.ec-xmas {
+  box-shadow: inset 0 0 0 7px #0A7935, inset 0 0 0 10px #F5A800, inset 0 0 0 11px rgba(254,253,248,.7), inset 0 0 40px rgba(7,100,43,.3);
+}
+.ec-hero-frame.ec-ny {
+  box-shadow: inset 0 0 0 6px #07642B, inset 0 0 0 9px #F5A800, inset 0 0 0 12px #07642B, inset 0 0 0 13px #FFD45C, inset 0 0 40px rgba(7,100,43,.3);
+}
+.ec-hero-corner { display: block; position: absolute; top: -2px; width: min(40%, 250px); filter: drop-shadow(0 3px 4px rgba(10,30,18,.35)); }
+.ec-hero-corner-left { left: -2px; }
+.ec-hero-corner-right { right: -2px; transform: scaleX(-1); }
+.ec-ny .ec-hero-corner { width: min(34%, 200px); top: 4px; }
+.ec-ny .ec-hero-corner-left { left: 6px; }
+.ec-ny .ec-hero-corner-right { right: 6px; }
+.ec-hero-bow { display: block; position: absolute; top: 0; left: 50%; width: 76px; transform: translateX(-50%); filter: drop-shadow(0 3px 4px rgba(60,10,15,.35)); }
+
+/* Seasonal caption: the existing caption box changes its words and dress. */
+.ec-cap { display: inline; }
+.ec-cap-xmas, .ec-cap-ny { display: none; }
+html[data-season="christmas"] .ec-cap-std, html[data-season="newyear"] .ec-cap-std { display: none; }
+html[data-season="christmas"] .ec-cap-xmas, html[data-season="newyear"] .ec-cap-ny { display: inline; }
+html[data-season] .ec-hero-caption { z-index: 2; background: #07642B; color: #FEFDF8; border: 1.5px solid #F5A800; box-shadow: 0 8px 26px rgba(7,60,28,.35); }
+html[data-season] .ec-hero-caption strong { color: #FFD45C; }
+html[data-season] .ec-hero-caption .ec-cap-mark { color: #F5A800; }
+.ec-cap-ny small { display: block; font-size: .86em; opacity: .9; font-weight: 500; }
+html[data-season] .ec-hero-caption .ec-cap-title { font-family: var(--font-serif), Georgia, serif; font-weight: 700; font-size: 1.12em; letter-spacing: .005em; }
+
+
+/* ── Snow (Christmas only): two drifting layers over the hero photo and the top
+   banner. Moves by transform only (GPU-composited, no layout or repaint), stops
+   for reduced motion and once the header is scrolled. Overlays, pointer-events
+   none, so nothing can be covered for a tap. ─────────────────────────────── */
+.ec-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.ec-snow::before, .ec-snow::after { content: ""; position: absolute; left: 0; right: 0; top: -260px; bottom: 0; will-change: transform; }
+.ec-snow::before { background: __SNOWA__ repeat 0 0 / 180px 180px; animation: ec-snow-a 11s linear infinite; }
+.ec-snow::after  { background: __SNOWB__ repeat 40px 0 / 260px 260px; animation: ec-snow-b 16s linear infinite; opacity: .9; }
+@keyframes ec-snow-a { from { transform: translateY(0); } to { transform: translateY(180px); } }
+@keyframes ec-snow-b { from { transform: translateY(0) translateX(0); } to { transform: translateY(260px) translateX(-26px); } }
+html[data-season="christmas"] .sh-banner::after {
+  content: ""; position: absolute; inset: -180px 0 0 0; pointer-events: none;
+  background: __SNOWA__ repeat 0 0 / 180px 180px; opacity: .75; animation: ec-snow-a 11s linear infinite; will-change: transform;
+}
+html[data-season="christmas"] .sh-banner-inner { position: relative; z-index: 1; }
+.sh-shell[data-scrolled="true"] .sh-banner::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ec-snow::before, .ec-snow::after, html[data-season="christmas"] .sh-banner::after { animation: none; }
+}
+
+@media (max-width: 759px) {
+  .ec-hero-frame.ec-xmas { box-shadow: inset 0 0 0 5px #0A7935, inset 0 0 0 7px #F5A800, inset 0 0 26px rgba(7,100,43,.28); }
+  .ec-hero-frame.ec-ny { box-shadow: inset 0 0 0 4px #07642B, inset 0 0 0 6px #F5A800, inset 0 0 26px rgba(7,100,43,.28); }
+  .ec-hero-corner { width: 42%; }
+  .ec-hero-bow { width: 56px; }
+  .ec-lights { height: 28px; background-size: 186px 28px; }
+  .ec-lights::before, .ec-lights::after { background-size: 186px 28px; }
+  .ec-garland { height: 28px; background-size: 186px 28px; }
+  .ec-garland::before, .ec-garland::after { background-size: 186px 28px; }
+}
+
+/* ── Santa (Christmas only): a small sleigh glides across the homepage photo,
+   then stays off-frame for the rest of a 34s cycle. Transform-only animation
+   on a full-width track (translateX(100%) = the photo's width), clipped by the
+   frame; paused once the header is scrolled, removed for reduced motion. ──── */
+.ec-santa { position: absolute; left: 0; right: 0; top: 19%; height: 76px; overflow: hidden; pointer-events: none; }
+.ec-santa::before {
+  content: ""; position: absolute; inset: 0; width: 100%;
+  background: __SANTA__ no-repeat 0 50% / 196px 68px;
+  transform: translate3d(-210px, 0, 0);
+  animation: ec-santa-fly 34s linear 1.2s infinite; will-change: transform;
+}
+@keyframes ec-santa-fly {
+  0%   { transform: translate3d(-210px, 14px, 0); }
+  6%   { transform: translate3d(calc(25% - 52px), -4px, 0); }
+  12%  { transform: translate3d(calc(50% - 105px), 6px, 0); }
+  18%  { transform: translate3d(calc(75% - 158px), -6px, 0); }
+  24%, 100% { transform: translate3d(100%, 4px, 0); }
+}
+html:has(.sh-shell[data-scrolled="true"]) .ec-santa::before { animation-play-state: paused; }
+@media (max-width: 759px) {
+  .ec-santa { top: 31%; height: 56px; }
+  .ec-santa::before { background-size: 124px 43px; }
+}
+@media (prefers-reduced-motion: reduce) { .ec-santa { display: none; } }

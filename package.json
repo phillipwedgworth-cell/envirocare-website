@@ -22,6 +22,7 @@
     "test:nwqa-budget": "node scripts/test-nwqa-budget.mjs",
     "test:fieldster": "node --no-warnings scripts/test-fieldster-client.mjs",
     "test:earned-mentions": "node scripts/test-earned-mentions.mjs",
+    "test:season": "node --no-warnings scripts/test-season.mjs",
     "test:seo-snapshot": "node --no-warnings scripts/test-seo-snapshot-digest.mjs",
     "test:watchdog-vercel": "node --no-warnings scripts/test-watchdog-vercel.mjs",
     "fieldster:health": "node agents/fieldster-health.mjs",
