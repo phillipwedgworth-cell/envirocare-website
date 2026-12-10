@@ -422,8 +422,11 @@ export async function run() {
     task: `NeuronWriter content quality QA report for ${results.length} EnviroCare service and city pages (${results.filter(r => !r.error).length} scored, ${results.filter(r => r.error).length} errored).\nPAGES (page — score — gap to the 70 threshold). Pages marked ERROR are real pages whose NeuronWriter fetch failed this run; the report SHOULD list them as errors:\n${results.map(r => r.error ? `- ${r.page} — ERROR (${String(r.error).slice(0, 100)}) — not scored` : `- ${r.page} — ${r.score}/100 — ${r.score < 70 ? `${70 - r.score} below 70` : 'none'}`).join('\n')}`,
     output: draft,
     // Scales with the page count: the cap was fixed at 1,100 words for 16 pages
-    // and never moved when the set grew to 37.
-    rubric: rubricFor(results.filter(r => !r.error).length),
+    // and never moved when the set grew to 37. Use the SAME count the worker is
+    // given (all pages, errored ones included, since the task asks for them to
+    // be listed); a smaller critic cap rejected reports the worker was told
+    // were within budget (Vercel Agent review on #396, 2026-12-10).
+    rubric: rubricFor(results.length),
     revise: fb => workerDraft(results, fb),
     toolErrors,
     toolCalls: results.map(r => `neuronwriter_score(${r.page}) — ${r.error ? `error: ${String(r.error).slice(0, 100)}` : `ok, ${r.score}/100`}`),
