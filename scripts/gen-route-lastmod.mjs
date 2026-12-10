@@ -167,9 +167,16 @@ function pageRefreshDates() {
     fail(`PAGE_REFRESH_JSON in ${file} is not valid JSON: ${e.message}`);
   }
   const out = {};
-  for (const [route, entry] of Object.entries(parsed)) {
+  for (const [key, entry] of Object.entries(parsed)) {
     const d = entry && entry.updatedAt;
-    if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) out[route] = d;
+    if (typeof d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+    // Section entries are keyed '<route>#<section>' ('/huntsville-termite-control#inspection')
+    // and render on <route>. Until 2026-12-09 they were looked up by the full key,
+    // which matches no route, so a section refresh never moved its page's lastmod:
+    // PR #382 changed /huntsville-termite-control on 12-09 while the map kept 12-01.
+    // A route takes the newest date across its own entry and all its sections.
+    const route = key.split('#')[0];
+    if (!out[route] || d > out[route]) out[route] = d;
   }
   if (Object.keys(out).length === 0) {
     fail(`PAGE_REFRESH_JSON in ${file} yielded no dated entries.`);
