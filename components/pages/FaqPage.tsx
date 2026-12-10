@@ -45,7 +45,7 @@ export default function FaqPage() {
           <div className="faq-list-wide">
             <details className="faq-item">
               <summary className="faq-q">Are you really family-owned since 1958?</summary>
-              <div className="faq-a">Yes. The Wedgworth family started EnviroCare in 1958 in Alexander City, Alabama. We're now in our fourth generation. Kevin Wedgworth is the current owner; his father and grandfather built the business before him, and the fourth generation of the family works in the business today.</div>
+              <div className="faq-a">Yes. The Wedgworth family's Alabama pest-control history began in Alexander City in 1958. Today EnviroCare Pest Services (EnviroCare, LLC) is a fourth-generation family business led by Kevin Wedgworth, Owner &amp; Operator.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">How many offices do you have?</summary>
@@ -61,7 +61,7 @@ export default function FaqPage() {
             </details>
             <details className="faq-item">
               <summary className="faq-q">How quickly can you schedule service?</summary>
-              <div className="faq-a">Most non-emergency calls are scheduled within 5 business days. Emergency situations (active infestation, fire ant stings, etc.) get same- or next-day response.</div>
+              <div className="faq-a">Scheduling depends on the service, property location and current route availability. Contact the office serving your address to discuss the problem and confirm an appointment.</div>
             </details>
           </div>
         </div>
@@ -77,11 +77,11 @@ export default function FaqPage() {
             </details>
             <details className="faq-item">
               <summary className="faq-q">How much does termite protection cost?</summary>
-              <div className="faq-a">Termite is priced after a free termite inspection — your Sentricon® price depends on your home's linear footage and foundation type. EnviroCare's plan includes an annual inspection. Most agreements are retreatment-only; repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to the terms of the agreement. The termite inspection is always free; real-estate WDO letters are a separate service, as low as $125.</div>
+              <div className="faq-a">Termite is priced after a free termite inspection — your Sentricon® price depends on your home's linear footage and foundation type. EnviroCare's plan includes an annual inspection. Most agreements are retreatment-only; repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement. The termite inspection is always free; real-estate WDO letters are a separate service, as low as $125.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">Do you bundle services?</summary>
-              <div className="faq-a">Yes — convenience bundling. You get one plan and one invoice for combined services like Pest + Mosquito (from $69/mo) or the Complete bundle (pest + termite + mosquito, from ~$100/mo). We don't discount bundles — we keep individual prices low instead. {ACH_TERMS}</div>
+              <div className="faq-a">Yes. Combining services can simplify scheduling and billing. Pest + Mosquito starts at $69/mo. Mosquito service is $45/mo for an average-size yard or $34/mo when paired with a pest plan; the final price is confirmed after inspection. Termite protection is quoted separately after a free termite inspection. {ACH_TERMS}</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">Is there a setup fee?</summary>
@@ -101,23 +101,23 @@ export default function FaqPage() {
           <div className="faq-list-wide">
             <details className="faq-item">
               <summary className="faq-q">How is Sentricon® different from liquid termite treatments?</summary>
-              <div className="faq-a">Liquid treatments create a chemical barrier in the soil — they require drilling through concrete, work for 5-7 years before retreatment, and don't eliminate the colony. Sentricon® places bait stations in the ground that termites carry back to the colony, eliminating the whole population. No drilling required.</div>
+              <div className="faq-a">Liquid termiticides treat soil around or beneath a structure and may require drilling where access is limited. Sentricon® uses in-ground bait stations that foraging termites feed on; the bait is designed to affect the colony. EnviroCare offers Sentricon® to new termite customers and continues liquid service for existing liquid-program customers. Installation and service depend on the property and inspection findings.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">What does the $1M coverage actually cover?</summary>
-              <div className="faq-a">If subterranean termites cause damage to your home while you're on Sentricon® Always Active™ and we've been maintaining it, EnviroCare covers repair costs up to $1,000,000. That coverage is subject to the terms of the agreement — four generations of Wedgworths standing behind your home.</div>
+              <div className="faq-a">Most EnviroCare termite agreements are retreatment-only. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement. EnviroCare provides the coverage, not the bait manufacturer. Review your signed agreement for eligibility, exclusions and claim requirements.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">Will Sentricon® mess up my landscaping?</summary>
-              <div className="faq-a">No. Bait stations are about the size of a soda can and installed flush with the ground around your home perimeter. No drilling, no concrete cuts, no torn-up flowerbeds.</div>
+              <div className="faq-a">Bait stations are generally installed in the ground around a structure, with minimal disruption where soil access is available. Ask the technician about placement around patios, paving and landscaping; requirements vary by property.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">How fast does Sentricon® work?</summary>
-              <div className="faq-a">Active termite colonies typically die out within 90 days of bait stations being installed. Sentricon® works by sterilizing the queen — without her, the colony collapses.</div>
+              <div className="faq-a">The timing varies with termite activity, when termites encounter and feed on the bait, and conditions at the property. Sentricon® uses bait designed to interfere with termite development. Ongoing station service and inspections remain important; the technician can explain the findings and next steps.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">Can you do a WDO inspection for refinancing or selling?</summary>
-              <div className="faq-a">Yes — we provide the Official Alabama Wood Infestation Inspection Report (the Wood-Destroying Organism letter) accepted by every Alabama lender. It is a separate, paid service, as low as $125. The free termite inspection that prices a Sentricon® system is not a WDO letter.</div>
+              <div className="faq-a">Yes. We provide the Official Alabama Wood Infestation Inspection Report (often called a WDO letter) for real-estate transactions. It is a separate paid service, as low as $125. Confirm the required form and timing with your lender or closing agent and the final fee with our office. A free termite inspection for a treatment quote is not a WDO letter.</div>
             </details>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function FaqPage() {
           <div className="faq-list-wide">
             <details className="faq-item">
               <summary className="faq-q">When does mosquito season run in Alabama?</summary>
-              <div className="faq-a">March through October. Mosquitoes are inactive below 50°F. We may extend earlier or later in warm springs/falls.</div>
+              <div className="faq-a">Our seasonal mosquito program includes eight scheduled treatments from March through October. Monthly ACH billing spreads payments across the year; treatment timing is subject to weather and service availability.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">How long does a mosquito application last?</summary>
@@ -137,7 +137,7 @@ export default function FaqPage() {
             </details>
             <details className="faq-item">
               <summary className="faq-q">What precautions do you take around dogs and kids?</summary>
-              <div className="faq-a">We use EPA-registered products applied strictly according to label directions. Treated exterior surfaces are typically dry in about 30 minutes; your technician will confirm re-entry timing for any interior application.</div>
+              <div className="faq-a">We use EPA-registered products applied according to label directions. Follow the product-specific instructions and the technician's guidance for keeping children and pets away from treated areas and for re-entry.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">Do you treat for ticks?</summary>
@@ -145,7 +145,7 @@ export default function FaqPage() {
             </details>
             <details className="faq-item">
               <summary className="faq-q">What about pollinators like bees and butterflies?</summary>
-              <div className="faq-a">We avoid direct application to flowering plants and bee/butterfly habitat. Bee-safe practices are standard — we won't spray actively flowering plants.</div>
+              <div className="faq-a">We follow product label directions, including applicable restrictions concerning flowering plants and pollinators. Tell the technician about flowering plants and pollinator habitat at your property before treatment.</div>
             </details>
           </div>
         </div>
@@ -161,15 +161,15 @@ export default function FaqPage() {
             </details>
             <details className="faq-item">
               <summary className="faq-q">How long until my pets/kids can go back in the yard?</summary>
-              <div className="faq-a">Typically 30 minutes — once the application is dry. We apply during weather conditions that allow quick drying.</div>
+              <div className="faq-a">Re-entry instructions depend on the product and application. Follow the label directions and your technician's instructions before children or pets return to treated areas.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">Do you treat inside the house?</summary>
-              <div className="faq-a">If pests show up inside between bi-monthly visits, we come back and treat inside at no extra charge. We focus on exterior perimeter treatment since 90%+ of pests enter from outside, but interior is available anytime.</div>
+              <div className="faq-a">Our bi-monthly pest plan is exterior-first, with interior treatment when needed and covered re-service between scheduled visits at no extra charge. Contact the office to arrange service and confirm whether the pest is covered.</div>
             </details>
             <details className="faq-item">
               <summary className="faq-q">What if I'm pregnant or have a newborn?</summary>
-              <div className="faq-a">Mention it when scheduling and we'll discuss timing, products, and safety protocols. We've handled this many times — we'll work with your concerns.</div>
+              <div className="faq-a">Tell the office about your concerns before scheduling. Ask for the product label, application and re-entry instructions; discuss individual health questions with your healthcare professional.</div>
             </details>
           </div>
         </div>
