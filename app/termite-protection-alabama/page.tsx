@@ -40,8 +40,9 @@ export const metadata: Metadata = withOpenGraph({
 const COVERAGE =
   'up to $1,000,000 in EnviroCare damage repair coverage, subject to inspection and approval and subject to the terms of the agreement';
 
-const RULE_16 = 'https://admincode.legislature.state.al.us/api/rule/80-10-9-.16';
-const RULE_18 = 'https://admincode.legislature.state.al.us/api/rule/80-10-9-.18';
+const RULE_16 = 'https://admincode.alaleg.gov/administrative-code/80-10-9-.16';
+const EXTENSION_INSPECTION = 'https://www.aces.edu/blog/topics/home-family/schedule-your-termite-annual-inspection-to-avoid-costly-home-damage/';
+const RULE_18 = 'https://admincode.alaleg.gov/administrative-code/80-10-9-.18';
 
 type Link = { href: string; label: string };
 type Section = { id: string; h: string; answer: string; more: string[]; links: Link[] };
@@ -138,7 +139,8 @@ const SECTIONS: Section[] = [
     answer:
       'Compare written proposals for the same home. Check the company license, the treatment method, whether the agreement is retreatment-only or includes repair coverage, the coverage limit and exclusions, the inspection schedule, the annual renewal, and transfer if you sell.',
     more: [
-      'Alabama rules require a written contract before subterranean termite work begins, and for an existing home that contract must include a foundation diagram or sketch (Ala. Admin. Code r. 80-10-9-.16). Ask for both before work is scheduled.',
+      'Alabama rules require a written contract before subterranean termite work begins. For existing buildings, the contract must include a foundation diagram or sketch disclosing visible evidence of termite activity. The front page must distinguish retreatment-only from retreatment with repair coverage, subject to the stated limits (Ala. Admin. Code r. 80-10-9-.16).',
+      'Ask about the renewal fee, how long that fee is fixed, the reinspection interval and the documents you will receive following an annual inspection. These are more useful comparisons than the treatment brand alone.',
     ],
     links: [
       { href: '/blog/termite-questions-alabama-homeowners', label: 'Termite questions Alabama homeowners ask' },
@@ -174,6 +176,18 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
+const COMPARISON_QUESTIONS = [
+  ['Written coverage', 'Retreatment only, or retreatment with repair coverage? Read the front-page statement.'],
+  ['Repair limits and exclusions', 'If repairs are included, what are the dollar limit, eligible damage and excluded conditions?'],
+  ['Initial inspection and diagram', 'Which structures and accessible areas were inspected? What evidence or limitations are recorded?'],
+  ['Treatment and monitoring', 'What method and product are proposed? For bait systems, the agreement must name the bait product and include a diagram showing where the stations are placed, and stations are monitored at least every 90 days unless the product label says otherwise.'],
+  ['Initial and renewal charges', 'What is the total initial charge, renewal fee and period for which the fee is fixed?'],
+  ['Inspection records', 'When is reinspection due, and how do I receive the signed annual inspection report?'],
+  ['If activity returns', 'How do I report it, what is the response procedure and which obligations are covered?'],
+  ['Transfer or lapse', 'Can coverage transfer at a sale? What fees, approvals or inspections apply after a transfer or lapse?'],
+  ['Closing reports', 'Is a separate paid WDO report required for the transaction? Confirm with the lender or closing agent.'],
+] as const;
+
 const OFFICE_LIST = [OFFICES['birmingham-downtown'], OFFICES.birmingham, OFFICES['lake-martin'], OFFICES.huntsville];
 
 const jsonLd = {
@@ -188,7 +202,7 @@ const jsonLd = {
       isPartOf: { '@id': `${BASE}/#website` },
       about: { '@id': `${BASE}/#organization` },
       publisher: { '@id': `${BASE}/#organization` },
-      dateModified: '2026-11-27',
+      dateModified: '2026-12-09',
       hasPart: SECTIONS.map((s) => ({ '@type': 'WebPageElement', name: s.h, url: `${BASE}${PATH}#${s.id}` })),
     },
     {
@@ -253,6 +267,7 @@ export default function TermiteProtectionAlabamaPage() {
               {SECTIONS.map((s) => (
                 <li key={s.id}><a href={`#${s.id}`} style={{ color: GREEN, textDecoration: 'none' }}>{s.h}</a></li>
               ))}
+              <li><a href="#agreement-worksheet" style={{ color: GREEN, textDecoration: 'none' }}>Termite agreement comparison worksheet</a></li>
             </ul>
           </nav>
 
@@ -270,6 +285,24 @@ export default function TermiteProtectionAlabamaPage() {
               </ul>
             </section>
           ))}
+
+          <section id="agreement-worksheet" aria-labelledby="agreement-worksheet-heading" style={{ maxWidth: 920 }}>
+            <h2 id="agreement-worksheet-heading" style={h2}>Termite agreement comparison worksheet</h2>
+            <p style={p}>Use this checklist before renewing coverage or comparing quotes for the same property. Copy or print the questions and write the answers from each proposal side by side. Keep the written documents and ask the provider to explain any blank or unclear answer.</p>
+            <div style={{ overflowX: 'auto', background: '#fff', border: '1px solid #d7dfd8', borderRadius: 8 }}>
+              <table style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: 15, lineHeight: 1.5 }}>
+                <caption style={{ textAlign: 'left', padding: 14, fontWeight: 600 }}>Questions to compare before signing or renewing</caption>
+                <thead><tr><th scope="col" style={{ padding: 12, textAlign: 'left', width: '25%', background: '#edf3ee' }}>Item</th><th scope="col" style={{ padding: 12, textAlign: 'left', background: '#edf3ee' }}>What to confirm</th></tr></thead>
+                <tbody>{COMPARISON_QUESTIONS.map(([item, question]) => (
+                  <tr key={item} style={{ borderTop: '1px solid #d7dfd8' }}>
+                    <th scope="row" style={{ padding: 12, textAlign: 'left', verticalAlign: 'top', color: DEEP }}>{item}</th>
+                    <td style={{ padding: 12, verticalAlign: 'top' }}>{question}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+            <p style={{ ...p, marginTop: 16 }}>For the underlying Alabama contract requirements, read <a href={RULE_16} style={a}>Rule 80-10-9-.16</a>. For help preparing for an inspection and recognizing conditions associated with termite activity, see the <a href={EXTENSION_INSPECTION} style={a}>Alabama Cooperative Extension termite inspection guide</a>. This worksheet is educational; your own written agreement determines its coverage and obligations.</p>
+          </section>
 
           <h2 style={h2}>Common questions</h2>
           <div style={{ maxWidth: 820 }}>
@@ -296,7 +329,7 @@ export default function TermiteProtectionAlabamaPage() {
             Alabama rule references: <a href={RULE_16} rel="noreferrer" style={{ color: '#5A6660' }}>Ala. Admin. Code r. 80-10-9-.16</a>
             {' '}(termite contracts) and <a href={RULE_18} rel="noreferrer" style={{ color: '#5A6660' }}>r. 80-10-9-.18</a>
             {' '}(Official Alabama Wood Infestation Inspection Report), published by the Alabama Legislative Services Agency.
-            Coverage, exclusions and inspection duties are set by your written agreement. Updated November 2026.
+            Coverage, exclusions and inspection duties are set by your written agreement. Updated December 2026.
           </p>
         </section>
       </main>

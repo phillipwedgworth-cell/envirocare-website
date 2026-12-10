@@ -46,7 +46,7 @@ const MUT = "#4b5563";
 /* ---------------------------------------------------------------- content */
 
 const ORDER_INFO: [string, string][] = [
-  ["Full property address", "Including unit or lot number. A wrong address is the single most common reason a letter has to be reissued."],
+  ["Full property address", "Including unit or lot number. Confirm the property identification so the report is issued for the correct structure."],
   ["Closing date", "Give it at order time. Everything is scheduled backward from this."],
   ["Loan type", "VA, FHA, conventional or refinance. It changes who receives the report and how closely it gets read."],
   ["Who gets the finished letter", "Agent, closing attorney, lender processor, buyer — list every address up front rather than forwarding it later."],
@@ -55,9 +55,9 @@ const ORDER_INFO: [string, string][] = [
 ];
 
 const PREP = [
-  { t: "Crawlspace access, unlocked and clear", b: "This is the number one cause of a return trip. The inspector has to physically enter. A padlocked door, a screwed-down panel, or a hatch blocked by stored furniture means the inspection cannot be completed that day." },
+  { t: "Crawlspace access, unlocked and clear", b: "Make existing access available without dismantling the structure. The inspection covers visible, accessible areas; obstructions may be documented as limitations and a further visit may be needed." },
   { t: "Attic hatch reachable", b: "Move anything stacked underneath it. If the only access is inside a closet, clear the shelf below." },
-  { t: "Garage perimeter walls exposed", b: "Boxes, shelving and stored lumber against the walls hide exactly the areas that have to be examined. Twelve to eighteen inches of clearance is enough." },
+  { t: "Garage perimeter walls exposed", b: "Boxes, shelving and stored lumber against the walls hide exactly the areas that have to be examined. Leave sufficient room for the inspector to see and reach the accessible area; ask the office if you are unsure." },
   { t: "Water heater and under-sink cabinets clear", b: "Plumbing penetrations and any long-term moisture around them are inspection points." },
   { t: "Gates unlocked, pets secured", b: "A dog in the back yard stops the exterior inspection as completely as a locked gate does." },
   { t: "Utilities on", b: "On a vacant or foreclosure property, no power means no light in the crawlspace or attic. Confirm before the appointment, not on the day." },
@@ -69,16 +69,17 @@ const PREP = [
 // per-part breakdown is corroborated by the printed state forms in circulation
 // (Part A = the report, Part B = the diagram plus the consumer information
 // section). Physical format deliberately not asserted — it varies by printer.
+// Authoritative rule: https://admincode.alaleg.gov/administrative-code/80-10-9-.18
 const PARTS = [
   {
     tag: "Part A",
     title: "The report itself",
-    b: "Carries the inspecting company's identity — name, address and the license or permit number of the certified operator — plus the inspection date, the findings, and any recommendations. This is the part everyone means when they say “the termite letter.” It also carries the buyer's acknowledgment line, and that line refers to Part A AND Part B together.",
+    b: "Carries the inspecting company's identity — name, address and the license or permit number of the certified operator — plus the inspection date, the findings, and any recommendations. This is the part everyone means when they say “the termite letter.” Review both parts of the current official form and complete its applicable acknowledgment requirements.",
   },
   {
     tag: "Part B",
     title: "The diagram and the consumer information section",
-    b: "A sketch of the structure showing where findings and inaccessible areas actually are, plus the CONSUMER INFORMATION SECTION setting out the scope and limitations of the inspection. It is not an optional attachment or a courtesy page — Rule 80-10-9-.18 names Part B in the same breath as Part A and requires both.",
+    b: "The companion report material includes the consumer information on the inspection's scope and limitations. Review the current official form, including its findings, diagram and signature requirements. It is not an optional attachment or a courtesy page — Rule 80-10-9-.18 names Part B in the same breath as Part A and requires both.",
   },
 ];
 
@@ -105,7 +106,7 @@ const FAQS = [
   },
   {
     q: "Who pays for the inspection, and how long is a report good for?",
-    a: "In general the seller provides the report, but who pays is set by the purchase contract, not by the inspection company, and it varies between transactions — check the contract on each file. On validity, note what Rule 80-10-9-.18 actually provides: where the report certifies apparent freedom from wood-destroying organisms and an infestation is found within ninety days of issuance, the licensee must treat the structure at no charge. That ninety-day provision is not the same thing as a lender's acceptance window, which is set by the lender. Confirm the lender's requirement separately.",
+    a: "In general the seller provides the report, but who pays is set by the purchase contract, not by the inspection company, and it varies between transactions — check the contract on each file. On validity, note what Rule 80-10-9-.18 actually provides: when an infestation covered by the report's certification is discovered within 90 days of issuance, the rule provides for treatment by the licensee without charge, subject to its specified conditions. That ninety-day provision is not the same thing as a lender's acceptance window, which is set by the lender. Confirm the lender's requirement separately.",
   },
   {
     q: "What happens to areas the inspector cannot reach?",
@@ -113,15 +114,15 @@ const FAQS = [
   },
   {
     q: "How long does the inspector keep a copy?",
-    a: "Rule 80-10-9-.18 requires the permittee to keep a copy of Part A and Part B on file for one year following the inspection, available to the Commissioner of Agriculture and Industries or an authorized agent on request. If you need a reissue inside that window, the file exists.",
+    a: "Rule 80-10-9-.18 requires the permittee to keep a copy of Part A and Part B on file for one year following the inspection, available to the Commissioner of Agriculture and Industries or an authorized agent on request. Contact the inspecting company about obtaining a copy or arranging any additional inspection.",
   },
   {
     q: "Does moving firewood or mulch before the inspection look like concealment?",
-    a: "No. Wood in contact with a structure is a conducive condition, and correcting it is a real correction. What is not acceptable is concealing evidence of activity or damage — that is a different thing entirely, and an experienced inspector will find it regardless.",
+    a: "No. Wood in contact with a structure is a conducive condition, and correcting it is a real correction. What is not acceptable is concealing evidence of activity or damage — that is a different thing entirely, and the report is limited to visible, accessible evidence on the inspection date.",
   },
   {
     q: "Can termite coverage transfer to the buyer at closing?",
-    a: "An existing Sentricon® system's coverage can transfer with the home, and a new plan can be set up at or after closing, with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes, subject to the terms of the agreement and to inspection. Worth raising with the buyer during the inspection period rather than after they move in.",
+    a: "Ask the provider whether the existing agreement can transfer and what approval, inspection, fees and renewal terms apply. Most EnviroCare termite agreements are retreatment-only. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.",
   },
 ];
 
@@ -144,7 +145,6 @@ const schema = [
     name: "How to prepare a property for an Alabama WDO inspection",
     description:
       "A pre-inspection checklist for Alabama real estate closings — what to have ready so a wood-destroying organism inspection can be completed in one visit.",
-    totalTime: "PT30M",
     step: PREP.map((p, i) => ({ "@type": "HowToStep", position: i + 1, name: p.t, text: p.b })),
   },
   {
@@ -196,8 +196,7 @@ export default function Page() {
             The Alabama WDO Letter Checklist
           </h1>
           <p style={{ fontSize: "clamp(16px, 2.3vw, 19px)", lineHeight: 1.65, opacity: 0.93, maxWidth: 660, margin: 0 }}>
-            Almost every WDO letter that holds up a closing does so for one of five reasons, and four of them are
-            preventable before the inspector arrives. This is the list we wish every file had run through first.
+            Prepare the property and confirm the closing requirements before ordering a WDO report. This checklist helps agents, sellers and buyers identify access limitations and gather the information the inspecting company needs.
             Use it, print it, send it to your sellers — it is free and there is nothing to fill in.
           </p>
         </div>
@@ -210,8 +209,7 @@ export default function Page() {
             1. Have these six things in front of you when you order
           </h2>
           <p style={{ fontSize: 16, color: MUT, lineHeight: 1.65, margin: "0 0 26px" }}>
-            Every one of these gets asked on the call. Having them ready turns a five-minute order into a
-            ninety-second one, and prevents the reissues that cost days later.
+            Having these details ready can help avoid scheduling and report-identification problems.
           </p>
           <ol style={{ margin: 0, padding: 0, listStyle: "none" }}>
             {ORDER_INFO.map(([t, b]) => (
@@ -261,9 +259,9 @@ export default function Page() {
           </h2>
           <p style={{ fontSize: 16, color: MUT, lineHeight: 1.65, margin: "0 0 26px" }}>
             This is the detail that most often makes a file incomplete without anyone noticing. Rule 80-10-9-.18
-            requires the Official Alabama Wood Infestation Inspection Report as Part A <em>and</em> Part B, and the
-            buyer&rsquo;s acknowledgment on Part A refers to both. A file holding only Part A is missing the half
-            that defines what the inspection did and did not cover.
+            names the Official Alabama Wood Infestation Inspection Report as Part A <em>and</em> Part B, including
+            the scope and limitations of the inspection. A file holding only Part A is missing the half that
+            defines what the inspection did and did not cover.
           </p>
           <div style={{ display: "grid", gap: 12 }}>
             {PARTS.map((p) => (
@@ -276,6 +274,13 @@ export default function Page() {
               </div>
             ))}
           </div>
+          <p style={{ fontSize: 14, color: MUT, lineHeight: 1.6, margin: "16px 0 0" }}>
+            Source:{" "}
+            <a href="https://admincode.alaleg.gov/administrative-code/80-10-9-.18" target="_blank" rel="noopener" style={{ color: GREEN, fontWeight: 700 }}>
+              Alabama Administrative Code r. 80-10-9-.18
+            </a>
+            , Alabama Department of Agriculture and Industries. Review the current official form before each closing.
+          </p>
           <div style={{ borderLeft: `4px solid ${GOLD}`, background: "#FFFDF6", borderRadius: "0 10px 10px 0", padding: "14px 18px", marginTop: 16 }}>
             <strong style={{ display: "block", fontSize: 15, marginBottom: 4 }}>Two practical consequences</strong>
             <span style={{ fontSize: 15, color: MUT, lineHeight: 1.6 }}>

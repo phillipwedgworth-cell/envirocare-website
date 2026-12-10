@@ -128,8 +128,15 @@ jobs:
         # weeks of finished NeuronWriter drafts never reached review. Now the
         # failing output is kept and the work is opened as a DRAFT PR (below),
         # so the failing guard is visible and fixable. Still never mergeable red.
+        # The refreshed copy is still UNCOMMITTED here. test:lastmod (check B)
+        # regenerates data/route-lastmod.json and fails if the committed map
+        # differs, so without this line every run that changed a page went red
+        # and opened as [GUARDS FAILING] (Dec 9 2026, run 48192518225 / PR #382).
+        # The generator dates dirty files as today; the post-commit regen below
+        # still runs and only refreshes generatedFrom.
         run: |
           set -o pipefail
+          node scripts/gen-route-lastmod.mjs || echo "::warning::gen-route-lastmod failed; test:lastmod below will show why."
           if (npm run build && npm test) 2>&1 | tee guard-output.txt; then
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
@@ -146,7 +153,7 @@ jobs:
           BR="content/refresh-$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
           git config user.name "envirocare-content-refresh"; git config user.email "agents@envirocarellc.com"
           git checkout -b "$BR"
-          git add data/page-refresh.ts data/blog-posts.ts
+          git add data/page-refresh.ts data/blog-posts.ts data/route-lastmod.json
           # one dir per add: a missing dir makes a combined `git add` add NOTHING
           for d in public/images/refresh public/images/blog; do [ -d "$d" ] && git add "$d"; done
           git commit -m "content(refresh): NeuronWriter-scored page refresh $(date -u +%Y-%m-%d)"
@@ -155,9 +162,12 @@ jobs:
           BODY=$(node -e "
             const m=require('./agents/.content-refresh-manifest.json');
             const rows=m.report.map(r=>'| '+r.route+' | '+(r.before??'')+' | '+(r.after??'')+' | '+(r.originality?Math.round(r.originality.competitor*100)+'% / '+Math.round(r.originality.site*100)+'% ('+r.originality.checked+' sites)':'')+' | '+r.outcome+' |').join('\n');
+            const c={...(m.nwCalls||{})};
+            try { const bm=require('./agents/.blog-drafts-manifest.json'); for (const [k,v] of Object.entries(bm.nwCalls||{})) c[k]=(c[k]||0)+v; } catch {}
+            const nwLine=m.nwCalls ? 'NeuronWriter calls this run (measured): '+(Object.entries(c).map(([k,v])=>k+' '+v).join(', ')||'none')+'. Analyses spent (new-query): '+(c['new-query']||0)+'.' : 'NeuronWriter call counts not recorded by this agent version.';
             let blog='';
             try { const b=require('./agents/.blog-drafts-manifest.json'); if (b.report.length) blog='\n\n### New blog posts from finished NeuronWriter drafts (agents/blog-from-drafts.mjs)\n\n| Search | Post | NW | Overlap (competitor / site) | Model | Outcome |\n|---|---|---|---|---|---|\n'+b.report.map(r=>'| '+r.keyword+' | '+(r.slug?'/blog/'+r.slug:'')+' | '+(r.score??'')+' | '+(r.competitor!=null?Math.round(r.competitor*1000)/10+'% / '+Math.round(r.site*1000)/10+'% ('+r.checked+' sites)':'')+' | '+(r.provider||'')+' | '+r.outcome+' |').join('\n'); } catch {}
-            console.log('Written by agents/content-refresh.mjs. Every added section passed: compliance scan, originality check (competitor / own-site overlap of 8-word phrases), and a NeuronWriter score gain. **Read the Vercel preview, then merge.**\n\n| Page | NW before | NW after | Overlap (competitor / site) | Outcome |\n|---|---|---|---|---|\n'+rows+'\n\nZero NeuronWriter analyses used. Memory: Supabase content_refresh_ledger + agent_memory.'+blog);
+            console.log('Written by agents/content-refresh.mjs. Every added section passed: compliance scan, originality check (competitor / own-site overlap of 8-word phrases), and a NeuronWriter score gain. **Read the Vercel preview, then merge.**\n\n| Page | NW before | NW after | Overlap (competitor / site) | Outcome |\n|---|---|---|---|---|\n'+rows+'\n\n'+nwLine+' Memory: Supabase content_refresh_ledger + agent_memory.'+blog);
           ")
           DRAFT=""; TITLE_PREFIX=""
           printf '%s\n' "$BODY" > pr-body.md

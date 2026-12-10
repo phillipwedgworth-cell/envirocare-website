@@ -3668,7 +3668,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Lake Martin Home Checklist: Before You Leave for the Week',
     excerpt: 'A lake house sits empty more than it sits full, and that is when small problems settle in. Here is the five-minute departure routine we would hand any Lake Martin or Dadeville homeowner: kitchen, standing water, a note for next time, and your service paperwork.',
     publishedAt: '2026-10-02',
-    updatedAt: '2026-11-15',
+    updatedAt: '2026-12-09',
     author: 'Kevin Wedgworth',
     category: 'Seasonal',
     readMinutes: 5,
@@ -3733,6 +3733,21 @@ export const BLOG_POSTS: BlogPost[] = [
 <li>Note any musty smell or damp spot, since moisture draws pests.</li>
 <li>Photograph and date anything new in the property log before you clean it up.</li>
 </ul>
+
+<h2>The spring reopening checklist</h2>
+
+<p>A house that sat closed all winter needs a slower first walk than a normal weekend arrival. Start with conditions, not a spray schedule.</p>
+
+<ul>
+<li>Walk the outside first. Note damaged door sweeps, gaps around pipes and wires, drainage problems and leaves or debris piled against the foundation.</li>
+<li>Look for moisture around plumbing and in the parts of the foundation you can reach without crawling into tight spaces.</li>
+<li>Check that firewood and stored lumber sit away from the house, and note any standing water or clogged gutters and drains.</li>
+<li>Photograph unusual insect activity, damaged wood or mud tubes without disturbing them, then ask us to identify what you found.</li>
+<li>Find the current termite agreement, check the renewal date and confirm when the next inspection or station service is due.</li>
+<li>If guests are coming soon, schedule service and access with the office ahead of time, and follow any re-entry instructions your technician gives you.</li>
+</ul>
+
+<p>A seasonal home often needs a different service arrangement from a full-time house. Tell us how the house is used and we will set the schedule around it.</p>
 
 <h2>When to call instead of waiting</h2>
 
