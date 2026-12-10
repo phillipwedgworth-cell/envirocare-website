@@ -155,9 +155,12 @@ jobs:
           BODY=$(node -e "
             const m=require('./agents/.content-refresh-manifest.json');
             const rows=m.report.map(r=>'| '+r.route+' | '+(r.before??'')+' | '+(r.after??'')+' | '+(r.originality?Math.round(r.originality.competitor*100)+'% / '+Math.round(r.originality.site*100)+'% ('+r.originality.checked+' sites)':'')+' | '+r.outcome+' |').join('\n');
+            const c={...(m.nwCalls||{})};
+            try { const bm=require('./agents/.blog-drafts-manifest.json'); for (const [k,v] of Object.entries(bm.nwCalls||{})) c[k]=(c[k]||0)+v; } catch {}
+            const nwLine=m.nwCalls ? 'NeuronWriter calls this run (measured): '+(Object.entries(c).map(([k,v])=>k+' '+v).join(', ')||'none')+'. Analyses spent (new-query): '+(c['new-query']||0)+'.' : 'NeuronWriter call counts not recorded by this agent version.';
             let blog='';
             try { const b=require('./agents/.blog-drafts-manifest.json'); if (b.report.length) blog='\n\n### New blog posts from finished NeuronWriter drafts (agents/blog-from-drafts.mjs)\n\n| Search | Post | NW | Overlap (competitor / site) | Model | Outcome |\n|---|---|---|---|---|---|\n'+b.report.map(r=>'| '+r.keyword+' | '+(r.slug?'/blog/'+r.slug:'')+' | '+(r.score??'')+' | '+(r.competitor!=null?Math.round(r.competitor*1000)/10+'% / '+Math.round(r.site*1000)/10+'% ('+r.checked+' sites)':'')+' | '+(r.provider||'')+' | '+r.outcome+' |').join('\n'); } catch {}
-            console.log('Written by agents/content-refresh.mjs. Every added section passed: compliance scan, originality check (competitor / own-site overlap of 8-word phrases), and a NeuronWriter score gain. **Read the Vercel preview, then merge.**\n\n| Page | NW before | NW after | Overlap (competitor / site) | Outcome |\n|---|---|---|---|---|\n'+rows+'\n\nZero NeuronWriter analyses used. Memory: Supabase content_refresh_ledger + agent_memory.'+blog);
+            console.log('Written by agents/content-refresh.mjs. Every added section passed: compliance scan, originality check (competitor / own-site overlap of 8-word phrases), and a NeuronWriter score gain. **Read the Vercel preview, then merge.**\n\n| Page | NW before | NW after | Overlap (competitor / site) | Outcome |\n|---|---|---|---|---|\n'+rows+'\n\n'+nwLine+' Memory: Supabase content_refresh_ledger + agent_memory.'+blog);
           ")
           DRAFT=""; TITLE_PREFIX=""
           printf '%s\n' "$BODY" > pr-body.md
