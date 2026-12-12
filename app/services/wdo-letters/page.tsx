@@ -204,7 +204,7 @@ export default function WDOLettersPage() {
             What the WDO inspection covers
           </h2>
           <p style={{ textAlign: "center", color: "#666", fontSize: 16, marginBottom: 48 }}>
-            Alabama's official report is defined by{' '}<a href="https://admincode.legislature.state.al.us/administrative-code/80-10-9-.18" style={{ color: DEEP, fontWeight: 600 }}>Ala. Admin. Code r. 80-10-9-.18</a>. It records visible evidence of infestation in accessible areas; hidden conditions may not be discovered. Review the issued report for its scope, limitations and applicable treatment obligations.
+            Alabama's official report is defined by{' '}<a href="https://admincode.alaleg.gov/administrative-code/80-10-9-.18" style={{ color: DEEP, fontWeight: 600 }}>Ala. Admin. Code r. 80-10-9-.18</a>. It records visible evidence of infestation in accessible areas; hidden conditions may not be discovered. Review the issued report for its scope, limitations and applicable treatment obligations.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
             {[
