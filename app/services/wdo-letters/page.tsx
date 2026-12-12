@@ -3,22 +3,22 @@ import Link from "next/link";
 import { EmojiIcon } from "@/components/shared/PestIcon";
 
 export const metadata: Metadata = {
-  title: "WDO Inspection Letters in Alabama | Realtors & Lenders",
+  title: "Alabama Termite Letters & WDO Inspections | EnviroCare",
   description:
-    "Alabama WDO inspection letters for real estate closings — fast turnaround for realtors and lenders. Birmingham, Lake Martin & Huntsville.",
+    "Buying or selling a home? Request an Alabama WDO termite letter in Birmingham, Huntsville, Shelby County or Lake Martin. Fees confirmed when scheduling.",
   alternates: { canonical: "/services/wdo-letters" },
   robots: { index: true, follow: true },
   openGraph: {
-    title: "WDO Inspection Letters in Alabama | Realtors & Lenders",
-    description: "Alabama WDO inspection letters for real estate closings — fast turnaround for realtors and lenders. Birmingham, Lake Martin & Huntsville.",
+    title: "Alabama Termite Letters & WDO Inspections | EnviroCare",
+    description: "Buying or selling a home? Request an Alabama WDO termite letter in Birmingham, Huntsville, Shelby County or Lake Martin. Fees confirmed when scheduling.",
     url: 'https://www.envirocarellc.com/services/wdo-letters',
     images: ['/og-image.png'],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "WDO Inspection Letters in Alabama | Realtors & Lenders",
-    description: "Alabama WDO inspection letters for real estate closings — fast turnaround for realtors and lenders. Birmingham, Lake Martin & Huntsville.",
+    title: "Alabama Termite Letters & WDO Inspections | EnviroCare",
+    description: "Buying or selling a home? Request an Alabama WDO termite letter in Birmingham, Huntsville, Shelby County or Lake Martin. Fees confirmed when scheduling.",
     images: ['/og-image.png'],
   },
 };
@@ -43,7 +43,7 @@ const serviceLd = {
     address: { "@type": "PostalAddress", streetAddress: "2025 Butler Rd", addressLocality: "Alabaster", addressRegion: "AL", postalCode: "35007", addressCountry: "US" },
   },
   description:
-    "Official Alabama wood-destroying organism (WDO) inspection letters for real estate closings, refinances, and VA/FHA loans.",
+    "Official Alabama Wood Infestation Inspection Reports (WDO or termite letters) for real estate transactions and applicable financing requirements.",
 };
 
 const breadcrumbLd = {
@@ -65,7 +65,7 @@ const faqLd = {
       name: "What is a WDO letter?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A WDO (wood-destroying organism) letter — formally the Alabama Wood Infestation Report — is the official termite inspection document required by most lenders for real estate closings. Issued by a licensed pest control company, the wood infestation report documents any current or past evidence of termites, powderpost beetles, wood borers, or wood-decay fungi.",
+        text: "A WDO letter, also called a termite letter, is the Official Alabama Wood Infestation Inspection Report that may be required for a real estate transaction. It records visible evidence of active or previous infestation by listed wood-destroying organisms in accessible areas on the inspection date. It is not a report of structural damage or a separate ongoing termite protection agreement.",
       },
     },
     {
@@ -78,7 +78,7 @@ const faqLd = {
       name: "How fast can I get a WDO inspection?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Most WDO inspections in our service areas are scheduled within 48–72 hours. The completed letter is emailed to the realtor and lender as soon as the inspector finalizes it. Rush options are available for tight closings.",
+        text: "Contact the office serving the property to confirm inspection availability, the closing date, access arrangements and report delivery before scheduling.",
       },
     },
     {
@@ -86,7 +86,7 @@ const faqLd = {
       name: "Do you accept VA and FHA loan inspections?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. We provide the Alabama Department of Agriculture and Industries Official Alabama Wood Infestation Inspection Report, which is accepted for VA, FHA, conventional, and refinance loans.",
+        text: "We provide the Official Alabama Wood Infestation Inspection Report. Confirm the inspection and report requirements for your particular VA, FHA, conventional or refinance transaction with your lender or closing professional.",
       },
     },
     {
@@ -94,7 +94,7 @@ const faqLd = {
       name: "What if the inspection finds active termites?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "If we find active wood-destroying organisms, we'll document the findings and provide a quote for treatment using Sentricon® or other appropriate methods. Treatment can usually happen quickly enough to keep the closing on schedule.",
+        text: "We document visible findings and discuss the next steps with you. If termite treatment is appropriate, new termite customers are offered Sentricon® protection, quoted after inspection. Ask your closing professional how the findings affect your transaction.",
       },
     },
     {
@@ -102,7 +102,7 @@ const faqLd = {
       name: "Can the buyer get a termite plan at closing?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. We can set up a Sentricon® Always Active termite plan at or after closing. Many buyers include this as part of their negotiated repairs or purchase a plan directly. Up to $1,000,000 EnviroCare damage repair coverage available, subject to the terms of the agreement.",
+        text: "Yes. Ask about transferring any existing agreement or starting a new Sentricon® termite protection plan after inspection. Most EnviroCare termite agreements are retreatment-only. On qualifying homes, repair coverage is available under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.",
       },
     },
   ],
@@ -143,16 +143,15 @@ export default function WDOLettersPage() {
                 marginBottom: 18,
               }}
             >
-              For Realtors &amp; Lenders
+              For Home Buyers &amp; Sellers
             </div>
             <h1 style={{ ...serif, fontSize: "clamp(36px, 5.5vw, 52px)", fontWeight: 700, margin: "0 0 18px", lineHeight: 1.1 }}>
-              WDO Inspection Letters
+              WDO &amp; Termite Letters
               <br />
               <em style={{ color: GOLD, fontWeight: 500 }}>For Alabama Closings</em>
             </h1>
             <p style={{ fontSize: 18, lineHeight: 1.6, opacity: 0.92, maxWidth: 720, margin: "0 auto 36px" }}>
-              Schedule an inspection in under a minute. Letter sent to your inbox once the inspector finalizes it. Closings don't
-              wait — neither do we.
+              Buying or selling a home in Birmingham, Huntsville, Shelby County or Lake Martin? Request the Official Alabama Wood Infestation Inspection Report and confirm the fee, property access and closing timeline with your local EnviroCare office.
             </p>
             <Link
               href="tel:2059406360"
@@ -167,7 +166,7 @@ export default function WDOLettersPage() {
                 textDecoration: "none",
               }}
             >
-              Schedule a WDO Inspection →
+              Call to Request a WDO Inspection →
             </Link>
           </div>
         </section>
@@ -205,7 +204,7 @@ export default function WDOLettersPage() {
             What the WDO inspection covers
           </h2>
           <p style={{ textAlign: "center", color: "#666", fontSize: 16, marginBottom: 48 }}>
-            Alabama uses the Official Alabama Wood Infestation Inspection Report (Ala. Admin. Code r. 80-10-9) — accepted by VA, FHA, and conventional lenders statewide.
+            Alabama's official report is defined by{' '}<a href="https://admincode.legislature.state.al.us/administrative-code/80-10-9-.18" style={{ color: DEEP, fontWeight: 600 }}>Ala. Admin. Code r. 80-10-9-.18</a>. It records visible evidence of infestation in accessible areas; hidden conditions may not be discovered. Review the issued report for its scope, limitations and applicable treatment obligations.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
             {[
@@ -214,7 +213,7 @@ export default function WDOLettersPage() {
               { label: "Powderpost beetles", icon: "🪲" },
               { label: "Old house borers", icon: "🪲" },
               { label: "Wood-decay fungi", icon: "🍄" },
-              { label: "Previous damage evidence", icon: "🏠" },
+              { label: "Visible evidence of previous infestation", icon: "🏠" },
             ].map((item) => (
               <div
                 key={item.label}
@@ -237,14 +236,14 @@ export default function WDOLettersPage() {
         <section style={{ background: "#fff", padding: "56px 24px", borderTop: `1px solid rgba(14,142,64,0.1)`, borderBottom: `1px solid rgba(14,142,64,0.1)` }}>
           <div style={{ maxWidth: 860, margin: "0 auto" }}>
             <h2 style={{ ...serif, fontSize: 28, color: DEEP, textAlign: "center", marginBottom: 36 }}>
-              From call to closing — how fast it moves
+              From your first call to the closing report
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 16 }}>
               {[
-                { day: "Call or request", text: "Takes under a minute — we just need the address" },
-                { day: "48–72 hrs", text: "Inspection scheduled in most service areas" },
-                { day: "Inspection Day", text: "Licensed inspector on-site, full ADAI form completed" },
-                { day: "+24 Hours", text: "Letter emailed to realtor, lender, and buyer" },
+                { day: "Call or request", text: "Provide the address, closing date and any additional structures" },
+                { day: "Confirm timing", text: "Agree on availability, fee and property access" },
+                { day: "Inspection day", text: "Qualified inspector examines visible, accessible areas" },
+                { day: "Report delivery", text: "Confirm delivery arrangements for the completed report" },
               ].map((s, i) => (
                 <div key={i} style={{ background: CREAM, padding: 20, borderRadius: 10, border: `1px solid rgba(14,142,64,0.15)`, textAlign: "center" }}>
                   <div style={{ ...serif, fontSize: 13, color: GOLD, fontWeight: 700, letterSpacing: "0.05em", marginBottom: 8, textTransform: "uppercase" }}>
@@ -260,25 +259,25 @@ export default function WDOLettersPage() {
         {/* LOAN TYPES */}
         <section style={{ padding: "64px 24px", maxWidth: 860, margin: "0 auto" }}>
           <h2 style={{ ...serif, fontSize: 28, color: DEEP, textAlign: "center", marginBottom: 40 }}>
-            Accepted for every loan type
+            Confirm the report your transaction requires
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
             {[
               {
                 type: "VA Loans",
-                detail: "VA requires a WDO inspection in Alabama. We provide the Official Alabama Wood Infestation Inspection Report accepted by VA appraisers statewide.",
+                detail: "Ask your VA lender or closing professional to confirm the inspection and report requirements for your property.",
               },
               {
                 type: "FHA Loans",
-                detail: "FHA requires evidence of no active infestation at time of appraisal. Our inspection and report satisfies that requirement.",
+                detail: "Ask your FHA lender which inspection documents are required and how any findings will be handled.",
               },
               {
                 type: "Conventional",
-                detail: "Most conventional lenders require a clean WDO letter. We provide the standard Alabama form — accepted by all major lenders.",
+                detail: "Requirements can vary. Confirm whether your lender or purchase agreement calls for the Official Alabama Wood Infestation Inspection Report.",
               },
               {
                 type: "Refinance",
-                detail: "Refinances often require a fresh WDO inspection, especially for government-backed loans. We handle those same-week in most cases.",
+                detail: "Ask whether a new report is required for your refinance, and allow time for inspection and review.",
               },
             ].map((loan, i) => (
               <div
@@ -302,12 +301,12 @@ export default function WDOLettersPage() {
         <section style={{ background: "#fff", padding: "64px 24px" }}>
           <div style={{ maxWidth: 760, margin: "0 auto" }}>
             <h2 style={{ ...serif, fontSize: 28, color: DEEP, textAlign: "center", marginBottom: 40 }}>
-              Questions from realtors and buyers
+              Questions from home buyers and sellers
             </h2>
             {[
               {
                 q: "What is a WDO letter?",
-                a: "A WDO (wood-destroying organism) letter — formally the Alabama Wood Infestation Report — is the official termite inspection document required by most lenders for real estate closings. Issued by a licensed pest control company, the wood infestation report documents any current or past evidence of termites, powderpost beetles, wood borers, or wood-decay fungi.",
+                a: "A WDO letter, also called a termite letter, is the Official Alabama Wood Infestation Inspection Report that may be required for a real estate transaction. It records visible evidence of active or previous infestation by listed wood-destroying organisms in accessible areas on the inspection date. It is not a report of structural damage or a separate ongoing termite protection agreement.",
               },
               {
                 q: "How much does a WDO letter cost?",
@@ -315,19 +314,19 @@ export default function WDOLettersPage() {
               },
               {
                 q: "How fast can I get a WDO inspection?",
-                a: "Most inspections in our service areas are scheduled within 48–72 hours. The completed letter is emailed to the realtor and lender as soon as the inspector finalizes it. Rush options are available for tight closings.",
+                a: "Contact the office serving the property to confirm inspection availability, the closing date, access arrangements and report delivery before scheduling.",
               },
               {
                 q: "Do you accept VA and FHA loan inspections?",
-                a: "Yes. We provide the Alabama Department of Agriculture and Industries Official Alabama Wood Infestation Inspection Report, which is accepted for VA, FHA, conventional, and refinance loans.",
+                a: "We provide the Official Alabama Wood Infestation Inspection Report. Confirm the inspection and report requirements for your particular VA, FHA, conventional or refinance transaction with your lender or closing professional.",
               },
               {
                 q: "What if the inspection finds active termites?",
-                a: "If we find active wood-destroying organisms, we'll document the findings and provide a quote for treatment. Sentricon® treatment can usually be completed quickly enough to keep the closing on schedule.",
+                a: "We document visible findings and discuss the next steps with you. If termite treatment is appropriate, new termite customers are offered Sentricon® protection, quoted after inspection. Ask your closing professional how the findings affect your transaction.",
               },
               {
                 q: "Can the buyer get a termite plan at closing?",
-                a: "Yes. We can set up a Sentricon® Always Active termite plan at or after closing. Many buyers include this as part of negotiated repairs or purchase a plan directly. Up to $1,000,000 EnviroCare damage repair coverage available, subject to the terms of the agreement.",
+                a: "Yes. Ask about transferring any existing agreement or starting a new Sentricon® termite protection plan after inspection. Most EnviroCare termite agreements are retreatment-only. On qualifying homes, repair coverage is available under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.",
               },
             ].map((item, i) => (
               <div
@@ -347,10 +346,10 @@ export default function WDOLettersPage() {
         {/* CROSS-LINK */}
         <section style={{ padding: "32px 24px", background: DEEP, color: "#fff", textAlign: "center" }}>
           <p style={{ fontSize: 15, opacity: 0.85, margin: 0 }}>
-            Building a new home?{" "}
-            <Link href="/builders" style={{ color: GOLD, textDecoration: "underline" }}>
-              See our Builder Pre-Treatment page →
-            </Link>
+            A WDO closing report is a separate paid service, not the free initial termite evaluation for ongoing protection. See our{' '}
+            <Link href="/wdo-letter-checklist-alabama" style={{ color: GOLD, textDecoration: "underline" }}>WDO closing checklist</Link>,{' '}
+            <Link href="/termite-protection-alabama" style={{ color: GOLD, textDecoration: "underline" }}>Alabama termite protection guide</Link>, or{' '}
+            <Link href="/wdo-inspection-letters-alabama" style={{ color: GOLD, textDecoration: "underline" }}>WDO services for agents and closing professionals</Link>.
           </p>
         </section>
 
