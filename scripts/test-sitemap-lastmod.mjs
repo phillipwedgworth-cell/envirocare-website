@@ -97,6 +97,31 @@ if (commitDay <= graceLimit) {
   process.exit(checkRouteMap() ? 0 : 1);
 }
 
+/**
+ * Every static route app/sitemap.ts hands to lastmodFor(), read from the source.
+ * Comments are stripped first: they mention slugs that were REMOVED
+ * ('builder', 'builder-pre-treat'), and those must not count as routes.
+ */
+function sitemapRoutes() {
+  const code = readFileSync("app/sitemap.ts", "utf8")
+    // Line comments FIRST: one of them contains "/service-areas/*", which would
+    // otherwise open a phantom block comment and swallow the next three slug lists.
+    .replace(/(^|[^:])\/\/.*$/gm, "$1")
+    .replace(/\/\*[\s\S]*?\*\//g, "");
+  const list = (name) => {
+    const m = code.match(new RegExp(`const ${name}\\s*=\\s*\\[([\\s\\S]*?)\\];`));
+    return m ? [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]) : [];
+  };
+  const out = new Set();
+  for (const m of code.matchAll(/lastmodFor\(\s*'(\/[^']*)'/g)) out.add(m[1]);          // main pages
+  for (const m of code.matchAll(/lastmodFor\([^)]*,\s*'(\/[^']*)'\s*\)/g)) out.add(m[1]); // dynamic patterns
+  list("SERVICE_SLUGS").forEach((s) => out.add(`/services/${s}`));
+  list("CITY_SLUGS").forEach((s) => out.add(`/${s}`));
+  list("COMBO_SLUGS").forEach((s) => out.add(`/${s}`));
+  list("SERVICE_AREA_SLUGS").forEach((s) => out.add(`/service-areas/${s}`));
+  return [...out];
+}
+
 // ── 3. Per-route map checks ─────────────────────────────────────────────
 function checkRouteMap() {
   const MAP = "data/route-lastmod.json";
@@ -127,6 +152,21 @@ function checkRouteMap() {
     console.error(`\nBAD DATES in ${MAP} for ${bad.length} route(s): ${bad.slice(0, 5).join(", ")}`);
     return false;
   }
+
+  // A2. coverage — every route app/sitemap.ts lists must have its own entry.
+  // A route missing from the map silently falls back to STATIC_LASTMOD (a shared
+  // constant), which is the lockstep date this file exists to remove.
+  const uncovered = sitemapRoutes().filter((r) => !(r in routes));
+  if (uncovered.length) {
+    console.error(
+      `\nUNCOVERED: ${uncovered.length} sitemap route(s) have no entry in ${MAP} and would inherit ` +
+      `the shared STATIC_LASTMOD:\n  ${uncovered.slice(0, 15).join("\n  ")}\n` +
+      "Fix: node scripts/gen-route-lastmod.mjs && git add " + MAP
+    );
+    return false;
+  }
+
+  console.log(`\ncoverage: all ${sitemapRoutes().length} routes in app/sitemap.ts have their own date.`);
 
   // C. lockstep check — the whole point of the file.
   const distinct = new Set(names.map((r) => routes[r])).size;
