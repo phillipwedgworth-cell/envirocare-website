@@ -31,8 +31,8 @@ const c: ComboContent = {
   h1: "Looking for an Exterminator in Birmingham?",
   h1Accent: "Here's What We Do Differently.",
   intro: [
-    "When people search for an exterminator, they usually have a problem right now — roaches in the kitchen, ants in the bathroom, a spider situation in the garage. We handle that. A licensed technician treats the active problem on the first visit, interior and exterior, and free re-visits stand behind it until it's gone.",
-    "But here's the difference between an exterminator and EnviroCare: an exterminator comes back every time something gets in. We treat your home from the outside, every other month, so pests stop getting in at all. Four generations of the Wedgworth family have refined that exterior-first approach in Alabama since 1958, and our 16th Ave S office brings it to Birmingham.",
+    "Seeing roaches in the kitchen or ants returning to the same bathroom? When you call our Birmingham office, tell us what you've seen, where it shows up, and how often it returns. Those details help us plan the first visit and explain whether interior treatment makes sense for your home.",
+    "For ongoing pest control, our technicians treat the exterior every other month, with interior service as needed. Call (205) 991-2882 to discuss an active problem or get a quote for recurring service.",
   ],
   anglesHeading: "Exterminator visit vs. the EnviroCare program",
   localAngles: [

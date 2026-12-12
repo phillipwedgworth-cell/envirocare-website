@@ -10,6 +10,7 @@
 import { createHash } from "node:crypto";
 
 import { envUrl } from "./env-url.mjs";
+import { defaultSummary, runStartedAt } from "./run-log.mjs";
 
 // envUrl() strips a stray BOM/whitespace so a pasted SUPABASE_URL can't silently
 // break every agent's logging (same class of bug that broke FORMSPREE_LEAD_URL).
@@ -57,11 +58,13 @@ export async function logAgentRun(agentName, status, output, summary = null) {
       status,
       output: typeof output === "string" ? output : JSON.stringify(output),
       // Single end-of-run log: stamp both timestamps (see lib/run-log.mjs note).
-      started_at: now,
+      // started_at is the process start so run duration is real (A-5, 12-09).
+      started_at: runStartedAt(),
       ended_at: now,
       created_at: now,
+      // Never null (A-5): an agent's own summary, else its output's first line.
+      summary: summary ?? defaultSummary(status, output),
     };
-    if (summary != null) row.summary = summary;
     // supabase-js reports insert failures in { error }, it does not throw.
     const { error } = await supabase.from("agent_runs").insert(row);
     if (error) console.error(`[supabase] logAgentRun insert failed: ${error.message}`);
