@@ -297,6 +297,12 @@ const nextConfig: NextConfig = {
             { source: '/blog/struggling-to-get-rid-of-the-ticks-around-your-b', destination: '/blog/tick-control-alabama', permanent: true },
             { source: '/blog/what-to-do-about-mosquitoes-in-birmingham', destination: '/blog/mosquito-season-birmingham-al', permanent: true },
             { source: '/blog/pests-after-heavy-rain-alabama', destination: '/blog/pests-after-rain-alabama', permanent: true },
+            // 2026-12-13: /blog/formosan-termites-alabama was ~95% the same text as
+            // /blog/how-to-identify-termites-alabama (2,236 of 2,354 words matched at
+            // paragraph level), which already covers Formosan termites in full. GSC
+            // (gsc_pages, snapshot 2026-12-10): identify 57 impressions, Formosan 1.
+            // Same rule as the 10-12 merges: the URL with the impressions keeps the post.
+            { source: '/blog/formosan-termites-alabama', destination: '/blog/how-to-identify-termites-alabama', permanent: true },
 
             // ─── BLOG: legacy Scorpion /blog/{year}/{month}/{slug} URLs ─────
             // Now owned by middleware.ts, which 301s each legacy post to the

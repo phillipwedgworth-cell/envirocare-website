@@ -31,6 +31,7 @@ import { getFAQSchema, MultiSchemaScript } from "@/lib/schema";
  */
 
 import { getServiceBySlug, type Service } from '@/data/services';
+import { SERVICE_GUIDES } from '@/data/service-guides';
 import RefreshedContent from '@/components/RefreshedContent';
 
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
@@ -408,6 +409,37 @@ export default function ServicePage({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+
+      {/* Related guides (2026-12-13): links this service to the blog posts and
+          pest-library entries that previously had one inbound link (the index).
+          Data: data/service-guides.ts; guard: scripts/test-service-guides.mjs. */}
+      {SERVICE_GUIDES[service.slug] && (SERVICE_GUIDES[service.slug].posts.length + SERVICE_GUIDES[service.slug].pests.length) > 0 && (
+        <section className="svc-intro" aria-labelledby="service-guides-heading">
+          <div className="container">
+            <h2 id="service-guides-heading" className="section-title">Related <span>Guides</span></h2>
+            {SERVICE_GUIDES[service.slug].posts.length > 0 && (
+              <ul style={{ listStyle: "none", padding: 0, margin: "1rem 0 0", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: ".6rem" }}>
+                {SERVICE_GUIDES[service.slug].posts.map((g) => (
+                  <li key={g.href} style={{ border: "1px solid rgba(14,142,64,.18)", borderRadius: 12, padding: ".7rem 1rem", background: "#FEFDF8" }}>
+                    <Link href={g.href} style={{ color: "var(--green, #0A7935)", fontWeight: 700 }}>{g.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {SERVICE_GUIDES[service.slug].pests.length > 0 && (
+              <p className="svc-intro-p" style={{ marginTop: "1rem" }}>
+                From our pest library:{" "}
+                {SERVICE_GUIDES[service.slug].pests.map((g, i) => (
+                  <span key={g.href}>
+                    {i > 0 ? " · " : ""}
+                    <Link href={g.href} style={{ color: "var(--green, #0A7935)", fontWeight: 700 }}>{g.label}</Link>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="office-cta">
         <div className="office-cta-inner">
