@@ -5,6 +5,7 @@ import HomepagePricing from '@/components/home/HomepagePricing';
 import HomepageZipFinder from '@/components/home/HomepageZipFinder';
 import { OFFICES, type OfficeId } from '@/data/offices';
 import { LOCAL_SERVICE_LINKS } from '@/data/local-service-links';
+import { SeasonHeroFrame } from '@/components/seasonal/SeasonalDecor';
 import styles from './Homepage.module.css';
 
 // Static sections render on the server; pricing and the ZIP form are client islands.
@@ -66,7 +67,10 @@ export default function Homepage() {
               width={1360} height={765}
               sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 1239px) 50vw, 600px"
               priority className={styles.heroImage} />
-            <figcaption className={styles.photoCaption}><span className={styles.captionMark} aria-hidden="true">✿</span><span>More time for <strong>what matters.</strong></span></figcaption>
+            <SeasonHeroFrame />
+            {/* The caption carries the holiday greeting in season (app/seasonal.css
+                swaps which line shows); out of season it reads exactly as before. */}
+            <figcaption className={`${styles.photoCaption} ec-hero-caption`}><span className={`${styles.captionMark} ec-cap-mark`} aria-hidden="true">✿</span><span className="ec-cap ec-cap-std">More time for <strong>what matters.</strong></span><span className="ec-cap ec-cap-xmas"><span className="ec-cap-title">Merry Christmas</span> <strong>from our family to yours.</strong></span><span className="ec-cap ec-cap-ny"><span className="ec-cap-title">Happy New Year from EnviroCare.</span><small>Thank you for trusting us with your home.</small></span></figcaption>
           </figure>
         </div>
       </section>

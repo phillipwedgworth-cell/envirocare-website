@@ -146,7 +146,6 @@ const SECTIONS: Section[] = [
       { href: '/blog/termite-questions-alabama-homeowners', label: 'Termite questions Alabama homeowners ask' },
       { href: '/blog/how-to-identify-termites-alabama', label: 'How to identify termites' },
       { href: '/blog/carpenter-ants-vs-termites-alabama', label: 'Carpenter ants vs termites' },
-      { href: '/blog/formosan-termites-alabama', label: 'Formosan termites in Alabama' },
       { href: '/blog/alabama-termite-swarm-season', label: 'Termite swarm season' },
     ],
   },

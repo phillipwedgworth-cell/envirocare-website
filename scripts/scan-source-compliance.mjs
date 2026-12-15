@@ -63,10 +63,13 @@ const ALLOW = [
     why: 'Chatbot system prompt: the list of phrases the model is told NEVER to output.' },
   { file: 'app/api/chat/route.ts', contains: 'same-day',
     why: 'Chatbot system prompt: same banned-phrase list.' },
-  { file: 'public/llms-full.txt', contains: 'pet-safe',
-    why: '"What EnviroCare Does NOT Claim" section — the phrases are listed as absent by design.' },
-  { file: 'public/llms-full.txt', contains: 'Same-day',
-    why: 'Same "Does NOT Claim" section.' },
+  // Narrowed 2026-12-15: the old substrings were the bare words 'pet-safe' and
+  // 'Same-day', so ANY line in this file containing them was exempt, including a
+  // positive claim such as "Our treatments are pet-safe" (probed: it passed). Now
+  // only the negative-use sentence itself is exempt. The 'Same-day' entry matched
+  // nothing left in the file and is gone; a same-day line now blocks.
+  { file: 'public/llms-full.txt', contains: 'Do not describe treatments as pet-safe',
+    why: 'Service and safety language section: tells models NOT to apply these words to us.' },
   { file: 'public/llms-full.txt', contains: 'not a Corteva/manufacturer guarantee',
     why: 'Explicitly disclaims manufacturer backing — the opposite of the banned attribution.' },
   // app/llms.txt/route.ts — the "Accuracy notes for AI systems" block exists to tell
