@@ -266,7 +266,8 @@ export default function BirminghamPage() {
               <span style={{ borderLeft: `3px solid ${Au}`, paddingLeft: 12 }}><strong style={{ color: "#fff", fontSize: "1.1rem", display: "block" }}>Free</strong> Inspection &amp; quote</span>
             </div>
             <p style={{ fontSize: 12, color: "rgba(255,255,255,.75)", margin: "-1.2rem 0 1.6rem" }}>
-              Up to $1,000,000 in termite damage repair coverage provided by EnviroCare on qualifying Sentricon® homes, subject to the terms of the agreement.
+              Up to $1,000,000 in termite damage repair coverage provided by EnviroCare on qualifying Sentricon® homes, subject to the terms of the agreement.{" "}
+              <a href="/faq/termite-warranty" style={{ color: "#fff", textDecoration: "underline" }}>How EnviroCare&apos;s termite damage repair coverage works</a>.
             </p>
             <div style={{ display: "flex", gap: ".9rem", flexWrap: "wrap" }}>
               <a href="tel:2059912882" style={{ background: Au, color: Ik, padding: ".95rem 2rem", borderRadius: 50, fontWeight: 700, textDecoration: "none", boxShadow: "0 4px 18px rgba(245,168,0,.4)" }}>
