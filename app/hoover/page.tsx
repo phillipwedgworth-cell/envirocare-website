@@ -69,6 +69,8 @@ const config: DeepCityConfig = {
   ],
   siblings: [
     ["Over the Mountain", "/over-the-mountain"],
+    ["Ross Bridge", "/ross-bridge"],
+    ["Inverness", "/inverness"],
     ["Greystone", "/greystone"],
     ["Vestavia Hills", "/vestavia-hills"],
     ["Mountain Brook", "/mountain-brook"],
