@@ -65,7 +65,7 @@ instead of live data. On Jul 25 alone, five confident conclusions were wrong:
 
 - **EnviroCare, LLC** — family-owned Alabama pest control, founded 1958, fourth
   generation (Wedgworth family). Formerly "Lex Wedgworth Pest Control Inc."
-- Canonical brand name: **EnviroCare, LLC**. Not "Envirocare", not "Enviro Care".
+- Published brand name: **EnviroCare Pest Services** (short form "EnviroCare"). **EnviroCare, LLC** is the legal entity only: schema `legalName` and legal notices. Not "Envirocare", not "Enviro Care". Per-location Google Business Profile titles keep their door-sign names. Source: `docs/decisions/name.md` and `agents/knowledge/brand.md`. (Corrected 2026-12-14; this line used to call the legal name the canonical brand.)
 
 ### Four locations (all four now GBP-verified — the first three Jul 25 2026, Birmingham Sep 5 2026)
 

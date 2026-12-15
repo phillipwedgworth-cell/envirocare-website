@@ -33,7 +33,7 @@ const fail = (m) => failures.push(m);
     openGraph: { url: 'https://www.envirocarellc.com/calera', images: ['/og/og-calera.png'] },
   }).openGraph;
   if (r.type !== 'website') fail('unit: type not defaulted');
-  if (r.siteName !== 'EnviroCare') fail('unit: siteName not defaulted');
+  if (r.siteName !== 'EnviroCare Pest Services') fail('unit: siteName not defaulted');
   if (r.locale !== 'en_US') fail('unit: locale not defaulted');
   if (r.title !== 'Calera Pest Control') fail('unit: title not taken from page title');
   if (r.description !== 'desc') fail('unit: description not taken from page description');
