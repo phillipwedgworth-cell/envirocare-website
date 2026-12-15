@@ -16,6 +16,7 @@
 // Routing: SEO digest is INTERNAL (Phillip only) -> DIGEST_TO.
 
 import { createClient } from "@supabase/supabase-js";
+import { runStartedAt } from "./lib/run-log.mjs";
 import {
   LOCAL_FALCON_CAMPAIGNS,
   localFalconBaseline,
@@ -255,10 +256,17 @@ export async function run({ email = true } = {}) {
 
   // log the run
   try {
+    // A-5 (12-09): this direct insert left summary, started_at and ended_at
+    // null on every row. Same helpers as lib/run-log.mjs.
+    const output = JSON.stringify({ run_date: runDate, rows_written: rowsWritten, findings: findingsCount, emailed });
     await sb.from("agent_runs").insert({
       agent_name: AGENT_NAME,
+      agent: AGENT_NAME,
       status: "ok",
-      output: JSON.stringify({ run_date: runDate, rows_written: rowsWritten, findings: findingsCount, emailed }),
+      output,
+      summary: { line: `run_date ${runDate}: ${rowsWritten} rows written, ${findingsCount} findings, emailed=${emailed}` },
+      started_at: runStartedAt(),
+      ended_at: new Date().toISOString(),
     });
   } catch (e) { console.warn(`[${AGENT_NAME}] agent_runs log failed: ${e.message}`); }
 

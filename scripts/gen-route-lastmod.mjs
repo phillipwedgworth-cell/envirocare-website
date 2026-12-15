@@ -30,6 +30,13 @@
  *      them would restamp all ~120 URLs on a footer tweak — the exact lockstep
  *      behaviour this file removes.
  *   5. Route-keyed files are attributed per ENTRY, not per file. See PER_ENTRY.
+ *      That covers data/cities.ts, data/services.ts and data/local-offers.ts, and it
+ *      distinguishes three kinds of change: an edit inside one entry moves that
+ *      entry's routes; an edit to a shared const (cities.ts's `LKM`, local-offers.ts's
+ *      `COVERAGE_LINE`) moves every entry that references it; an edit to other shared
+ *      code moves every importer. Comments and `type` blocks move nothing.
+ *      `npm run test:lastmod-attribution` makes real edits in a scratch worktree and
+ *      checks which routes moved, so this contract is enforced rather than described.
  *
  * All paths are handled as POSIX ('/') paths, so the script gives the same
  * output on Windows and Linux (CI).
@@ -106,38 +113,79 @@ if (git(['rev-parse', '--is-shallow-repository']) === 'true') {
 // ── Route-keyed data files, attributed per ENTRY, not per FILE ──────────
 // data/cities.ts holds one entry per city and 29 city routes import it, so its
 // file-level commit date made every city page move whenever any one city's copy
-// was edited. Same story for data/services.ts.
+// was edited. Same story for data/services.ts, and for data/local-offers.ts,
+// whose termite/mosquito/fireAnt blocks are each rendered by only some combo pages.
 //
 // Attribution is done by DIFF, not by line range. For every commit that touched
-// the file we read the file on BOTH sides of it, work out which entry each
-// changed line fell in, and credit that commit's date only to those entries.
+// the file we read the file on BOTH sides of it, work out where each changed line
+// fell, and credit that commit's date accordingly:
+//
+//   - inside an entry              -> that entry only
+//   - inside a top-level `const X` -> every entry whose text references X
+//                                     (cities.ts spreads `...LKM`, `...HSV`, `...BHM`
+//                                     into its entries: editing LKM changes every
+//                                     Lake Martin city, and no other)
+//   - other code outside entries   -> the whole file: imports, helper functions
+//                                     and the like are shared by every importer
+//   - comments, blank lines, `type`/`interface` blocks -> ignored. They never reach
+//                                     the rendered page, and counting them would
+//                                     restamp every city on a comment edit.
 //
 // A route that imports one of these files but maps to no entry in it falls back
 // to the file's own commit date — conservative: possibly newer than the route's
 // real content change, never older.
+//
+// Per-config options:
+//   keyRe        regex whose group 1 is the entry key, matched per line
+//   startAtKey   the key line IS the entry's opening line (no `{` to walk back to)
+//   containers   names of the array/object that holds the entries (not shared consts)
+//   keysForRoute (route, keys) -> array of entry keys the route renders, or null
+//                when it cannot tell (-> whole-file fallback)
 const PER_ENTRY = [
   {
     file: 'data/cities.ts',
     // Two syntaxes live in this file: hand-written `{ slug: 'hoover', ...` and
     // agent-generated JSON `{"slug": "bessemer", ...`. Both are one line per city.
     keyRe: /^\s*\{?\s*["']?slug["']?\s*:\s*["']([a-z0-9-]+)["']/,
+    containers: ['CITIES'],
     // '/hoover' -> hoover; '/birmingham-exterminator' -> birmingham
-    keyForRoute: (route, keys) => {
+    keysForRoute: (route, keys) => {
       const slug = route.replace(/^\//, '');
-      if (keys.has(slug)) return slug;
+      if (keys.has(slug)) return [slug];
       let best = null; // longest city slug prefixing a city x service combo
       for (const k of keys) {
         if (slug.startsWith(k + '-') && (!best || k.length > best.length)) best = k;
       }
-      return best;
+      return best ? [best] : null;
     },
   },
   {
     file: 'data/services.ts',
     keyRe: /^\s*["']?slug["']?\s*:\s*["']([a-z0-9-]+)["']/,
-    keyForRoute: (route, keys) => {
+    containers: ['SERVICES'],
+    keysForRoute: (route, keys) => {
       const m = route.match(/^\/services\/([a-z0-9-]+)$/);
-      return m && keys.has(m[1]) ? m[1] : null;
+      return m && keys.has(m[1]) ? [m[1]] : null;
+    },
+  },
+  {
+    // City x service combo pages. LOCAL_OFFERS is keyed by service, and each combo
+    // page picks the blocks it renders with `offers: [...]` in its own page.tsx.
+    // Editing the termite block therefore moves the termite combos, not the mosquito ones.
+    file: 'data/local-offers.ts',
+    keyRe: /^  (termite|mosquito|fireAnt):\s*\{/,
+    startAtKey: true,
+    containers: ['LOCAL_OFFERS'],
+    keysForRoute: (route, keys) => {
+      const pf = `app${route}/page.tsx`;
+      if (!existsSync(pf)) return null;
+      const src = readFileSync(pf, 'utf8');
+      const m = src.match(/\boffers\s*:\s*\[([^\]]*)\]/);
+      if (m) return [...m[1].matchAll(/["'](\w+)["']/g)].map((x) => x[1]).filter((k) => keys.has(k));
+      // No `offers: [...]` literal. If the page never mentions offers at all it
+      // renders none of the blocks; if it does (a variable, a spread), we cannot
+      // tell which, so fall back to the whole file rather than guess.
+      return /\boffers\b/.test(src) ? null : [];
     },
   },
 ];
@@ -178,20 +226,29 @@ function pageRefreshDates() {
 }
 const REFRESH_DATES = pageRefreshDates();
 
+const TYPE_START = /^(?:export\s+)?(?:type|interface)\s+\w+/;
+const CONST_START = /^(?:export\s+)?const\s+([A-Za-z_$][\w$]*)/;
+const braceDelta = (s) => (s.match(/\{/g) || []).length - (s.match(/\}/g) || []).length;
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /**
- * key -> [startLine, endLine] over `lines`.
+ * key -> [startLine, endLine] over `lines`. Both bounds are real: an entry ends
+ * on the line before the next entry starts, and the LAST entry ends on the line
+ * before the container's closing `];` / `};` at column 0. (It used to run to
+ * end-of-file, which credited every helper function after the array to whichever
+ * city happened to be last.)
  * A block's start is walked BACK from its `slug:` line to the `{` that opens the
  * entry, so edits to fields written above `slug:` are charged to the right entry.
  */
-function entryRanges(lines, keyRe) {
+function entryRanges(lines, cfg) {
   const starts = [];
   lines.forEach((ln, i) => {
-    const m = ln.match(keyRe);
+    const m = ln.match(cfg.keyRe);
     if (m) starts.push({ key: m[1], slugLine: i + 1 });
   });
   for (const s of starts) {
     let open = s.slugLine;
-    if (!/^\s*\{/.test(lines[s.slugLine - 1])) {
+    if (!cfg.startAtKey && !/^\s*\{/.test(lines[s.slugLine - 1])) {
       for (let i = s.slugLine - 2; i >= 0 && s.slugLine - i < 12; i--) {
         if (/^\s*\{\s*$/.test(lines[i])) { open = i + 1; break; }
         if (/^\s*\}/.test(lines[i])) break; // hit the previous entry's close
@@ -201,16 +258,90 @@ function entryRanges(lines, keyRe) {
   }
   const ranges = new Map();
   starts.forEach((s, i) => {
-    const end = i + 1 < starts.length ? starts[i + 1].start - 1 : lines.length;
+    let end;
+    if (i + 1 < starts.length) {
+      end = starts[i + 1].start - 1;
+    } else {
+      end = lines.length; // no closer found: keep the old behaviour
+      for (let j = s.slugLine; j < lines.length; j++) {
+        if (/^[\]}][;,]?\s*$/.test(lines[j])) { end = j; break; } // line j+1 is the closer
+      }
+    }
     if (!ranges.has(s.key)) ranges.set(s.key, [s.start, Math.max(s.start, end)]);
   });
   return ranges;
+}
+
+/**
+ * Everything OUTSIDE the entries, line by line (1-based):
+ *   undefined / null  comment, blank, or a type block  -> never rendered, ignored
+ *   { const: name }   a top-level `const name = ...`   -> credited to entries that use it
+ *   { shared: true }  any other code                    -> credited to the whole file
+ */
+function classifyOutside(lines, ranges, cfg) {
+  const inEntry = new Set();
+  for (const [a, b] of ranges.values()) for (let n = a; n <= b; n++) inEntry.add(n);
+  const kind = new Array(lines.length + 2).fill(null);
+  const consts = new Map(); // name -> [startLine, endLine]
+  const containers = cfg.containers || [];
+  let i = 0;
+  while (i < lines.length) {
+    const n = i + 1;
+    const ln = lines[i];
+    const t = ln.trim();
+    if (inEntry.has(n) || t === '' || /^(\/\/|\/\*|\*)/.test(t)) { i++; continue; }
+
+    const cm = ln.match(CONST_START);
+    const isType = TYPE_START.test(ln);
+    if (isType || (cm && !containers.includes(cm[1]))) {
+      // A column-0 block: runs until braces balance on a line ending in ; or }.
+      let depth = 0, j = i;
+      for (; j < lines.length && j - i < 400; j++) {
+        depth += braceDelta(lines[j]);
+        const tj = lines[j].trim();
+        if (depth <= 0 && (tj.endsWith(';') || tj.endsWith('}'))) break;
+      }
+      if (isType) { i = j + 1; continue; }            // types never render
+      consts.set(cm[1], [n, j + 1]);
+      for (let k = n; k <= j + 1; k++) kind[k] = { const: cm[1] };
+      i = j + 1;
+      continue;
+    }
+    kind[n] = { shared: true };
+    i++;
+  }
+  return { kind, consts };
+}
+
+/** key -> Set(const names it references, transitively). */
+function constRefs(lines, ranges, consts) {
+  const text = (a, b) => lines.slice(a - 1, b).join('\n');
+  const direct = new Map(); // const -> consts it mentions
+  for (const [name, [a, b]] of consts) {
+    const body = text(a, b);
+    direct.set(name, [...consts.keys()].filter((o) => o !== name && new RegExp(`\\b${escapeRe(o)}\\b`).test(body)));
+  }
+  const out = new Map();
+  for (const [key, [a, b]] of ranges) {
+    const body = text(a, b);
+    const seen = new Set();
+    const stack = [...consts.keys()].filter((c) => new RegExp(`\\b${escapeRe(c)}\\b`).test(body));
+    while (stack.length) {
+      const c = stack.pop();
+      if (seen.has(c)) continue;
+      seen.add(c);
+      for (const d of direct.get(c) || []) stack.push(d);
+    }
+    out.set(key, seen);
+  }
+  return out;
 }
 
 function linesAt(rev, file) {
   try {
     return execFileSync('git', ['show', `${rev}:${file}`], {
       cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+      stdio: ['ignore', 'pipe', 'ignore'], // a missing parent version is expected, not an error
     }).split('\n');
   } catch {
     return null; // absent at that revision (added, renamed, or root commit)
@@ -223,21 +354,32 @@ function keyAt(ranges, line) {
 }
 
 /**
- * For one route-keyed file: key -> YYYY-MM-DD of the newest commit that changed
- * that key's own lines. Walks history newest-first, stopping once every entry in
- * the current file has a date.
+ * For one route-keyed file:
+ *   dates       key   -> YYYY-MM-DD of the newest commit that changed that entry's own lines
+ *   constDates  const -> same, for a shared top-level const
+ *   sharedDay         -> same, for shared code outside every entry (null if never)
+ * Walks history newest-first. Once every entry has a date, an older commit cannot
+ * raise any route's date (a route's date is the max of its entry, its consts and
+ * the shared day), so the walk stops at the first commit older than the oldest entry.
  */
-function perEntryDates(file, keyRe) {
-  const current = entryRanges(readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n'), keyRe);
-  const want = new Set(current.keys());
-  const out = new Map();
+function perEntryDates(cfg) {
+  const file = cfg.file;
+  const curLines = readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n');
+  const curRanges = entryRanges(curLines, cfg);
+  const curOutside = classifyOutside(curLines, curRanges, cfg);
+  const refs = constRefs(curLines, curRanges, curOutside.consts);
+
+  const want = new Set(curRanges.keys());
+  const dates = new Map();
+  const constDates = new Map();
+  let sharedDay = null;
   const log = git(['log', '--format=%H %aI', '--', file]).split('\n').filter(Boolean);
 
   for (const row of log) {
-    if (want.size === 0) break;
     const sp = row.indexOf(' ');
     const sha = row.slice(0, sp);
     const day = row.slice(sp + 1).slice(0, 10); // author's local calendar day
+    if (want.size === 0 && day < [...dates.values()].sort()[0]) break;
 
     let patch;
     try {
@@ -246,10 +388,21 @@ function perEntryDates(file, keyRe) {
       });
     } catch { continue; }
 
-    const after = linesAt(sha, file);
-    const before = linesAt(`${sha}^`, file);
-    const rAfter = after ? entryRanges(after, keyRe) : new Map();
-    const rBefore = before ? entryRanges(before, keyRe) : new Map();
+    const sides = {};
+    for (const [side, rev] of [['after', sha], ['before', `${sha}^`]]) {
+      const lines = linesAt(rev, file);
+      const ranges = lines ? entryRanges(lines, cfg) : new Map();
+      sides[side] = { ranges, outside: lines ? classifyOutside(lines, ranges, cfg) : null };
+    }
+    const credit = (side, n) => {
+      const { ranges, outside } = sides[side];
+      const k = keyAt(ranges, n);
+      if (k) { if (want.has(k)) dates.set(k, dates.get(k) ?? day); return; }
+      const c = outside && outside.kind[n];
+      if (!c) return;
+      if (c.const) { if (!constDates.has(c.const)) constDates.set(c.const, day); }
+      else if (c.shared && sharedDay === null) sharedDay = day;
+    };
 
     // -U0 hunk headers: @@ -oldStart[,oldCount] +newStart[,newCount] @@
     for (const m of patch.matchAll(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm)) {
@@ -257,31 +410,51 @@ function perEntryDates(file, keyRe) {
       const oldCount = m[2] === undefined ? 1 : Number(m[2]);
       const newStart = Number(m[3]);
       const newCount = m[4] === undefined ? 1 : Number(m[4]);
-      for (let i = 0; i < newCount; i++) {
-        const k = keyAt(rAfter, newStart + i);
-        if (k && want.has(k)) out.set(k, out.get(k) ?? day);
-      }
-      for (let i = 0; i < oldCount; i++) {
-        const k = keyAt(rBefore, oldStart + i);
-        if (k && want.has(k)) out.set(k, out.get(k) ?? day);
-      }
+      for (let i = 0; i < newCount; i++) credit('after', newStart + i);
+      for (let i = 0; i < oldCount; i++) credit('before', oldStart + i);
     }
-    for (const k of out.keys()) want.delete(k);
+    for (const k of dates.keys()) want.delete(k);
   }
-  return { dates: out, keys: current };
+  return { dates, constDates, sharedDay, keys: curRanges, refs, consts: curOutside.consts };
+}
+
+/**
+ * Date a route inherits from one PER_ENTRY file, given the entry keys it renders.
+ * Returns undefined when it cannot be dated (caller falls back to the whole file),
+ * null when the file contributes nothing, else YYYY-MM-DD.
+ */
+function entryDate(cfg, ks) {
+  let best = cfg.sharedDay;
+  const bump = (d) => { if (d && (!best || d > best)) best = d; };
+  for (const k of ks) {
+    const d = cfg.dates.get(k);
+    if (!d) return undefined;
+    bump(d);
+    for (const c of cfg.refs.get(k) ?? []) bump(cfg.constDates.get(c));
+  }
+  return best ?? null;
 }
 
 for (const cfg of PER_ENTRY) {
   if (!existsSync(cfg.file)) {
     fail(`${cfg.file} is missing. Update PER_ENTRY in this script.`);
   }
-  const { dates, keys } = perEntryDates(cfg.file, cfg.keyRe);
-  if (keys.size === 0) {
+  const r = perEntryDates(cfg);
+  if (r.keys.size === 0) {
     fail(`found no entries in ${cfg.file} — its shape changed. Fix the keyRe.`);
   }
-  cfg.keys = keys;
-  cfg.dates = dates;
-  if (VERBOSE) console.log(`${cfg.file}: ${keys.size} entries, ${dates.size} dated by diff`);
+  cfg.keys = r.keys;
+  cfg.dates = r.dates;
+  cfg.constDates = r.constDates;
+  cfg.sharedDay = r.sharedDay;
+  cfg.refs = r.refs;
+  if (VERBOSE) {
+    console.log(`${cfg.file}: ${r.keys.size} entries, ${r.dates.size} dated by diff; shared code last changed ${r.sharedDay ?? 'never'}`);
+    for (const [name, [a, b]] of r.consts) {
+      const users = [...r.refs].filter(([, s]) => s.has(name)).map(([k]) => k);
+      console.log(`  const ${name} (lines ${a}-${b}) last changed ${r.constDates.get(name) ?? 'never'}; used by ${users.length} entr${users.length === 1 ? 'y' : 'ies'}`);
+    }
+  }
 }
 const PER_ENTRY_FILES = new Set(PER_ENTRY.map((c) => c.file));
 
@@ -386,14 +559,17 @@ for (const pf of pageFiles.sort()) {
   // the route maps to no entry in it.
   for (const cfg of PER_ENTRY) {
     if (!files.has(cfg.file)) continue;
-    const key = cfg.keyForRoute(route, cfg.keys);
-    const d = key ? cfg.dates.get(key) : null;
-    const eff = d ?? authorDay(cfg.file);
-    if (eff) {
+    const ks = cfg.keysForRoute(route, cfg.keys); // entry keys it renders, or null
+    let d = ks ? entryDate(cfg, ks) : undefined;  // undefined = cannot date it
+    const whole = d === undefined;
+    if (whole) d = authorDay(cfg.file);           // conservative: never older than the truth
+    if (d) {
       dated++;
-      if (!newest || eff > newest) {
-        newest = eff;
-        newestFile = d ? `${cfg.file} (${key})` : `${cfg.file} (whole file — no entry for this route)`;
+      if (!newest || d > newest) {
+        newest = d;
+        newestFile = whole
+          ? `${cfg.file} (whole file — no entry for this route)`
+          : `${cfg.file} (${ks.length ? ks.join('+') : 'shared code only'})`;
       }
     }
   }
