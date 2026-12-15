@@ -1,13 +1,9 @@
 name: SpyFu API check (credentials test — read-only, ~10 rows)
-# Manual, plus one automatic run when this check itself changes on its own branch.
-# Not scheduled: it exists to prove the secrets work before anything is built on them.
+# Manual only. It makes paid requests with repository secrets, so nothing but a
+# person pressing "Run workflow" starts it. (A push trigger existed on the feature
+# branch while the check was being proven; removed 2026-12-15 once it had passed.)
 on:
   workflow_dispatch: {}
-  push:
-    branches: ['feat/spyfu-api-check']
-    paths:
-      - 'agents/spyfu-api-check.mjs'
-      - '.github/workflows/spyfu-api-check.yml'
 permissions:
   contents: read
 # One SpyFu job at a time, shared with the weekly pull, so two runs cannot both pass the spend check.
