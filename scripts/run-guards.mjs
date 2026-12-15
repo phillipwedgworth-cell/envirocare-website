@@ -16,7 +16,7 @@ const GUARDS = [
   "test:breadcrumbs", "test:og", "test:brief", "test:leads", "test:lastmod", "test:lastmod-attribution", "test:tracking",
   "test:similarity", "test:page-refresh", "test:captivated-safety", "test:listings",
   "test:site-critical", "test:contact-reliability", "test:api-auth", "test:lead-screen", "test:review-workflow",
-  "test:lead-attribution", "test:repair-coverage", "test:service-guides",
+  "test:lead-attribution", "test:repair-coverage", "test:local-termite", "test:service-guides",
 ];
 
 const SKIP_RE = /\bSKIPPED\b|\bSkipping\b|checks nothing|no build output/i;
