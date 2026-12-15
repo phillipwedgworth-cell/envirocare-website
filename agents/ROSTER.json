@@ -12,6 +12,7 @@
     "neuronwriter-narrator.yml":  { "job": "content",     "agents": { "neuronwriter-narrator": 96 } },
     "neuronwriter-pull.yml":      { "job": "content",     "agents": { "neuronwriter-pull": 192 } },
     "seo-intel.yml":              { "job": "rankings",    "agents": { "local-falcon-ingest": 100, "competitor-watcher": 100, "keyword-opportunity": 100 } },
+    "spyfu-api-pull.yml":         { "job": "rankings",    "agents": { "spyfu-api-pull": 192 } },
     "seo-snapshot.yml":           { "job": "rankings",    "agents": { "seo-snapshot": 192 } },
     "watchdog.yml":               { "job": "health",      "agents": {} }
   },
