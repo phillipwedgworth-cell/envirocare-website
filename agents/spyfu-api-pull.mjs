@@ -125,20 +125,25 @@ export async function monthRowsUsed(creds, fetchImpl, now = new Date()) {
 }
 
 // Pages through one domain's keyword list, most-clicked first, up to `cap` rows.
+// Never throws: SpyFu bills every page that returned, so a later page failing
+// must not hide the rows already paid for. The caller counts `results.length`
+// toward the spend caps whether or not `error` is set.
 export async function fetchDomain(domain, cap, creds, fetchImpl) {
   const results = [];
-  let total = null;
+  let total = null, error = null;
   for (let start = 1; results.length < cap; start += PAGE_SIZE) {
     const size = Math.min(PAGE_SIZE, cap - results.length);
-    const { url, headers } = buildRequest(SEO_KEYWORDS_URL,
-      { query: domain, searchType: "MostValuable", sortBy: "SeoClicks", sortOrder: "Descending", pageSize: size, startingRow: start, countryCode: "US" }, creds);
-    const body = await getJson(url, headers, fetchImpl, creds);
-    total = Number(body.totalMatchingResults) || 0;
-    const page = body.results ?? [];
-    results.push(...page);
-    if (page.length < size || results.length >= total) break;
+    try {
+      const { url, headers } = buildRequest(SEO_KEYWORDS_URL,
+        { query: domain, searchType: "MostValuable", sortBy: "SeoClicks", sortOrder: "Descending", pageSize: size, startingRow: start, countryCode: "US" }, creds);
+      const body = await getJson(url, headers, fetchImpl, creds);
+      total = Number(body.totalMatchingResults) || 0;
+      const page = body.results ?? [];
+      results.push(...page);
+      if (page.length < size || results.length >= total) break;
+    } catch (e) { error = redact(e.message, creds); break; }
   }
-  return { domain, results, total, truncated: total !== null && results.length < total };
+  return { domain, results, total, truncated: total !== null && results.length < total, error };
 }
 
 export async function run({ argv = process.argv.slice(2), env = process.env, fetchImpl = fetch, db = null, now = new Date() } = {}) {
@@ -178,7 +183,12 @@ export async function run({ argv = process.argv.slice(2), env = process.env, fet
     if (left <= 0) { summary.domains.push({ domain: t.domain, skipped: "run cap reached" }); continue; }
     try {
       const got = await fetchDomain(t.domain, Math.min(PER_DOMAIN_MAX_ROWS, left), creds, fetchImpl);
-      summary.rows_billed += got.results.length;
+      summary.rows_billed += got.results.length;   // billed even if a later page failed
+      if (got.error) {
+        // A list cut short by an error is not loaded: a partial list would read as the full one.
+        summary.domains.push({ domain: t.domain, error: got.error, fetched_before_error: got.results.length });
+        continue;
+      }
       const rows = toRows(got.results, { exportKind: t.kind, exportDate });
       byDomain[t.domain] = rows;
       const entry = { domain: t.domain, fetched: got.results.length, total_on_spyfu: got.total, truncated: got.truncated, keywords: rows.length, top10: rows.filter((r) => r.rank !== null && r.rank <= 10).length };

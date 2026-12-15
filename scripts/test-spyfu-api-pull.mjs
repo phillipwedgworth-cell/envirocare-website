@@ -100,6 +100,23 @@ const silence = async (fn) => { const real = console.log; const out = []; consol
   assert.equal(p.status, "partial");
 }
 
+// A later page failing must still count the pages already billed, and the
+// partial list must not be loaded (review finding on PR #410).
+{
+  const db = makeDb();
+  const [s] = await silence(() => run({ argv: [], env, db, now: NOW, fetchImpl: async (u) => {
+    if (u.includes("/usage/month/")) return usage(0);
+    const q = new URL(u).searchParams;
+    if (q.get("query") === "scoutpestcontrol.com") return q.get("startingRow") === "1" ? page(1000, 1600) : { ok: false, status: 500, text: async () => "x" };
+    return page(10, 10);
+  } }));
+  const scout = s.domains.find((d) => d.domain === "scoutpestcontrol.com");
+  assert.equal(scout.fetched_before_error, 1000);
+  assert.equal(s.rows_billed, 1000 + 10 * COMPETITORS.length, "rows from the page that succeeded are counted toward the caps");
+  assert.equal(s.status, "partial");
+  assert.ok(!db.upserts.some((u) => u.kind === "competitor:scoutpestcontrol.com"), "a list cut short by an error is not loaded");
+}
+
 // Cross-agent hazard: keyword-opportunity must filter to OUR export kinds.
 const ko = readFileSync(new URL("../agents/keyword-opportunity.mjs", import.meta.url), "utf8");
 assert.match(ko, /\.in\("export_kind",\s*\["organic_keywords",\s*"tracked_keywords"\]\)/, "keyword-opportunity reads only our own SpyFu rows");
