@@ -1,0 +1,29 @@
+name: SpyFu API check (credentials test — read-only, ~10 rows)
+# Manual, plus one automatic run when this check itself changes on its own branch.
+# Not scheduled: it exists to prove the secrets work before anything is built on them.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: ['feat/spyfu-api-check']
+    paths:
+      - 'agents/spyfu-api-check.mjs'
+      - '.github/workflows/spyfu-api-check.yml'
+permissions:
+  contents: read
+jobs:
+  spyfu-api-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Guard (no network)
+        run: node scripts/test-spyfu-api-check.mjs
+      - name: Call SpyFu (2 calls × 5 rows)
+        env:
+          # Preferred names first; the fallbacks accept the other names a key is commonly saved under.
+          SPYFU_API_ID:     ${{ secrets.SPYFU_API_ID || secrets.SPYFU_ID }}
+          SPYFU_SECRET_KEY: ${{ secrets.SPYFU_SECRET_KEY || secrets.SPYFU_API_KEY || secrets.SPYFU_API || secrets.SPYFU_SECRET || secrets.SPYFU_API_SECRET }}
+        run: node agents/spyfu-api-check.mjs
