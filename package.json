@@ -44,6 +44,7 @@
     "captivated:dryrun": "node agents/captivated-send.mjs",
     "captivated:suppress": "node agents/captivated-suppress-sync.mjs",
     "test:roster": "node scripts/test-roster.mjs",
+    "test:service-area-directory": "node scripts/test-service-area-directory.mjs",
     "test:blogposts": "node scripts/test-blog-post-compliance.mjs",
     "test:listings": "node scripts/test-brightlocal-descriptions.mjs",
     "test:brief": "node scripts/test-brief-sanitizer.mjs",
