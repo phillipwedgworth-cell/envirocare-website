@@ -131,6 +131,11 @@ export const metadata: Metadata = {
   verification: {
     // Google Search Console verification from May 15 setup
     google: 'jsPqwOPMFt1Felwq6xg6-SBxM1w0Sf1zybHX6MXth1M',
+    other: {
+      // Business profile verification (ChatGPT), added 2026-12-15.
+      // Renders <meta name="business-profile-verification" content="...">
+      'business-profile-verification': '53iTJByHFzDAx3RgRU1WhhegCqDtP-cRINy35zxieqk',
+    },
   },
 };
 
