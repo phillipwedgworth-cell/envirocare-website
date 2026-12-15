@@ -10,11 +10,6 @@ on:
         description: 'Fetch and report only — write nothing to Supabase'
         type: boolean
         default: false
-  push:
-    branches: ['feat/spyfu-api-pull']
-    paths:
-      - 'agents/spyfu-api-pull.mjs'
-      - '.github/workflows/spyfu-api-pull.yml'
 permissions:
   contents: read
 # Shared with the credentials check: one SpyFu job at a time, so two runs cannot both pass the spend check.
@@ -41,7 +36,7 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
           SPYFU_API_ID:     ${{ secrets.SPYFU_API_ID || secrets.SPYFU_ID }}
           SPYFU_SECRET_KEY: ${{ secrets.SPYFU_SECRET_KEY || secrets.SPYFU_API_KEY || secrets.SPYFU_API || secrets.SPYFU_SECRET || secrets.SPYFU_API_SECRET }}
-          # A push to the feature branch is a small dry run (~700 rows, about $0.35). Only the
-          # schedule and a manual run without dry_run write to Supabase.
-          PULL_ARGS: ${{ github.event_name == 'push' && '--dry-run --max-rows 700' || (inputs.dry_run && '--dry-run' || '') }}
+          # Only the schedule and a manual run start this job. (A branch push trigger ran small
+          # dry runs while the agent was being proven; removed 2026-12-15.)
+          PULL_ARGS: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: node agents/spyfu-api-pull.mjs $PULL_ARGS
