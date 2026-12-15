@@ -30,7 +30,7 @@
  * (keyword, export_kind, export_date), so a re-run the same day is safe.
  */
 import { pathToFileURL } from "node:url";
-import { buildRequest, redact, SEO_KEYWORDS_URL, OUR_DOMAIN } from "./spyfu-api-check.mjs";
+import { buildRequest, safeText, spyfuGet, SEO_KEYWORDS_URL, OUR_DOMAIN } from "./spyfu-api-check.mjs";
 
 export const AGENT_NAME = "spyfu-api-pull";
 export const USAGE_URL = "https://api.spyfu.com/apis/accounts_api/v2/usage/month";
@@ -108,17 +108,18 @@ export function moneyTermTable(byDomain) {
   });
 }
 
-async function getJson(url, headers, fetchImpl, creds) {
-  const res = await fetchImpl(url, { headers });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${redact(text.slice(0, 200), creds)}`);
-  try { return JSON.parse(text); } catch { throw new Error(`non-JSON response: ${redact(text.slice(0, 120), creds)}`); }
+// One SpyFu GET through the shared, hardened client (Basic auth, redirects
+// refused, timeout). On failure it throws a short CODE — never a server body.
+async function getJson(url, headers, fetchImpl) {
+  const got = await spyfuGet(url, headers, fetchImpl);
+  if (!got.ok) throw new Error(got.failure);
+  return got.body;
 }
 
 export async function monthRowsUsed(creds, fetchImpl, now = new Date()) {
   const month = now.toISOString().slice(0, 7);
   const { url, headers } = buildRequest(`${USAGE_URL}/${month}`, {}, creds);
-  const body = await getJson(url, headers, fetchImpl, creds);
+  const body = await getJson(url, headers, fetchImpl);
   const rows = Number(body?.rowsReturned);
   if (!Number.isFinite(rows)) throw new Error("usage response has no rowsReturned");
   return { month, rows, requests: Number(body.requestCount) || 0, finalCost: Number(body.finalCost) || 0 };
@@ -136,12 +137,13 @@ export async function fetchDomain(domain, cap, creds, fetchImpl) {
     try {
       const { url, headers } = buildRequest(SEO_KEYWORDS_URL,
         { query: domain, searchType: "MostValuable", sortBy: "SeoClicks", sortOrder: "Descending", pageSize: size, startingRow: start, countryCode: "US" }, creds);
-      const body = await getJson(url, headers, fetchImpl, creds);
+      const body = await getJson(url, headers, fetchImpl);
       total = Number(body.totalMatchingResults) || 0;
-      const page = body.results ?? [];
+      if (!Array.isArray(body.results)) throw new Error("unexpected_shape");
+      const page = body.results;
       results.push(...page);
       if (page.length < size || results.length >= total) break;
-    } catch (e) { error = redact(e.message, creds); break; }
+    } catch (e) { error = safeText(e?.message, creds); break; }
   }
   return { domain, results, total, truncated: total !== null && results.length < total, error };
 }
@@ -167,7 +169,7 @@ export async function run({ argv = process.argv.slice(2), env = process.env, fet
   let usage;
   try { usage = await monthRowsUsed(creds, fetchImpl, now); }
   catch (e) {
-    summary.status = "skipped"; summary.reason = `could not read SpyFu usage (${redact(e.message, creds)}) — not spending blind`;
+    summary.status = "skipped"; summary.reason = `could not read SpyFu usage (${safeText(e?.message, creds)}) — not spending blind`;
     console.log(JSON.stringify(summary, null, 2)); await logAgentRun(AGENT_NAME, "skipped", summary); return summary;
   }
   summary.month_rows_before = usage.rows;
@@ -203,7 +205,7 @@ export async function run({ argv = process.argv.slice(2), env = process.env, fet
       }
       summary.domains.push(entry);
     } catch (e) {
-      summary.domains.push({ domain: t.domain, error: redact(e.message, creds) });
+      summary.domains.push({ domain: t.domain, error: safeText(e?.message, creds) });
     }
   }
 
@@ -221,7 +223,7 @@ export async function run({ argv = process.argv.slice(2), env = process.env, fet
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   run().then((s) => { if (s.status === "fail") process.exit(1); })
     .catch(async (e) => {
-      const msg = redact(e.message, { id: process.env.SPYFU_API_ID, secret: process.env.SPYFU_SECRET_KEY });
+      const msg = safeText(e?.message, { id: process.env.SPYFU_API_ID, secret: process.env.SPYFU_SECRET_KEY });
       console.error(`[${AGENT_NAME}] FATAL ${msg}`);
       try { const { logAgentRun } = await import("./lib/supabase.mjs"); await logAgentRun(AGENT_NAME, "fail", { error: msg }); } catch {}
       process.exit(1);

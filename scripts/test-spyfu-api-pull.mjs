@@ -117,6 +117,17 @@ const silence = async (fn) => { const real = console.log; const out = []; consol
   assert.ok(!db.upserts.some((u) => u.kind === "competitor:scoutpestcontrol.com"), "a list cut short by an error is not loaded");
 }
 
+// Hardened transport is used for every call; a missing credential spends nothing.
+{
+  const db = makeDb(); const opts = []; const urls = [];
+  await silence(() => run({ argv: ["--dry-run", "--max-rows", "20"], env, db, now: NOW, fetchImpl: async (u, o) => { urls.push(u); opts.push(o); return u.includes("/usage/month/") ? usage(0) : page(20, 20); } }));
+  assert.ok(opts.length >= 2 && opts.every((o) => o.redirect === "error" && o.signal instanceof AbortSignal), "every SpyFu call refuses redirects and has a timeout");
+  assert.ok(urls.every((u) => !/api_key/i.test(u)) && opts.every((o) => /^Basic /.test(o.headers.Authorization)), "Basic auth on every call, never api_key");
+  let called = 0;
+  const [s] = await silence(() => run({ argv: [], env: { SPYFU_SECRET_KEY: SECRET }, db: makeDb(), now: NOW, fetchImpl: async () => { called++; return page(5, 5); } }));
+  assert.equal(s.status, "skipped"); assert.equal(called, 0, "secret without the API ID makes no request");
+}
+
 // Cross-agent hazard: keyword-opportunity must filter to OUR export kinds.
 const ko = readFileSync(new URL("../agents/keyword-opportunity.mjs", import.meta.url), "utf8");
 assert.match(ko, /\.in\("export_kind",\s*\["organic_keywords",\s*"tracked_keywords"\]\)/, "keyword-opportunity reads only our own SpyFu rows");

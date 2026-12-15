@@ -17,8 +17,9 @@ on:
       - '.github/workflows/spyfu-api-pull.yml'
 permissions:
   contents: read
+# Shared with the credentials check: one SpyFu job at a time, so two runs cannot both pass the spend check.
 concurrency:
-  group: spyfu-api-pull
+  group: spyfu-api
   cancel-in-progress: false
 jobs:
   spyfu-api-pull:
