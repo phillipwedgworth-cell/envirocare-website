@@ -6,10 +6,11 @@ on:
     - cron: '17 11 * * 1'   # Mon 11:17 UTC (~5:17am CT)
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: 'Fetch and report only — write nothing to Supabase'
-        type: boolean
-        default: false
+      mode:
+        description: 'offline-test spends nothing. dry-run and live both make PAID SpyFu calls; only live writes to Supabase.'
+        type: choice
+        options: ['offline-test', 'dry-run', 'live']
+        default: 'offline-test'
 permissions:
   contents: read
 # Shared with the credentials check: one SpyFu job at a time, so two runs cannot both pass the spend check.
@@ -29,6 +30,8 @@ jobs:
       - name: Guard (no network)
         run: npm run -s test:spyfu
       - name: Pull
+        # Paid step. Runs on the schedule, or by hand only when dry-run or live is chosen explicitly.
+        if: github.event_name == 'schedule' || inputs.mode == 'dry-run' || inputs.mode == 'live'
         env:
           SUPABASE_URL:              ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY:              ${{ secrets.SUPABASE_KEY }}
@@ -36,7 +39,6 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
           SPYFU_API_ID:     ${{ secrets.SPYFU_API_ID || secrets.SPYFU_ID }}
           SPYFU_SECRET_KEY: ${{ secrets.SPYFU_SECRET_KEY || secrets.SPYFU_API_KEY || secrets.SPYFU_API || secrets.SPYFU_SECRET || secrets.SPYFU_API_SECRET }}
-          # Only the schedule and a manual run start this job. (A branch push trigger ran small
-          # dry runs while the agent was being proven; removed 2026-12-15.)
-          PULL_ARGS: ${{ inputs.dry_run && '--dry-run' || '' }}
+          # The agent also refuses to run unless agent_registry.status is 'active' for it.
+          PULL_ARGS: ${{ inputs.mode == 'dry-run' && '--dry-run' || '' }}
         run: node agents/spyfu-api-pull.mjs $PULL_ARGS
