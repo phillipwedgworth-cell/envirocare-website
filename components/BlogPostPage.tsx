@@ -13,7 +13,7 @@ import { notFound } from 'next/navigation';
 const TERMITE_GUIDE_SLUGS = new Set([
   'termite-bond-alabama-explained', 'homeowners-insurance-termite-damage-alabama',
   'how-long-does-sentricon-take-to-work', 'is-sentricon-worth-it', 'carpenter-ants-vs-termites-alabama',
-  'formosan-termites-alabama', 'termite-questions-alabama-homeowners', 'termite-damage-signs-alabama',
+  'termite-questions-alabama-homeowners', 'termite-damage-signs-alabama',
   'termite-treatment-cost-alabama', 'green-caps-in-yard-sentricon', 'termite-inspection-before-buying-home-alabama',
   'alabama-termite-swarm-season', 'sentricon-vs-liquid-termite-treatment', 'real-estate-wdo-letter-explained',
   'termite-season-2026-alabama', 'how-to-identify-termites-alabama',
