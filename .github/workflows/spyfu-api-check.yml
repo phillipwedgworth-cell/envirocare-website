@@ -10,6 +10,10 @@ on:
       - '.github/workflows/spyfu-api-check.yml'
 permissions:
   contents: read
+# One SpyFu job at a time, shared with the weekly pull, so two runs cannot both pass the spend check.
+concurrency:
+  group: spyfu-api
+  cancel-in-progress: false
 jobs:
   spyfu-api-check:
     runs-on: ubuntu-latest
