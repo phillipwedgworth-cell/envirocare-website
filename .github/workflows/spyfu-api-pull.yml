@@ -1,0 +1,46 @@
+name: SpyFu API pull (our keywords + competitors → spyfu_keywords)
+# Weekly. Runs before Tuesday's SEO Intel so keyword-opportunity has fresh ranking URLs.
+# Spend is capped in the agent (rows per run and rows per month); see agents/spyfu-api-pull.mjs.
+on:
+  schedule:
+    - cron: '17 11 * * 1'   # Mon 11:17 UTC (~5:17am CT)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Fetch and report only — write nothing to Supabase'
+        type: boolean
+        default: false
+  push:
+    branches: ['feat/spyfu-api-pull']
+    paths:
+      - 'agents/spyfu-api-pull.mjs'
+      - '.github/workflows/spyfu-api-pull.yml'
+permissions:
+  contents: read
+concurrency:
+  group: spyfu-api-pull
+  cancel-in-progress: false
+jobs:
+  spyfu-api-pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci || npm install
+      - name: Guard (no network)
+        run: npm run -s test:spyfu
+      - name: Pull
+        env:
+          SUPABASE_URL:              ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY:              ${{ secrets.SUPABASE_KEY }}
+          SUPABASE_SERVICE_KEY:      ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+          SPYFU_API_ID:     ${{ secrets.SPYFU_API_ID || secrets.SPYFU_ID }}
+          SPYFU_SECRET_KEY: ${{ secrets.SPYFU_SECRET_KEY || secrets.SPYFU_API_KEY || secrets.SPYFU_API || secrets.SPYFU_SECRET || secrets.SPYFU_API_SECRET }}
+          # A push to the feature branch is a small dry run (~700 rows, about $0.35). Only the
+          # schedule and a manual run without dry_run write to Supabase.
+          PULL_ARGS: ${{ github.event_name == 'push' && '--dry-run --max-rows 700' || (inputs.dry_run && '--dry-run' || '') }}
+        run: node agents/spyfu-api-pull.mjs $PULL_ARGS
