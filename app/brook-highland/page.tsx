@@ -92,6 +92,10 @@ const cfg: NeighborhoodConfig = {
   ],
   "nearby": [
     [
+      "Inverness",
+      "/inverness"
+    ],
+    [
       "Mountain Brook",
       "/mountain-brook"
     ],
