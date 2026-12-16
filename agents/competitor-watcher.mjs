@@ -24,6 +24,7 @@ import { gateOrSkip } from "./lib/agent-gate.mjs";
 import { createMessage } from "./lib/llm-with-logging.mjs";
 import { localFalconNumber } from "./lib/local-falcon-campaigns.mjs";
 import { loadTracker, staleAlerts } from "./lib/earned-mentions.mjs";
+import { capAlerts } from "./lib/competitor-alerts.mjs";
 
 const AGENT_NAME = "competitor-watcher";
 const MODEL = process.env.COMPETITOR_WATCHER_MODEL || "claude-sonnet-4-6";
@@ -159,8 +160,14 @@ export async function run() {
   // Taken before the first write: closeUnseenFindings resolves only what this
   // run did not re-observe (see lib/supabase.mjs).
   const runStart = new Date().toISOString();
-  for (const a of alerts) {
-    await writeFinding(AGENT_NAME, "competitor", a.severity, null, `[${a.market} · ${a.platform}] ${a.text}`, { market: a.market, platform: a.platform, keyword: a.keyword });
+  // F9/X14: one finding per market × platform for "0%" and "gained" alerts;
+  // own drops stay per keyword (lib/competitor-alerts.mjs). The digest still
+  // sees the full per-keyword list.
+  const findings = capAlerts(alerts);
+  for (const a of findings) {
+    const details = { market: a.market, platform: a.platform, keyword: a.keyword };
+    if (a.keywords) Object.assign(details, { keywords: a.keywords, rolled_up: a.rolled_up });
+    await writeFinding(AGENT_NAME, "competitor", a.severity, null, `[${a.market} · ${a.platform}] ${a.text}`, details);
   }
   // The full analysis completed, so any open alert it did not re-raise is no
   // longer true for the latest run (2026-10-11: 71 open, many superseded).
@@ -179,7 +186,7 @@ export async function run() {
     console.warn(`[${AGENT_NAME}] digest skipped: ${e.message}`);
   }
   const platforms = [...new Set(table.flatMap((m) => Object.keys(m.platforms)))].sort();
-  const summary = { markets: table.length, platforms, alerts: alerts.length, closed_alerts: closedAlerts, closed_digests: closedDigests, digest: Boolean(text), earned_mentions: earned, table };
+  const summary = { markets: table.length, platforms, alerts: alerts.length, findings_written: findings.length, closed_alerts: closedAlerts, closed_digests: closedDigests, digest: Boolean(text), earned_mentions: earned, table };
   await logAgentRun(AGENT_NAME, "ok", summary);
   console.log(`[${AGENT_NAME}] ${table.length} markets, ${alerts.length} alerts`);
   return summary;
