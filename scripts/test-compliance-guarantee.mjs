@@ -226,6 +226,9 @@ const cases = [
   ["Eligible Sentricon agreements include up to $1,000,000 in damage repair coverage, subject to the terms of the agreement.", true, "Narrator draft c2824e2f5de9a87c"],
   ["Qualifying homes carry up to $1 million in EnviroCare damage coverage, subject to the terms of the agreement, and the inspection is free.", true, "'carry' (17 live spots until 2026-11-30, e.g. data/cities.ts birmingham FAQ)"],
   ["The inspection is free, and qualifying homes carry up to $1,000,000 in EnviroCare damage coverage, subject to the terms of the agreement.", true, "'carry' after a clause (data/cities.ts hoover)"],
+  ["Homes on the plan carry up to $1,000,000 in damage repair coverage, subject to the terms of the agreement.", true, "'homes on the plan carry' (data/cities.ts bessemer + mccalla FAQs until 2026-12-16)"],
+  ["Customers on a Sentricon plan get up to $1M in repair coverage.", true, "'customers on a plan get'"],
+  ["Homes on the plan get scheduled station checks; repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.", false, "approved sentence after a plan clause must pass"],
   // --- $1M: must NOT flag ---
   ["Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.", false, "Phillip's approved wording"],
   // --- templated city-page copy (2026-12-01): must FLAG ---
