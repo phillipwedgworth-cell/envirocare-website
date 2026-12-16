@@ -107,6 +107,10 @@ async function spyfuRanks(queries) {
   if (!queries.length) return new Map();
   const { data, error } = await supabase.from("spyfu_keywords")
     .select("keyword,rank,ranking_url,search_volume,keyword_difficulty,export_date")
+    // OUR ranks only. spyfu-api-pull stores competitors in this table under
+    // export_kind "competitor:<domain>"; without this filter a competitor's rank
+    // and URL would be read as ours.
+    .in("export_kind", ["organic_keywords", "tracked_keywords"])
     .in("keyword", queries).order("export_date", { ascending: false }).limit(1000);
   if (error) { console.warn(`[${AGENT_NAME}] spyfu_keywords unavailable: ${error.message}`); return new Map(); }
   const out = new Map();
