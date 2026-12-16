@@ -7,6 +7,7 @@ import Footer from "@/components/shared/Footer";
 import { GREEN, GOLD, DEEP, CREAM, INK, displayFont, bodyFont } from "@/lib/brand";
 
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
+import { OFFICES } from '@/data/offices';
 import RefreshedContent from '@/components/RefreshedContent';
 import { LOCAL_OFFERS, type OfferKey } from '@/data/local-offers';
 export type ComboContent = {
@@ -43,6 +44,27 @@ export type ComboContent = {
   offers?: OfferKey[];
 };
 
+/**
+ * Structured PostalAddress for the page's office, read from data/offices.ts (the
+ * NAP source of truth) by matching the phone. Until 2026-12-09 this emitted the
+ * whole one-line address as streetAddress with no locality or postal code, and no
+ * @id — on every *-termite-control, *-exterminator and other combo page. A phone
+ * that is not an office line (e.g. the Auburn service-city number) keeps the
+ * previous one-line form rather than guessing an address.
+ */
+function postalAddressFor(office: ComboContent["office"]) {
+  const match = Object.values(OFFICES).find((o) => o.phoneHref.replace(/\D/g, "").endsWith(office.tel.replace(/\D/g, "")));
+  if (!match) return { "@type": "PostalAddress", streetAddress: office.address, addressRegion: "AL", addressCountry: "US" };
+  return {
+    "@type": "PostalAddress",
+    streetAddress: match.address.street,
+    addressLocality: match.address.city,
+    addressRegion: match.address.region,
+    postalCode: match.address.postalCode,
+    addressCountry: "US",
+  };
+}
+
 export default function ComboPage({ c }: { c: ComboContent }) {
   const areaCities = [
     ...(c.city ? [c.city] : []),
@@ -57,9 +79,10 @@ export default function ComboPage({ c }: { c: ComboContent }) {
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness" as const,
+      "@id": `https://www.envirocarellc.com${c.canonicalPath}#localbusiness`,
       name: c.schemaName,
       telephone: c.office.phone,
-      address: { "@type": "PostalAddress", streetAddress: c.office.address, addressRegion: "AL", addressCountry: "US" },
+      address: postalAddressFor(c.office),
       url: `https://www.envirocarellc.com${c.canonicalPath}`,
       parentOrganization: { "@id": "https://www.envirocarellc.com/#organization" },
       ...(areaServedSchema.length ? { areaServed: areaServedSchema } : {}),

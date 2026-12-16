@@ -71,7 +71,6 @@ const COVER_BY_SLUG: Record<string, VisualKey> = {
   'first-pest-control-visit-what-to-expect': 'familyYard',
   'pests-after-rain-alabama': 'lakeHome',
   'emergency-pest-control-alabama': 'roaches',
-  'formosan-termites-alabama': 'termites',
   'is-sentricon-worth-it': 'baitStations',
   'how-often-pest-control-alabama': 'familyHome',
   'bug-bombs-foggers-do-they-work': 'roaches',

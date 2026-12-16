@@ -80,11 +80,13 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description:
-    // 155 chars. Was 293 — Google truncates around 160, so the office list and the
-    // coverage disclaimer never rendered. The $1M figure is deliberately NOT here:
+    // 160 chars (JS length). Was 293 — Google truncates around 160, so the office list
+    // and the coverage disclaimer never rendered. The 2026-12-04 site audit measured
+    // the previous text at 163, not the 155 this comment claimed; "four" → "4" trims
+    // it without dropping a service. The $1M figure is deliberately NOT here:
     // data/compliance.ts requires it be qualified wherever it appears, and the
     // qualifier does not fit a snippet. It stays on the pages that can carry it.
-    'Family-owned Alabama pest control from four offices. Bi-monthly pest service, Sentricon® termite protection, mosquito and tick yard treatment. Call (205) 940-6360.',
+    'Family-owned Alabama pest control from 4 offices. Bi-monthly pest service, Sentricon® termite protection, mosquito and tick yard treatment. Call (205) 940-6360.',
   // meta keywords removed 2026-07-24 — Google has ignored the tag since 2009;
   // it only signals "template site" to anything parsing the markup.
   authors: [{ name: 'EnviroCare, LLC' }],
@@ -131,6 +133,11 @@ export const metadata: Metadata = {
   verification: {
     // Google Search Console verification from May 15 setup
     google: 'jsPqwOPMFt1Felwq6xg6-SBxM1w0Sf1zybHX6MXth1M',
+    other: {
+      // Business profile verification (ChatGPT), added 2026-12-15.
+      // Renders <meta name="business-profile-verification" content="...">
+      'business-profile-verification': '53iTJByHFzDAx3RgRU1WhhegCqDtP-cRINy35zxieqk',
+    },
   },
 };
 
