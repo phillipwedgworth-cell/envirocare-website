@@ -42,6 +42,8 @@ const GROUPS: Group[] = [
       ['Mountain Brook Village', '/mountain-brook-village'], ['Crestline', '/crestline'],
       ['English Village', '/english-village'], ['Cherokee Bend', '/cherokee-bend'],
       ['Cahaba Heights', '/cahaba-heights'],
+      // Ross Bridge: ruled Birmingham by Phillip 2026-12-16 (Hoover/Jefferson, 35226).
+      ['Ross Bridge', '/ross-bridge'],
       ['Trussville', '/trussville'], ['Liberty Park', '/liberty-park'],
       ['Fultondale', '/fultondale'], ['Bessemer', '/bessemer'], ['McCalla', '/mccalla'],
       ['Gardendale', '/gardendale'], ['Irondale', '/irondale'], ['Leeds', '/leeds'], ['Moody', '/moody'],
@@ -64,11 +66,10 @@ const GROUPS: Group[] = [
       ['Brook Highland', '/brook-highland'], ['Eagle Point', '/eagle-point'],
       ['Meadow Brook', '/meadow-brook'], ['Highland Lakes', '/highland-lakes'],
       // In the sitemap but missing here until 2026-12-15. Each is listed under the office
-      // whose number its own page shows today, so this list and the page never disagree.
-      // Ross Bridge's page shows the Alabaster line while /hoover says Ross Bridge is
-      // served from Birmingham — an open question for Phillip, not settled by this list.
+      // whose number its own page shows, so this list and the page never disagree.
+      // (Ross Bridge sat here until 2026-12-16, when Phillip ruled it Birmingham.)
       ['Inverness', '/inverness'], ['Chelsea Park', '/chelsea-park'],
-      ['Ballantrae', '/ballantrae'], ['Ross Bridge', '/ross-bridge'],
+      ['Ballantrae', '/ballantrae'],
     ],
   },
   {

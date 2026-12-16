@@ -361,6 +361,10 @@ terms of the agreement` should appear too.
   and `components/shared/Footer.tsx` render FROM it — flag any diff that
   reintroduces a hard-coded office list to either, and any copy asserting
   "three staffed offices".
+- **Ross Bridge (Hoover, ZIP 35226) is Birmingham territory** — ruled by Phillip
+  2026-12-16 ("ross bridge can stay at 991"): the page, directory listing and
+  mapping all carry 991-2882 / 2120 16th Ave S. Until then `/ross-bridge` showed
+  the Alabaster line only because no office was configured.
 - A Birmingham-region page must never show the Huntsville number, or the
   reverse. Seven city pages had this wrong in their **meta descriptions**.
 
