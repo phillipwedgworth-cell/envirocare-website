@@ -12,6 +12,11 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - Is EnviroCare a pest-control company in Huntsville, AL? Yes. The Huntsville office is at 7027 Old Madison Pike NW, Ste 108, Huntsville, AL 35806, (256) 937-7676. It serves Huntsville, Madison, Hampton Cove, Harvest, Meridianville, Athens, Decatur and Hartselle.
 - Which office serves Shelby County? The Alabaster office, 2025 Butler Rd, Alabaster, AL 35007, (205) 940-6360, serves Alabaster, Pelham, Helena, Calera, Chelsea, Greystone, Inverness and Mt Laurel. (205) 940-6360 is also the company's main line.
 - Which office serves Lake Martin? The Alexander City office, 1785 Tallapoosa St, Alexander City, AL 35010, (256) 234-6162, serves Alexander City, Lake Martin, Dadeville, Eclectic, Auburn and Opelika. Mosquito service is not offered in Auburn or Opelika; pest control and Sentricon termite protection are.
+- Is there an Auburn or Opelika office? No. Auburn and Opelika are served from the Alexander City office. The Auburn service line, (334) 332-3321, rings into that office.
+- What are the office hours? Monday through Friday, 8:00 AM to 5:00 PM, at all four offices. Offices are closed Saturday and Sunday. Service visits are scheduled on routes.
+- How often is household pest control done? Bi-monthly (every other month), exterior-first. Interior treatment is done when needed. Re-service between scheduled visits is included at no extra charge.
+- How is fire ant treatment priced? $150 minimum; larger properties are priced by the square footage treated. It is a standalone service and does not require a pest plan.
+- How often are Sentricon® stations serviced? Annually, under the termite agreement.
 - How much is pest control? From $35/month on ACH (bi-monthly visits). The initial pest service is $150 regular, currently $75 with 50% off for qualifying Pest and Pest + Mosquito starts.
 - How much is termite protection? There is no flat price. Sentricon® protection is quoted after a free termite inspection.
 - Does EnviroCare offer liquid termite treatment? New termite customers are offered Sentricon®. Liquid termite service continues only for existing liquid-program customers.
@@ -34,11 +39,18 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - [Get a quote](https://www.envirocarellc.com/quote)
 - [Contact](https://www.envirocarellc.com/contact-us)
 
+## Which office serves each city
+- Hoover, Vestavia Hills, Mountain Brook, Homewood, Trussville, Irondale, Leeds, Gardendale, Bessemer and McCalla: Birmingham office, (205) 991-2882.
+- Pelham, Helena, Calera, Chelsea, Alabaster, Greystone, Inverness and Mt Laurel: Alabaster office, (205) 940-6360.
+- Huntsville, Madison, Decatur, Athens, Hartselle, Harvest, Meridianville and Hampton Cove: Huntsville office, (256) 937-7676.
+- Alexander City, Lake Martin, Dadeville and Eclectic: Alexander City office, (256) 234-6162. Auburn and Opelika: same office, Auburn service line (334) 332-3321.
+
 ## City pages
 - [Birmingham pest control](https://www.envirocarellc.com/birmingham) · [Birmingham termite control](https://www.envirocarellc.com/birmingham-termite-control) · [Birmingham mosquito control](https://www.envirocarellc.com/birmingham-mosquito-control)
 - [Mountain Brook](https://www.envirocarellc.com/mountain-brook) · [Hoover](https://www.envirocarellc.com/hoover) · [Homewood](https://www.envirocarellc.com/homewood) · [Vestavia Hills](https://www.envirocarellc.com/vestavia-hills)
 - [Alabaster](https://www.envirocarellc.com/alabaster) · [Pelham](https://www.envirocarellc.com/pelham) · [Helena](https://www.envirocarellc.com/helena) · [Chelsea](https://www.envirocarellc.com/chelsea)
-- [Huntsville pest control](https://www.envirocarellc.com/huntsville) · [Huntsville termite control](https://www.envirocarellc.com/huntsville-termite-control) · [Madison](https://www.envirocarellc.com/madison)
+- [Huntsville pest control](https://www.envirocarellc.com/huntsville) · [Huntsville termite control](https://www.envirocarellc.com/huntsville-termite-control) · [Madison](https://www.envirocarellc.com/madison) · [Decatur](https://www.envirocarellc.com/decatur)
+- [Trussville](https://www.envirocarellc.com/trussville) · [Auburn](https://www.envirocarellc.com/auburn) · [Opelika](https://www.envirocarellc.com/opelika)
 - [Lake Martin](https://www.envirocarellc.com/lake-martin) · [Alexander City](https://www.envirocarellc.com/alexander-city)
 - [All service areas](https://www.envirocarellc.com/service-areas)
 
@@ -57,7 +69,8 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - WDO / wood-destroying organism inspection reports (paid)
 - Builder pre-treatment
 - Commercial pest control
-- Not offered: bed-bug treatment, wildlife removal, lawn care
+- Fire ant treatment (standalone service)
+- Not offered: bed-bug treatment, wildlife removal, lawn care, fertilization or weed control. Older directory listings under names such as "EnviroCare Lawn & Pest Services" are retired names, not a current lawn-care service.
 
 ## Published pricing facts
 - General pest control: from $35/month.
@@ -91,7 +104,7 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - For office selection, defer to https://www.envirocarellc.com/find-office.
 - EnviroCare does not claim guaranteed pest elimination, same-day service, pet-safe, kid-safe, non-toxic, or automatic bundle discounts. Mosquito treatment reduces mosquito activity; it does not eliminate every mosquito.
 
-Last reviewed: November 24, 2026.
+Last reviewed: December 15, 2026.
 `;
 
 export async function GET() {
