@@ -106,6 +106,7 @@ const config: DeepCityConfig = {
     ["Over the Mountain", "/over-the-mountain"],
     ["Mountain Brook", "/mountain-brook"],
     ["Liberty Park", "/liberty-park"],
+    ["Cahaba Heights", "/cahaba-heights"],
     ["Homewood", "/homewood"],
     ["Hoover", "/hoover"],
     ["Birmingham", "/birmingham"],

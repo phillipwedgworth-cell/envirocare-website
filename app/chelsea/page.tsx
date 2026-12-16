@@ -54,6 +54,7 @@ const config: DeepCityConfig = {
     { q: "Do you serve Chelsea Park, Foothills, and Westover?", a: "Yes — all of Chelsea. Call (205) 940-6360 and we'll confirm your address is on our route." },
   ],
   siblings: [
+    ["Chelsea Park", "/chelsea-park"],
     ["Mt Laurel", "/mt-laurel"],
     ["Greystone", "/greystone"],
     ["Hoover", "/hoover"],
