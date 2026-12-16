@@ -16,7 +16,7 @@ import type { Metadata } from 'next';
  * Fills ONLY what the page left out, from the page's own metadata:
  *   type      -> 'website'
  *   locale    -> 'en_US'
- *   siteName  -> 'EnviroCare'
+ *   siteName  -> 'EnviroCare Pest Services' (the published brand)
  *   title     -> the page's own <title>
  *   description -> the page's own meta description
  *   url       -> the page's own canonical (alternates.canonical)
@@ -29,7 +29,7 @@ import type { Metadata } from 'next';
  * page's own canonical. No canonical and no url -> no og:url.
  */
 
-export const OG_SITE_NAME = 'EnviroCare';
+export const OG_SITE_NAME = 'EnviroCare Pest Services';
 export const OG_LOCALE = 'en_US';
 export const OG_DEFAULT_IMAGE = {
   url: '/og-image.png',
