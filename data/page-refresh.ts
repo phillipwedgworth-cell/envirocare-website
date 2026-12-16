@@ -230,48 +230,44 @@ const PAGE_REFRESH_JSON = {
     "updatedAt": "2026-10-12"
   },
   "/alabaster": {
-    "provider": "claude:claude-sonnet-4-6",
-    "heading": "What to Expect From Pest Control in Alabaster, AL",
+    "provider": "claude:claude-opus-5-5",
+    "heading": "Pest Control in Alabaster, AL: Common Pests, Visit Schedules and What a Plan Covers",
     "paragraphs": [
-      "Pest activity in Alabaster follows a predictable seasonal rhythm shaped by Shelby County's red clay soil, dense tree cover, and the moisture that collects along Buck Creek and the low-lying lots off Kent Dairy Road. Subterranean termites stay active in that damp ground year-round. Ant colonies push into foundations when spring rains saturate the clay. Spiders move into garages and storage areas as temperatures drop in the fall. Understanding those local patterns is the first step in building a treatment plan that actually holds.",
-      "Professional pest control services in Alabaster start with an inspection, not a spray bottle. A technician walks the exterior of the home, checking the foundation line, eaves, utility penetrations, door frames, and the landscaping edges where pest pressure tends to build first. That walkthrough identifies the entry points and harborage areas driving activity on your specific property, and it shapes every treatment decision that follows. Interior work is available when monitoring shows it is warranted, but the exterior-first approach means most common pest problems never reach the inside of the home.",
-      "Homeowners often ask how often pest control treatments should be scheduled. The standard residential pest plan covers more than 30 Alabama pests on a bi-monthly schedule, meaning a technician visits every other month for six visits across the year. That cadence keeps pressure down through every season rather than reacting after an infestation has already established. If pest activity shows up between scheduled visits, re-service is included at no additional charge, so you are not left waiting until the next appointment.",
-      "Conditions that attract pests to Alabaster homes tend to be the same from one neighborhood to the next: standing water in gutters or low spots in the yard, mulch beds held tight against the foundation, wood piles stored against the siding, and gaps around utility lines where the structure meets the soil. A thorough inspection notes each of those conditions so the treatment plan addresses the root causes alongside the pests themselves. Termite control, rodent control, mosquito reduction, spider control, and wasp management are all available as part of a residential and commercial pest control program tailored to what your property actually needs.",
-      "Choosing a reliable pest control company in Alabaster means looking for a team that works out of a local office, knows the area's specific pest pressures, and stands behind the work between scheduled visits. EnviroCare's Alabaster office at 2025 Butler Rd serves 35007, 35114, and the surrounding Shelby County communities from a base that technicians work out of daily, not a regional dispatch center routing someone through the area on a one-time stop. Call (205) 940-6360 to schedule a free inspection and get a treatment plan built around your home or business."
+      "Most calls our Alabaster office gets about pest control come down to a few practical questions: what is getting in, why it keeps coming back, how often someone should treat, and what the service involves. Here are plain answers for any homeowner in 35007 or 35114 comparing pest control services in Alabaster.",
+      "The common pest list here is predictable. Odorous house ants and other small ants trail into kitchens after heavy rain. Wolf spiders and house spiders settle into garages and basements. American roaches move in from mulch beds and drains, and silverfish turn up in damp storage areas. Paper wasps build under eaves through the warm months. Mice look for a way inside once the nights cool. A general pest plan covers more than 30 of these Alabama pests. Fire ant control, flea, tick and mosquito work are separate add-ons. Routine visits include eave treatment that discourages wasps from building, and treating an active nest is an add-on at an additional charge.",
+      "Pests come to Alabaster properties for the same three things everywhere: water, food and shelter. Around your home, that usually means gutters that overflow onto the foundation, irrigation soaking the beds against the slab, pine straw piled up to the siding, firewood stacked by the back door, and pet food or bird seed left in the garage. In newer subdivisions where the lots were cleared recently, displaced ants and spiders often work toward the nearest structure. Fixing those conditions makes every treatment last longer.",
+      "That leads to what many people call the three rules of pest control. First, identify the pest correctly, because a carpenter ant and a pavement ant need different approaches. Second, remove what is attracting it and close the gaps it uses to get in. Third, treat on a schedule rather than only when you see activity. Good pest management combines all three. Spray alone, without the other two, tends to produce the same pest problems again a few weeks later.",
+      "For timing, our residential pest plan is bi-monthly, with six visits a year. Each visit is exterior-first, treating the perimeter, entry points and eaves, and interior treatment is done when needed. If pests show up between scheduled visits, re-service is included at no extra charge. Monthly plans are billed on a 12-month ACH agreement, and a pay-per-visit option is also available."
     ],
     "faqs": [
       {
         "q": "Do I need to be home during pest control treatments in Alabaster?",
-        "a": "For most exterior-first visits, you do not need to be present. Because the initial treatment focuses on the perimeter, foundation, and eaves, a technician can complete the exterior work while you are away. If interior service is part of your plan, the office will coordinate a time that works for you."
+        "a": "Usually not for the exterior portion. The technician needs access to the yard, so leave gates unlocked and pets inside. If interior treatment is needed, someone will need to let the technician in. Our office can work out those details when the visit is scheduled."
       },
       {
-        "q": "What are the most common pest problems in Alabaster, AL?",
-        "a": "Subterranean termites are a year-round concern, particularly on wooded lots and properties near Buck Creek where the soil stays moist. Odorous house ants, German and American cockroaches, black widow and brown recluse spiders, wasps, and rodents are among the most frequently treated pests in the area. Mosquito pressure builds from March through October, especially in yards with standing water or heavy shade."
+        "q": "What is the average cost of pest control in Alabaster, AL?",
+        "a": "Cost depends on the size of the home, the pests involved and whether you add services like fire ant or mosquito work. Current residential plan pricing is listed on our pricing page. Anything outside those plans is priced after a free on-site inspection, so you get a firm number before any work starts."
       },
       {
-        "q": "How often should pest control be scheduled for an Alabaster home?",
-        "a": "The standard residential pest control plan is bi-monthly, with a technician visit every other month. That frequency covers the full seasonal cycle in Shelby County and includes free re-service calls between scheduled visits if activity shows up. Mosquito treatments follow a separate schedule with applications from March through October."
-      },
-      {
-        "q": "What pest control services are available for businesses in Alabaster?",
-        "a": "EnviroCare provides residential and commercial pest control services throughout Alabaster and the Highway 31 corridor. Commercial programs for restaurants, offices, warehouses, and other facilities include routine inspections, monitoring, rodent control, and written service records for every visit. Contact the Alabaster office at (205) 940-6360 to discuss a plan built around your business."
+        "q": "How can I find a reliable pest control company in Alabaster?",
+        "a": "Confirm the company holds an Alabama Department of Agriculture and Industries license. Ask whether visits are inspection-based and what happens if pests return between visits, and get the service terms in writing. A local office matters too. EnviroCare works out of Butler Road and provides residential and commercial pest control across Shelby County. Call (205) 940-6360 with your pest control questions."
       }
     ],
     "neuron": {
       "queryId": "825f8ea38b391de1",
       "keyword": "pest control alabaster al",
-      "before": 55,
-      "after": 69,
-      "checkedAt": "2026-11-10"
+      "before": 72,
+      "after": 76,
+      "checkedAt": "2026-12-16"
     },
     "originality": {
-      "maxCompetitorOverlap": 0,
-      "maxSiteOverlap": 0.004,
+      "maxCompetitorOverlap": 0.005,
+      "maxSiteOverlap": 0.015,
       "competitorsChecked": 27,
-      "checkedAt": "2026-11-10"
+      "checkedAt": "2026-12-16"
     },
     "source": "content-refresh-agent",
-    "updatedAt": "2026-11-10"
+    "updatedAt": "2026-12-16"
   },
   "/brook-highland": {
     "provider": "claude:claude-sonnet-4-6",
@@ -693,6 +689,167 @@ const PAGE_REFRESH_JSON = {
     },
     "source": "content-refresh-agent",
     "updatedAt": "2026-12-02"
+  },
+  "/calera": {
+    "provider": "claude:claude-opus-5-5",
+    "heading": "How to Choose Pest Control in Calera, AL and Keep Pests From Coming Back",
+    "paragraphs": [
+      "Picking a pest control company in Calera comes down to a few plain questions, and any provider should answer them before treatment starts. First, confirm the company holds a current Alabama Department of Agriculture and Industries license. Second, ask what the service covers and what is an add-on. Third, ask whether someone walks your property before recommending a treatment plan. A quote given over the phone without anyone seeing your foundation, crawlspace or yard is a guess, not a plan.",
+      "Professional pest management generally rests on three habits. The first is inspection: find where the pest problem is coming from, not just where you saw it. The second is correcting the conditions that invite pests, such as moisture, gaps and food sources. The third is targeted treatment followed by monitoring, so the next visit checks what changed. EnviroCare follows that order on Calera homes and businesses. The exterior gets attention first because most ants, roaches, spiders and rodents travel along the outside of the house before they ever reach a kitchen. Interior treatment is done when needed.",
+      "How often you need service depends on the pest, but Calera's long warm season is the main reason the residential plan runs every other month instead of seasonally. Ants trail along slab edges from early spring, cockroach activity climbs with summer heat, and mice push toward garages after hay is cut in the fall. Six visits a year keep a preventative barrier in place through each of those shifts. Termites, mosquitoes, fire ants and ticks each follow their own schedule and scope. Routine visits include treating the eaves to discourage wasps from building, while an active nest is handled as a separate add-on.",
+      "The homeowner side matters just as much in preventing future infestations. In newer subdivisions along Highway 31 and County Road 22, builders often leave soil and mulch piled against the slab, and new irrigation keeps that soil damp. That combination draws both termites and ants. Pull mulch back a few inches from the foundation and aim sprinkler heads away from the walls. Trim shrubs so they do not touch the siding. Make sure downspouts carry water away from the house. Keep firewood and stored lumber off the ground and away from exterior walls. Replace worn garage door seals, which are a common rodent entry point on homes that back up to pasture or timber. In older homes near downtown, check crawlspace vents and pier foundations for gaps and wood touching soil.",
+      "Whether you need service for a home or business, EnviroCare handles residential and commercial work across Calera from the Alabaster office. A free inspection is the place to start. You get an honest look at what is drawing pests to your property and which conditions you can fix yourself."
+    ],
+    "faqs": [
+      {
+        "q": "What should I ask a pest control company in Calera before hiring?",
+        "a": "Ask for their Alabama license, what pests the plan covers, which services cost extra, how often they visit, and whether they come back between visits if pests return. Also ask whether they inspect the property before recommending a treatment plan."
+      },
+      {
+        "q": "Can I prevent pests from returning after treatment?",
+        "a": "You can reduce the chances considerably. Keep mulch and soil off the foundation, fix leaks and drainage problems, seal gaps around pipes and wires, and store food and pet food in closed containers. Ongoing exterior service then catches new activity before it becomes an infestation."
+      },
+      {
+        "q": "Do new construction homes in Calera need pest control?",
+        "a": "Often, yes. Disturbed, irrigated soil around a new slab is a common place to find subterranean termites and ant colonies in Shelby County. A free termite inspection and regular perimeter service are worth considering soon after you move in. Call (205) 940-6360 to set one up."
+      }
+    ],
+    "neuron": {
+      "queryId": "caf757c967a2f2a4",
+      "keyword": "pest control calera al",
+      "before": 59,
+      "after": 72,
+      "checkedAt": "2026-12-16"
+    },
+    "originality": {
+      "maxCompetitorOverlap": 0,
+      "maxSiteOverlap": 0.002,
+      "competitorsChecked": 25,
+      "checkedAt": "2026-12-16"
+    },
+    "source": "content-refresh-agent",
+    "updatedAt": "2026-12-16"
+  },
+  "/mt-laurel": {
+    "provider": "gpt:gpt-5.6-luna",
+    "heading": "How Pest Control Works in Mt Laurel, AL",
+    "paragraphs": [
+      "Choosing a pest control service in Mt Laurel starts with understanding the property, not just identifying a bug. A technician looks at the home or business, nearby vegetation, drainage, wood-to-soil contact, shaded areas, and likely entry points. In Dunnavant Valley, greenway edges, mature landscaping, porches, garages, and wooded lot lines can all affect pest pressure. This inspection helps separate an occasional intruder from an active infestation and supports a treatment plan suited to the specific pest.",
+      "Effective pest management follows three practical rules: inspect before treating, address conditions that invite pests, and follow up consistently. Exterior-first control focuses on foundation lines, eaves, door and window gaps, utility penetrations, garage thresholds, and other routes into the building. Interior treatment is available when needed. Products are EPA-registered products applied according to label directions, with control methods selected for the pest activity found during the visit rather than relying on the same spray everywhere.",
+      "Homeowners often ask about the black and red bugs seen around Alabama properties. Dark carpenter ants may travel from damp wood or tree limbs toward fascia and trim, while reddish fire ants build activity in lawns and other treated areas. Odorous house ants, cockroaches, spiders, wasps, hornets, and rodents can also appear around homes and businesses in Mt Laurel. Each type of pest behaves differently, so effective service depends on locating harborage, food, moisture, and entry conditions instead of treating only the place where a bug was noticed.",
+      "DIY pest control can help with a small, isolated issue, but recurring activity may point to hidden entry points or conditions around the structure. A local pest professional can document activity, make exterior corrections part of the plan, and return when covered activity reappears between scheduled visits. EnviroCare serves Mt Laurel Village and Dunnavant Valley with a practical process for seasonal pest challenges, including inspection, targeted treatment, communication, and ongoing follow-up. A free inspection and quote can clarify which service fits your home or business."
+    ],
+    "faqs": [
+      {
+        "q": "How often should pest control be performed in Mt Laurel?",
+        "a": "The right schedule depends on the type of pest, the property, and the season. Routine exterior service is commonly used for continuing household pest pressure, while mosquitoes, ticks, fire ants, rodents, and active nests may require separate timing or service steps. An inspection helps determine the appropriate treatment plan."
+      },
+      {
+        "q": "What should I expect during a pest control visit?",
+        "a": "The visit begins with an assessment of current activity and likely entry points. Service then focuses on relevant exterior areas, such as the foundation, eaves, landscaping edge, and openings around the structure. Interior treatment is handled when needed, and follow-up addresses covered activity that returns between scheduled visits."
+      },
+      {
+        "q": "Do pest control companies in Mt Laurel offer free estimates?",
+        "a": "EnviroCare provides a free inspection and quote for qualifying pest services. The technician reviews the property, identifies the type of pest involved, and explains the recommended scope before ongoing service or a specialized treatment begins."
+      }
+    ],
+    "neuron": {
+      "queryId": "8c10eeab1c3fa8f7",
+      "keyword": "pest control mt laurel al",
+      "before": 64,
+      "after": 80,
+      "checkedAt": "2026-12-16"
+    },
+    "originality": {
+      "maxCompetitorOverlap": 0,
+      "maxSiteOverlap": 0.004,
+      "competitorsChecked": 28,
+      "checkedAt": "2026-12-16"
+    },
+    "source": "content-refresh-agent",
+    "updatedAt": "2026-12-16"
+  },
+  "/greystone": {
+    "provider": "gpt:gpt-5.6-luna",
+    "heading": "Choosing Pest Control in Greystone, AL for Local Pest Pressure",
+    "paragraphs": [
+      "A useful pest control plan for Greystone starts with the property, not a one-size-fits-all application. Homes near Highway 280, golf-course drainage, wooded buffers, and landscaped common areas can experience different pest issues from one lot to the next. A thorough inspection should identify activity, moisture conditions, likely entry points, harborage areas, and places where pests may travel from vegetation toward the structure. That information helps determine which control methods belong in the treatment plan.",
+      "Three practical principles guide effective pest prevention: remove access, reduce favorable conditions, and monitor for renewed activity. Sealing gaps around doors, utility penetrations, and screens can limit entry. Keeping mulch, dense vegetation, leaf litter, and stored materials from pressing against the foundation can reduce hiding places. Correcting leaks and improving drainage can also make the property less attractive to many insects and rodents. Professional service adds regular inspection and treatment, with follow-up when covered pest activity returns.",
+      "Greystone homeowners may notice odorous house ants, carpenter ants, cockroaches, spiders, silverfish, wasps, rodents, and seasonal invaders around homes and detached structures. An active wasp or hornet nest requires a targeted add-on rather than routine eave treatment. Rodent control focuses on activity signs and likely access routes around the home or business. Every application uses EPA-registered products applied according to label directions. For residential and commercial properties, a reliable pest control company should explain what the service addresses, how often visits occur, what the customer should expect before arrival, and when interior service is appropriate.",
+      "If you are comparing pest control companies serving Greystone and the Birmingham area, ask whether the provider serves your specific neighborhood, documents findings, explains exclusions, and offers a clear process for follow-up. Homeowners should also ask whether service begins outside, how entry points and harborage zones are evaluated, and how seasonal issues such as mosquitoes, fire ants, and stinging insects are handled separately. EnviroCare provides residential pest control and commercial pest management for homes and businesses in and around Greystone, including the Founders, Legacy, and Farms communities. Call (205) 940-6360 to request a free inspection and quote."
+    ],
+    "faqs": [
+      {
+        "q": "What types of pests are common in Greystone, AL?",
+        "a": "Common concerns include household ants, cockroaches, spiders, silverfish, wasps, rodents, termites, mosquitoes, ticks, and fire ants. Wooded lots, drainage areas, turf, and mature landscaping can create different conditions across the community, so an inspection helps identify the active pest and its likely source."
+      },
+      {
+        "q": "How often should pest control treatments be done?",
+        "a": "Routine general pest service is scheduled every other month, with re-service between scheduled visits when covered pest activity returns. Interior treatment is performed when needed. Seasonal services such as mosquito control follow a separate schedule based on the service and time of year."
+      },
+      {
+        "q": "What do termites in Alabama look like?",
+        "a": "Subterranean termite workers are usually small and pale cream to light brown. Soldiers have a darker, more distinct head, while swarmers have wings and may appear near windows, doors, lights, or other openings during swarm season. Discarded wings, shelter tubes, or damaged wood can also indicate activity. A professional termite inspection is the appropriate way to confirm the cause."
+      }
+    ],
+    "neuron": {
+      "queryId": "34cb05aa899eaa26",
+      "keyword": "pest control greystone al",
+      "before": 57,
+      "after": 73,
+      "checkedAt": "2026-12-09"
+    },
+    "originality": {
+      "maxCompetitorOverlap": 0.002,
+      "maxSiteOverlap": 0.002,
+      "competitorsChecked": 28,
+      "checkedAt": "2026-12-09"
+    },
+    "source": "content-refresh-agent",
+    "updatedAt": "2026-12-09"
+  },
+  "/huntsville-termite-control#inspection": {
+    "provider": "gpt:gpt-5.6-luna",
+    "heading": "What to Expect From a Termite Inspection in Huntsville, AL",
+    "paragraphs": [
+      "A professional termite inspection is more than a quick look around the foundation. The technician evaluates accessible portions of the structure, including foundation walls, attached garages, porches, utility entry points, exposed framing, door and window areas, and locations where wood meets or approaches soil. If the home has an accessible crawl space, the inspection can include visible piers, sill plates, floor joists, and other areas where termite evidence may appear. Limited access, stored belongings, finished walls, and other obstructions are noted because they can affect what can be observed.",
+      "Homeowners in Huntsville often ask how much a termite inspection costs. EnviroCare provides a free termite inspection for homeowners considering termite protection. A WDO report or letter prepared for a real-estate transaction is a separate paid service, with its own scope and documentation. If you are buying, selling, or refinancing, ask your lender, agent, or closing representative which document is needed rather than assuming a general inspection and a WDO report serve the same purpose.",
+      "After the inspection, you should receive an explanation of the findings in plain language. That may include evidence of live termites, old mud tubes, damaged or moisture-affected wood, conditions that make entry easier, or areas that could not be inspected. If termites are found, the next step is not automatically the same for every house. Treatment options depend on construction, foundation type, accessibility, activity, and the condition of the property. EnviroCare can explain the available plan and what ongoing service would involve before any agreement is accepted.",
+      "Regular inspections are useful even when there is no visible sign of a termite problem. A quiet inspection can document current conditions and identify drainage, soil, mulch, wood storage, or plumbing concerns that deserve attention. Keep records of previous inspections and termite agreements, especially when maintaining an older Huntsville home or preparing for a future sale. For pest control in Huntsville, AL, EnviroCare can also discuss residential pest control for common concerns such as ants, a cockroach, spiders, rats, and other household pest problems without treating a termite inspection as a substitute for broader pest management."
+    ],
+    "faqs": [
+      {
+        "q": "How often should I schedule a termite inspection in Huntsville?",
+        "a": "An annual inspection is a practical starting point for many homes. A new inspection may also make sense after remodeling, water intrusion, drainage changes, landscaping work near the foundation, or the purchase of a property with limited service records."
+      },
+      {
+        "q": "Are termite inspections required when buying a home in Huntsville?",
+        "a": "A lender, buyer, seller, or real-estate contract may call for a WDO report before closing. Requirements vary by transaction, so confirm the requested document with your lender or closing professional. A general termite inspection and a paid WDO report are not automatically interchangeable."
+      },
+      {
+        "q": "What are the first signs of termites in a home?",
+        "a": "Possible signs include discarded wings near windows or lights, narrow soil tubes, hollow-sounding wood, blistered paint, or damaged areas near plumbing and exterior doors. These signs can have other causes, so an inspection is the appropriate way to identify the source."
+      },
+      {
+        "q": "What happens if termites are found during an inspection?",
+        "a": "The inspector documents the evidence, discusses areas that could not be viewed, and explains treatment options based on the structure and activity. Do-it-yourself contact products may affect exposed insects without addressing a hidden termite colony, so avoid covering evidence before the inspection."
+      }
+    ],
+    "neuron": {
+      "queryId": "39d7064c83f91d87",
+      "keyword": "termite inspection huntsville al",
+      "before": 61,
+      "after": 72,
+      "checkedAt": "2026-12-09"
+    },
+    "originality": {
+      "maxCompetitorOverlap": 0.005,
+      "maxSiteOverlap": 0.002,
+      "competitorsChecked": 28,
+      "checkedAt": "2026-12-09"
+    },
+    "source": "content-refresh-agent",
+    "updatedAt": "2026-12-09"
   }
 } as const;
 /* END PAGE_REFRESH_JSON */

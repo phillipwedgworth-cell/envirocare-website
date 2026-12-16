@@ -7,11 +7,6 @@
       "priority": 1
     },
     {
-      "page": "app/services/pest-control/page.tsx",
-      "keyword": "pest control birmingham al",
-      "priority": 1
-    },
-    {
       "page": "app/birmingham/page.tsx",
       "keyword": "pest control birmingham al",
       "priority": 1
@@ -122,7 +117,7 @@
       "priority": 3
     },
     {
-      "page": "app/service-areas/madison/page.tsx",
+      "page": "app/madison/page.tsx",
       "keyword": "pest control madison al",
       "priority": 3
     },

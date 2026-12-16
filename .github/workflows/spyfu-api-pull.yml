@@ -1,0 +1,44 @@
+name: SpyFu API pull (our keywords + competitors → spyfu_keywords)
+# Weekly. Runs before Tuesday's SEO Intel so keyword-opportunity has fresh ranking URLs.
+# Spend is capped in the agent (rows per run and rows per month); see agents/spyfu-api-pull.mjs.
+on:
+  schedule:
+    - cron: '17 11 * * 1'   # Mon 11:17 UTC (~5:17am CT)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'offline-test spends nothing. dry-run and live both make PAID SpyFu calls; only live writes to Supabase.'
+        type: choice
+        options: ['offline-test', 'dry-run', 'live']
+        default: 'offline-test'
+permissions:
+  contents: read
+# Shared with the credentials check: one SpyFu job at a time, so two runs cannot both pass the spend check.
+concurrency:
+  group: spyfu-api
+  cancel-in-progress: false
+jobs:
+  spyfu-api-pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci || npm install
+      - name: Guard (no network)
+        run: npm run -s test:spyfu
+      - name: Pull
+        # Paid step. Runs on the schedule, or by hand only when dry-run or live is chosen explicitly.
+        if: github.event_name == 'schedule' || inputs.mode == 'dry-run' || inputs.mode == 'live'
+        env:
+          SUPABASE_URL:              ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY:              ${{ secrets.SUPABASE_KEY }}
+          SUPABASE_SERVICE_KEY:      ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+          SPYFU_API_ID:     ${{ secrets.SPYFU_API_ID || secrets.SPYFU_ID }}
+          SPYFU_SECRET_KEY: ${{ secrets.SPYFU_SECRET_KEY || secrets.SPYFU_API_KEY || secrets.SPYFU_API || secrets.SPYFU_SECRET || secrets.SPYFU_API_SECRET }}
+          # The agent also refuses to run unless agent_registry.status is 'active' for it.
+          PULL_ARGS: ${{ inputs.mode == 'dry-run' && '--dry-run' || '' }}
+        run: node agents/spyfu-api-pull.mjs $PULL_ARGS

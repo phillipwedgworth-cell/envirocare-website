@@ -4,7 +4,7 @@ import { PRICING } from "@/data/pricing";
 
 const TITLE = "Exterminator in Madison, AL | EnviroCare";
 const DESC =
-  "Looking for an exterminator in Madison, AL? EnviroCare offers recurring pest control, exterior-first treatment and interior service when needed. Request a quote.";
+  "Need an exterminator in Madison, AL? EnviroCare offers recurring pest control, exterior-first treatment and interior service when needed. Request a quote.";
 
 export const metadata: Metadata = {
   title: TITLE,
