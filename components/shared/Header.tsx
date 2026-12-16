@@ -28,6 +28,7 @@ import { useEffect, useState } from "react";
 import { Phone, Menu, X, Sparkles, User, Flower2 } from "lucide-react";
 import { useOfficePhone } from "../../lib/use-office-phone";
 import { LOCAL_SERVICE_GROUPS } from "../../data/local-service-links";
+import { SeasonBannerDecor, SeasonHeaderDecor } from "../seasonal/SeasonalDecor";
 
 // The one internal Pay Bill URL. app/pay/page.tsx redirects it to the Key7
 // portal, so if the processor ever changes, that file changes and nothing here
@@ -137,6 +138,7 @@ export default function Header() {
 
       {/* SITEWIDE ROTATING BANNER — trust strip above nav */}
       <div className="sh-banner" aria-label="Company highlights">
+        <SeasonBannerDecor />
         <div className="sh-banner-inner">
           <Flower2 size={14} className="sh-banner-sun" aria-hidden="true" />
           <div className="sh-banner-rotator" aria-live="off">
@@ -182,6 +184,7 @@ export default function Header() {
             </button>
           </div>
         </div>
+        <SeasonHeaderDecor />
       </header>
 
       {/* HAMBURGER PANEL — holds ALL nav + Customer Login */}

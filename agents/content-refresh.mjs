@@ -305,7 +305,7 @@ async function run() {
 
   fs.writeFileSync(MANIFEST, JSON.stringify({ date: today(), changed, report, nwCalls: { ...nwCallCounts } }, null, 2));
   for (const r of report) console.log(`${r.route.padEnd(34)} ${r.outcome}`);
-  await logAgentRun(AGENT, 'success', { changed, report }, `${changed} page(s) changed`);
+  await logAgentRun(AGENT, 'ok', { changed, report }, `${changed} page(s) changed`);
 }
 
 run().catch(async (e) => { console.error(e); await logAgentRun(AGENT, 'error', { error: e.message }).catch(() => {}); process.exit(1); });

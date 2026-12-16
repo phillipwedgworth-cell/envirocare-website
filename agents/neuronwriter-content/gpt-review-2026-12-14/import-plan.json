@@ -1,0 +1,135 @@
+{
+  "date": "2026-12-14",
+  "status": "REVIEW_ONLY_NOT_IMPORTED",
+  "create_new_analysis": false,
+  "publish": false,
+  "import_policy": {
+    "read_latest_content_first": true,
+    "do_not_overwrite_newer_revision": true,
+    "unreadable_editor": "STOP",
+    "evaluate_actual_content": true,
+    "verify_save_by_reread": true,
+    "preserve_before_revision": true,
+    "source_of_truth_for_prices": "data/pricing.ts"
+  },
+  "saved_this_session": [
+    {
+      "keyword": "wdo inspection madison al",
+      "analysis_id": "57e1df17fa2ccad0",
+      "link": "https://app.neuronwriter.com/analysis/view/57e1df17fa2ccad0",
+      "baseline_content_score": 0,
+      "last_verified_content_score": 77,
+      "words": 870,
+      "save_status": "Explicit Save; content and score verified after reload",
+      "changes": [
+        "Created the previously empty draft using Neuron AI, then reviewed and edited it",
+        "Adjusted comparison set to 5 inspection-related sources; content score is specific to that set",
+        "Corrected insect-only scope to wood-destroying organisms",
+        "Added real office phone, service links, title and description",
+        "Distinguished free evaluation from separately quoted paid transaction report"
+      ]
+    },
+    {
+      "keyword": "termite inspection huntsville al",
+      "analysis_id": "39d7064c83f91d87",
+      "link": "https://app.neuronwriter.com/analysis/view/39d7064c83f91d87",
+      "baseline_content_score": 74,
+      "last_observed_content_score": 74,
+      "words_after_body_edit": 1236,
+      "save_status": "Explicit body Save observed; metadata follow-up Save completed before disconnect. Final reload not performed",
+      "changes": [
+        "Removed claim a human always answers",
+        "Removed near-universal lender requirement and unverified inspection duration",
+        "Separated free termite evaluation from paid closing report in opening, body and CTA",
+        "Corrected Sentricon/new customer wording and conditional EnviroCare repair coverage",
+        "Removed unverified local staffing and neighborhood pressure claims",
+        "Removed derived mosquito bundle price and broad client examples",
+        "Added relevant service links and revised metadata"
+      ]
+    }
+  ],
+  "reviewed_unchanged": [
+    {
+      "keyword": "termite inspection birmingham al",
+      "analysis_id": "dcc8724112919bb6",
+      "content_score": 72,
+      "decision": "Preserved; current draft already has clear service distinctions and useful checklist"
+    },
+    {
+      "keyword": "quarterly pest control birmingham al",
+      "analysis_id": "7bd56234206851bc",
+      "decision": "Not generated; comparison results heavily dominated by directories/social and weak matches"
+    }
+  ],
+  "pending": [
+    {
+      "keyword": "termite inspection madison al",
+      "analysis_id": "03acfd8c9b4ea11c",
+      "html": "termite-inspection-madison-al.html",
+      "title": "Termite Inspection Madison AL | EnviroCare",
+      "description": "Request a termite inspection in Madison, AL. Understand visible findings, access limits and Sentricon options. WDO closing reports are quoted separately.",
+      "words": 723,
+      "score": null,
+      "import_status": "Not imported or scored",
+      "latest_revision_check": "REQUIRED",
+      "website_instruction": "Reconcile with the existing Madison page and WDO draft; do not create a new city URL by default"
+    },
+    {
+      "keyword": "spider exterminator huntsville al",
+      "analysis_id": "59ccb3c1abc1c655",
+      "html": "spider-exterminator-huntsville-al.html",
+      "title": "Spider Control Huntsville AL | EnviroCare",
+      "description": "Seeing repeated spider activity in Huntsville? Ask EnviroCare about inspection, entry points and recurring pest service with interior treatment when needed.",
+      "words": 707,
+      "score": null,
+      "import_status": "Not imported or scored",
+      "latest_revision_check": "REQUIRED",
+      "website_instruction": "Use selected sections in existing relevant local service content or the Alabama spider guide after query-to-page review; no automatic standalone URL"
+    },
+    {
+      "keyword": "spider exterminator birmingham al",
+      "analysis_id": "ae4a21a0423be886",
+      "html": "spider-exterminator-birmingham-al.html",
+      "title": "Spider Control Birmingham AL | EnviroCare",
+      "description": "Discuss recurring spider activity with EnviroCare in Birmingham. Review inspection, preparation, exterior-first pest service and interior treatment when needed.",
+      "words": 704,
+      "score": null,
+      "import_status": "Not imported or scored",
+      "latest_revision_check": "REQUIRED",
+      "website_instruction": "Use selected sections in existing relevant local service content or the Alabama spider guide after query-to-page review; no automatic standalone URL"
+    },
+    {
+      "keyword": "termite inspection for home additions alabama",
+      "analysis_id": "782d3ab622384bfa",
+      "html": "termite-inspection-home-additions-alabama.html",
+      "title": "Termite Inspection for Alabama Home Additions | EnviroCare",
+      "description": "Planning a home addition in Alabama? Review termite records, inspection access and station locations with EnviroCare before work near the foundation.",
+      "words": 792,
+      "score": null,
+      "import_status": "Not imported or scored",
+      "latest_revision_check": "REQUIRED",
+      "website_instruction": "Use relevant sections in existing termite service/renovation guidance; no automatic new URL"
+    }
+  ],
+  "uncertain_action": {
+    "analysis_id": "03acfd8c9b4ea11c",
+    "description": "The browser transport closed during an AI writing action. Generation may or may not have started or inserted copy. Reread before importing this candidate; do not resubmit blindly."
+  },
+  "quota": {
+    "observed_before_work": {
+      "content_writer_used": 0,
+      "content_writer_allowance": 75,
+      "ai_credits_used": 0,
+      "ai_credits_allowance": 45000,
+      "renewal_shown": "2027-01-10 20:54 UTC"
+    },
+    "after_work": "Not verified after the browser disconnected; do not infer credits spent from draft word count."
+  },
+  "sources": {
+    "business_canon": "https://github.com/phillipwedgworth-cell/envirocare-website/blob/28741e3dd9521d53fb3c2e062d64d6328b301e90/AGENTS.md",
+    "wdo_rule": "https://admincode.legislature.state.al.us/administrative-code/80-10-9-.18",
+    "spiders_huntsville": "https://npic.orst.edu/pest/spiders.html",
+    "spiders_birmingham": "https://ipm.ucanr.edu/home-and-landscape/spiders/"
+  },
+  "note": "These are content optimization scores, not Google rankings or verified leads. This review package is intentionally outside the active narrator manifest."
+}

@@ -21,6 +21,13 @@ export const metadata = {
 
 const cfg: ClusterConfig = {
   "slug": "over-the-mountain",
+  "office": {
+    "name": "Birmingham",
+    "phone": "(205) 991-2882",
+    "tel": "2059912882",
+    "street": "2120 16th Ave S, Ste 302",
+    "cityStateZip": "Birmingham, AL 35205"
+  },
   "name": "Over the Mountain",
   "h1": "Pest Control Over the Mountain — Vestavia Hills, Mountain Brook, Homewood & Hoover",
   "intro": [
