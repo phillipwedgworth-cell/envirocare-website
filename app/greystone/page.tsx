@@ -57,6 +57,8 @@ const config: DeepCityConfig = {
   ],
   siblings: [
     ["Over the Mountain", "/over-the-mountain"],
+    ["Inverness", "/inverness"],
+    ["Highland Lakes", "/highland-lakes"],
     ["Hoover", "/hoover"],
     ["Mountain Brook", "/mountain-brook"],
     ["Vestavia Hills", "/vestavia-hills"],
