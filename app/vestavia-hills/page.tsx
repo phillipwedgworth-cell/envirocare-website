@@ -3,15 +3,15 @@ import Link from "next/link";
 import DeepCityPage, { type DeepCityConfig } from "@/components/pages/DeepCityPage";
 
 export const metadata: Metadata = {
-  title: "Pest Control Vestavia Hills AL | Exterminator & Termite",
+  title: "Vestavia Hills Termite Control & Bonds | Family-Owned Since 1958",
   description:
-    "Bi-monthly pest control from $35/mo across Vestavia Hills: Cahaba Heights, Rocky Ridge and Liberty Park, with re-service at no charge. (205) 991-2882.",
+    "Termite control and termite bonds in Vestavia Hills, AL: a free inspection, then Sentricon® bait stations for Cahaba Heights and Rocky Ridge. (205) 991-2882.",
   alternates: { canonical: "/vestavia-hills" },
   openGraph: {
     images: ["/og/og-vestavia-hills.png"],
-    title: "Pest Control Vestavia Hills AL | Exterminator & Termite",
+    title: "Vestavia Hills Termite Control & Bonds | Family-Owned Since 1958",
     description:
-      "Bi-monthly pest control from $35/mo across Vestavia Hills: Cahaba Heights, Rocky Ridge and Liberty Park, with re-service at no charge. (205) 991-2882.",
+      "Termite control and termite bonds in Vestavia Hills, AL: a free inspection, then Sentricon® bait stations for Cahaba Heights and Rocky Ridge. (205) 991-2882.",
     url: "https://www.envirocarellc.com/vestavia-hills",
     type: "website",
   },

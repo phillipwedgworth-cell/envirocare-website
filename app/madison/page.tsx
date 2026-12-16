@@ -80,7 +80,7 @@ const jsonLd = {
       "@type": "Service",
       serviceType: "Pest Control",
       provider: { "@type": "LocalBusiness", name: "EnviroCare — Huntsville", "@id": "https://www.envirocarellc.com/#huntsville", address: { "@type": "PostalAddress", streetAddress: "7027 Old Madison Pike, Ste 108", addressLocality: "Huntsville", addressRegion: "AL", postalCode: "35806", addressCountry: "US" } },
-      areaServed: { "@type": "City", name: "Madison", addressRegion: "AL" },
+      areaServed: { "@type": "City", name: "Madison", containedInPlace: { "@type": "State", name: "Alabama" } },
       name: "Pest Control Madison AL",
       description:
         "Bi-monthly exterior perimeter service covering 30+ household pests. $35/month. Free re-service between visits, inside or out, if pests come back.",

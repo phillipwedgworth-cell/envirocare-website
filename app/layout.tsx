@@ -80,11 +80,12 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description:
-    // 155 chars. Was 293 — Google truncates around 160, so the office list and the
+    // 153 chars (verified 2026-12-13; prior text was 163, not 155 as noted).
+    // The Dec 4 audit flagged it. Was 293 — Google truncates around 160, so the
     // coverage disclaimer never rendered. The $1M figure is deliberately NOT here:
     // data/compliance.ts requires it be qualified wherever it appears, and the
     // qualifier does not fit a snippet. It stays on the pages that can carry it.
-    'Family-owned Alabama pest control from four offices. Bi-monthly pest service, Sentricon® termite protection, mosquito and tick yard treatment. Call (205) 940-6360.',
+    'Family-owned Alabama pest control from four offices. Bi-monthly pest service, Sentricon® termite protection, mosquito and tick treatment. (205) 940-6360.',
   // meta keywords removed 2026-07-24 — Google has ignored the tag since 2009;
   // it only signals "template site" to anything parsing the markup.
   authors: [{ name: 'EnviroCare, LLC' }],

@@ -266,7 +266,9 @@ function buildCitySchema(city: City) {
       addressCountry: 'US',
     },
     ...(nap ? { geo: { '@type': 'GeoCoordinates', latitude: nap.lat, longitude: nap.lng } } : {}),
-    areaServed: { '@type': 'City', name: city.name, addressRegion: 'AL', addressCountry: 'US' },
+    // City has no addressRegion property (Ahrefs schema validation, 32 pages, 2026-12-14);
+    // the state goes on containedInPlace instead.
+    areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'State', name: 'Alabama' } },
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' }],
     hasOfferCatalog: SERVICE_CATALOG,
     sameAs,

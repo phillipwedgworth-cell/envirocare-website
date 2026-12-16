@@ -19,13 +19,13 @@ import { breadcrumbList } from '@/lib/seo/breadcrumbs';
  */
 
 export const metadata: Metadata = {
-  title: "Mountain Brook Pest Control & Termite Service | EnviroCare",
+  title: "Mountain Brook Termite Treatment | Family-Owned Since 1958",
   description:
     "Pest control, Sentricon® termite & commercial service in Mountain Brook AL — Crestline, English Village, Cahaba Village. From $35/mo. Call (205) 991-2882.",
   alternates: { canonical: "/mountain-brook" },
   openGraph: {
     images: ["/og/og-mountain-brook.png"],
-    title: "Mountain Brook Pest Control & Termite Service | EnviroCare",
+    title: "Mountain Brook Termite Treatment | Family-Owned Since 1958",
     description:
       "Family-owned pest, termite, mosquito, tick & commercial service for Mountain Brook homes and businesses. No-drill Sentricon® with up to $1M EnviroCare coverage available on qualifying homes.",
     url: "https://www.envirocarellc.com/mountain-brook",
@@ -109,6 +109,7 @@ const jsonLd = {
       speakable: { "@type": "SpeakableSpecification", cssSelector: [".mb-summary", ".mb-faq"] },
       mainEntity: [
         { "@type": "Question", name: "How much is termite treatment in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "EnviroCare termite protection in Mountain Brook is priced after a free on-site termite inspection. It uses the Sentricon baiting system with no drilling. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement." } },
+        { "@type": "Question", name: "What does a termite inspection in Mountain Brook include?", acceptedAnswer: { "@type": "Answer", text: "It is a free termite inspection. The technician checks the foundation and slab edges, any crawlspace, wood-to-soil contact, mulch beds against the house, and moisture sources for subterranean termites and other wood-destroying insects. If Sentricon® is a fit, you get a written quote for your home before anything is installed." } },
         { "@type": "Question", name: "Is there mosquito control in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "Yes. EnviroCare treats Mountain Brook yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Treatments reduce and knock down mosquito activity; they do not remove every mosquito." } },
         { "@type": "Question", name: "When are mosquito visits scheduled in Mountain Brook?", acceptedAnswer: { "@type": "Answer", text: "EnviroCare schedules eight seasonal mosquito treatments from March through October. Monthly ACH billing spreads the cost evenly over the year. Plan pricing and agreement terms are on our Birmingham mosquito control page." } },
         { "@type": "Question", name: "What does the mosquito technician look for in a Mountain Brook yard?", acceptedAnswer: { "@type": "Answer", text: "Shaded shrubs near a patio can shelter adult mosquitoes, and a saucer beneath a planter can hold water where larvae develop. Show the technician where you notice mosquitoes first, such as under the deck, beside the play set or near the back steps, so they can assess the places you use most." } },
@@ -346,6 +347,7 @@ export default function MountainBrookPage() {
               , where the older commercial buildings and tight lots change what we look for.
             </p>
             <Faq q="How much is termite treatment in Mountain Brook?" a="EnviroCare termite protection in Mountain Brook is priced after a free on-site termite inspection. It uses the Sentricon baiting system with no drilling. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement." />
+            <Faq q="What does a termite inspection in Mountain Brook include?" a="It is a free termite inspection. The technician checks the foundation and slab edges, any crawlspace, wood-to-soil contact, mulch beds against the house, and moisture sources for subterranean termites and other wood-destroying insects. If Sentricon® is a fit, you get a written quote for your home before anything is installed." />
             <Faq q="Is EnviroCare a local Mountain Brook exterminator?" a="Yes. EnviroCare is a family-owned, professional pest control company and local exterminator serving Mountain Brook and the Birmingham area from our 16th Ave S office — the Wedgworth family has done pest control in Alabama since 1958 — with comprehensive pest control solutions for homes and businesses." />
             <Faq q="Is there mosquito control in Mountain Brook?" a="Yes. EnviroCare treats Mountain Brook yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Treatments reduce and knock down mosquito activity; they do not remove every mosquito." />
             <Faq q="When are mosquito visits scheduled in Mountain Brook?" a="EnviroCare schedules eight seasonal mosquito treatments from March through October. Monthly ACH billing spreads the cost evenly over the year. Plan pricing and agreement terms are on our Birmingham mosquito control page." />

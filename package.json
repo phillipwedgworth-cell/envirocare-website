@@ -13,6 +13,7 @@
     "audit:fleet": "node scripts/audit-agent-fleet.mjs",
     "test:zombies": "node scripts/test-no-zombie-claims.mjs",
     "test:citynap": "node scripts/test-city-office-nap.mjs",
+    "test:cluster-office": "node scripts/test-cluster-office.mjs",
     "test:local-falcon": "node scripts/test-local-falcon-config.mjs",
     "test:spyfu": "node scripts/test-spyfu-load.mjs",
     "test:editorial": "node --experimental-vm-modules --no-warnings scripts/test-editorial-quality.mjs",

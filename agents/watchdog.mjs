@@ -551,7 +551,13 @@ export async function gscFreshnessCheck(lines, problems) {
 // ── seo-snapshot data age (Sunday audit 2026-10-04, R8) ───────────────────────
 // seo-snapshot "succeeded" on 09-28 with run_date 2026-09-18 — a green run over
 // 10-day-old rankings. A run is only healthy if the data it summarised is recent.
-const SNAPSHOT_MAX_DATA_AGE_DAYS = 8;
+// 17 = biweekly campaign cadence (14) + 3 days grace — the same "frequency + 3
+// days" rule the Sunday audit uses. At 8 this fired every other week by
+// construction: the 12-08 snapshot correctly summarised the newest runs
+// (Birmingham and Huntsville, biweekly, both 11-27) and was still flagged
+// "11d old" (watchdog 2026-12-13). A real stall (a paused or failing
+// campaign) still trips it within 3 days of a missed biweekly run.
+const SNAPSHOT_MAX_DATA_AGE_DAYS = 17;
 export async function snapshotFreshnessCheck(lines, problems) {
   if (!supabase) return;
   const { data, error } = await supabase.from('agent_runs').select('output,created_at')
