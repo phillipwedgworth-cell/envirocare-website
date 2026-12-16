@@ -128,7 +128,14 @@ export const WEBSITE_SCHEMA = {
   '@type': 'WebSite',
   '@id': 'https://www.envirocarellc.com/#website',
   url: 'https://www.envirocarellc.com',
-  name: 'EnviroCare',
+  // Site name = the PUBLISHED BRAND (docs/decisions/name.md), short form kept as
+  // alternateName. Changed 2026-12-14: with name 'EnviroCare' Google was not using
+  // it as the site name (it showed the bare domain) and was appending the LEGAL
+  // name to title links ("Termite Control in Huntsville, AL - EnviroCare, LLC",
+  // seen live Dec 14 2026). Google's AI Overview then named the company
+  // "EnviroCare, LLC". A distinctive site name gives Google one to use.
+  name: 'EnviroCare Pest Services',
+  alternateName: ['EnviroCare'],
   publisher: { '@id': 'https://www.envirocarellc.com/#organization' },
   inLanguage: 'en-US',
 };
