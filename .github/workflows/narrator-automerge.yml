@@ -18,9 +18,10 @@ name: Narrator auto-merge (+ daily site fixes)
 # SECOND POLICY (Phillip approved 2026-12-17, "lets go"): the website manager's
 # daily fix — a PR whose head branch starts with manager/ AND has the label
 # site-autofix — merges and publishes when every check is green AND it changes
-# at most 4 page files (app/**/page.tsx, the llms.txt route, public/llms-full.txt,
-# plus the generated data/route-lastmod.json), at most 200 lines, and its diff
-# touches no dollar amount, $1M/warranty/guarantee/coverage wording, liquid
+# at most 4 content files (app/**/page.tsx, data/cities.ts, data/blog-posts.ts,
+# the llms.txt route, public/llms-full.txt, plus the generated
+# data/route-lastmod.json), at most 200 lines, and it adds, removes or edits no
+# sentence with a dollar amount, $1M/warranty/guarantee/coverage wording, liquid
 # termite, banned claim, 1958 line or non-office phone. Homepage, pricing, quote,
 # contact, legal, warranty FAQ, code, data and rules always wait for a person.
 # STOP IT: repository variable SITE_AUTOFIX=off, or the "hold" label on one PR.

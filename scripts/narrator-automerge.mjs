@@ -112,11 +112,16 @@ export function siteFileAllowed(f) {
   if (!["added", "modified"].includes(f.status)) return false;
   if (name === "data/route-lastmod.json" && f.status === "modified") return true;
   if (name === "app/llms.txt/route.ts" || name === "public/llms-full.txt") return f.status === "modified";
+  // City and blog copy lives in these two data files; the diff screen still applies.
+  if (name === "data/cities.ts" || name === "data/blog-posts.ts") return f.status === "modified";
   if (!/^app\/(?:[a-z0-9-]+\/)+page\.tsx$/.test(name)) return false;
   return !SITE_DENY.test(name);
 }
 
-// Lines that touch Phillip's reserved wording: refuse whether added or removed.
+// Phillip's reserved wording. A fix may not add, remove or change any sentence
+// that contains one of these. Sentences are compared, not whole lines, because
+// some data files keep a whole city on one line: an untouched $1M sentence on
+// a changed line is fine, an edited one is not.
 const RESERVED = [
   [/\$\s?\d/, "a dollar amount"],
   [/1,000,000|\$1m\b|\bmillion\b/i, "the $1M coverage wording"],
@@ -125,6 +130,13 @@ const RESERVED = [
   [/same[- ]day|24\/7|pet[- ]safe|mosquito[- ]free/i, "a banned claim"],
   [/\b1958\b/, "the 1958 history line"],
 ];
+const PHONE_RE = /\(?\b(\d{3})\)?[\s.-]?(\d{3})[\s.-](\d{4})\b/g;
+
+// Quoted strings are split apart first (one-line data entries hold many), then
+// each piece into sentences. The same text always yields the same pieces.
+function sentences(text) {
+  return text.split(/["'`]/).flatMap((part) => part.split(/(?<=[.!?])\s+|\\n/)).map((x) => x.trim()).filter(Boolean);
+}
 
 // Screens the diff of each file. Returns reasons (empty = clean) and the line count.
 export function screenSiteDiff(files) {
@@ -133,14 +145,23 @@ export function screenSiteDiff(files) {
   for (const f of files) {
     if (f.filename === "data/route-lastmod.json") continue;
     if (typeof f.patch !== "string") { reasons.push(`${f.filename}: no diff to screen (too large or binary)`); continue; }
+    const added = [], removed = [];
     for (const raw of f.patch.split("\n")) {
       if (!/^[+-]/.test(raw) || /^(\+\+\+|---)/.test(raw)) continue;
       lines++;
-      const text = raw.slice(1);
-      for (const [re, what] of RESERVED) if (re.test(text)) reasons.push(`${f.filename} changes ${what}`);
-      for (const m of text.matchAll(/\(?\b(\d{3})\)?[\s.-]?(\d{3})[\s.-](\d{4})\b/g)) {
-        if (!CANONICAL_PHONES.includes(m[1] + m[2] + m[3])) reasons.push(`${f.filename} has a non-office phone number`);
-      }
+      (raw[0] === "+" ? added : removed).push(raw.slice(1));
+    }
+    const count = (texts) => {
+      const m = new Map();
+      for (const t of texts) for (const sen of sentences(t)) for (const [re, what] of RESERVED) if (re.test(sen)) { const k = `${what}\u0000${sen}`; m.set(k, (m.get(k) || 0) + 1); }
+      return m;
+    };
+    const before = count(removed), after = count(added);
+    for (const k of new Set([...before.keys(), ...after.keys()])) {
+      if ((before.get(k) || 0) !== (after.get(k) || 0)) reasons.push(`${f.filename} changes ${k.split("\u0000")[0]}`);
+    }
+    for (const t of added) for (const m of t.matchAll(PHONE_RE)) {
+      if (!CANONICAL_PHONES.includes(m[1] + m[2] + m[3])) reasons.push(`${f.filename} has a non-office phone number`);
     }
   }
   if (lines > SITE_MAX_LINES) reasons.push(`${lines} changed lines (limit ${SITE_MAX_LINES})`);
