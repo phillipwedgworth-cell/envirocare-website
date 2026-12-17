@@ -59,7 +59,9 @@
     "test:lead-attribution": "node scripts/test-lead-attribution.mjs",
     "test:repair-coverage": "node scripts/test-repair-coverage-wording.mjs",
     "test:local-termite": "node scripts/test-local-termite-links.mjs",
-    "test:service-guides": "node scripts/test-service-guides.mjs"
+    "test:service-guides": "node scripts/test-service-guides.mjs",
+    "test:hand-drafts": "node scripts/test-hand-drafts.mjs",
+    "test:narrator-automerge": "node scripts/test-narrator-automerge.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.96.0",
