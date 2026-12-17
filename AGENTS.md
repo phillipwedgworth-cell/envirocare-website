@@ -271,6 +271,13 @@ Consequences that look like separate problems but are not:
 - Submit or delete sitemaps in GSC
 - Publish or deploy to production
 
+**Standing exception (Phillip, 2026-12-17):** a pull request that changes only
+Narrator hand drafts (`agents/neuronwriter-content/*.html` and its
+`manifest.json`) merges itself through `.github/workflows/narrator-automerge.yml`
+once guards, every other check and both Vercel previews are green. Those files
+are NeuronWriter drafts, not site pages. Everything else still waits for him.
+Stop it with repo variable `NARRATOR_AUTOMERGE=off` or a `hold` label.
+
 **Tooling reality:** Ahrefs and Semrush are connected but have no API access
 (insufficient plan / no units). Backlink and keyword data comes from Google
 Search Console. Ahrefs **UI** works through Phillip's Chrome (Site Explorer
