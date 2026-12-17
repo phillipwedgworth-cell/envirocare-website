@@ -24,6 +24,17 @@ const KEY      = process.env.NEURONWRITER_API_KEY;
 const ANTHROPIC_KEY = process.env.ANTHROPIC_API_KEY;
 // Upgraded 2026-11-29 (Phillip: "need higher model"). Override with NARRATOR_MODEL.
 const MODEL = process.env.NARRATOR_MODEL || "claude-opus-5-5";
+// Critic review (Phillip 2026-12-17, "review flow"). Before an AUTO-WRITTEN draft
+// is imported, a second call to the same top model reads it as an editor against
+// NeuronWriter's term targets, the compliance canon and the local facts, and
+// answers pass / revise / hold. A "revise" gets exactly one rewrite with the
+// critic's notes; the rewrite must pass the gate, beat the current editor again
+// and pass a second review. Anything else is held, with the reason in the run
+// summary and a Command Center finding. Hand drafts are not re-reviewed here:
+// people review them, and CI runs test:hand-drafts on every manifest draft.
+// NARRATOR_CRITIC=off turns the review off.
+const CRITIC_MODEL = process.env.NARRATOR_CRITIC_MODEL || MODEL;
+const CRITIC_ON = String(process.env.NARRATOR_CRITIC || "on").toLowerCase() !== "off";
 
 const SCORE_FLOOR = Number(process.env.NARRATOR_SCORE_FLOOR || 65); // score-ready line (keyword coverage only)
 const SHIP_GOOD   = Number(process.env.NARRATOR_SHIP_GOOD   || 70); // "strong" mark
@@ -194,13 +205,15 @@ function stripFences(s) {
     .trim();
 }
 
-async function writeDraft(keyword, terms, lift = false) {
+async function writeDraft(keyword, terms, lift = false, notes = "") {
   if (!ANTHROPIC_KEY) throw new Error("ANTHROPIC_API_KEY not set -- cannot auto-write.");
   let prompt = userPrompt(keyword, terms);
   prompt += `\n\nEDITORIAL REQUIREMENTS: Directly after the single <h1>, put a 15–100 word <p class="lede"> that directly answers the search (the class attribute is required). Include useful question headings, a concrete next step and relevant internal links. Cite a supplied source beside the specific point it supports. Never invent URLs, evidence, prices, certification, data-center experience or performance numbers. Do not imply sources endorse EnviroCare. Only use the following external sources, within their stated scope:\n${sourcePrompt(keyword)}`;
   if (lift) prompt += `\n\nThis is a revision to improve SEO coverage. Work in MORE of the related terms `
     + `naturally and add depth (a richer FAQ, a short locally-specific section), while keeping every `
     + `compliance rule. Do not keyword-stuff. Aim for the 70-80 coverage range.`;
+  if (notes) prompt += `\n\nAN EDITOR REVIEWED YOUR LAST DRAFT AND SENT IT BACK. Rewrite the whole article and fix every point below, `
+    + `keeping every compliance rule and every requirement above. Do not mention the review.\n${notes}`;
   const t0 = Date.now();
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -230,6 +243,52 @@ async function evaluateDraft(id, html, title) {
   const score = pickScore(resp);
   if (score === null) throw new Error("evaluate-content returned no content score; editor unchanged");
   return score;
+}
+
+// Terms NeuronWriter recommends that the draft does not use yet (plain-text match).
+function missingTerms(html, terms) {
+  const text = plainText(html).toLowerCase();
+  return (terms || []).filter(t => t && !text.includes(String(t).toLowerCase())).slice(0, 25);
+}
+
+// Returns { verdict: "pass" | "revise" | "hold", problems: string[] }.
+// Fails closed: an unreadable reply is a hold, never a pass.
+async function reviewDraft({ keyword, html, terms, proposed, existing }) {
+  const missing = missingTerms(html, terms);
+  const ask = `CRITIC REVIEW. You are EnviroCare's senior editor. A writer produced the draft below for the search "${keyword}". `
+    + `Decide whether it may be imported into NeuronWriter as EnviroCare's article for that search.\n\n`
+    + `NeuronWriter content score: ${proposed}% (current editor: ${existing === null ? "empty" : existing + "%"}). `
+    + `Recommended terms the draft does not use yet: ${missing.length ? missing.join(", ") : "none"}.\n\n`
+    + `Check, in this order:\n`
+    + `1. Every compliance rule in your instructions (banned words and claims, the exact repair-coverage sentence, prices, phones, offices, services offered).\n`
+    + `2. Every local fact against the knowledge in your instructions: office, address, phone, service area, history. Anything not supported there is a problem.\n`
+    + `3. Invented facts: statistics, studies, URLs, certifications, guarantees, customer stories.\n`
+    + `4. Whether it answers the search better than a typical competitor page: direct answer up top, useful local detail, clear next step. Name recommended terms that would fit naturally.\n`
+    + `5. Readability: no keyword stuffing, no repetition, no filler.\n\n`
+    + `Verdict: "pass" only if there is nothing to fix under 1-3 and nothing important under 4-5. "revise" when every problem can be fixed by rewriting. `
+    + `"hold" when the topic or keyword cannot be written within the rules or the knowledge does not support it.\n`
+    + `Reply with JSON only, no prose: {"verdict":"pass|revise|hold","problems":["specific problem and the fix", ...]}\n\nDRAFT:\n${html}`;
+  const t0 = Date.now();
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({ model: CRITIC_MODEL, max_tokens: 1500, system: COMPLIANCE_SYSTEM + getKnowledge(), messages: [{ role: "user", content: ask }] }),
+  });
+  const j = await res.json();
+  if (!res.ok) throw new Error(`Anthropic ${res.status}: ${JSON.stringify(j).slice(0,200)}`);
+  await logCostREST("neuronwriter-narrator", CRITIC_MODEL, j.usage, { role: "critic", durationMs: Date.now() - t0 });
+  const raw = stripFences((j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n"));
+  try {
+    const m = raw.match(/\{[\s\S]*\}/);
+    const o = JSON.parse(m ? m[0] : raw);
+    const verdict = ["pass", "revise", "hold"].includes(o.verdict) ? o.verdict : null;
+    const problems = Array.isArray(o.problems) ? o.problems.map(String).filter(Boolean).slice(0, 12) : [];
+    if (!verdict) return { verdict: "hold", problems: ["critic gave no valid verdict"] };
+    if (verdict === "pass" && problems.length) return { verdict: "revise", problems }; // a pass with problems is not a pass
+    return { verdict, problems };
+  } catch {
+    return { verdict: "hold", problems: ["critic reply was not readable JSON"] };
+  }
 }
 
 async function pushAndScore(id, html, title, keyword) {
@@ -378,6 +437,34 @@ async function runFill() {
           await sleep(SLEEP_MS);
           continue;
         }
+        if (CRITIC_ON) {
+          // Gate first, so no review is spent on a draft the gate would refuse.
+          const gate = assessEditorialDraft(html, { keyword, title, allowLeadingH1: true });
+          if (!gate.pass) throw new Error(`editor unchanged: ${gate.problems.join("; ")}`);
+          let review = await reviewDraft({ keyword, html, terms, proposed, existing });
+          if (review.verdict === "revise") {
+            const notes = review.problems.map(p => `- ${p}`).join("\n");
+            const html3 = await writeDraft(keyword, terms, false, notes);
+            const gate3 = assessEditorialDraft(html3, { keyword, title, allowLeadingH1: true });
+            if (!gate3.pass) review = { verdict: "hold", problems: [`rewrite failed the gate: ${gate3.problems.join("; ")}`] };
+            else {
+              const score3 = await evaluateDraft(id, html3, title);
+              if (!FORCE && existing !== null && score3 <= existing) review = { verdict: "hold", problems: [`rewrite scored ${score3}% vs current ${existing}%`] };
+              else {
+                review = await reviewDraft({ keyword, html: html3, terms, proposed: score3, existing });
+                if (review.verdict === "pass") { html = html3; proposed = score3; source += " (reviewed, revised)"; }
+                else review = { verdict: "hold", problems: review.problems.length ? review.problems : ["second review did not pass"] };
+              }
+            }
+          } else if (review.verdict === "pass") source += " (reviewed)";
+          if (review.verdict !== "pass") {
+            const why = review.problems.slice(0, 3).join("; ").replace(/[\r\n|]+/g, " ").slice(0, 160);
+            results.push({ keyword, score: existing, source: `kept (critic held: ${why || "no reason given"})`, held: true });
+            await logFindingREST({ agent_name: "neuronwriter-narrator", category: "content", severity: "info", finding: `Critic held the auto-draft for "${keyword}" (${proposed}% vs current ${existing ?? "empty"}): ${why}` }).catch(() => {});
+            await sleep(SLEEP_MS);
+            continue;
+          }
+        }
         score = await pushAndScore(id, html, title, keyword);
       }
       results.push({ keyword, score, source });
@@ -399,7 +486,7 @@ async function runFill() {
   const rank = [...results].sort((a,b) => (b.score ?? -1) - (a.score ?? -1));
   const ready = rank.filter(r => typeof r.score === "number" && r.score >= SCORE_FLOOR);
   const low = rank.filter(r => typeof r.score === "number" && r.score < SCORE_FLOOR);
-  const errors = rank.filter(r => r.score === null);
+  const errors = rank.filter(r => r.score === null && !r.held);
   const imported = results.filter(r => r.source === "hand-written" || r.source.startsWith("auto-written")).length;
   let md = `## Neuron Narrator -- checked ${results.length} editors, imported ${imported}, unscored errors ${errors.length}\n\n`;
   md += `**Score-ready (NeuronWriter >= ${SCORE_FLOOR}%, keyword coverage only) -- NOT publication approval:**\n\n`;
@@ -438,7 +525,8 @@ async function runFill() {
   // reasons (capped) so the weekly row is self-explaining.
   const reasons = [...new Set(failures.map(r => r.source.replace(/^ERROR -- /, "").slice(0, 80)))].slice(0, 5);
   const why = reasons.length ? ` [${reasons.join(" | ")}]` : "";
-  return { status: failures.length ? (failures.length === results.length ? "error" : "partial") : "ok", summary: `fill: ${results.length} editors checked, ${imported} imported, ${low.length} below floor, ${failures.length} unscored errors, ${queries.length - results.length} deferred${haltedReason ? " [stopped for provider failure]" : ""}${why}` };
+  const held = results.filter(r => r.held).length;
+  return { status: failures.length ? (failures.length === results.length ? "error" : "partial") : "ok", summary: `fill: ${results.length} editors checked, ${imported} imported, ${held} held by critic, ${low.length} below floor, ${failures.length} unscored errors, ${queries.length - results.length} deferred${haltedReason ? " [stopped for provider failure]" : ""}${why}` };
 }
 
 // -- main ---------------------------------------------------------------------
