@@ -61,7 +61,7 @@ if (fs.existsSync(canonicalPath)) {
 const quoteSource = read('app/api/quote/route.ts');
 const requestBody = { name: 'Test Visitor', phone: '2055550100', zip: '35611', email: 'example@example.invalid' };
 function quoteHarness({ stored = true, email = { data: { id: 'test-message' }, error: null }, throws = false } = {}) {
-  const calls = [], inserts = [], notifications = [], statuses = [];
+  const calls = [], inserts = [], notifications = [], statuses = [], texts = [];
   class MockResend {
     emails = { send: async message => { calls.push('email'); notifications.push(message); if (throws) throw new Error('Provider rejected'); return email; } };
   }
@@ -76,14 +76,21 @@ function quoteHarness({ stored = true, email = { data: { id: 'test-message' }, e
     '@/lib/env-url': { cleanEnv: name => ({ SUPABASE_URL: 'https://example.invalid', SUPABASE_SERVICE_ROLE_KEY: 'unit-test-only' }[name] || '') },
     '@/data/zip-to-office': routing,
     '@/lib/leads/screen': screenModule,
+    '@/lib/leads/lead-text': { textLeadOwner: async lead => { texts.push(lead); return 'dry_run'; } },
   });
-  return { submit: (body = requestBody) => exports.POST({ json: async () => body }), calls, inserts, notifications, statuses };
+  return { submit: (body = requestBody) => exports.POST({ json: async () => body }), calls, inserts, notifications, statuses, texts };
 }
 await test('DB and accepted notification succeed; store precedes email', async () => {
   const h = quoteHarness(), r = await h.submit();
   assert.equal(r.status, 200); assert.equal(r.body.stored, true); assert.equal(r.body.emailed, true);
   assert.deepEqual(h.calls, ['store', 'email']);
   assert.deepEqual(Array.from(h.notifications[0].to), ['phillipwedgworth@gmail.com', 'service@envirocarellc.com']);
+});
+await test('A stored lead is handed to the owner text once, with its id; an unstored one is not', async () => {
+  const h = quoteHarness(); await h.submit();
+  assert.equal(h.texts.length, 1); assert.equal(h.texts[0].id, 'test-lead');
+  const h2 = quoteHarness({ stored: false }); await h2.submit();
+  assert.equal(h2.texts.length, 0);
 });
 await test('SDK-resolved error cannot be reported as an accepted email', async () => {
   const h = quoteHarness({ email: { data: null, error: { message: 'Invalid sender' } } });
