@@ -102,13 +102,13 @@ assert.equal(coveredBy('termite treatment inspection cost birmingham',existingTo
 // Execute the actual narrator in a VM with fake editor/LLM endpoints. This verifies
 // the gate sits before import-content for hand drafts, auto drafts and FORCE;
 // none of these tests uses credentials, sends email or changes an editor.
-async function runNarrator({critic=['{"verdict":"pass","problems":[]}'],criticEnv,rewriteHtml,html=good,stopReason='end_turn',force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages}={}) {
+async function runNarrator({critic=['{"verdict":"pass","problems":[]}'],criticStops=[],criticEnv,rewriteHtml,html=good,stopReason='end_turn',force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages}={}) {
  const calls=[];const findings=[];const logs=[];const costs=[];
  let criticCalls=0;const env={NEURONWRITER_API_KEY:'test-only',ANTHROPIC_API_KEY:'test-only',NARRATOR_SLEEP_MS:'0',...(criticEnv?{NARRATOR_CRITIC:criticEnv}:{}),...(maxWrites?{NARRATOR_MAX_WRITES:maxWrites}:{}),...(force?{NARRATOR_FORCE:'1'}:{}),...(protectAt?{NARRATOR_PROTECT_AT:protectAt}:{})};
  const context=vm.createContext({console:{log(){},warn(){},error(){}},process:{env,argv:['node','narrator','fill'],exit(code){throw Error(`exit ${code}`);}},setTimeout(cb){cb();},URL,fetch:async (target,opts)=>{
   const method=String(target).split('/').pop();const req=JSON.parse(opts.body);calls.push({method,req});
   let out;
-  if(String(target).includes('anthropic.com')){const msg=req.messages?.[0]?.content||'';if(msg.startsWith('CRITIC REVIEW')){out={content:[{type:'text',text:critic[Math.min(criticCalls,critic.length-1)]}],stop_reason:'end_turn'};criticCalls++;}else out={content:[{type:'text',text:(rewriteHtml&&msg.includes('AN EDITOR REVIEWED'))?rewriteHtml:html}],stop_reason:stopReason};}
+  if(String(target).includes('anthropic.com')){const msg=req.messages?.[0]?.content||'';if(msg.startsWith('CRITIC REVIEW')){out={content:[{type:'text',text:critic[Math.min(criticCalls,critic.length-1)]}],stop_reason:criticStops[criticCalls]||'end_turn'};criticCalls++;}else out={content:[{type:'text',text:(rewriteHtml&&msg.includes('AN EDITOR REVIEWED'))?rewriteHtml:html}],stop_reason:stopReason};}
   else if(method==='list-queries')out=[{id:'q',keyword:'pest control',updated:'2026-10-20',...(listedScore!==undefined?{content_score:listedScore}:{})},{id:'older',keyword:' pest  control ',updated:'2026-01-01'},...(multi||handPages?[{id:'second',keyword:'general pest control',updated:'2026-10-20'}]:[])];
   else if(method==='get-content'){
     if(readFails)return {ok:false,status:503,text:async()=>'{"error":"unavailable"}'};
@@ -296,6 +296,21 @@ const cHand=await runNarrator({existingScore:40,critic:[HOLD],html:rewritten});
 assert.equal(criticN(cHand),0,'hand drafts are not re-reviewed');assert.equal(imports(cHand).length,1);
 const cStringProblem=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":"invented office"}','{"verdict":"pass","problems":"still there"}'],rewriteHtml:rewritten});
 assert.equal(imports(cStringProblem).length,0,'a pass whose problems is a string is not a pass');
+// 2026-12-17, run 50131058734: both live reviews hit the old 1500-token cap,
+// the JSON was cut off and both drafts were held as "not readable JSON".
+const criticReq=r=>r.calls.filter(c=>String(c.req?.messages?.[0]?.content||'').startsWith('CRITIC REVIEW'));
+assert.ok(criticReq(cPass)[0].req.max_tokens>=4000,'the critic has room for a full verdict (1500 truncated both live reviews)');
+const cTruncRevise=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"revise","problems":["add the Alabaster office line","fix the second thing and also the thi',PASS],criticStops:['max_tokens'],rewriteHtml:rewritten});
+assert.equal(imports(cTruncRevise).length,1,'a truncated revise still drives one rewrite, which a complete second review passes');
+assert.ok(cTruncRevise.calls.some(c=>String(c.req?.messages?.[0]?.content||'').includes('add the Alabaster office line')),'complete problem strings from a truncated review reach the rewrite');
+assert.ok(!cTruncRevise.calls.some(c=>String(c.req?.messages?.[0]?.content||'').includes('also the thi')),'the cut-off problem string is dropped');
+const cTruncPass=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":["x'],criticStops:['max_tokens']});
+assert.equal(imports(cTruncPass).length,0,'a truncated pass is never a pass');
+assert.ok(cTruncPass.findings.some(f=>/truncated at max_tokens/.test(f.finding)),'a truncated review is held with a reason that says so');
+const cTruncAgain=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"revise","problems":["add the Alabaster office line"]',PASS.slice(0,10)],criticStops:['max_tokens','max_tokens'],rewriteHtml:rewritten});
+assert.equal(imports(cTruncAgain).length,0,'a truncated second review fails closed');
+const cTruncEmpty=await runNarrator({hand:false,existingScore:40,critic:['{"verd'],criticStops:['max_tokens']});
+assert.equal(imports(cTruncEmpty).length,0,'a truncated reply with no verdict is held');
 const cHeldEmpty=await runNarrator({hand:false,existingScore:null,critic:[HOLD]});
 assert.equal(imports(cHeldEmpty).length,0);
 assert.equal(cHeldEmpty.logs.at(-1)?.[1],'ok','a held empty editor is not an error');
