@@ -30,6 +30,7 @@ import Footer from '@/components/shared/Footer';
 import ScheduleRequest from '@/components/ScheduleRequest';
 
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
+import { termiteLinkForCity } from '@/lib/termite-pages';
 /**
  * The eight hero scenes below were drawn WHITE-ON-DARK for a deep-green panel.
  * The panel is cream now (see .city-art-box), so every shape is re-tinted once,
@@ -39,15 +40,10 @@ import { breadcrumbList } from '@/lib/seo/breadcrumbs';
  * #fff becomes forest, or the second pass would recolour shapes the first pass
  * had just produced.
  */
-// City hubs whose termite card should point at a dedicated local termite page
-// (each route exists under app/) instead of the statewide service page.
-const LOCAL_TERMITE_PAGES: Record<string, string> = {
-  birmingham: '/birmingham-termite-control',
-  huntsville: '/huntsville-termite-control',
-  madison: '/madison-termite-control',
-  decatur: '/decatur-termite-control',
-};
-
+// Termite card destination: lib/termite-pages.ts (own page → serving office's page → generic).
+// Cities whose termite card also links the coverage FAQ (SpyFu audit, Dec 15;
+// /birmingham carries its link in page copy since #413).
+const COVERAGE_FAQ_CITIES = new Set(['huntsville', 'alabaster']);
 const ART_INK = '#0A7935';   // forest green — the silhouettes themselves
 const ART_CUT = '#FEFDF8';   // cream — details knocked OUT of a silhouette
 function forCreamPanel(svg: string): string {
@@ -381,7 +377,8 @@ export default function CityPage({ slug }: { slug: string }) {
             <div className="prog-card"><div className="prog-art prog-art-2"><div className="prog-art-grid"></div></div>
               <div className="prog-body"><div className="prog-name">Termite Protection</div><div className="prog-desc">{city.programCopy?.termite?.description ?? 'Sentricon® Always Active™ bait stations, no drilling — with $1M EnviroCare repair coverage available on qualifying homes.'}</div>
                 <ul className="prog-features">{(city.programCopy?.termite?.features ?? ['$1M EnviroCare coverage on qualifying homes', 'No drilling, no tanks', 'WDO letters as low as $125']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
-                <a href={LOCAL_TERMITE_PAGES[city.slug] ?? "/services/termite-control"} className="prog-link">Learn more →</a></div></div>
+                <a href={termiteLinkForCity(city.slug).href} className="prog-link">{termiteLinkForCity(city.slug).href === "/services/termite-control" ? "Learn more" : termiteLinkForCity(city.slug).label} →</a>
+                {COVERAGE_FAQ_CITIES.has(city.slug) && <><br /><a href="/faq/termite-warranty" className="prog-link">How EnviroCare&apos;s termite damage repair coverage works →</a></>}</div></div>
             {!city.hidePrograms?.includes('mosquito') && (
             <div className="prog-card"><div className="prog-art prog-art-3"><div className="prog-art-grid"></div></div>
               <div className="prog-body"><div className="prog-name">Mosquito Control</div>

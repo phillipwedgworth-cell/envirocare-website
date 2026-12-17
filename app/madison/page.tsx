@@ -343,7 +343,7 @@ export default function MadisonPage() {
             Four programs. One invoice. One call.
           </h2>
           <p style={{ fontSize: 16, color: "#6b7280", maxWidth: 540, margin: "0 auto" }}>
-            We&apos;re the only pest company in Madison running all four programs under one family-owned roof.
+            All four programs from one family-owned Alabama company, served from our Huntsville office.
           </p>
         </div>
 

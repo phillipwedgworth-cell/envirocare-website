@@ -65,7 +65,7 @@ instead of live data. On Jul 25 alone, five confident conclusions were wrong:
 
 - **EnviroCare, LLC** — family-owned Alabama pest control, founded 1958, fourth
   generation (Wedgworth family). Formerly "Lex Wedgworth Pest Control Inc."
-- Canonical brand name: **EnviroCare, LLC**. Not "Envirocare", not "Enviro Care".
+- Published brand name: **EnviroCare Pest Services** (short form "EnviroCare"). **EnviroCare, LLC** is the legal entity only: schema `legalName` and legal notices. Not "Envirocare", not "Enviro Care". Per-location Google Business Profile titles keep their door-sign names. Source: `docs/decisions/name.md` and `agents/knowledge/brand.md`. (Corrected 2026-12-14; this line used to call the legal name the canonical brand.)
 
 ### Four locations (all four now GBP-verified — the first three Jul 25 2026, Birmingham Sep 5 2026)
 
@@ -361,6 +361,10 @@ terms of the agreement` should appear too.
   and `components/shared/Footer.tsx` render FROM it — flag any diff that
   reintroduces a hard-coded office list to either, and any copy asserting
   "three staffed offices".
+- **Ross Bridge (Hoover, ZIP 35226) is Birmingham territory** — ruled by Phillip
+  2026-12-16 ("ross bridge can stay at 991"): the page, directory listing and
+  mapping all carry 991-2882 / 2120 16th Ave S. Until then `/ross-bridge` showed
+  the Alabaster line only because no office was configured.
 - A Birmingham-region page must never show the Huntsville number, or the
   reverse. Seven city pages had this wrong in their **meta descriptions**.
 

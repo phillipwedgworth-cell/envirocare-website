@@ -94,6 +94,7 @@ const SPECIALTY: [string, string][] = [
   ["Pest Library", "/pest-library"],
   ["Seasonal Pest Calendar", "/pest-calendar"],
   ["Pest Tips & Blog", "/blog"],
+  ["FAQ", "/faq"],
   ["Local vs National Chains", "/family-owned-vs-national-chains"],
   ["Special Offers", "/special-offers"],
 ];
