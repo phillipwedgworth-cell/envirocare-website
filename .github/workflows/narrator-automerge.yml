@@ -1,0 +1,69 @@
+name: Narrator auto-merge
+
+# Merges a pull request on its own when it changes ONLY Narrator hand drafts
+# (agents/neuronwriter-content/*.html and its manifest.json) and every check on
+# it is green: guards (npm test, including test:hand-drafts and the compliance
+# guards), every other check run, and both Vercel previews. Anything else, such
+# as a site page, data, scripts, workflows, or compliance and gate rules, still
+# waits for a person.
+#
+# Phillip asked for this on 2026-12-17 so draft-only Narrator PRs stop needing
+# his merge. It changes no built page (the site does not read this folder).
+# The rules live in scripts/narrator-automerge.mjs, and each one is pinned by
+# scripts/test-narrator-automerge.mjs.
+#
+# STOP IT: set the repository variable NARRATOR_AUTOMERGE to "off", or put the
+# label "hold" on one PR. A draft PR is never merged; mark it ready when done.
+#
+# Every trigger below runs main's copy of this file and script. None of them run
+# code from the pull request, and forks are refused.
+
+on:
+  workflow_run:
+    workflows: ["Guards"]
+    types: [completed]
+  status: {}               # Vercel reports by commit status, often after guards
+  schedule:
+    - cron: "17,47 * * * *" # backstop sweep, e.g. a PR marked ready after its checks finished
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Only this PR number (blank = every open PR)"
+        default: ""
+      dry_run:
+        description: "true = report what would merge, merge nothing"
+        default: "false"
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write   # dispatch the Narrator after a merge (a token merge fires no push trigger)
+  checks: read
+  statuses: read
+
+concurrency:
+  group: narrator-automerge
+  cancel-in-progress: false
+
+jobs:
+  narrator-automerge:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name != 'status' ||
+      (github.event.state == 'success' && startsWith(github.event.context, 'Vercel'))
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Merge green draft-only PRs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NARRATOR_AUTOMERGE: ${{ vars.NARRATOR_AUTOMERGE }}
+          PR_NUMBER: ${{ github.event.inputs.pr }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.event.sha }}
+        run: node scripts/narrator-automerge.mjs
