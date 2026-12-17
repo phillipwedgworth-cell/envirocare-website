@@ -282,7 +282,11 @@ async function reviewDraft({ keyword, html, terms, proposed, existing }) {
     const m = raw.match(/\{[\s\S]*\}/);
     const o = JSON.parse(m ? m[0] : raw);
     const verdict = ["pass", "revise", "hold"].includes(o.verdict) ? o.verdict : null;
-    const problems = Array.isArray(o.problems) ? o.problems.map(String).filter(Boolean).slice(0, 12) : [];
+    // Any problem text counts, whatever shape it comes in: a string or an object
+    // must not be dropped and turn a reported problem into a clean pass.
+    const given = o.problems;
+    const list = Array.isArray(given) ? given : (given === undefined || given === null || given === "" ? [] : [given]);
+    const problems = list.map(x => (typeof x === "string" ? x : JSON.stringify(x))).map(x => x.trim()).filter(Boolean).slice(0, 12);
     if (!verdict) return { verdict: "hold", problems: ["critic gave no valid verdict"] };
     if (verdict === "pass" && problems.length) return { verdict: "revise", problems }; // a pass with problems is not a pass
     return { verdict, problems };
@@ -493,6 +497,12 @@ async function runFill() {
   md += `| # | Keyword | Score | Source |\n|---|---|---|---|\n`;
   ready.forEach((r,i) => md += `| ${i+1} | ${r.keyword} | ${r.score}%${r.score>=SHIP_GOOD?" 💪":""} | ${r.source} |\n`);
   if (!ready.length) md += `| — | (none cleared the floor in this run) | | |\n`;
+  const heldRows = results.filter(r => r.held);
+  if (heldRows.length) {
+    md += `\n**Held by the critic review (editor left as it was):**\n\n| Keyword | Current | Reason |\n|---|---|---|\n`;
+    const cleanCell = s => String(s || "").replace(/\|/g, "/").replace(/[\r\n]+/g, " ").slice(0, 180);
+    heldRows.forEach(r => md += `| ${r.keyword} | ${r.score === null ? "empty" : r.score + "%"} | ${cleanCell(r.source.replace(/^kept \(critic held: /, "").replace(/\)$/, ""))} |\n`);
+  }
   if (low.length) {
     md += `\n**Measured below ${SCORE_FLOOR}% — drafts to improve:**\n\n| Keyword | Score |\n|---|---|\n`;
     low.forEach(r => md += `| ${r.keyword} | ${r.score}% |\n`);

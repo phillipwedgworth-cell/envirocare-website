@@ -294,6 +294,11 @@ const cOff=await runNarrator({hand:false,existingScore:40,critic:[HOLD],criticEn
 assert.equal(imports(cOff).length,1,'NARRATOR_CRITIC=off skips the review');assert.equal(criticN(cOff),0);
 const cHand=await runNarrator({existingScore:40,critic:[HOLD],html:rewritten});
 assert.equal(criticN(cHand),0,'hand drafts are not re-reviewed');assert.equal(imports(cHand).length,1);
+const cStringProblem=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":"invented office"}','{"verdict":"pass","problems":"still there"}'],rewriteHtml:rewritten});
+assert.equal(imports(cStringProblem).length,0,'a pass whose problems is a string is not a pass');
+const cHeldEmpty=await runNarrator({hand:false,existingScore:null,critic:[HOLD]});
+assert.equal(imports(cHeldEmpty).length,0);
+assert.equal(cHeldEmpty.logs.at(-1)?.[1],'ok','a held empty editor is not an error');
 const handWorseForced=await runNarrator({existingScore:80,protectAt:'90',force:true});
 assert.equal(handWorseForced.calls.filter(c=>c.method==='import-content').length,1,'FORCE still allows replacing with a hand draft');
 for (const bad of ['0', '-1', '41', 'NaN', '1.5']) assert.throws(()=>narratorWriteLimit(bad));
