@@ -6,6 +6,9 @@
 //   LEAD_TEXT_ENABLED=1          master switch for this feature
 //   LEAD_TEXT_TO=+1XXXXXXXXXX    the owner's phone; several may be given,
 //                                comma-separated (kept out of this PUBLIC repo)
+//   LEAD_TEXT_ALSO_TO            optional extra numbers, comma-separated, texted
+//                                too (lets a number be added without editing
+//                                LEAD_TEXT_TO, which Vercel locks behind a passkey)
 //   LEAD_TEXT_FROM=+1XXXXXXXXXX  the Captivated channel (texting line) the text
 //                                goes out from; Captivated rejects a send without it
 //   CAPTIVATED_API               Captivated bearer token (already used by collections)
@@ -160,7 +163,7 @@ export async function captivatedSendOne(to: string | string[], body: string, { p
 // ── Website lead → owner text ───────────────────────────────────────────────
 export async function textLeadOwner(lead: LeadForText, sb: SupabaseClient | null): Promise<TextStatus> {
   const enabled = cleanEnv("LEAD_TEXT_ENABLED") === "1";
-  const to = phoneList(cleanEnv("LEAD_TEXT_TO"));
+  const to = phoneList([cleanEnv("LEAD_TEXT_TO"), cleanEnv("LEAD_TEXT_ALSO_TO")].join(","));
   const hasFrom = Boolean(telUri(cleanEnv("LEAD_TEXT_FROM")));
   const hasKey = Boolean(cleanEnv("CAPTIVATED_API") || cleanEnv("CAPTIVATED_API_KEY"));
   const link = lead.id ? ackUrl(lead.id) : null;

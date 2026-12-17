@@ -295,6 +295,12 @@ await test('Lead text without a sending line fails closed and calls nothing', as
   const r = await mod.captivatedSendOne('+12055550102', 'hello');
   assert.equal(r.status, 'failed'); assert.equal(calls.length, 0);
 });
+await test('Owner text goes to LEAD_TEXT_TO and LEAD_TEXT_ALSO_TO, once each', async () => {
+  const { mod, calls } = leadTextHarness({ CAPTIVATED_API: 'k', LEAD_TEXT_FROM: '2055550101', LEAD_TEXT_TO: '2055550102', LEAD_TEXT_ALSO_TO: '205-555-0103, 2055550102', LEAD_TEXT_ENABLED: '1' });
+  const status = await mod.textLeadOwner({ id: 'x', firstName: 'A', lastName: 'B', phone: '2055550199', zip: '35007', officeName: 'Alabaster' }, null);
+  assert.equal(status, 'sent'); assert.equal(calls.length, 1);
+  assert.deepEqual(Array.from(calls[0].body.messages, m => m.to), ['tel:+12055550102', 'tel:+12055550103']);
+});
 await test('Owner number list keeps valid US numbers once and drops junk', () => {
   const { mod } = leadTextHarness({});
   assert.deepEqual(Array.from(mod.phoneList('+1 (205) 555-0102,2055550102; 123, tel:+12055550103')), ['tel:+12055550102', 'tel:+12055550103']);
