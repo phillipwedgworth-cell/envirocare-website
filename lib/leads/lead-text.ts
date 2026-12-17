@@ -1,0 +1,182 @@
+// lib/leads/lead-text.ts
+// Texts the lead owner (Todd) through Captivated the moment a website lead is
+// stored, with a "Got it" link he taps to confirm he has it.
+//
+// OFF BY DEFAULT. Nothing reaches Todd unless ALL of these are set in Vercel:
+//   LEAD_TEXT_ENABLED=1          master switch for this feature
+//   LEAD_TEXT_TO=+1XXXXXXXXXX    the owner's phone (kept out of this PUBLIC repo)
+//   CAPTIVATED_API               Captivated bearer token (already used by collections)
+//   LEAD_ACK_SECRET              signs the "Got it" link (any long random string)
+// Without them the text is built and written to lead_events as a "dry_run", so
+// the wording can be checked on real leads before anything reaches a phone.
+//
+// TEST FIRST: /api/leads/owner-text-test (Lead Desk sign-in required) sends one
+// sample text to LEAD_TEXT_TEST_TO only, never to LEAD_TEXT_TO, so the Captivated
+// payload and the link can be proven on Phillip's phone before Todd's goes live.
+//
+// Best-effort: a failure here never touches the lead or the customer's response.
+// Every attempt (dry run, sent, failed) is logged to public.lead_events, event
+// "owner_text", so there is a record of what Todd was (or would have been) sent.
+//
+// PAYLOAD: POST /api/command/v1/messages/bulk_create { messages: [{ to, body }] },
+// the shape app/api/collections/send-batch-text uses. Not yet proven on a live
+// send from this route; the test route exists to prove it.
+
+import { createHmac, timingSafeEqual } from "node:crypto";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { cleanEnv } from "@/lib/env-url";
+
+export const SITE = "https://www.envirocarellc.com";
+const CAPTIVATED_BULK = "https://api.captivated.works/api/command/v1/messages/bulk_create";
+const CAPTIVATED_JOB = "https://api.captivated.works/api/command/v1/jobs/";
+
+export type LeadForText = {
+  id?: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  address?: string;
+  zip: string;
+  serviceType?: string;
+  officeName: string;
+  receivedAt?: Date;
+};
+
+export type TextStatus = "dry_run" | "sent" | "failed";
+
+const fmtPhone = (raw: string) => {
+  const d = String(raw ?? "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  return d.length === 10 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : String(raw ?? "");
+};
+
+const fmtTime = (d: Date) =>
+  d.toLocaleString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" });
+
+export const ownerName = () => cleanEnv("LEAD_TEXT_OWNER_NAME") || "Todd";
+
+// ── "Got it" link ───────────────────────────────────────────────────────────
+// The link carries the lead id and an HMAC of it, so it can't be guessed or
+// edited to another lead. Unset secret means no link at all (never a weak one).
+function ackSecret(): string {
+  return cleanEnv("LEAD_ACK_SECRET");
+}
+export function ackToken(leadId: string): string | null {
+  const s = ackSecret();
+  if (!s || !leadId) return null;
+  return createHmac("sha256", s).update(`lead-ack-v1:${leadId}`).digest("hex").slice(0, 32);
+}
+export function ackTokenOk(leadId: string, token: string | null | undefined): boolean {
+  const want = ackToken(leadId);
+  if (!want || !token) return false;
+  const a = Buffer.from(String(token));
+  const b = Buffer.from(want);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+export function ackUrl(leadId: string): string | null {
+  const t = ackToken(leadId);
+  return t ? `${SITE}/api/leads/ack?l=${encodeURIComponent(leadId)}&t=${t}` : null;
+}
+
+export function leadTextBody(l: LeadForText, link: string | null): string {
+  const name = `${l.firstName} ${l.lastName}`.trim() || "Unknown";
+  const where = [l.address, l.zip].filter(Boolean).join(" ");
+  const what = l.serviceType ? `Wants: ${l.serviceType}. ` : "";
+  const at = fmtTime(l.receivedAt ?? new Date());
+  const head =
+    `New EnviroCare web lead (${l.officeName}) at ${at}: ${name}, ${fmtPhone(l.phone)}` +
+    (where ? `, ${where}` : "") +
+    `. ${what}`;
+  const tail = link ? `Tap to confirm you have it: ${link}` : "Please call them back and mark it on the Lead Desk.";
+  // The link must never be cut, so trim the head instead.
+  const room = 600 - tail.length - 1;
+  return `${head.length > room ? head.slice(0, room - 1) + "…" : head} ${tail}`.trim();
+}
+
+// ── One send through Captivated ─────────────────────────────────────────────
+export async function captivatedSendOne(to: string, body: string, { pollJob = false } = {}): Promise<{ status: TextStatus; detail: Record<string, unknown> }> {
+  const key = cleanEnv("CAPTIVATED_API") || cleanEnv("CAPTIVATED_API_KEY");
+  if (!key) return { status: "failed", detail: { error: "CAPTIVATED_API not set" } };
+  try {
+    const res = await fetch(CAPTIVATED_BULK, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ messages: [{ to, body }] }),
+    });
+    const text = await res.text().catch(() => "");
+    let json: Record<string, unknown> | null = null;
+    try { json = JSON.parse(text); } catch { /* not JSON */ }
+    const jobId = (json?.job_id ?? json?.id ?? null) as string | null;
+    const detail: Record<string, unknown> = { http: res.status, job_id: jobId, response: text.slice(0, 300) };
+    if (!res.ok) return { status: "failed", detail };
+    // bulk_create is a job. The test route looks at it so a rejected number shows
+    // up on screen; a live lead does not wait on it (the customer is waiting).
+    if (jobId && pollJob) {
+      for (let i = 0; i < 3; i++) {
+        await new Promise((r) => setTimeout(r, 2000));
+        const jr = await fetch(CAPTIVATED_JOB + encodeURIComponent(jobId), {
+          headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
+        }).catch(() => null);
+        if (!jr) break;
+        const jt = await jr.text().catch(() => "");
+        detail.job = jt.slice(0, 300);
+        if (/complete|finished|done|failed|error/i.test(jt)) break;
+      }
+    }
+    return { status: "sent", detail };
+  } catch (e) {
+    return { status: "failed", detail: { error: (e as Error).message } };
+  }
+}
+
+// ── Website lead → owner text ───────────────────────────────────────────────
+export async function textLeadOwner(lead: LeadForText, sb: SupabaseClient | null): Promise<TextStatus> {
+  const enabled = cleanEnv("LEAD_TEXT_ENABLED") === "1";
+  const to = cleanEnv("LEAD_TEXT_TO");
+  const hasKey = Boolean(cleanEnv("CAPTIVATED_API") || cleanEnv("CAPTIVATED_API_KEY"));
+  const link = lead.id ? ackUrl(lead.id) : null;
+  const body = leadTextBody(lead, link);
+
+  let status: TextStatus = "dry_run";
+  let detail: Record<string, unknown> = { body, enabled, has_to: Boolean(to), has_key: hasKey, has_link: Boolean(link) };
+
+  if (enabled && to && hasKey) {
+    const r = await captivatedSendOne(to, body);
+    status = r.status;
+    detail = { ...detail, ...r.detail };
+  }
+
+  if (sb && lead.id) {
+    try {
+      await sb.from("lead_events").insert({
+        lead_id: lead.id,
+        actor: "lead-text",
+        event: "owner_text",
+        detail: { status, owner: ownerName(), ...detail },
+      });
+    } catch {
+      // logging must never break the request
+    }
+  }
+  if (status === "failed") console.error("[lead-text] owner text failed", { leadId: lead.id, http: detail.http, error: detail.error });
+  return status;
+}
+
+// ── Test text: only ever to LEAD_TEXT_TEST_TO ───────────────────────────────
+export async function sendTestText(): Promise<{ status: TextStatus | "not_configured"; detail: Record<string, unknown> }> {
+  const to = cleanEnv("LEAD_TEXT_TEST_TO");
+  if (!to) return { status: "not_configured", detail: { error: "LEAD_TEXT_TEST_TO not set" } };
+  const body = leadTextBody(
+    {
+      firstName: "TEST",
+      lastName: "Lead",
+      phone: "2055550100",
+      address: "100 Test St",
+      zip: "35007",
+      serviceType: "Termite (Sentricon) - this is a test",
+      officeName: "Alabaster",
+    },
+    ackUrl("test"),
+  );
+  const r = await captivatedSendOne(to, body, { pollJob: true });
+  return { status: r.status, detail: { body, ...r.detail } };
+}

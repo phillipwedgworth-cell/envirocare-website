@@ -22,6 +22,7 @@ const GATES = [
   /function authorized\(/,
   /keyMatches\(/,
   /deskSessionOk\(/,
+  /ackTokenOk\(/, // per-lead HMAC link (lib/leads/lead-text.ts); unset LEAD_ACK_SECRET fails closed
   /if \(!secret \|\|/,
   /if \(!routeKey \|\|/,
   /if \(!expected\)[\s\S]{0,200}status: 50[03]/,
