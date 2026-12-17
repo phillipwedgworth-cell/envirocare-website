@@ -102,13 +102,13 @@ assert.equal(coveredBy('termite treatment inspection cost birmingham',existingTo
 // Execute the actual narrator in a VM with fake editor/LLM endpoints. This verifies
 // the gate sits before import-content for hand drafts, auto drafts and FORCE;
 // none of these tests uses credentials, sends email or changes an editor.
-async function runNarrator({html=good,stopReason='end_turn',force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages}={}) {
+async function runNarrator({critic=['{"verdict":"pass","problems":[]}'],criticEnv,rewriteHtml,html=good,stopReason='end_turn',force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages}={}) {
  const calls=[];const findings=[];const logs=[];const costs=[];
- const env={NEURONWRITER_API_KEY:'test-only',ANTHROPIC_API_KEY:'test-only',NARRATOR_SLEEP_MS:'0',...(maxWrites?{NARRATOR_MAX_WRITES:maxWrites}:{}),...(force?{NARRATOR_FORCE:'1'}:{}),...(protectAt?{NARRATOR_PROTECT_AT:protectAt}:{})};
+ let criticCalls=0;const env={NEURONWRITER_API_KEY:'test-only',ANTHROPIC_API_KEY:'test-only',NARRATOR_SLEEP_MS:'0',...(criticEnv?{NARRATOR_CRITIC:criticEnv}:{}),...(maxWrites?{NARRATOR_MAX_WRITES:maxWrites}:{}),...(force?{NARRATOR_FORCE:'1'}:{}),...(protectAt?{NARRATOR_PROTECT_AT:protectAt}:{})};
  const context=vm.createContext({console:{log(){},warn(){},error(){}},process:{env,argv:['node','narrator','fill'],exit(code){throw Error(`exit ${code}`);}},setTimeout(cb){cb();},URL,fetch:async (target,opts)=>{
   const method=String(target).split('/').pop();const req=JSON.parse(opts.body);calls.push({method,req});
   let out;
-  if(String(target).includes('anthropic.com'))out={content:[{type:'text',text:html}],stop_reason:stopReason};
+  if(String(target).includes('anthropic.com')){const msg=req.messages?.[0]?.content||'';if(msg.startsWith('CRITIC REVIEW')){out={content:[{type:'text',text:critic[Math.min(criticCalls,critic.length-1)]}],stop_reason:'end_turn'};criticCalls++;}else out={content:[{type:'text',text:(rewriteHtml&&msg.includes('AN EDITOR REVIEWED'))?rewriteHtml:html}],stop_reason:stopReason};}
   else if(method==='list-queries')out=[{id:'q',keyword:'pest control',updated:'2026-10-20',...(listedScore!==undefined?{content_score:listedScore}:{})},{id:'older',keyword:' pest  control ',updated:'2026-01-01'},...(multi||handPages?[{id:'second',keyword:'general pest control',updated:'2026-10-20'}]:[])];
   else if(method==='get-content'){
     if(readFails)return {ok:false,status:503,text:async()=>'{"error":"unavailable"}'};
@@ -265,6 +265,40 @@ assert.equal(handSame.calls.filter(c=>c.method==='import-content').length,0,'a h
 // still imported (2026-11-26: kept drafts burned 3/3 every run).
 const keptThenNext=await runNarrator({existingScore:60,maxWrites:'1',handPages:[{keyword:'pest control',file:'a.html',html:good},{keyword:'general pest control',file:'b.html',html:good.replace('useful','helpful')}]});
 assert.deepEqual(keptThenNext.calls.filter(c=>c.method==='import-content').map(c=>c.req.query),['second'],'a kept hand draft does not consume the write batch');
+
+// Critic review (2026-12-17): an auto-written draft imports only after a second
+// model pass says "pass"; "revise" gets one rewrite that must clear the gate,
+// beat the editor and pass a second review; anything else is held.
+const imports=r=>r.calls.filter(c=>c.method==='import-content');
+const criticN=r=>r.calls.filter(c=>String(c.req?.messages?.[0]?.content||'').startsWith('CRITIC REVIEW')).length;
+const PASS='{"verdict":"pass","problems":[]}', HOLD='{"verdict":"hold","problems":["office not in knowledge"]}', REVISE='{"verdict":"revise","problems":["add the Alabaster office line"]}';
+const rewritten=good.replace('useful','helpful');
+const cPass=await runNarrator({hand:false,existingScore:40,critic:[PASS]});
+assert.equal(imports(cPass).length,1,'critic pass imports');assert.equal(criticN(cPass),1,'one review per auto draft');
+const cHold=await runNarrator({hand:false,existingScore:40,critic:[HOLD]});
+assert.equal(imports(cHold).length,0,'critic hold never imports');
+assert.ok(cHold.findings.some(f=>/Critic held/.test(f.finding)),'a held draft is logged as a finding');
+assert.ok(/1 held by critic/.test(cHold.logs.at(-1)?.[2]||''),'run summary counts held drafts');
+const cRevise=await runNarrator({hand:false,existingScore:40,critic:[REVISE,PASS],rewriteHtml:rewritten});
+assert.equal(imports(cRevise).length,1,'revise then pass imports');assert.equal(imports(cRevise)[0].req.html,rewritten,'the rewrite is what gets imported');assert.equal(criticN(cRevise),2);
+assert.ok(cRevise.calls.some(c=>String(c.req?.messages?.[0]?.content||'').includes('add the Alabaster office line')),'critic notes reach the rewrite');
+const cReviseGate=await runNarrator({hand:false,existingScore:40,critic:[REVISE,PASS],rewriteHtml:good.replace('useful','pet-safe')});
+assert.equal(imports(cReviseGate).length,0,'a rewrite that fails the gate is held');
+const cReviseTwice=await runNarrator({hand:false,existingScore:40,critic:[REVISE,REVISE],rewriteHtml:rewritten});
+assert.equal(imports(cReviseTwice).length,0,'only one rewrite: a second revise is held');
+const cJunk=await runNarrator({hand:false,existingScore:40,critic:['looks fine to me']});
+assert.equal(imports(cJunk).length,0,'an unreadable review fails closed');
+const cPassWithProblems=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":["x"]}','{"verdict":"pass","problems":["y"]}'],rewriteHtml:rewritten});
+assert.equal(imports(cPassWithProblems).length,0,'a pass that lists problems is not a pass');
+const cOff=await runNarrator({hand:false,existingScore:40,critic:[HOLD],criticEnv:'off'});
+assert.equal(imports(cOff).length,1,'NARRATOR_CRITIC=off skips the review');assert.equal(criticN(cOff),0);
+const cHand=await runNarrator({existingScore:40,critic:[HOLD],html:rewritten});
+assert.equal(criticN(cHand),0,'hand drafts are not re-reviewed');assert.equal(imports(cHand).length,1);
+const cStringProblem=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":"invented office"}','{"verdict":"pass","problems":"still there"}'],rewriteHtml:rewritten});
+assert.equal(imports(cStringProblem).length,0,'a pass whose problems is a string is not a pass');
+const cHeldEmpty=await runNarrator({hand:false,existingScore:null,critic:[HOLD]});
+assert.equal(imports(cHeldEmpty).length,0);
+assert.equal(cHeldEmpty.logs.at(-1)?.[1],'ok','a held empty editor is not an error');
 const handWorseForced=await runNarrator({existingScore:80,protectAt:'90',force:true});
 assert.equal(handWorseForced.calls.filter(c=>c.method==='import-content').length,1,'FORCE still allows replacing with a hand draft');
 for (const bad of ['0', '-1', '41', 'NaN', '1.5']) assert.throws(()=>narratorWriteLimit(bad));
