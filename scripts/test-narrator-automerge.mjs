@@ -3,7 +3,7 @@
 // A refactor that loosens one rule (lets a site file, a red check or a fork
 // through) fails here before it can merge anything on its own.
 import assert from "node:assert/strict";
-import { decide, fileAllowed } from "./narrator-automerge.mjs";
+import { decide, fileAllowed, decideSite, siteFileAllowed, screenSiteDiff } from "./narrator-automerge.mjs";
 
 const repo = "phillipwedgworth-cell/envirocare-website";
 const pr = (o = {}) => ({ state: "open", draft: false, base: { ref: "main" }, head: { repo: { full_name: repo }, sha: "abc" }, labels: [], mergeable: true, mergeable_state: "clean", ...o });
@@ -51,4 +51,63 @@ t("merge conflict", { pr: pr({ mergeable: false, mergeable_state: "dirty" }) }, 
 assert.equal(fileAllowed({ filename: "agents/neuronwriter-content/manifest.json", status: "modified" }), true);
 assert.equal(fileAllowed({ filename: "agents/neuronwriter-content/a b.html", status: "added" }), false);
 console.log("  ok   file filter edge cases");
-console.log("narrator-automerge: all rules hold.");
+
+// ---- site-fix policy (website manager daily fix, approved 2026-12-17)
+console.log("site-fix auto-merge rules");
+const spr = (o = {}) => pr({ head: { repo: { full_name: repo }, ref: "manager/daily-2026-12-17", sha: "abc" }, labels: [{ name: "site-autofix" }], ...o });
+const patch = (...lines) => "@@ -1,3 +1,3 @@\n" + lines.join("\n");
+const page = (n, p, status = "modified") => ({ filename: n, status, patch: p });
+const okPage = page("app/huntsville/page.tsx", patch("-  <p>Old line about Huntsville.</p>", "+  <p>EnviroCare Pest Services serves Huntsville, Madison and Harvest from 7027 Old Madison Pike NW.</p>", "+  <p>Call (256) 937-7676.</p>"));
+const sbase = { repo, pr: spr(), files: [okPage, { filename: "data/route-lastmod.json", status: "modified" }], checkRuns: green, statuses: vercel, switchValue: "" };
+const s = (name, input, expectMerge, reasonRe) => {
+  const d = decideSite({ ...sbase, ...input });
+  assert.equal(d.merge, expectMerge, `${name}: expected merge=${expectMerge}, got ${d.merge} (${d.reasons.join("; ")})`);
+  if (reasonRe) assert.ok(d.reasons.some((r) => reasonRe.test(r)), `${name}: no reason matching ${reasonRe} in ${d.reasons.join("; ")}`);
+  console.log(`  ok   ${name}`);
+};
+s("small city-page fix, every check green, merges", {}, true);
+s("SITE_AUTOFIX off", { switchValue: "off" }, false, /SITE_AUTOFIX/);
+s("no site-autofix label", { pr: spr({ labels: [] }) }, false, /label/);
+s("branch not manager/", { pr: spr({ head: { repo: { full_name: repo }, ref: "seo/x", sha: "abc" } }) }, false, /manager\//);
+s("hold label wins", { pr: spr({ labels: [{ name: "site-autofix" }, { name: "hold" }] }) }, false, /hold/);
+s("draft PR waits", { pr: spr({ draft: true }) }, false, /draft/);
+s("fork refused", { pr: spr({ head: { repo: { full_name: "x/fork" }, ref: "manager/daily", sha: "abc" } }) }, false, /not in this repository/);
+s("pricing page", { files: [page("app/pricing/page.tsx", patch("+ hi"))] }, false, /person must review/);
+s("pricing component", { files: [page("app/pricing/PricingContent.tsx", patch("+ hi"))] }, false, /person must review/);
+s("quote page", { files: [page("app/quote/page.tsx", patch("+ hi"))] }, false, /person must review/);
+s("contact page", { files: [page("app/contact-us/page.tsx", patch("+ hi"))] }, false, /person must review/);
+s("warranty FAQ page", { files: [page("app/faq/termite-warranty/page.tsx", patch("+ hi"))] }, false, /person must review/);
+s("api route", { files: [page("app/api/leads/ingest/route.ts", patch("+ hi"))] }, false, /person must review/);
+s("data/pricing.ts", { files: [page("data/pricing.ts", patch("+ hi"))] }, false, /person must review/);
+s("compliance rules", { files: [page("data/compliance.ts", patch("+ hi"))] }, false, /person must review/);
+s("component", { files: [page("components/Footer.tsx", patch("+ hi"))] }, false, /person must review/);
+s("workflow", { files: [page(".github/workflows/x.yml", patch("+ hi"))] }, false, /person must review/);
+s("new page added", { files: [page("app/new-city/page.tsx", patch("+ hi"), "added")] }, true);
+s("page removed", { files: [page("app/hoover/page.tsx", patch("- hi"), "removed")] }, false, /removed/);
+s("dollar amount added", { files: [page("app/hoover/page.tsx", patch("+ WDO letters from $125"))] }, false, /dollar/);
+s("dollar amount removed", { files: [page("app/hoover/page.tsx", patch("- Initial service $99"))] }, false, /dollar/);
+s("$1M wording touched", { files: [page("app/hoover/page.tsx", patch("+ up to $1,000,000 in coverage"))] }, false, /1M|dollar/);
+s("warranty word", { files: [page("app/hoover/page.tsx", patch("+ backed by our warranty"))] }, false, /warranty/);
+s("guarantee word", { files: [page("app/hoover/page.tsx", patch("+ satisfaction guaranteed"))] }, false, /warranty/);
+s("liquid termite", { files: [page("app/hoover/page.tsx", patch("+ liquid termite treatment"))] }, false, /liquid/);
+s("banned claim", { files: [page("app/hoover/page.tsx", patch("+ same-day service"))] }, false, /banned/);
+s("1958 line", { files: [page("app/hoover/page.tsx", patch("+ since 1958"))] }, false, /1958/);
+s("dead or unknown phone", { files: [page("app/hoover/page.tsx", patch("+ call 205-649-5278"))] }, false, /phone/);
+s("canonical phone ok", { files: [page("app/hoover/page.tsx", patch("+ call 205-991-2882"))] }, true);
+s("no diff to screen", { files: [{ filename: "app/hoover/page.tsx", status: "modified" }] }, false, /no diff/);
+s("too many files", { files: [1,2,3,4,5].map((i) => page(`app/c${i}/page.tsx`, patch("+ hi"))) }, false, /limit 4/);
+s("too many lines", { files: [page("app/hoover/page.tsx", patch(...Array.from({ length: 201 }, (_, i) => `+ line ${i}`)))] }, false, /limit 200/);
+s("only route-lastmod", { files: [{ filename: "data/route-lastmod.json", status: "modified" }] }, false, /no page changed/);
+s("guards failed", { checkRuns: [{ name: "guards", status: "completed", conclusion: "failure" }] }, false, /guards/);
+s("Vercel pending", { statuses: [{ context: "Vercel – envirocare-website", state: "pending" }] }, false, /pending/);
+s("merge conflict", { pr: spr({ mergeable: false, mergeable_state: "dirty" }) }, false, /dirty/);
+s("llms.txt route edit", { files: [page("app/llms.txt/route.ts", patch("+ - Huntsville office: 7027 Old Madison Pike NW"))] }, true);
+assert.equal(siteFileAllowed({ filename: "app/blog/x/page.tsx", status: "modified" }), true);
+assert.equal(siteFileAllowed({ filename: "app/pricing-guide/page.tsx", status: "modified" }), true);
+assert.equal(siteFileAllowed({ filename: "app/page.tsx", status: "modified" }), false); // homepage waits
+assert.equal(screenSiteDiff([page("a", patch("+++ b/a", "--- a/a", "+ ok"))]).lines, 1);
+console.log("  ok   site file filter and diff edge cases");
+// A Narrator PR still can't carry a site page, and a site PR can't use the Narrator policy.
+assert.equal(decide({ ...base, files: [okPage] }).merge, false);
+console.log("  ok   policies stay separate");
+console.log("narrator-automerge: all rules hold (Narrator + site fixes).");

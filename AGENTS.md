@@ -278,6 +278,15 @@ once guards, every other check and both Vercel previews are green. Those files
 are NeuronWriter drafts, not site pages. Everything else still waits for him.
 Stop it with repo variable `NARRATOR_AUTOMERGE=off` or a `hold` label.
 
+Second standing exception (Phillip, 2026-12-17): the website manager's daily site fix —
+head branch `manager/…` plus label `site-autofix` — merges itself through the same workflow when
+every check is green and `decideSite()` in `scripts/narrator-automerge.mjs` passes: at most 4 page
+files (`app/**/page.tsx`, the llms.txt route, `public/llms-full.txt`) plus `data/route-lastmod.json`,
+at most 200 changed lines, and no added or removed line with a dollar amount, $1M/warranty/coverage
+wording, liquid termite, a banned claim, the 1958 line or a non-office phone. Homepage, pricing,
+quote, contact, legal and warranty-FAQ pages, components, data, code and rules always wait for Phillip.
+Stop it with repo variable `SITE_AUTOFIX=off` or a `hold` label.
+
 **Tooling reality:** Ahrefs and Semrush are connected but have no API access
 (insufficient plan / no units). Backlink and keyword data comes from Google
 Search Console. Ahrefs **UI** works through Phillip's Chrome (Site Explorer

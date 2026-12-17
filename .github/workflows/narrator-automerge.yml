@@ -1,4 +1,4 @@
-name: Narrator auto-merge
+name: Narrator auto-merge (+ daily site fixes)
 
 # Merges a pull request on its own when it changes ONLY Narrator hand drafts
 # (agents/neuronwriter-content/*.html and its manifest.json) and every check on
@@ -14,6 +14,16 @@ name: Narrator auto-merge
 #
 # STOP IT: set the repository variable NARRATOR_AUTOMERGE to "off", or put the
 # label "hold" on one PR. A draft PR is never merged; mark it ready when done.
+#
+# SECOND POLICY (Phillip approved 2026-12-17, "lets go"): the website manager's
+# daily fix — a PR whose head branch starts with manager/ AND has the label
+# site-autofix — merges and publishes when every check is green AND it changes
+# at most 4 page files (app/**/page.tsx, the llms.txt route, public/llms-full.txt,
+# plus the generated data/route-lastmod.json), at most 200 lines, and its diff
+# touches no dollar amount, $1M/warranty/guarantee/coverage wording, liquid
+# termite, banned claim, 1958 line or non-office phone. Homepage, pricing, quote,
+# contact, legal, warranty FAQ, code, data and rules always wait for a person.
+# STOP IT: repository variable SITE_AUTOFIX=off, or the "hold" label on one PR.
 #
 # Every trigger below runs main's copy of this file and script. None of them run
 # code from the pull request, and forks are refused.
@@ -63,6 +73,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           NARRATOR_AUTOMERGE: ${{ vars.NARRATOR_AUTOMERGE }}
+          SITE_AUTOFIX: ${{ vars.SITE_AUTOFIX }}
           PR_NUMBER: ${{ github.event.inputs.pr }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha || github.event.sha }}
