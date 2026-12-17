@@ -106,6 +106,15 @@ s("guards failed", { checkRuns: [{ name: "guards", status: "completed", conclusi
 s("Vercel pending", { statuses: [{ context: "Vercel – envirocare-website", state: "pending" }] }, false, /pending/);
 s("merge conflict", { pr: spr({ mergeable: false, mergeable_state: "dirty" }) }, false, /dirty/);
 s("llms.txt route edit", { files: [page("app/llms.txt/route.ts", patch("+ - Huntsville office: 7027 Old Madison Pike NW"))] }, true);
+// Review findings on #423 (Vercel Agent, Dec 17): each of these got past the first screen.
+s("coverage claim with no dollar amount", { files: [page("app/hoover/page.tsx", patch("+ Termite damage is covered by our plan's coverage."))] }, false, /coverage/);
+s("covers the cost of repairs", { files: [page("app/hoover/page.tsx", patch("+ EnviroCare covers the cost of termite repairs."))] }, false, /coverage/);
+s("insurance claim", { files: [page("app/hoover/page.tsx", patch("+ Fully insured protection for your home."))] }, false, /coverage/);
+s("digits-only tel: link", { files: [page("app/hoover/page.tsx", patch('+ <a href="tel:2055551234">Call</a>'))] }, false, /phone/);
+s("+1 tel: link", { files: [page("app/hoover/page.tsx", patch('+ <a href="tel:+12055551234">Call</a>'))] }, false, /phone/);
+s("canonical tel: link ok", { files: [page("app/hoover/page.tsx", patch('+ <a href="tel:+12059912882">Call</a>'))] }, true);
+s("contraction edit inside a warranty sentence", { files: [page("app/hoover/page.tsx", patch("- EnviroCare's warranty is renewable each year.", "+ Acme's warranty is renewable each year."))] }, false, /warranty/);
+s("contraction edit elsewhere on a line with an untouched warranty sentence", { files: [page("app/hoover/page.tsx", patch("- EnviroCare's warranty is renewable each year. We don't miss visits.", "+ EnviroCare's warranty is renewable each year. We don't skip visits."))] }, true);
 assert.equal(siteFileAllowed({ filename: "app/blog/x/page.tsx", status: "modified" }), true);
 assert.equal(siteFileAllowed({ filename: "app/pricing-guide/page.tsx", status: "modified" }), true);
 assert.equal(siteFileAllowed({ filename: "app/page.tsx", status: "modified" }), false); // homepage waits

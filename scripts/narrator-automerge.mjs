@@ -125,17 +125,20 @@ export function siteFileAllowed(f) {
 const RESERVED = [
   [/\$\s?\d/, "a dollar amount"],
   [/1,000,000|\$1m\b|\bmillion\b/i, "the $1M coverage wording"],
-  [/warrant|guarant|repair coverage|damage repair/i, "warranty or coverage wording"],
+  [/warrant|guarant|repair coverage|damage repair|\bcoverage\b|\binsur|\brepairs?\b|\bcovers? (?:the )?(?:cost|damage|repair)/i, "warranty or coverage wording"],
   [/\bliquid\b/i, "liquid termite treatment"],
   [/same[- ]day|24\/7|pet[- ]safe|mosquito[- ]free/i, "a banned claim"],
   [/\b1958\b/, "the 1958 history line"],
 ];
-const PHONE_RE = /\(?\b(\d{3})\)?[\s.-]?(\d{3})[\s.-](\d{4})\b/g;
+// Separators are optional so tel:2055551234 and +1-205-555-1234 are caught too.
+const PHONE_RE = /(?<!\d)(?:\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})(?!\d)/g;
 
 // Quoted strings are split apart first (one-line data entries hold many), then
-// each piece into sentences. The same text always yields the same pieces.
+// each piece into sentences. A single quote splits only where it delimits a
+// string, never inside a word, so a contraction like "EnviroCare's" keeps its
+// sentence whole. The same text always yields the same pieces.
 function sentences(text) {
-  return text.split(/["'`]/).flatMap((part) => part.split(/(?<=[.!?])\s+|\\n/)).map((x) => x.trim()).filter(Boolean);
+  return text.split(/["`]|(?<![A-Za-z\\])'|'(?![A-Za-z])/).flatMap((part) => part.split(/(?<=[.!?])\s+|\\n/)).map((x) => x.trim()).filter(Boolean);
 }
 
 // Screens the diff of each file. Returns reasons (empty = clean) and the line count.
