@@ -4,7 +4,10 @@
 //
 // OFF BY DEFAULT. Nothing reaches Todd unless ALL of these are set in Vercel:
 //   LEAD_TEXT_ENABLED=1          master switch for this feature
-//   LEAD_TEXT_TO=+1XXXXXXXXXX    the owner's phone (kept out of this PUBLIC repo)
+//   LEAD_TEXT_TO=+1XXXXXXXXXX    the owner's phone; several may be given,
+//                                comma-separated (kept out of this PUBLIC repo)
+//   LEAD_TEXT_FROM=+1XXXXXXXXXX  the Captivated channel (texting line) the text
+//                                goes out from; Captivated rejects a send without it
 //   CAPTIVATED_API               Captivated bearer token (already used by collections)
 //   (the "Got it" link is signed with LEAD_ACK_SECRET, or a key derived from
 //    SUPABASE_SERVICE_ROLE_KEY when that is not set)
@@ -19,9 +22,12 @@
 // Every attempt (dry run, sent, failed) is logged to public.lead_events, event
 // "owner_text", so there is a record of what Todd was (or would have been) sent.
 //
-// PAYLOAD: POST /api/command/v1/messages/bulk_create { messages: [{ to, body }] },
-// the shape app/api/collections/send-batch-text uses. Not yet proven on a live
-// send from this route; the test route exists to prove it.
+// PAYLOAD: POST /api/command/v1/messages/bulk_create
+//   { messages: [{ from: "tel:+1...", to: "tel:+1...", text }] }
+// per Captivated's own OpenAPI (api.captivated.works/api-docs/v1/swagger.json,
+// read 2026-12-17: from, to and text are required). The first live send
+// (Dec 17 7:57am) used { to, body } and Captivated answered HTTP 500
+// "The from URI is required".
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -99,20 +105,37 @@ export function leadTextBody(l: LeadForText, link: string | null): string {
 }
 
 // ── One send through Captivated ─────────────────────────────────────────────
-export async function captivatedSendOne(to: string, body: string, { pollJob = false } = {}): Promise<{ status: TextStatus; detail: Record<string, unknown> }> {
+// A US number in any common form -> "tel:+1XXXXXXXXXX"; anything else -> null.
+export function telUri(raw: string | null | undefined): string | null {
+  const d = String(raw ?? "").replace(/^tel:/i, "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  return d.length === 10 ? `tel:+1${d}` : null;
+}
+// LEAD_TEXT_TO may hold one number or several, comma-separated. Bad ones are dropped.
+export function phoneList(raw: string | null | undefined): string[] {
+  return [...new Set(String(raw ?? "").split(/[,;\s]+/).map(telUri).filter((t): t is string => Boolean(t)))];
+}
+export function captivatedMessages(from: string, to: string[], text: string) {
+  return { messages: to.map((t) => ({ from, to: t, text, type: "message" })) };
+}
+
+export async function captivatedSendOne(to: string | string[], body: string, { pollJob = false } = {}): Promise<{ status: TextStatus; detail: Record<string, unknown> }> {
   const key = cleanEnv("CAPTIVATED_API") || cleanEnv("CAPTIVATED_API_KEY");
   if (!key) return { status: "failed", detail: { error: "CAPTIVATED_API not set" } };
+  const from = telUri(cleanEnv("LEAD_TEXT_FROM"));
+  if (!from) return { status: "failed", detail: { error: "LEAD_TEXT_FROM not set (the Captivated line to send from)" } };
+  const recipients = phoneList(Array.isArray(to) ? to.join(",") : to);
+  if (!recipients.length) return { status: "failed", detail: { error: "no valid recipient number" } };
   try {
     const res = await fetch(CAPTIVATED_BULK, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ messages: [{ to, body }] }),
+      body: JSON.stringify(captivatedMessages(from, recipients, body)),
     });
     const text = await res.text().catch(() => "");
     let json: Record<string, unknown> | null = null;
     try { json = JSON.parse(text); } catch { /* not JSON */ }
     const jobId = (json?.job_id ?? json?.id ?? null) as string | null;
-    const detail: Record<string, unknown> = { http: res.status, job_id: jobId, response: text.slice(0, 300) };
+    const detail: Record<string, unknown> = { http: res.status, job_id: jobId, recipients: recipients.length, response: text.slice(0, 300) };
     if (!res.ok) return { status: "failed", detail };
     // bulk_create is a job. The test route looks at it so a rejected number shows
     // up on screen; a live lead does not wait on it (the customer is waiting).
@@ -137,15 +160,16 @@ export async function captivatedSendOne(to: string, body: string, { pollJob = fa
 // ── Website lead → owner text ───────────────────────────────────────────────
 export async function textLeadOwner(lead: LeadForText, sb: SupabaseClient | null): Promise<TextStatus> {
   const enabled = cleanEnv("LEAD_TEXT_ENABLED") === "1";
-  const to = cleanEnv("LEAD_TEXT_TO");
+  const to = phoneList(cleanEnv("LEAD_TEXT_TO"));
+  const hasFrom = Boolean(telUri(cleanEnv("LEAD_TEXT_FROM")));
   const hasKey = Boolean(cleanEnv("CAPTIVATED_API") || cleanEnv("CAPTIVATED_API_KEY"));
   const link = lead.id ? ackUrl(lead.id) : null;
   const body = leadTextBody(lead, link);
 
   let status: TextStatus = "dry_run";
-  let detail: Record<string, unknown> = { body, enabled, has_to: Boolean(to), has_key: hasKey, has_link: Boolean(link) };
+  let detail: Record<string, unknown> = { body, enabled, has_to: to.length > 0, recipients: to.length, has_from: hasFrom, has_key: hasKey, has_link: Boolean(link) };
 
-  if (enabled && to && hasKey) {
+  if (enabled && to.length && hasKey) {
     const r = await captivatedSendOne(to, body);
     status = r.status;
     detail = { ...detail, ...r.detail };

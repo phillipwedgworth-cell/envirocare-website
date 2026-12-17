@@ -267,5 +267,37 @@ await test('Wide article content has scoped mobile overflow protection', () => {
   assert.ok(/\.bpp-body table\s*\{[^}]*overflow-x:\s*auto/.test(blogSource));
   assert.ok(/\.bpp-body img\s*\{[^}]*max-width:\s*100%/.test(blogSource));
 });
+// Lead text to the owner: Captivated wants { from, to, text } (its OpenAPI, read
+// 2026-12-17). The first live send used { to, body } and got HTTP 500
+// "The from URI is required". These pin the payload; no network is reached.
+function leadTextHarness(env) {
+  const calls = [];
+  const lt = load(read('lib/leads/lead-text.ts'), 'lib/leads/lead-text.ts', {
+    'node:crypto': require('node:crypto'),
+    '@/lib/env-url': { cleanEnv: (k, f = '') => String(lt.context.process.env[k] ?? f).trim() },
+  });
+  lt.context.process.env = env;
+  lt.context.fetch = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return { ok: true, status: 200, text: async () => '{"job_id":"j1"}' }; };
+  return { mod: lt.exports, calls };
+}
+await test('Lead text sends from the Captivated line to every owner number, as text', async () => {
+  const { mod, calls } = leadTextHarness({ CAPTIVATED_API: 'k', LEAD_TEXT_FROM: '(205) 555-0101', LEAD_TEXT_TO: '+12055550102, 205-555-0103', LEAD_TEXT_ENABLED: '1' });
+  const r = await mod.captivatedSendOne(['+12055550102', '205-555-0103'], 'hello');
+  assert.equal(r.status, 'sent'); assert.equal(calls.length, 1);
+  assert.ok(calls[0].url.endsWith('/messages/bulk_create'));
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[0].body)), { messages: [
+    { from: 'tel:+12055550101', to: 'tel:+12055550102', text: 'hello', type: 'message' },
+    { from: 'tel:+12055550101', to: 'tel:+12055550103', text: 'hello', type: 'message' },
+  ] });
+});
+await test('Lead text without a sending line fails closed and calls nothing', async () => {
+  const { mod, calls } = leadTextHarness({ CAPTIVATED_API: 'k', LEAD_TEXT_TO: '+12055550102' });
+  const r = await mod.captivatedSendOne('+12055550102', 'hello');
+  assert.equal(r.status, 'failed'); assert.equal(calls.length, 0);
+});
+await test('Owner number list keeps valid US numbers once and drops junk', () => {
+  const { mod } = leadTextHarness({});
+  assert.deepEqual(Array.from(mod.phoneList('+1 (205) 555-0102,2055550102; 123, tel:+12055550103')), ['tel:+12055550102', 'tel:+12055550103']);
+});
 console.log(`\n${passed} passed; ${failed} failed. No external services contacted.`);
 if (failed) process.exitCode = 1;
