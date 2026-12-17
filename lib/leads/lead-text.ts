@@ -6,7 +6,8 @@
 //   LEAD_TEXT_ENABLED=1          master switch for this feature
 //   LEAD_TEXT_TO=+1XXXXXXXXXX    the owner's phone (kept out of this PUBLIC repo)
 //   CAPTIVATED_API               Captivated bearer token (already used by collections)
-//   LEAD_ACK_SECRET              signs the "Got it" link (any long random string)
+//   (the "Got it" link is signed with LEAD_ACK_SECRET, or a key derived from
+//    SUPABASE_SERVICE_ROLE_KEY when that is not set)
 // Without them the text is built and written to lead_events as a "dry_run", so
 // the wording can be checked on real leads before anything reaches a phone.
 //
@@ -56,9 +57,14 @@ export const ownerName = () => cleanEnv("LEAD_TEXT_OWNER_NAME") || "Todd";
 
 // ── "Got it" link ───────────────────────────────────────────────────────────
 // The link carries the lead id and an HMAC of it, so it can't be guessed or
-// edited to another lead. Unset secret means no link at all (never a weak one).
+// edited to another lead. The key is LEAD_ACK_SECRET if set, otherwise one
+// derived from SUPABASE_SERVICE_ROLE_KEY (already a server-only secret, so no
+// new secret has to be typed anywhere). Neither set means no link at all.
 function ackSecret(): string {
-  return cleanEnv("LEAD_ACK_SECRET");
+  const own = cleanEnv("LEAD_ACK_SECRET");
+  if (own) return own;
+  const base = cleanEnv("SUPABASE_SERVICE_ROLE_KEY");
+  return base ? createHmac("sha256", base).update("lead-ack-key-v1").digest("hex") : "";
 }
 export function ackToken(leadId: string): string | null {
   const s = ackSecret();
