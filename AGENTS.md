@@ -297,7 +297,7 @@ and history are plan-gated. Local Falcon and BrightLocal are live and have credi
 **Manifold (added 2026-12-18):** Manifold is connected to Claude (MCP) and to ChatGPT. Through it Claude reads
 Google Search Console and GA4 for free (GA4 property `properties/313205131` is the live one; the two other
 properties had 1 and 0 sessions Nov 18 – Dec 17 2026), plus paid AI-answer, SERP, keyword-gap, backlink, Maps,
-Reddit and ads data. Bing Webmaster is not connected. **Plan, checked 2026-12-18:** workspace
+Reddit and ads data. Bing Webmaster is connected (2026-12-18) but lists no site yet (`console_list_properties`, 23:24 UTC); envirocarellc.com still has to be added in Bing. **Plan, checked 2026-12-18:** workspace
 `acc_25dc0146fc994f0da3e7f1cef689c3b6` is on **Pro** (AI-visibility monitors, 5 monitors, no keyword cap, 1 seat).
 At 22:43 UTC that day it still answered with Free limits; after Phillip reconnected it at ~22:55 UTC it allowed Pro
 features. Every connection signed in to the workspace, Claude and ChatGPT alike, shares one credit balance. Monitors

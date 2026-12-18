@@ -1,7 +1,7 @@
 # ChatGPT — Manifold Marching Orders
 **Issued:** 2026-12-18 by cloud Claude, on Phillip's go-ahead · **For:** ChatGPT (Manifold + GitHub + NeuronWriter + SpyFu connected)
 **Pairs with:** `EnviroCare-GPT-Work-Order-Manifold-2026-12-18.md` (WO-1 to WO-5) and AGENTS.md "AI team" section (PR #432)
-**Version 2 (2026-12-18, 5:00pm CT):** Manifold is on Pro, 5 free monitors are live, budget raised, report-back via a GitHub issue. Replaces version 1.
+**Version 3 (2026-12-18, 5:30pm CT):** adds round 2, MO-6 to MO-11 (§6), with its own 50-credit cap and its own report issue. Round 1 (MO-1 to MO-5) is unchanged. Version 2 had put Manifold on Pro with 5 free monitors and report-back via a GitHub issue.
 
 You now have a Manifold lane of your own. It's built so you and Claude never pay for the same data, and every number you
 pull feeds a work order. Read §0 before any paid call.
@@ -34,6 +34,8 @@ pull feeds a work order. Read §0 before any paid call.
 | Live Search Console by page and query×page (termite, pest control) | pulled 2026-12-18, free | Claude |
 | Birmingham/Shelby home inspectors, property managers, realtors | `maps_search_businesses` 2026-12-18 | Claude |
 | Site AI-readiness (12/12 pass) | `aeo_get_site_readiness` 2026-12-18 | Claude |
+| Live Search Console query×page for Huntsville/Madison/Decatur, Shelby, Lake Martin, Auburn/Opelika (1,000-row cap hit, so top rows only) | `console_get_search_analytics` 2026-12-18, free; split queries listed in MO-7 | Claude |
+| Google index status of `/birmingham-termite-control`, `/huntsville-termite-control`, `/services/termite-control`, `/services/pest-control`, `/huntsville`, `/decatur`: all indexed, Google's canonical = ours | `console_inspect_url` 2026-12-18, free | Claude |
 | **5 live monitors** (created 2026-12-18): AI visibility 25 questions × 5 engines weekly `trk_ae844f450abc4e8cb835060997db4006` · Google rankings 40 keywords weekly `trk_cc1722b8b8eb48c0a6216b6eefaf2867` · Google reviews 4 offices daily `trk_df1cf170202c45f493f2fa7e747e4ea9` · competitor ads weekly `trk_0db1f483dabd4ccd925ef34d4e8af35c` · local Reddit daily `trk_408ad515df514d59bbb56cdfe0f76df2` | Manifold | Claude owns; you may read changes |
 
 ---
@@ -115,3 +117,92 @@ Claude checks the report against the sources, loads the data into Supabase once 
 3. **MO-2, MO-3, MO-4** in any order.
 4. Then carry on with WO-1 to WO-5 using what you found.
 5. Claude reviews the report issue and any open PRs on **Sat Dec 19, ~9am CT**, checks your numbers against the sources and the live monitors, and reports to Phillip.
+
+---
+
+## 6. Round 2 — MO-6 to MO-11 (issued 2026-12-18, 5:30pm CT)
+
+Same rules as §0. **Round-2 cap: 50 credits**, separate from round 1's 150. Sprint total is now 200 through Jan 15, 2027.
+Most of round 2 costs nothing: it is drafting work built on free data. Do round 1 first; MO-6 and MO-9 reuse MO-1 and MO-5.
+
+### MO-6 — Best-of lists and listicles (feeds WO-4)
+**Why:** AI answers on 2026-12-18 were built from HomeAdvisor, BBB, ThreeBestRated, Angi, Expertise.com, Birdeye and Best Pros in Town.
+Best-of lists are what the engines read, so getting onto them is the most direct lever we have.
+**Calls:** `seo_get_serp`, same settings as MO-1. **2 credits each, 6 keywords = 12 credits**, `max_credits: 2`:
+`best pest control birmingham al` · `best termite company birmingham al` · `best exterminator huntsville al` ·
+`best pest control alabaster al` · `best pest control lake martin` · `top rated pest control alabama`.
+**Deliver:** every list page in the top 10 (plus any from MO-1): URL, who's listed, whether EnviroCare is, and how the list picks
+(free application, review minimum, paid placement, editor's pick). For each free one, draft the application text from
+`nap-master.md` and `data/offices.ts`, following §0.7. **Phillip or the office submits; you don't.** Flag paid ones with the price if shown. Don't recommend buying them.
+
+### MO-7 — Cannibalization fixes outside Birmingham (draft PR, 0 credits)
+**Why:** Claude's free GSC pull (Sep 19 – Dec 15) shows city hubs and their service subpages splitting the same query, so both sit on page 3–5:
+
+| Query (impressions) | Pages splitting it (avg position / impressions) |
+|---|---|
+| huntsville mosquito control (619) | `/huntsville` p40/297 · `/huntsville-mosquito-control` p26/144 · `/madison` p78/135 |
+| huntsville mosquito & tick control (405) | `/huntsville` p33/143 · `/huntsville-mosquito-control` p33/130 · `/madison` p69/108 |
+| mosquito control services decatur (591) | `/decatur` p45/308 · `/decatur-mosquito-control` p36/153 · `/decatur-exterminator` p78/130 |
+| mosquito control madison (289) | `/madison-mosquito-control` p16/129 · `/madison` p20/123 |
+| pest control helena al (333) | `/helena` p13/139 · `/services/pest-control` p25/83 · `/find-office` p36/48 |
+| pest control alabaster al (398) | `/` p14/96 · `/alabaster` p6/87 · `/services/pest-control` p37/38 |
+
+**Do:** in one **draft** PR, make each city hub hand the service query to its service subpage. On the hub, add one contextual link to
+the subpage with a descriptive anchor (e.g. "Huntsville mosquito control"). On the subpage, check that the title and H1 lead with the
+service and city, and that the hub isn't also using that exact service+city phrase in its title. Use the `manifold:fix-keyword-cannibalization` skill
+if your client has it. Touch only existing pages: **no new pages, no new claims, no prices**. Mosquito copy stays "reduce", eight treatments March–October, $45/month.
+**Don't touch:** `/madison` vs `/huntsville` (separate towns), the homepage, or Lake Martin (`/` and `/alexander-city` both rank top 6; leave it).
+**Not ours to decide — list for Phillip, don't act:** "mosquito control auburn al" + "auburn mosquito control" = 1,577 impressions,
+but `/auburn` lists pest and termite only (live page, `seo_get_page` 2026-12-18) and Opelika hides mosquito
+(`hidePrograms` in `data/cities.ts`). Whether Auburn gets mosquito service is a service-area ruling. Ignore "bed bug exterminator auburn"
+(bed bugs not offered) and "indoor air quality … alabaster" (458 impressions, not a service).
+**Deliver:** the draft PR (Claude reviews; it is not `site-autofix`, so it never auto-merges), plus a before table from GSC so the after can be measured in 4–6 weeks.
+
+### MO-8 — Review reply drafts (daily, 0 credits)
+**Calls:** `monitoring_get_changes` with `monitor_id: "trk_df1cf170202c45f493f2fa7e747e4ea9"`, passing `next_since` each time (free).
+**Deliver:** for each new Google review, a reply under 60 words for the office to post: thank by first name, name the service if the reviewer did,
+and for a complaint, invite a call to that office's number from AGENTS.md §4. No safety claims, no "same-day", no "guarantee", no review counts,
+no competitor names, no discounts. Put them in a running comment on the round-2 issue, newest first. **Never post a reply.**
+
+### MO-9 — NAP corrections and unlinked mentions (0 credits)
+**Why:** known bad listings are still live: Thryv network (YellowPages / YP / DexKnows / Superpages) publishing the dead (205) 649-5278,
+and `thepestadvice.com` showing the pre-rebrand name at the Alex City address (AGENTS.md open issues 4 and 6).
+**How:** your own browsing plus `seo_get_page` (free) on each page. Start from MO-5's misses and wrong-NAP rows.
+Then search the web for pages that mention EnviroCare in Alabama without linking to envirocarellc.com: local news, chamber and
+HOA pages, sponsor lists, school boosters. Use `manifold:find-unlinked-mentions` if your client has it, but only its free steps.
+**Deliver:** (a) a correction sheet: site, URL, what's wrong, exact correct NAP from `nap-master.md`, how that site takes corrections
+(form, email, claim flow). (b) an unlinked-mention list: URL, the mention in under 15 words, who to ask. **No outreach, no `leads_*` lookups**:
+Phillip decides who gets contacted.
+
+### MO-10 — Wrong-AI-answer corrections (starts after the first weekly AI monitor run, ~Dec 25)
+**Calls:** `monitoring_get_changes` with `monitor_id: "trk_ae844f450abc4e8cb835060997db4006"` (free). It returned no changes on
+2026-12-18 (first run is the baseline). Don't run `aeo_*` yourself; that's Claude's benchmark.
+**Deliver:** every answer that gets EnviroCare wrong (e.g. "founded 1958" as company founding, liquid treatment for new customers,
+bed bugs, Tuscaloosa, same-day service, "guarantee", Sentricon's or Corteva's $1M), with the engine, the prompt, and the source the
+engine cited. Then name the fix location for each: which directory listing or existing page states the fact wrong or doesn't state it.
+Draft the correct sentence in AGENTS.md wording. Off-site fixes go into the MO-9 sheet; on-site fixes go into a draft PR for Claude.
+
+### MO-11 — Digital PR angles (drafts only, 0 credits)
+**Deliver:** three local story pitches, each one paragraph plus a headline, that a Birmingham, Huntsville or Lake Martin outlet would run
+without a paid placement. Candidate angles: Wedgworth family pest control in Alabama since 1958, fourth generation (approved wording only);
+spring termite swarm season and what homeowners see; Lake Martin dock and shoreline mosquito pressure. Each pitch must hold to AGENTS.md
+§1–3. Name the type of outlet, not a journalist. Contact lookups (`leads_*`, `manifold:find-journalists`) need Phillip's OK.
+
+### Round-2 budget
+
+| Order | Tool | Calls | Credits |
+|---|---|---|---|
+| MO-6 | seo_get_serp | 6 | 12 |
+| MO-7 | repo + Claude's GSC table | — | 0 |
+| MO-8 | monitoring_get_changes | daily | 0 |
+| MO-9 | browsing + seo_get_page | — | 0 |
+| MO-10 | monitoring_get_changes | weekly | 0 |
+| MO-11 | drafting | — | 0 |
+| **Total** | | | **12** (cap 50; the spare covers re-checking SERPs after MO-7 ships, at 2 credits each) |
+
+### Round-2 report
+Open a **second** GitHub issue, **`GPT report — Manifold MO-6 to MO-11 (Dec 2026)`**, using the §4 template with these sections:
+credit log · MO-6 list table + application drafts · MO-7 PR link + before table · MO-8 running reply drafts · MO-9 correction sheet + unlinked
+mentions · MO-10 wrong answers → fix location · MO-11 three pitches · Conflicts with Claude's findings · Not checked.
+**Due:** MO-6 and MO-7 by Tue Dec 22; MO-9 and MO-11 by Tue Dec 29; MO-8 daily; MO-10 within two days of the first AI-monitor change.
+Claude reviews both issues at each check-in and reports to Phillip.
