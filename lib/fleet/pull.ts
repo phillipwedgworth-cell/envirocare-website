@@ -22,7 +22,7 @@ const MATCH_M = 150;        // stop within 150 m of a job's Fieldster lat/lon = 
 const STOP_MIN = 2;         // ignore stops shorter than 2 minutes
 const DWELL_M = 60;         // trail points within 60 m of each other = not moving
 
-type Job = { id: number; time_in?: string | null; time_out?: string | null; locked?: boolean | null; chemicals?: any[] | null; detail_error?: number | null; appt: string; route: string; customer: string; customer_number: string; address: string; lat: number; lon: number; service: string; value: number; time: string; status: string };
+export type Job = { id: number; time_in?: string | null; time_out?: string | null; locked?: boolean | null; chemicals?: any[] | null; detail_error?: number | null; appt: string; route: string; customer: string; customer_number: string; address: string; lat: number; lon: number; service: string; value: number; time: string; status: string };
 
 /** Offset like "-06:00" for America/Chicago at a given instant. */
 function ctOffset(d: Date) {
@@ -57,7 +57,7 @@ export function afterHours(d: Date) {
   return dow === 0 || dow === 6 ? "weekend" : h >= 17 || h < 6 ? "after_hours" : null;
 }
 
-async function fieldsterJobs(day: string): Promise<Job[]> {
+export async function fieldsterJobs(day: string): Promise<Job[]> {
   const key = cleanEnv("FIELDSTER_API_TOKEN") || cleanEnv("FIELDSTER_API_KEY");
   if (!key) throw new Error("FIELDSTER_API_TOKEN not set");
   const out: Job[] = [];
@@ -103,6 +103,9 @@ export async function fieldsterDetails(ids: (number | string)[], key?: string) {
           detail_status: d.status ?? null, notes: d.mobile_notes ?? null,
           chemicals: (d.chemicals || []).map((c: any) => ({
             product: c.chemical?.name, units: c.units, unit: c.unit_of_measure?.name, method: c.equipment?.name, dilution: c.dilution_factor,
+            // Passed through as Fieldster sends them, for the chemical check's label rules
+            // (lawn vs inside, target pest) and lot tracking.
+            lot: c.lot_number ?? null, locations: c.locations ?? null, target_pests: c.target_pests ?? null,
           })),
         };
       } catch (e: any) { res[id] = { detail_error: e?.message || String(e) }; }
