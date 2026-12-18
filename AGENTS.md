@@ -297,9 +297,11 @@ and history are plan-gated. Local Falcon and BrightLocal are live and have credi
 **Manifold (added 2026-12-18):** Manifold is connected to Claude (MCP) and to ChatGPT. Through it Claude reads
 Google Search Console and GA4 for free (GA4 property `properties/313205131` is the live one; the two other
 properties had 1 and 0 sessions Nov 18 – Dec 17 2026), plus paid AI-answer, SERP, keyword-gap, backlink, Maps,
-Reddit and ads data. Bing Webmaster is not connected. **Plan limits, checked 2026-12-18:** no AI-visibility
-monitors (AI answers are paid one-off runs), and at most 3 keywords per rankings or mentions monitor. Monitors
-cost no credits; their checks are included in the plan.
+Reddit and ads data. Bing Webmaster is not connected. **Workspaces, checked 2026-12-18:** Phillip's plan is Pro
+(AI-visibility monitors, 5 monitors, no keyword cap, 1,500 or 3,000 credits a month, 1 seat — manifoldmcp.com/pricing).
+Claude's connection that day was signed in to a different workspace on the Free plan (250 credits, 1 monitor, 3
+keywords per monitor, no AI-visibility monitors), so Claude must be reconnected to the Pro workspace. One workspace's
+credit balance is shared by every connection signed in to it, Claude and ChatGPT alike. Monitors cost no credits.
 
 ## AI team: who does what (Phillip, 2026-12-18)
 
