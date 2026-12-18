@@ -1,5 +1,5 @@
 {
-  "_about": "Fixed monthly AI-answer benchmark for Manifold aeo_run_ai_answers. Run by Claude only, once a month near the 18th. Do not edit prompts, engines, location or samples without adding a changelog entry: a changed set breaks the month-to-month trend. Results go to supabase table manifold_aeo_runs (supabase/manifold-intel.sql) once applied.",
+  "_about": "Fixed monthly AI-answer benchmark for Manifold aeo_run_ai_answers. Run by Claude only, once a month near the 18th. Do not edit prompts, engines, location or samples without adding a changelog entry: a changed set breaks the month-to-month trend. Results go to supabase table manifold_aeo_runs (supabase/manifold-intel.sql) once applied. Once Claude is connected to the Pro workspace, a weekly ai_visibility monitor (free on Pro) can carry the same prompts; the paid monthly run then becomes a cross-check.",
   "set": "monthly-v1",
   "baseline": {
     "date": "2026-12-18",
