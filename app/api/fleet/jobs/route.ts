@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
   const status = !results.length ? "ok" : failed === 0 ? "ok" : failed < results.length ? "partial" : "error";
   const output = results.length
     ? results.map((r) => r.ok
-      ? `${r.day}: ${r.jobs} jobs, ${r.finished} finished (${r.posted} posted), ${r.with_chemicals} with chemicals (${r.chemical_rows} lines), ${r.detail_errors} detail errors, ${r.removed} removed, ${r.stored} stored`
+      ? `${r.day}: ${r.jobs} jobs, ${r.finished} finished (${r.posted} posted), ${r.with_chemicals} with chemicals (${r.chemical_rows} lines), ${r.detail_errors} detail errors (${r.kept_earlier_detail} kept from an earlier pull), ${r.removed} removed, ${r.stored} stored`
       : `${r.day}: FAILED ${r.error}`).join("; ")
     : `${plan.run}: no dates to pull`;
   await logSyncRun(status, startedAt, { run: plan.run, results }, output);

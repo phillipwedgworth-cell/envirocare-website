@@ -96,9 +96,10 @@ export async function fieldsterDetails(ids: (number | string)[], key?: string) {
     for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
       try {
         const get = () => fetch(`https://envirocare.key7app.com/api/appointments/${id}`, { headers: { "Key7-Authentication": key!, accept: "application/json" } });
-        let r = await get();
-        // Retry each failed detail once (the reports' rule for Fieldster's HTTP 500 bug).
-        if (!r.ok) { await new Promise((ok) => setTimeout(ok, 500)); r = await get(); }
+        // Retry each failed detail once (the reports' rule for Fieldster's HTTP 500 bug),
+        // whether Fieldster answered an error or the connection dropped.
+        let r = await get().catch(() => null);
+        if (!r?.ok) { await new Promise((ok) => setTimeout(ok, 500)); r = await get(); }
         if (!r.ok) { res[id] = { detail_error: r.status }; continue; }
         const d = await r.json();
         res[id] = {

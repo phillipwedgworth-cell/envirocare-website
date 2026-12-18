@@ -36,18 +36,34 @@ export async function syncJobsDay(day: string) {
     with_chemicals: rows.filter((r) => r.has_chemicals).length,
     chemical_rows: rows.reduce((n, r) => n + (r.chemicals?.length || 0), 0),
     detail_errors: rows.filter((r) => r.detail_error !== null).length,
+    kept_earlier_detail: 0,
     removed: 0,
     stored: 0,
   };
   if (!rows.length) return stats; // never prune on an empty pull: zero jobs on a weekday is a source problem
 
-  await sbInsert("fleet_jobs", rows, { onConflict: "report_date,appt", merge: true });
+  // Each date is pulled more than once (midday, then the next two mornings). When a
+  // job's detail fails now but was read before, keep the stored check-in times and
+  // chemicals instead of overwriting them with nulls.
+  const stored = new Map((await sbSelect("fleet_jobs", `report_date=eq.${day}&source=eq.fieldster_api&select=appt,detail_error,has_chemicals`))
+    .map((r: { appt: string; detail_error: number | null; has_chemicals: boolean | null }) => [r.appt, r]));
+  const DETAIL = ["mobile_time_in", "mobile_time_out", "detail_error", "chemicals", "has_chemicals"];
+  const full: typeof rows = [], keepDetail: Record<string, unknown>[] = [];
+  for (const r of rows) {
+    const before = stored.get(r.appt);
+    if (r.detail_error !== null && before && before.detail_error === null && before.has_chemicals !== null) {
+      keepDetail.push(Object.fromEntries(Object.entries(r).filter(([k]) => !DETAIL.includes(k))));
+      stats.kept_earlier_detail++;
+    } else full.push(r);
+  }
+  // PostgREST needs every row in one insert to carry the same columns, so two inserts.
+  await sbInsert("fleet_jobs", full, { onConflict: "report_date,appt", merge: true });
+  await sbInsert("fleet_jobs", keepDetail, { onConflict: "report_date,appt", merge: true });
 
   // Appointments cancelled or moved off this date since the last pull: drop this
   // sync's own rows for them. Rows from any other source stay.
   const keep = rows.map((r) => `"${String(r.appt).replace(/"/g, "")}"`).join(",");
-  const before = await sbSelect("fleet_jobs", `report_date=eq.${day}&source=eq.fieldster_api&select=appt`);
-  stats.removed = before.filter((r: { appt: string }) => !rows.some((x) => x.appt === r.appt)).length;
+  stats.removed = [...stored.keys()].filter((appt) => !rows.some((x) => x.appt === appt)).length;
   if (stats.removed) await sbDelete("fleet_jobs", `report_date=eq.${day}&source=eq.fieldster_api&appt=not.in.(${encodeURIComponent(keep)})`);
 
   stats.stored = (await sbSelect("fleet_jobs", `report_date=eq.${day}&source=eq.fieldster_api&select=appt`)).length;
