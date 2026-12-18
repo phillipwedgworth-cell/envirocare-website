@@ -33,15 +33,17 @@ export async function GET(req: NextRequest) {
 
   type Result = { day: string; ok: boolean; error?: string } & Partial<Awaited<ReturnType<typeof syncJobsDay>>>;
   const results: Result[] = [];
-  for (const day of plan.days) {
+  // Days run side by side: one day takes 1.5-3 minutes (each job's detail is its
+  // own Fieldster call), and two in a row could pass the 5-minute limit.
+  results.push(...await Promise.all(plan.days.map(async (day): Promise<Result> => {
     try {
       const s = await syncJobsDay(day);
       const weekday = ![0, 6].includes(new Date(`${day}T12:00:00Z`).getUTCDay());
-      results.push({ ...s, ok: !(weekday && s.jobs === 0), ...(weekday && s.jobs === 0 ? { error: "zero appointments on a weekday" } : {}) });
+      return { ...s, ok: !(weekday && s.jobs === 0), ...(weekday && s.jobs === 0 ? { error: "zero appointments on a weekday" } : {}) };
     } catch (e) {
-      results.push({ day, ok: false, error: (e instanceof Error ? e.message : String(e)).slice(0, 300) });
+      return { day, ok: false, error: (e instanceof Error ? e.message : String(e)).slice(0, 300) };
     }
-  }
+  })));
 
   const failed = results.filter((r) => !r.ok).length;
   const status = !results.length ? "ok" : failed === 0 ? "ok" : failed < results.length ? "partial" : "error";
