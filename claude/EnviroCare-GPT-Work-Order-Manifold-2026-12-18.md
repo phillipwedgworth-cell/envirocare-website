@@ -111,7 +111,7 @@ Acceptance: before/after NeuronWriter score per page (target 70–80, never chas
 ### WO-4 — Directory listing copy pack (drafts only)
 **Deliverable:** `claude/handoffs/directory-listing-pack-2026-12.md` in a PR (docs only, no site change) · **Tier:** off-site · **Impact:** High
 For **HomeAdvisor, Angi, BBB, Birdeye, Best Pros in Town** (profile listings) and **ThreeBestRated, Expertise.com** (editorial lists that take nominations and judge on reviews/credentials), write per-office copy for all four offices:
-- Business name **EnviroCare Pest Services**; family-owned, founded 1958 in Alexander City; fourth generation.
+- Business name **EnviroCare Pest Services**; "family-owned since 1958" (the Wedgworth family began Alabama pest control in Alexander City in 1958); fourth generation. **Never say the company was founded or established in 1958** (EnviroCare LLC began 1993, incorporated 2005; `data/compliance.ts` blocks it). *(Corrected 2026-12-18 after Vercel Agent review on PR #432.)*
 - NAP exactly as §5. Correct service list per §6 (no bed bugs, no wildlife, no lawn care, no one-time pest jobs, no crawlspace encapsulation).
 - Short (≤250 char) and long (≤750 char) description, category picks, services list, service-area towns that office actually covers.
 - For ThreeBestRated/Expertise: a nomination note listing verifiable credentials only (e.g., Sentricon authorization, Alabama licensing if Phillip confirms the license numbers; do not invent them).
