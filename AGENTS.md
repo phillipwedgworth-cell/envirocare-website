@@ -297,11 +297,15 @@ and history are plan-gated. Local Falcon and BrightLocal are live and have credi
 **Manifold (added 2026-12-18):** Manifold is connected to Claude (MCP) and to ChatGPT. Through it Claude reads
 Google Search Console and GA4 for free (GA4 property `properties/313205131` is the live one; the two other
 properties had 1 and 0 sessions Nov 18 – Dec 17 2026), plus paid AI-answer, SERP, keyword-gap, backlink, Maps,
-Reddit and ads data. Bing Webmaster is not connected. **Workspaces, checked 2026-12-18:** Phillip's plan is Pro
-(AI-visibility monitors, 5 monitors, no keyword cap, 1,500 or 3,000 credits a month, 1 seat — manifoldmcp.com/pricing).
-Claude's connection that day was signed in to a different workspace on the Free plan (250 credits, 1 monitor, 3
-keywords per monitor, no AI-visibility monitors), so Claude must be reconnected to the Pro workspace. One workspace's
-credit balance is shared by every connection signed in to it, Claude and ChatGPT alike. Monitors cost no credits.
+Reddit and ads data. Bing Webmaster is not connected. **Plan, checked 2026-12-18:** workspace
+`acc_25dc0146fc994f0da3e7f1cef689c3b6` is on **Pro** (AI-visibility monitors, 5 monitors, no keyword cap, 1 seat).
+At 22:43 UTC that day it still answered with Free limits; after Phillip reconnected it at ~22:55 UTC it allowed Pro
+features. Every connection signed in to the workspace, Claude and ChatGPT alike, shares one credit balance. Monitors
+cost no credits. **The 5 monitors (created 2026-12-18 by Claude):** AI visibility, 25 questions × 5 engines, weekly
+(`trk_ae844f450abc4e8cb835060997db4006`, this is the AI benchmark) · Google rankings, 40 keywords, weekly
+(`trk_cc1722b8b8eb48c0a6216b6eefaf2867`) · Google reviews, 4 offices, daily (`trk_df1cf170202c45f493f2fa7e747e4ea9`)
+· competitor ads, weekly (`trk_0db1f483dabd4ccd925ef34d4e8af35c`) · local Reddit, daily
+(`trk_408ad515df514d59bbb56cdfe0f76df2`). Read them with `monitoring_get_changes` (free) before paying for a pull.
 
 ## AI team: who does what (Phillip, 2026-12-18)
 
@@ -322,8 +326,9 @@ Rules for both:
 2. **Don't pull the same thing twice.** Read the other agent's last result, the monitor changes and the cache
    (most Manifold data is cached 7 days) before paying for a new pull.
 3. **Evidence.** Every factual claim names the tool and the date. An improvement is reported only when the same
-   prompts, engines, location and method were measured before and after. The fixed monthly AI prompt set is
-   `agents/knowledge/aeo-benchmark.json`; change it only with a note, because a changed set breaks the trend.
+   prompts, engines, location and method were measured before and after. The weekly AI-visibility monitor is the benchmark;
+   `agents/knowledge/aeo-benchmark.json` keeps the 2026-12-18 paid baseline. Change either only with a note, because a
+   changed set breaks the trend.
 4. **Off-site first.** The constraint is still off-site authority (see "The actual constraint"). On 2026-12-18
    ChatGPT built its "best pest control" answers from HomeAdvisor, BBB, ThreeBestRated, Angi, Expertise.com,
    Birdeye and Best Pros in Town (`aeo_run_ai_answers`). Listings and reviews there come before new content.
