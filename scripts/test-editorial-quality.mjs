@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import * as path from 'node:path';
 import * as url from 'node:url';
 import vm from 'node:vm';
+import { COMPLIANCE_SYSTEM, userPrompt } from '../agents/lib/compliance.mjs';
 import { assessEditorialDraft, scanEditorialCopy, selectNarratorQueries, sourcePrompt, sourcesFor, narratorWriteLimit } from '../agents/lib/editorial-quality.mjs';
 
 const good = `<p class="lede">A useful pest inspection identifies the insect, records where activity occurs and looks for the conditions that keep bringing it back.</p><h2>What should you check first?</h2><p>Review food, water and entry points. <a href="https://www.epa.gov/safepestcontrol/dos-and-donts-pest-control">EPA prevention guidance</a>.</p>`;
@@ -15,6 +16,15 @@ assert.match(scanEditorialCopy('<p>Schedule a free <strong>WDO</strong> report.<
 assert.match(scanEditorialCopy('<p>Fire ant treatment is $150 for most yards.</p>').problems.join('\n'), /typical price/);
 assert.match(scanEditorialCopy('<p>Ask about our 30-day guarantee.</p>').problems.join('\n'), /guarantee/);
 assert.equal(assessEditorialDraft(good, { keyword: 'pest control' }).pass, true);
+// 2026-12-18, run 50362958053: the writer prompt marked "No long-term contract when you pay
+// per visit; ..." APPROVED while the gate bans it, so two paid drafts were thrown away.
+// Wording the prompt hands the writer to copy (an indented, quoted block) must pass the gate.
+const promptWording = [...COMPLIANCE_SYSTEM.matchAll(/^ {6,}"([^"]+)"/gm)].map(m => m[1].replace(/\s+/g, ' '));
+assert.ok(promptWording.length >= 3, 'the prompt still hands the writer wording to copy');
+for (const line of promptWording) assert.deepEqual(scanEditorialCopy(`<p>${line}</p>`).problems, [], `prompt wording must pass the gate: ${line}`);
+// Dec 17 runs 50047513179 and 50131058734: three drafts lost to "same technician" lines the
+// prompt never mentioned. The gate rejects the phrase even as a question or a denial.
+for (const ask of [COMPLIANCE_SYSTEM, userPrompt('pest control', [])]) assert.match(ask, /same\s+technician/i, 'the writer is told not to write "same technician"');
 for (const [label, html] of [
   ['missing citation', good.replace(/<a[\s\S]*?<\/a>/, '')],
   ['deceptive domain', good.replace('www.epa.gov/', 'www.epa.gov.attacker.example/')],
