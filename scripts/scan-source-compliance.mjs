@@ -299,6 +299,26 @@ const files = [
 const blocking = [];
 const warnings = [];
 
+// ── Carve-outs on one-record-per-line files (2026-12-16) ──────────────────────
+// data/cities.ts holds a whole city record on ONE line (often 6,000+ chars). The
+// carve-out (`notIf`) used to be tested against the whole line, so the approved
+// "...on qualifying homes under an EnviroCare repair agreement..." in one paragraph
+// exempted "Homes on the plan carry up to $1,000,000" in the FAQ of the same record.
+// That is how the /bessemer and /mccalla FAQs shipped on Nov 28 and stayed green.
+// On long lines the carve-out now only counts inside the sentence that holds the
+// match. Normal-length lines keep the old whole-line behaviour.
+const LONG_LINE = 600;
+function notIfScope(line, start, len) {
+  if (line.length <= LONG_LINE) return line;
+  const isEnd = (s, i) => /[.!?]/.test(s[i]) && (i + 1 >= s.length || /[\s"'`]/.test(s[i + 1]));
+  const isField = (s, i) => s[i] === '"' && /[,:{\[]\s*$/.test(s.slice(Math.max(0, i - 3), i));
+  let a = start;
+  while (a > 0 && !isEnd(line, a - 1) && !isField(line, a - 1)) a--;
+  let b = start + len;
+  while (b < line.length && !isEnd(line, b) && line[b] !== '"') b++;
+  return line.slice(a, b + 1);
+}
+
 for (const file of files) {
   const rel = relative(ROOT, file);
   if (SKIP_FILES.has(rel)) continue;
@@ -344,7 +364,11 @@ for (const file of files) {
       rule.re.lastIndex = 0;
       let m;
       while ((m = rule.re.exec(line)) !== null) {
-        if (rule.notIf && rule.notIf.test(line)) break;
+        if (rule.notIf && rule.notIf.test(notIfScope(line, m.index, m[0].length))) {
+          if (line.length <= LONG_LINE) break;
+          if (m[0] === '') rule.re.lastIndex++;
+          continue; // a carve-out clears THIS sentence only; keep looking along the record
+        }
         if (allowed(relPosix, line)) break;
         const hit = {
           file: relPosix,
