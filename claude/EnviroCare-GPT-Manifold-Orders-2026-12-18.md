@@ -1,10 +1,26 @@
 # ChatGPT — Manifold Marching Orders
 **Issued:** 2026-12-18 by cloud Claude, on Phillip's go-ahead · **For:** ChatGPT (Manifold + GitHub + NeuronWriter + SpyFu connected)
 **Pairs with:** `EnviroCare-GPT-Work-Order-Manifold-2026-12-18.md` (WO-1 to WO-5) and AGENTS.md "AI team" section (PR #432)
-**Version 3 (2026-12-18, 5:30pm CT):** adds round 2, MO-6 to MO-11 (§6), with its own 50-credit cap and its own report issue. Round 1 (MO-1 to MO-5) is unchanged. Version 2 had put Manifold on Pro with 5 free monitors and report-back via a GitHub issue.
+**Version 4 (2026-12-18, 9pm CT):** ChatGPT can't write to GitHub, so reports and fixes come back as files through Phillip (box below), reports stay out of the public repo, and MO-8 and MO-10 move to Claude. ChatGPT's first report (MO-1, MO-5, MO-6, MO-9, MO-11 preliminary) arrived the same evening. **Version 3 (5:30pm CT):** adds round 2, MO-6 to MO-11 (§6), with its own 50-credit cap and its own report issue. Round 1 (MO-1 to MO-5) is unchanged. Version 2 had put Manifold on Pro with 5 free monitors and report-back via a GitHub issue.
 
 You now have a Manifold lane of your own. It's built so you and Claude never pay for the same data, and every number you
 pull feeds a work order. Read §0 before any paid call.
+
+> **How ChatGPT hands work back (corrected 2026-12-18, 9pm CT).** ChatGPT's GitHub app can **read** this repo but
+> cannot create branches, commits, pull requests or issues. OpenAI's help page says so and sends editing to Codex.
+> It also cannot run the guards. So wherever an order below says branch, PR, PR body or GitHub issue, do this instead:
+> 1. **Edit pack:** a Markdown file holding, for each change, the file path, the exact current sentence (copied from the
+>    repo via the GitHub app), the exact new sentence, and why. Do not paraphrase the current text: Claude applies it by exact match.
+> 2. **Report:** a Markdown file using the report template.
+> 3. Give both files to Phillip. He drops them into a Claude chat in the *Envirocare-Dev & Build* project. Claude keeps
+>    the report out of GitHub: **this repo is public** (`gh api`, 2026-12-18), and reports carry competitor, credit and
+>    ranking data. Claude applies the edit pack on a branch, runs the guards, opens the PR (label `gpt-drafted`) and
+>    reviews it. Phillip merges. An edit pack holds only site copy, which is public anyway.
+> 4. Never say a PR or issue exists unless you have seen it in the repo.
+>
+> **Manifold in ChatGPT:** if it's connected as a developer-mode app, ChatGPT treats any tool without a read-only hint
+> as a write action and may ask Phillip to confirm each call. Step zero now includes listing which Manifold tools you
+> actually see; report any listed in your lane that are missing.
 
 ---
 
@@ -20,7 +36,7 @@ pull feeds a work order. Read §0 before any paid call.
 3. **Sprint budget: 150 credits total** for MO-1 to MO-5, through Jan 15, 2027. The workspace is **Pro**: `acc_25dc0146fc994f0da3e7f1cef689c3b6`, 1,500 or 3,000 credits a month, shared with Claude. **Step zero:** confirm your Manifold connection shows that same workspace id (a Bing connect link or any NotConnected note names it) and read the credit balance from any paid result's `meta.credits_remaining`. If your workspace id is different, **stop and tell Phillip**: that would mean two paid workspaces. Never buy credits.
 4. **Cache first.** Most of these results are cached 7 days (SERP 24 hours), and a cached result you already paid for is free. Don't re-run a call inside its cache window.
 5. **Log every paid call** in your report: tool, inputs, credits charged (`meta.credits_charged`), date, request_id.
-6. **Nothing goes public.** No posting, replying, emailing or submitting anywhere. Your output is a report or a PR.
+6. **Nothing goes public.** No posting, replying, emailing or submitting anywhere. Your output is a report file or an edit pack.
 7. **Compliance applies to every summary you write**: AGENTS.md §1–7, plus the work order §6. In particular, no competitor names in any customer-facing copy. Competitor names in internal reports are fine.
 
 ---
@@ -90,10 +106,9 @@ Queries: `pest control` in r/Birmingham · `termite` in r/Birmingham · `extermi
 
 ## 4. How to report back (one report for all five)
 
-**Where:** open one GitHub issue in `phillipwedgworth-cell/envirocare-website` titled
-**`GPT report — Manifold MO-1 to MO-5 (Dec 2026)`**, with the template below as the body. Attach CSVs or tables in the
-issue; don't commit raw data to the repo. Each work-order PR (WO-1 to WO-5) links back to this issue. Claude reads the
-issue and the PRs directly from GitHub. Then send Phillip a 5-line summary: what's done, credits used, top 3 findings,
+**Where:** write one Markdown report titled **`GPT report — Manifold MO-1 to MO-5 (Dec 2026)`** using the template below,
+with tables inline (or CSVs alongside), and hand it to Phillip per the box at the top. Claude stores it with the project docs, not in
+GitHub (the repo is public). The WO-1 to WO-5 PRs Claude opens from your edit packs cite it by title only. Then send Phillip a 5-line summary: what's done, credits used, top 3 findings,
 blockers, and what needs his OK.
 
 ```
@@ -116,7 +131,7 @@ Claude checks the report against the sources, loads the data into Supabase once 
 2. **MO-5** next (free; WO-4 depends on it).
 3. **MO-2, MO-3, MO-4** in any order.
 4. Then carry on with WO-1 to WO-5 using what you found.
-5. Claude reviews the report issue and any open PRs on **Sat Dec 19, ~9am CT**, checks your numbers against the sources and the live monitors, and reports to Phillip.
+5. Claude checks in on **Sat Dec 19, ~9am CT** and reviews whatever Phillip has handed over by then: it checks your numbers against the sources and the live monitors, opens the PRs and reports to Phillip.
 
 ---
 
@@ -135,7 +150,7 @@ Best-of lists are what the engines read, so getting onto them is the most direct
 (free application, review minimum, paid placement, editor's pick). For each free one, draft the application text from
 `nap-master.md` and `data/offices.ts`, following §0.7. **Phillip or the office submits; you don't.** Flag paid ones with the price if shown. Don't recommend buying them.
 
-### MO-7 — Cannibalization fixes outside Birmingham (draft PR, 0 credits)
+### MO-7 — Cannibalization fixes outside Birmingham (edit pack, 0 credits)
 **Why:** Claude's free GSC pull (Sep 19 – Dec 15) shows city hubs and their service subpages splitting the same query, so both sit on page 3–5:
 
 | Query (impressions) | Pages splitting it (avg position / impressions) |
@@ -147,7 +162,7 @@ Best-of lists are what the engines read, so getting onto them is the most direct
 | pest control helena al (333) | `/helena` p13/139 · `/services/pest-control` p25/83 · `/find-office` p36/48 |
 | pest control alabaster al (398) | `/` p14/96 · `/alabaster` p6/87 · `/services/pest-control` p37/38 |
 
-**Do:** in one **draft** PR, make each city hub hand the service query to its service subpage. On the hub, add one contextual link to
+**Do:** in one **edit pack**, make each city hub hand the service query to its service subpage. On the hub, add one contextual link to
 the subpage with a descriptive anchor (e.g. "Huntsville mosquito control"). On the subpage, check that the title and H1 lead with the
 service and city, and that the hub isn't also using that exact service+city phrase in its title. Use the `manifold:fix-keyword-cannibalization` skill
 if your client has it. Touch only existing pages: **no new pages, no new claims, no prices**. Mosquito copy stays "reduce", eight treatments March–October, $45/month.
@@ -156,13 +171,11 @@ if your client has it. Touch only existing pages: **no new pages, no new claims,
 but `/auburn` lists pest and termite only (live page, `seo_get_page` 2026-12-18) and Opelika hides mosquito
 (`hidePrograms` in `data/cities.ts`). Whether Auburn gets mosquito service is a service-area ruling. Ignore "bed bug exterminator auburn"
 (bed bugs not offered) and "indoor air quality … alabaster" (458 impressions, not a service).
-**Deliver:** the draft PR (Claude reviews; it is not `site-autofix`, so it never auto-merges), plus a before table from GSC so the after can be measured in 4–6 weeks.
+**Deliver:** the edit pack (Claude lands it as one PR; it is not `site-autofix`, so it never auto-merges), plus the before table above so the after can be measured in 4–6 weeks.
 
-### MO-8 — Review reply drafts (daily, 0 credits)
-**Calls:** `monitoring_get_changes` with `monitor_id: "trk_df1cf170202c45f493f2fa7e747e4ea9"`, passing `next_since` each time (free).
-**Deliver:** for each new Google review, a reply under 60 words for the office to post: thank by first name, name the service if the reviewer did,
-and for a complaint, invite a call to that office's number from AGENTS.md §4. No safety claims, no "same-day", no "guarantee", no review counts,
-no competitor names, no discounts. Put them in a running comment on the round-2 issue, newest first. **Never post a reply.**
+### MO-8 — Review reply drafts → **moved to Claude**
+Claude owns the monitors (AGENTS.md) and can run on a schedule, so it reads the reviews monitor `trk_df1cf170202c45f493f2fa7e747e4ea9`
+and drafts the replies for the office. Nothing for you to do here.
 
 ### MO-9 — NAP corrections and unlinked mentions (0 credits)
 **Why:** known bad listings are still live: Thryv network (YellowPages / YP / DexKnows / Superpages) publishing the dead (205) 649-5278,
@@ -174,13 +187,9 @@ HOA pages, sponsor lists, school boosters. Use `manifold:find-unlinked-mentions`
 (form, email, claim flow). (b) an unlinked-mention list: URL, the mention in under 15 words, who to ask. **No outreach, no `leads_*` lookups**:
 Phillip decides who gets contacted.
 
-### MO-10 — Wrong-AI-answer corrections (starts after the first weekly AI monitor run, ~Dec 25)
-**Calls:** `monitoring_get_changes` with `monitor_id: "trk_ae844f450abc4e8cb835060997db4006"` (free). It returned no changes on
-2026-12-18 (first run is the baseline). Don't run `aeo_*` yourself; that's Claude's benchmark.
-**Deliver:** every answer that gets EnviroCare wrong (e.g. "founded 1958" as company founding, liquid treatment for new customers,
-bed bugs, Tuscaloosa, same-day service, "guarantee", Sentricon's or Corteva's $1M), with the engine, the prompt, and the source the
-engine cited. Then name the fix location for each: which directory listing or existing page states the fact wrong or doesn't state it.
-Draft the correct sentence in AGENTS.md wording. Off-site fixes go into the MO-9 sheet; on-site fixes go into a draft PR for Claude.
+### MO-10 — Wrong-AI-answer corrections → **moved to Claude**
+Claude reads the AI-visibility monitor `trk_ae844f450abc4e8cb835060997db4006` after its Dec 25 run and lists each wrong answer
+with its fix location. Off-site fixes from that list come to you as additions to the MO-9 correction sheet.
 
 ### MO-11 — Digital PR angles (drafts only, 0 credits)
 **Deliver:** three local story pitches, each one paragraph plus a headline, that a Birmingham, Huntsville or Lake Martin outlet would run
@@ -194,15 +203,15 @@ spring termite swarm season and what homeowners see; Lake Martin dock and shorel
 |---|---|---|---|
 | MO-6 | seo_get_serp | 6 | 12 |
 | MO-7 | repo + Claude's GSC table | — | 0 |
-| MO-8 | monitoring_get_changes | daily | 0 |
+| MO-8 | moved to Claude | — | 0 |
 | MO-9 | browsing + seo_get_page | — | 0 |
-| MO-10 | monitoring_get_changes | weekly | 0 |
+| MO-10 | moved to Claude | — | 0 |
 | MO-11 | drafting | — | 0 |
 | **Total** | | | **12** (cap 50; the spare covers re-checking SERPs after MO-7 ships, at 2 credits each) |
 
 ### Round-2 report
-Open a **second** GitHub issue, **`GPT report — Manifold MO-6 to MO-11 (Dec 2026)`**, using the §4 template with these sections:
-credit log · MO-6 list table + application drafts · MO-7 PR link + before table · MO-8 running reply drafts · MO-9 correction sheet + unlinked
-mentions · MO-10 wrong answers → fix location · MO-11 three pitches · Conflicts with Claude's findings · Not checked.
-**Due:** MO-6 and MO-7 by Tue Dec 22; MO-9 and MO-11 by Tue Dec 29; MO-8 daily; MO-10 within two days of the first AI-monitor change.
-Claude reviews both issues at each check-in and reports to Phillip.
+Write a **second** report file, **`GPT report — Manifold MO-6 to MO-11 (Dec 2026)`**, using the §4 template with these sections:
+credit log · MO-6 list table + application drafts · MO-7 edit pack + before table · MO-9 correction sheet + unlinked
+mentions · MO-11 three pitches · Conflicts with Claude's findings · Not checked. Hand it over the same way.
+**Due:** MO-6 and MO-7 by Tue Dec 22; MO-9 and MO-11 by Tue Dec 29.
+Claude stores both reports with the project docs (never in public GitHub), reviews them at each check-in and reports to Phillip.

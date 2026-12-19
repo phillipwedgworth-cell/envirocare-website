@@ -310,13 +310,16 @@ cost no credits. **The 5 monitors (created 2026-12-18 by Claude):** AI visibilit
 ## AI team: who does what (Phillip, 2026-12-18)
 
 Two AI agents work this account and check each other. Neither one merges its own work outside the two standing
-exceptions above.
+exceptions above. **ChatGPT's GitHub app is read-only** (checked 2026-12-18 against OpenAI's help page: it reads repos;
+editing and pushing need Codex), and it can't run the guards. ChatGPT hands its reports and edit packs to Phillip as files;
+he gives them to Claude, which opens the PR with label `gpt-drafted`, runs the guards and reviews. **This repo is public**
+(`gh api`, 2026-12-18): reports with competitor, credit or ranking data never go into GitHub issues, PRs or `claude/` docs.
 
 | | Claude (cloud + Claude Code) | ChatGPT |
 |---|---|---|
-| Owns | Manifold AI-answer benchmark, Manifold monitors, GSC/GA4 reads, Local Falcon and BrightLocal reads, compliance review of every PR, landing patches | Content drafts, NeuronWriter, SpyFu, OneUp drafts, draft PRs, independent re-checks of Claude's findings |
+| Owns | Manifold AI-answer benchmark, Manifold monitors and what they find (review-reply drafts, wrong AI answers), GSC/GA4 reads, Local Falcon and BrightLocal reads, compliance review of every PR, landing patches, including ChatGPT's edit packs | Content drafts, NeuronWriter, SpyFu, OneUp drafts, edit packs (exact current/new text per file), independent re-checks of Claude's findings |
 | Manifold tools | `aeo_*`, `monitoring_*`, `console_*`, `analytics_*`, `maps_*`, `seo_run_technical_crawl`, `seo_get_page` | `seo_get_serp`, `seo_get_keyword_gap`, `seo_get_ranked_keywords`, `seo_get_referring_domains`, `reddit_*` |
-| Never | Merge a ChatGPT PR without Phillip's OK | Merge its own PR; run the AI benchmark or create monitors |
+| Never | Merge a ChatGPT-drafted PR without Phillip's OK | Claim a PR or issue exists; run the AI benchmark or create monitors |
 
 Rules for both:
 

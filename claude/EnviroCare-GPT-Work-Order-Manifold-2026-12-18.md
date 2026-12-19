@@ -1,22 +1,39 @@
 # ChatGPT Work Order — EnviroCare SEO / AI-Visibility Sprint
-**Issued:** 2026-12-18 by cloud Claude · **For:** ChatGPT (GitHub + NeuronWriter + SpyFu connected)
+**Issued:** 2026-12-18 by cloud Claude · **For:** ChatGPT (GitHub read-only + NeuronWriter + SpyFu connected)
 **Repo:** `phillipwedgworth-cell/envirocare-website` · main at `d019d38` (2026-12-17) when this was written
 **Companion doc:** `EnviroCare-Manifold-Integration-Backlog-2026-12-18.md`
 
-You own drafting and pull requests in this sprint. Claude owns research, Manifold spend, and the
-compliance review that every PR passes before merge. Read sections 0–2 before you touch a file.
+You own drafting in this sprint. Claude owns research, Manifold spend, landing your edit packs as PRs, and the
+compliance review that every PR passes before merge. Read sections 0–2 before you draft anything.
+
+> **How ChatGPT hands work back (corrected 2026-12-18, 9pm CT).** ChatGPT's GitHub app can **read** this repo but
+> cannot create branches, commits, pull requests or issues. OpenAI's help page says so and sends editing to Codex.
+> It also cannot run the guards. So wherever an order below says branch, PR, PR body or GitHub issue, do this instead:
+> 1. **Edit pack:** a Markdown file holding, for each change, the file path, the exact current sentence (copied from the
+>    repo via the GitHub app), the exact new sentence, and why. Do not paraphrase the current text: Claude applies it by exact match.
+> 2. **Report:** a Markdown file using the report template.
+> 3. Give both files to Phillip. He drops them into a Claude chat in the *Envirocare-Dev & Build* project. Claude keeps
+>    the report out of GitHub: **this repo is public** (`gh api`, 2026-12-18), and reports carry competitor, credit and
+>    ranking data. Claude applies the edit pack on a branch, runs the guards, opens the PR (label `gpt-drafted`) and
+>    reviews it. Phillip merges. An edit pack holds only site copy, which is public anyway.
+> 4. Never say a PR or issue exists unless you have seen it in the repo.
+>
+> **Manifold in ChatGPT:** if it's connected as a developer-mode app, ChatGPT treats any tool without a read-only hint
+> as a write action and may ask Phillip to confirm each call. Step zero now includes listing which Manifold tools you
+> actually see; report any listed in your lane that are missing.
+
 
 ---
 
 ## 0. Rules of engagement (non-negotiable)
 
-1. **Branch + PR only.** Never push to `main`. Never merge your own PR. One branch per work order (names below).
-2. **Pull fresh first.** Start each work order from current `main`; this site has had 400+ PRs, and anything below may already be partly done. If it's done, say so in the PR and skip it.
+1. **Edit pack only** (see the box above). One edit pack per work order; the branch names below are for Claude when it opens the PR.
+2. **Read fresh first.** Read the current `main` through the GitHub app before drafting; this site has had 400+ PRs, and anything below may already be partly done. If it's done, say so in the edit pack and skip it.
 3. **Manifold: only your lane.** Use only the Manifold tools and credit caps in `EnviroCare-GPT-Manifold-Orders-2026-12-18.md` (also written into AGENTS.md, PR #432). The AI-answer benchmark and monitors are Claude's.
 4. **Do not touch RED-tier files or facts:** `data/pricing.ts`, phone numbers, office addresses, `data/city-offices.ts`, `data/service-areas.ts`, `data/zip-to-office.ts`, redirects that remove a service area, or anything about spend. Pricing is changed only by Phillip and his staff.
 5. **No new claims.** Every factual statement in new copy must trace to the live site, the compliance file (`data/compliance.ts`), or a ruling in §6. If you can't source it, leave it out.
 6. **No artificial freshness.** Do not bump `updatedAt`, `route-lastmod.json` or "Updated" dates unless the page content materially changed.
-7. **Run the guards** (`npm test`, the compliance/citynap tests) before opening the PR and paste the result in the PR body. A green guard does not prove the copy is right; Claude still reviews.
+7. **Guards are Claude's.** You can't run them; Claude runs `node scripts/run-guards.mjs` when it lands the edit pack. Check your own text against AGENTS.md §1–7 before handing it over.
 8. **One owner per file.** If two work orders need the same file, finish and hand off one PR before starting the next. Internal-link edits (WO-2) go in **one** PR.
 
 ---
