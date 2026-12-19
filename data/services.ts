@@ -131,6 +131,7 @@ export const SERVICES: Service[] = [
       links: [
         { href: '/birmingham', label: 'Birmingham pest control', note: 'Jefferson County · 2120 16th Ave S · (205) 991-2882' },
         { href: '/alabaster', label: 'Alabaster pest control', note: 'Shelby County · 2025 Butler Rd · (205) 940-6360' },
+        { href: '/helena', label: 'Helena pest control', note: 'Shelby County · Alabaster office' },
         { href: '/chelsea', label: 'Chelsea pest control', note: 'Shelby County · Alabaster office' },
         { href: '/trussville', label: 'Trussville pest control', note: 'Jefferson / St. Clair · Birmingham office' },
         { href: '/huntsville', label: 'Huntsville pest control', note: 'North Alabama · 7027 Old Madison Pike · (256) 937-7676' },
