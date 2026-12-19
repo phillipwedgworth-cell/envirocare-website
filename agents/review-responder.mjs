@@ -3,8 +3,10 @@
 //
 // Pulls recent reviews via BrightLocal Reputation Manager
 // reports (one per location), drafts a response for each per Phillip's rules,
-// and delivers each draft to the Notion "Review Response Station" with a
-// durable per-review acknowledgement. DRAFTS ONLY — no public reply sender.
+// and emails each draft to Phillip (Resend, agents/lib/notify.mjs) with a
+// durable per-review acknowledgement. Notion was retired 2026-12-13 (Phillip
+// no longer uses it); a draft counts as delivered only when Resend accepts it.
+// DRAFTS ONLY — no public reply sender.
 //
 // October 29 policy: new five-star reviews only are future auto-reply
 // candidates; all complaints and one-to-four-star reviews remain manual.
@@ -25,11 +27,9 @@ import { deliverReviewDrafts, parseDraftOutput } from "./lib/review-response-wor
 import { sendEmail } from "./lib/notify.mjs";
 import { compileRules, scanText } from "../scripts/lib/compliance-rules.mjs";
 import { cleanEnv, envWasDirty } from "./lib/env-url.mjs";
-import { appendBlocksToPage, nHeading2, nParagraph, nQuote, nDivider } from "./lib/notion.mjs";
 
 const AGENT_NAME = "review-responder";
 const WORKER_MODEL = "claude-sonnet-4-6";
-const REVIEW_STATION_PAGE_ID = "37b202ee-7a71-813f-a3f8-e3e5807bd7bb";
 
 // BrightLocal validates report_id as an INTEGER. These were quoted strings, and
 // every find_rm_reviews call failed schema validation from 2026-07-27 onward:
@@ -193,7 +193,7 @@ export async function run(deps = {}) {
   try {
     // Check all dependencies BEFORE fetching reviews, paying for drafts or
     // claiming a delivery. A skipped destination is never a successful run.
-    const missing = ["BRIGHTLOCAL_API_KEY", "NOTION_TOKEN", "ANTHROPIC_API_KEY"]
+    const missing = ["BRIGHTLOCAL_API_KEY", "ANTHROPIC_API_KEY", "RESEND_API_KEY", "NOTIFY_FROM"]
       .filter(name => !cleanEnv(name));
     if (missing.length) throw new Error(`Review drafts blocked: missing ${missing.join(", ")}`);
     if (!deps.draft && !anthropic) throw new Error("Review drafting client unavailable");
@@ -222,17 +222,22 @@ export async function run(deps = {}) {
       reviews, store, draft,
       scanReply: reply => (scanText(reply, rules).blocking ?? []).map(hit => hit.reason || "compliance hold"),
       deliver: deps.deliver ?? (async ({ review, reply, decision, key, now }) => {
-        // One request per review makes partial-batch delivery identifiable.
-        const blocks = [
-          nHeading2(`${now.toISOString().slice(0, 10)} — ${review.rating} stars — ${review.author} — ${review.location}`),
-          nParagraph(`Draft reference: ${key}`),
-          nQuote((review.text || "Star rating only").slice(0, 1800)),
-          nParagraph(`DRAFT RESPONSE:\n${reply}`),
-          nParagraph(`Human review required: ${decision.reasons.join("; ")}`),
+        // One email per review makes partial-batch delivery identifiable, and
+        // sendEmail's true/false is Resend's real acceptance, not an assumption.
+        const lines = [
+          `${now.toISOString().slice(0, 10)} — ${review.rating} stars — ${review.author} — ${review.location}`,
+          `Draft reference: ${key}`,
+          "",
+          "REVIEW:",
+          (review.text || "Star rating only").slice(0, 1800),
+          "",
+          "DRAFT RESPONSE (not posted — copy, edit and post it yourself):",
+          reply,
+          "",
+          `Human review required: ${decision.reasons.join("; ")}`,
         ];
-        if (review.sourceLink) blocks.push(nParagraph(`Review source: ${review.sourceLink}`));
-        blocks.push(nDivider());
-        return appendBlocksToPage(REVIEW_STATION_PAGE_ID, blocks, { label: "Review Response Station" });
+        if (review.sourceLink) lines.push(`Review source: ${review.sourceLink}`);
+        return email(`Review reply draft — ${review.location} — ${review.rating}★ — ${review.author}`, lines.join("\n"));
       }),
     });
     const brief = `${result.count} review draft(s) delivered and acknowledged; ${result.held} require reconciliation or correction. Public replies remain disabled.`;
