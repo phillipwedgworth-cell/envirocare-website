@@ -289,7 +289,7 @@ test('Notion requires credentials, uses PATCH and validates every acknowledgemen
 });
 
 test('real responder rejects missing credentials and malformed/failed source reads', async () => {
-  const keys = ['SUPABASE_URL', 'SUPABASE_KEY', 'NOTION_TOKEN', 'ANTHROPIC_API_KEY', 'BRIGHTLOCAL_API_KEY', 'FORCE_REVIEWS'];
+  const keys = ['SUPABASE_URL', 'SUPABASE_KEY', 'RESEND_API_KEY', 'NOTIFY_FROM', 'ANTHROPIC_API_KEY', 'BRIGHTLOCAL_API_KEY', 'FORCE_REVIEWS'];
   const saved = Object.fromEntries(keys.map(k => [k, process.env[k]]));
   const originalFetch = globalThis.fetch;
   try {
@@ -297,7 +297,7 @@ test('real responder rejects missing credentials and malformed/failed source rea
     process.env.FORCE_REVIEWS = '1';
     globalThis.fetch = async () => { throw new Error('test forbids all network'); };
     const responder = await import('../agents/review-responder.mjs');
-    await assert.rejects(responder.run(), /missing.*NOTION_TOKEN/);
+    await assert.rejects(responder.run(), /missing.*RESEND_API_KEY.*NOTIFY_FROM/);
     const malformed = await responder.fetchRecentReviews(async () => ({ success: true }));
     assert.equal(malformed.length, 4); assert.ok(malformed.every(r => r.error));
     const failed = await responder.fetchRecentReviews(async () => { throw new Error('source read failed'); });
@@ -368,11 +368,11 @@ test('#303: drafting prompt forbids naming any individual and signs as the team'
 });
 
 async function withResponderEnv(fn) {
-  const keys = ['BRIGHTLOCAL_API_KEY', 'NOTION_TOKEN', 'ANTHROPIC_API_KEY', 'FORCE_REVIEWS'];
+  const keys = ['BRIGHTLOCAL_API_KEY', 'RESEND_API_KEY', 'NOTIFY_FROM', 'ANTHROPIC_API_KEY', 'FORCE_REVIEWS'];
   const saved = Object.fromEntries(keys.map(k => [k, process.env[k]]));
   const originalFetch = globalThis.fetch;
   try {
-    process.env.BRIGHTLOCAL_API_KEY = 'synthetic'; process.env.NOTION_TOKEN = 'synthetic';
+    process.env.BRIGHTLOCAL_API_KEY = 'synthetic'; process.env.RESEND_API_KEY = 'synthetic'; process.env.NOTIFY_FROM = 'test@example.com';
     process.env.ANTHROPIC_API_KEY = 'synthetic'; process.env.FORCE_REVIEWS = '1';
     globalThis.fetch = async () => { throw new Error('test forbids all network'); };
     return await fn(await import('../agents/review-responder.mjs'));
@@ -411,4 +411,24 @@ test('a finding-write failure after successful delivery does not fail the run', 
     });
     assert.equal(out.count, 1); assert.equal(out.publicSendingEnabled, false);
   });
+});
+
+test('default delivery emails the draft and only acknowledges when Resend accepts it', async () => {
+  for (const accepted of [true, false]) {
+    await withResponderEnv(async responder => {
+      const f = fixture(); const sent = [];
+      const out = await responder.run({
+        fetchReviews: async () => [review], store: f.args.store,
+        draft: async () => ({ body: reply, assessment: 'clear' }),
+        email: async (subject, text) => { sent.push({ subject, text }); return accepted; },
+        finding: async () => {}, logRun: async () => {},
+      }).catch(e => ({ error: e }));
+      assert.equal(sent.length, 1);
+      assert.match(sent[0].subject, /Review reply draft — Alabaster — 5★ — Test Customer/);
+      assert.match(sent[0].text, /DRAFT RESPONSE \(not posted/);
+      assert.match(sent[0].text, /The EnviroCare Team/);
+      if (accepted) assert.equal(out.count, 1);
+      else assert.ok(out.error || out.count === 0, 'a rejected email must not count as delivered');
+    });
+  }
 });

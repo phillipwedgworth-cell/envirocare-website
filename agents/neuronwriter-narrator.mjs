@@ -35,6 +35,10 @@ const MODEL = process.env.NARRATOR_MODEL || "claude-opus-5-5";
 // NARRATOR_CRITIC=off turns the review off.
 const CRITIC_MODEL = process.env.NARRATOR_CRITIC_MODEL || MODEL;
 const CRITIC_ON = String(process.env.NARRATOR_CRITIC || "on").toLowerCase() !== "off";
+// 2026-12-17: the first two live reviews (run 50131058734) both stopped at the
+// old 1500-token cap (agent_costs output_tokens = 1500 exactly), so the JSON
+// was cut off, "not readable", and both drafts were held without a reason.
+const CRITIC_MAX_TOKENS = Number(process.env.NARRATOR_CRITIC_MAX_TOKENS || 4000);
 
 const SCORE_FLOOR = Number(process.env.NARRATOR_SCORE_FLOOR || 65); // score-ready line (keyword coverage only)
 const SHIP_GOOD   = Number(process.env.NARRATOR_SHIP_GOOD   || 70); // "strong" mark
@@ -251,6 +255,21 @@ function missingTerms(html, terms) {
   return (terms || []).filter(t => t && !text.includes(String(t).toLowerCase())).slice(0, 25);
 }
 
+// A review cut off at max_tokens is never a pass. Its verdict comes first in
+// the JSON, so a "revise" can still be used with the problem strings that were
+// written out in full: the rewrite gets a second, complete review before any
+// import. Anything else is held, and the reason says the reply was truncated.
+function truncatedReview(raw) {
+  const reason = `critic reply truncated at max_tokens (${CRITIC_MAX_TOKENS}); raise NARRATOR_CRITIC_MAX_TOKENS`;
+  const verdict = (String(raw).match(/"verdict"\s*:\s*"(pass|revise|hold)"/) || [])[1];
+  const list = String(raw).split(/"problems"\s*:\s*\[/)[1] || "";
+  const problems = [...list.matchAll(/"((?:[^"\\]|\\.)*)"\s*(?=[,\]])/g)]
+    .map(m => { try { return JSON.parse(`"${m[1]}"`).trim(); } catch { return ""; } })
+    .filter(Boolean).slice(0, 12);
+  if (verdict === "revise" && problems.length) return { verdict: "revise", problems };
+  return { verdict: "hold", problems: [reason, ...problems].slice(0, 12) };
+}
+
 // Returns { verdict: "pass" | "revise" | "hold", problems: string[] }.
 // Fails closed: an unreadable reply is a hold, never a pass.
 async function reviewDraft({ keyword, html, terms, proposed, existing }) {
@@ -267,17 +286,19 @@ async function reviewDraft({ keyword, html, terms, proposed, existing }) {
     + `5. Readability: no keyword stuffing, no repetition, no filler.\n\n`
     + `Verdict: "pass" only if there is nothing to fix under 1-3 and nothing important under 4-5. "revise" when every problem can be fixed by rewriting. `
     + `"hold" when the topic or keyword cannot be written within the rules or the knowledge does not support it.\n`
+    + `List at most 8 problems, most important first, each one sentence of 30 words or fewer.\n`
     + `Reply with JSON only, no prose: {"verdict":"pass|revise|hold","problems":["specific problem and the fix", ...]}\n\nDRAFT:\n${html}`;
   const t0 = Date.now();
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: CRITIC_MODEL, max_tokens: 1500, system: COMPLIANCE_SYSTEM + getKnowledge(), messages: [{ role: "user", content: ask }] }),
+    body: JSON.stringify({ model: CRITIC_MODEL, max_tokens: CRITIC_MAX_TOKENS, system: COMPLIANCE_SYSTEM + getKnowledge(), messages: [{ role: "user", content: ask }] }),
   });
   const j = await res.json();
   if (!res.ok) throw new Error(`Anthropic ${res.status}: ${JSON.stringify(j).slice(0,200)}`);
   await logCostREST("neuronwriter-narrator", CRITIC_MODEL, j.usage, { role: "critic", durationMs: Date.now() - t0 });
   const raw = stripFences((j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n"));
+  if (j.stop_reason === "max_tokens") return truncatedReview(raw);
   try {
     const m = raw.match(/\{[\s\S]*\}/);
     const o = JSON.parse(m ? m[0] : raw);

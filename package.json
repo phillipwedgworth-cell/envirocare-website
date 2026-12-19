@@ -13,6 +13,7 @@
     "audit:fleet": "node scripts/audit-agent-fleet.mjs",
     "test:zombies": "node scripts/test-no-zombie-claims.mjs",
     "test:citynap": "node scripts/test-city-office-nap.mjs",
+    "test:cluster-office": "node scripts/test-cluster-office.mjs",
     "test:local-falcon": "node scripts/test-local-falcon-config.mjs",
     "test:spyfu": "node scripts/test-spyfu-load.mjs && node scripts/test-spyfu-api-check.mjs && node scripts/test-spyfu-api-pull.mjs",
     "test:editorial": "node --experimental-vm-modules --no-warnings scripts/test-editorial-quality.mjs",
@@ -64,14 +65,14 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.96.0",
-    "@supabase/supabase-js": "^2.49.4",
+    "@supabase/supabase-js": "^2.120.1",
     "@vercel/kv": "^3.0.0",
     "googleapis": "^173.0.0",
     "lucide-react": "^0.469.0",
     "next": "^15.3.2",
-    "papaparse": "^5.5.3",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "resend": "^4.5.2"
   },
   "devDependencies": {

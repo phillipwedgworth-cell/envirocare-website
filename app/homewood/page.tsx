@@ -3,13 +3,13 @@ import Link from "next/link";
 import DeepCityPage, { type DeepCityConfig } from "@/components/pages/DeepCityPage";
 
 export const metadata: Metadata = {
-  title: "Pest Control Homewood AL | Termite & Mosquito | EnviroCare",
+  title: "Homewood Termite Inspection & Pest Control | Family-Owned Since 1958",
   description:
     "Pest control, Sentricon® termite, mosquito & tick service in Homewood AL — Edgewood, Hollywood, West Homewood. From $35/mo. Call (205) 991-2882.",
   alternates: { canonical: "/homewood" },
   openGraph: {
     images: ["/og/og-homewood.png"],
-    title: "Pest Control Homewood AL | Termite & Mosquito | EnviroCare",
+    title: "Homewood Termite Inspection & Pest Control | Family-Owned Since 1958",
     description:
       "Family-owned pest, termite, mosquito & tick service across Homewood. No-drill Sentricon® with up to $1M EnviroCare coverage available on qualifying homes.",
     url: "https://www.envirocarellc.com/homewood",
@@ -48,6 +48,7 @@ const config: DeepCityConfig = {
   ],
   faqs: [
     { q: "How much is termite treatment in Homewood?", a: "EnviroCare termite protection in Homewood is priced after a free on-site termite inspection. It uses the Sentricon baiting system with no drilling. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement." },
+    { q: "What does a termite inspection in Homewood include?", a: "It is a free termite inspection. The technician checks the foundation and slab edges, any crawlspace, wood-to-soil contact, mulch beds against the house, and moisture sources for subterranean termites and other wood-destroying insects. If Sentricon® is a fit, you get a written quote for your home before anything is installed." },
     { q: "Is there mosquito control in Homewood?", a: "Yes. EnviroCare treats Homewood yards every 30 days from March through October — eight treatments at $45/month, spread evenly across the year by ACH. Most homeowners see a clear seasonal reduction in mosquito activity." },
     { q: "What does bi-monthly pest control cover in Homewood?", a: "EnviroCare's bi-monthly plan is $35 per month and covers 30+ common household pests including most ants, spiders, roaches, and rodents, with re-service between regular visits at no extra charge. Fire ant, flea, and tick are priced separately." },
     { q: "Do you treat older bungalows in Edgewood and Hollywood?", a: "Yes — historic homes get crawlspace inspection and Sentricon® termite protection with no drilling into original brick or masonry. The full-home termite inspection is free." },
