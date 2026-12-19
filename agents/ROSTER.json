@@ -21,7 +21,8 @@
     "/api/orchestrator/run":      { "job": "rankings+reviews", "agents": { "orchestrator": 192, "seo-monitor": 192, "review-responder": 192, "neuronwriter-qa": 192 } },
     "/api/watchdog/run":          { "job": "health (Anthropic canary)", "agents": {} },
     "/api/fleet/pull":           { "job": "fleet (Ford Pro, Bouncie, Fieldster nightly pull)", "agents": {} },
-    "/api/fleet/positions":      { "job": "fleet (Ford Pro 2-minute position poll)", "agents": {} }
+    "/api/fleet/positions":      { "job": "fleet (Ford Pro 2-minute position poll)", "agents": {} },
+    "/api/fleet/jobs":           { "job": "fleet (Fieldster jobs + chemicals to fleet_jobs for the cloud staff reports)", "agents": { "fleet-jobs-sync": 80 } }
   },
   "claudeScheduledTasks": {
     "_comment": "Claude scheduled tasks are not in this repo; the Sunday audit compares list_triggers against this list and flags anything extra.",

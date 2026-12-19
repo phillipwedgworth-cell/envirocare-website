@@ -22,6 +22,7 @@
     "test:run-log": "node scripts/test-run-log.mjs",
     "test:nwqa-budget": "node scripts/test-nwqa-budget.mjs",
     "test:fieldster": "node --no-warnings scripts/test-fieldster-client.mjs",
+    "test:fleet-jobs": "node --no-warnings scripts/test-fleet-jobs-sync.mjs",
     "test:earned-mentions": "node scripts/test-earned-mentions.mjs",
     "test:season": "node --no-warnings scripts/test-season.mjs",
     "test:seo-snapshot": "node --no-warnings scripts/test-seo-snapshot-digest.mjs",
