@@ -5,6 +5,10 @@ name: Morning Brief
 on:
   schedule:
     - cron: '30 13 * * *'
+    # Backup run (added 2026-12-13): GitHub delayed or dropped the 13:30 run often
+    # enough that 2026-12-10 got no brief at all. The upsert is keyed on
+    # brief_date, so a second run the same Central day just refreshes the row.
+    - cron: '45 18 * * *'
   workflow_dispatch: {}
 
 jobs:

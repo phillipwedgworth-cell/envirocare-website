@@ -33,6 +33,7 @@ Context for any AI agent working on this repo or this account.
 Vercel agent, Claude Code, and Cursor all read it.
 
 **Last verified: Jul 26, 2026.** Re-verify anything older than 30 days.
+The "AI team" and "Manifold" sections were added and checked 2026-12-18; other sections keep their own dates.
 
 ---
 
@@ -278,11 +279,64 @@ once guards, every other check and both Vercel previews are green. Those files
 are NeuronWriter drafts, not site pages. Everything else still waits for him.
 Stop it with repo variable `NARRATOR_AUTOMERGE=off` or a `hold` label.
 
+Second standing exception (Phillip, 2026-12-17): the website manager's daily site fix —
+head branch `manager/…` plus label `site-autofix` — merges itself through the same workflow when
+every check is green and `decideSite()` in `scripts/narrator-automerge.mjs` passes: at most 4 content
+files (`app/**/page.tsx`, `data/cities.ts`, `data/blog-posts.ts`, the llms.txt route, `public/llms-full.txt`)
+plus `data/route-lastmod.json`, at most 200 changed lines, and no added, removed or edited sentence with a dollar amount, $1M/warranty/coverage
+wording, liquid termite, a banned claim, the 1958 line or a non-office phone. Homepage, pricing,
+quote, contact, legal and warranty-FAQ pages, components, data, code and rules always wait for Phillip.
+Stop it with repo variable `SITE_AUTOFIX=off` or a `hold` label.
+
 **Tooling reality:** Ahrefs and Semrush are connected but have no API access
 (insufficient plan / no units). Backlink and keyword data comes from Google
 Search Console. Ahrefs **UI** works through Phillip's Chrome (Site Explorer
 overview, organic keywords, referring domains, Site Audit); broken-backlinks
 and history are plan-gated. Local Falcon and BrightLocal are live and have credits.
+
+**Manifold (added 2026-12-18):** Manifold is connected to Claude (MCP) and to ChatGPT. Through it Claude reads
+Google Search Console and GA4 for free (GA4 property `properties/313205131` is the live one; the two other
+properties had 1 and 0 sessions Nov 18 – Dec 17 2026), plus paid AI-answer, SERP, keyword-gap, backlink, Maps,
+Reddit and ads data. Bing Webmaster is connected (2026-12-18) but lists no site yet (`console_list_properties`, 23:24 UTC); envirocarellc.com still has to be added in Bing. **Plan, checked 2026-12-18:** workspace
+`acc_25dc0146fc994f0da3e7f1cef689c3b6` is on **Pro** (AI-visibility monitors, 5 monitors, no keyword cap, 1 seat).
+At 22:43 UTC that day it still answered with Free limits; after Phillip reconnected it at ~22:55 UTC it allowed Pro
+features. Every connection signed in to the workspace, Claude and ChatGPT alike, shares one credit balance. Monitors
+cost no credits. **The 5 monitors (created 2026-12-18 by Claude):** AI visibility, 25 questions × 5 engines, weekly
+(`trk_ae844f450abc4e8cb835060997db4006`, this is the AI benchmark) · Google rankings, 40 keywords, weekly
+(`trk_cc1722b8b8eb48c0a6216b6eefaf2867`) · Google reviews, 4 offices, daily (`trk_df1cf170202c45f493f2fa7e747e4ea9`)
+· competitor ads, weekly (`trk_0db1f483dabd4ccd925ef34d4e8af35c`) · local Reddit, daily
+(`trk_408ad515df514d59bbb56cdfe0f76df2`). Read them with `monitoring_get_changes` (free) before paying for a pull.
+
+## AI team: who does what (Phillip, 2026-12-18)
+
+Two AI agents work this account and check each other. Neither one merges its own work outside the two standing
+exceptions above. **ChatGPT's GitHub app is read-only** (checked 2026-12-18 against OpenAI's help page: it reads repos;
+editing and pushing need Codex), and it can't run the guards. ChatGPT hands its reports and edit packs to Phillip as files;
+he gives them to Claude, which opens the PR with label `gpt-drafted`, runs the guards and reviews. **This repo is public**
+(`gh api`, 2026-12-18): reports with competitor, credit or ranking data never go into GitHub issues, PRs or `claude/` docs.
+
+| | Claude (cloud + Claude Code) | ChatGPT |
+|---|---|---|
+| Owns | Manifold AI-answer benchmark, Manifold monitors and what they find (review-reply drafts, wrong AI answers), GSC/GA4 reads, Local Falcon and BrightLocal reads, compliance review of every PR, landing patches, including ChatGPT's edit packs | Content drafts, NeuronWriter, SpyFu, OneUp drafts, edit packs (exact current/new text per file), independent re-checks of Claude's findings |
+| Manifold tools | `aeo_*`, `monitoring_*`, `console_*`, `analytics_*`, `maps_*`, `seo_run_technical_crawl`, `seo_get_page` | `seo_get_serp`, `seo_get_keyword_gap`, `seo_get_ranked_keywords`, `seo_get_referring_domains`, `reddit_*` |
+| Never | Merge a ChatGPT-drafted PR without Phillip's OK | Claim a PR or issue exists; run the AI benchmark or create monitors |
+
+Rules for both:
+
+1. **Credits.** Pass `max_credits` on every paid Manifold call. Run `dry_run` first when the cost isn't obvious.
+   Never buy credits or upgrade a plan; that's Phillip's call. Write each paid call (tool, credits, date, why)
+   into the PR body or report, and into `tool_credit_usage` once `supabase/manifold-intel.sql` is applied.
+2. **Don't pull the same thing twice.** Read the other agent's last result, the monitor changes and the cache
+   (most Manifold data is cached 7 days) before paying for a new pull.
+3. **Evidence.** Every factual claim names the tool and the date. An improvement is reported only when the same
+   prompts, engines, location and method were measured before and after. The weekly AI-visibility monitor is the benchmark;
+   `agents/knowledge/aeo-benchmark.json` keeps the 2026-12-18 paid baseline. Change either only with a note, because a
+   changed set breaks the trend.
+4. **Off-site first.** The constraint is still off-site authority (see "The actual constraint"). On 2026-12-18
+   ChatGPT built its "best pest control" answers from HomeAdvisor, BBB, ThreeBestRated, Angi, Expertise.com,
+   Birdeye and Best Pros in Town (`aeo_run_ai_answers`). Listings and reviews there come before new content.
+5. **Nobody posts as the business.** Reddit, review replies, outreach emails and directory submissions are
+   drafted for Phillip; he or the office sends them.
 
 <!-- BEGIN:vercel-agent-code-review -->
 # Code Review guidelines — EnviroCare compliance canon
@@ -338,6 +392,7 @@ terms of the agreement` should appear too.
   describing a crawlspace as a place termites enter is fine.
 - **Bed bug** and **wildlife** are not offered.
 - **Carpenter bee** is existing customers only.
+- **No mosquito service in Auburn or Opelika** (Phillip, 2026-11-28; reaffirmed 2026-12-19). Pest and termite only there; `/auburn` and the Opelika record (`hidePrograms`) already reflect this. It may be added soon, so **don't chase AI answers that say EnviroCare offers it there**: no correction work, the office handles it on the phone. Don't advertise it on the site either.
 - **Liquid termite treatment is existing customers only** (Phillip, 2026-11-23): renewals and retreatments for customers already on a liquid program. New termite customers are offered Sentricon only. Never market liquid treatment to new customers; comparing Sentricon with liquid treatment is fine. If an AI answer says EnviroCare offers liquid barrier treatment, it is half right — correct it to "Sentricon for new customers; liquid service continues for existing liquid customers".
 
 ## 4. NAP — phone numbers and addresses
