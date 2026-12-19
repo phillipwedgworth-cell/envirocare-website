@@ -21,6 +21,13 @@ export const metadata = {
 
 const cfg: ClusterConfig = {
   "slug": "north-birmingham",
+  "office": {
+    "name": "Birmingham",
+    "phone": "(205) 991-2882",
+    "tel": "2059912882",
+    "street": "2120 16th Ave S, Ste 302",
+    "cityStateZip": "Birmingham, AL 35205"
+  },
   "name": "North Birmingham",
   "h1": "Pest Control in North Birmingham — Gardendale & Fultondale",
   "intro": [
