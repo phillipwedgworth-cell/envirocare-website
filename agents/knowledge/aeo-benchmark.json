@@ -1,0 +1,52 @@
+{
+  "_about": "Fixed monthly AI-answer benchmark for Manifold aeo_run_ai_answers. Run by Claude only, once a month near the 18th. Do not edit prompts, engines, location or samples without adding a changelog entry: a changed set breaks the month-to-month trend. Results go to supabase table manifold_aeo_runs (supabase/manifold-intel.sql) once applied. Since 2026-12-18 the weekly ai_visibility monitor trk_ae844f450abc4e8cb835060997db4006 (free on Pro, 25 questions incl. these 8) is the running benchmark; a paid run of this set is only an occasional cross-check.",
+  "set": "monthly-v1",
+  "baseline": {
+    "date": "2026-12-18",
+    "task_id": "task_1b71ef7702dd4510810aaf6a337b3ab5",
+    "note": "Baseline ran the first 6 prompts below with an older brand list (Vulcan, Lookout instead of Red Mountain, SafeSpray, Prime, Ninefold, Alabama Professional Services). EnviroCare mention rate 0.39 overall (ChatGPT 0.50, Gemini 0.50, Google AI Overview 0.17). Named for Birmingham and Lake Martin; absent for Huntsville and Birmingham termite. Prompts 7-8 start their trend in January 2027."
+  },
+  "call": {
+    "engines": ["chatgpt", "gemini", "ai_overview"],
+    "samples": 1,
+    "location": "Alabama, United States",
+    "language": "en",
+    "max_credits": 55,
+    "estimated_credits": 48
+  },
+  "brands": [
+    "EnviroCare",
+    "Cook's Pest Control",
+    "Waynes",
+    "Red Mountain Pest & Termite Control",
+    "SafeSpray Pest Control",
+    "Top Gun Pest Control",
+    "Lewis Pest Control",
+    "Prime Pest Control",
+    "Ninefold Pest",
+    "Alabama Professional Services"
+  ],
+  "aliases": ["EnviroCare Pest Services", "EnviroCare, LLC", "EnviroCare LLC", "Envirocare"],
+  "prompts": [
+    { "id": "bham-pest", "market": "birmingham", "text": "best pest control in Birmingham Alabama" },
+    { "id": "hsv-pest", "market": "huntsville", "text": "best pest control company in Huntsville AL" },
+    { "id": "bham-termite", "market": "birmingham", "text": "who is the best termite control company in Birmingham Alabama" },
+    { "id": "lm-pest", "market": "alex-city", "text": "best pest control near Lake Martin Alabama" },
+    { "id": "hoover-pest", "market": "birmingham", "text": "recommend a pest control company in Hoover Alabama" },
+    { "id": "ac-termite-pest", "market": "alex-city", "text": "best termite and pest control in Alexander City Alabama" },
+    { "id": "alabaster-pest", "market": "alabaster", "text": "best pest control company in Alabaster AL" },
+    { "id": "hsv-termite", "market": "huntsville", "text": "best termite control company in Huntsville AL" }
+  ],
+  "competitor_groups": {
+    "_note": "Starting sets from ChatGPT's 2026-12-18 plan plus the brands AI answers named that day. Adjust only from measured answers.",
+    "birmingham": ["Red Mountain Pest & Termite Control", "Ninefold Pest", "Dolphin Pest Control", "Waynes", "Cook's Pest Control", "Lewis Pest Control"],
+    "huntsville": ["SafeSpray Pest Control", "Prime Pest Control", "A Plus Pest Control", "Cothren's Pest Control", "Scout Pest Control", "Cook's Pest Control"],
+    "alabaster": ["Waynes", "Cook's Pest Control", "Lewis Pest Control"],
+    "alex-city": ["Top Gun Pest Control", "Red Flag Pest Control", "Lewis Pest Control", "Cook's Pest Control"],
+    "statewide-termite": ["Cook's Pest Control", "Waynes", "Alabama Professional Services", "Alabama Termite & Pest Services"],
+    "auburn-opelika": ["Prewett Pest Control", "Cook's Pest Control"]
+  },
+  "changelog": [
+    { "date": "2026-12-18", "by": "claude", "change": "Created monthly-v1 from the 2026-12-18 baseline prompts plus Alabaster and Huntsville termite." }
+  ]
+}

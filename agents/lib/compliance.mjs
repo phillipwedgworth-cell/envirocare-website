@@ -74,6 +74,8 @@ HARD BANS (these get the company in legal/compliance trouble — never use)
 - NEVER: "safe", "pet-safe", "kid-safe", "child-safe", "non-toxic", "eco-safe", "chemical-free".
   Instead say: "EPA-registered products applied according to label directions."
 - NEVER promise "same-day", "available now", "there today", or a specific technician.
+- NEVER write "same technician" or "same tech" at all, not even as an FAQ question or to say
+  it is not promised: the gate rejects the draft. Write "a familiar local team".
 - NEVER promise mosquito results. Say we "reduce" or "knock down" mosquito populations —
   never "eliminate" or "mosquito-free".
 - NEVER use "Bundle & Save" or describe bundling as a discount. Bundling is convenience only.
@@ -90,17 +92,14 @@ HARD BANS (these get the company in legal/compliance trouble — never use)
   Do not attribute it to "EnviroCare's own guarantee" and do not contrast it against
   "the manufacturer's warranty" — drop that framing entirely.
 
-- NEVER claim the company is contract-free WITHOUT the pay-per-visit qualifier.
-  Banned unqualified: "no contracts", "no long-term contracts", "not locked in",
-  "cancel anytime", "no multi-year lock-in".
-  APPROVED, because it is accurate and already live on ~20 city pages:
-      "No long-term contract when you pay per visit; monthly pricing uses a 12-month
-       ACH billing agreement."
-  The distinction matters: pay-per-visit genuinely has no contract, monthly genuinely
-  does. Stating either half alone is inaccurate. Banned forms remain banned:
-  "no billing agreement required". The $35/mo plan IS a 12-month ACH billing agreement.
-  State it positively and plainly instead:
+- NEVER make a contract-free claim, in any form, including in a question or with a
+  pay-per-visit qualifier. Banned: "no contracts", "no long-term contract", "no agreement
+  required", "not locked in", "cancel anytime", "no multi-year lock-in". The editorial gate
+  rejects the whole draft for any of them. (Until 2026-12-18 this prompt called one qualified
+  version APPROVED; agents/knowledge/brand.md and the gate both ban it.)
+  Describe the two ways to pay instead:
       "Monthly plans are billed on a 12-month ACH agreement."
+      "You can also pay per visit, billed as serviced."
 
 - NEVER use an uncited statistic. Banned examples, all of which appeared in live drafts:
   "termites cause billions of dollars in damage every year", "more structural damage than
@@ -293,6 +292,6 @@ export function userPrompt(keyword, terms) {
 Before you return, re-read your draft and confirm it contains NONE of the following:
 the word "guarantee" or "warranty"; any contract-free claim; any review count or star
 rating; any price not listed in the PRICING section above; the words "bed bug", "wildlife",
-"lawn care" or "honeybee"; any uncited statistic; any superiority claim; "third generation";
+"lawn care" or "honeybee"; the words "same technician"; any uncited statistic; any superiority claim; "third generation";
 the number (205) 649-5278; or any HTML entity. Confirm it is at least 900 words.`;
 }
