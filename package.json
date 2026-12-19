@@ -13,6 +13,7 @@
     "audit:fleet": "node scripts/audit-agent-fleet.mjs",
     "test:zombies": "node scripts/test-no-zombie-claims.mjs",
     "test:citynap": "node scripts/test-city-office-nap.mjs",
+    "test:cluster-office": "node scripts/test-cluster-office.mjs",
     "test:local-falcon": "node scripts/test-local-falcon-config.mjs",
     "test:spyfu": "node scripts/test-spyfu-load.mjs && node scripts/test-spyfu-api-check.mjs && node scripts/test-spyfu-api-pull.mjs",
     "test:editorial": "node --experimental-vm-modules --no-warnings scripts/test-editorial-quality.mjs",
@@ -58,7 +59,9 @@
     "test:lead-attribution": "node scripts/test-lead-attribution.mjs",
     "test:repair-coverage": "node scripts/test-repair-coverage-wording.mjs",
     "test:local-termite": "node scripts/test-local-termite-links.mjs",
-    "test:service-guides": "node scripts/test-service-guides.mjs"
+    "test:service-guides": "node scripts/test-service-guides.mjs",
+    "test:hand-drafts": "node scripts/test-hand-drafts.mjs",
+    "test:narrator-automerge": "node scripts/test-narrator-automerge.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.96.0",
