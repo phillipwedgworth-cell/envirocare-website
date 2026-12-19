@@ -86,18 +86,29 @@ because 30- and 13.6-point moves exceed the 10-point reporting line.
 
 ## C. Proposed work items (prepared, not executed)
 
-1. **Unblock the two Huntsville editors the critic is holding.** The drafts
-   for `move in pest control huntsville al` and `office pest control
-   huntsville al` contain the banned staffing promise ("same technician
-   every visit" → should be "familiar local team", AGENTS.md §2). This is
-   the Daily Neuron cleanup agent's lane — it should rewrite the phrase in
-   those two drafts so the next fill run can import them. Huntsville is the
-   office with the AI-Overview collapse, so these are the drafts the
-   Narrator should land first.
-2. **Retry `office pest control birmingham al`** on the next fill run — it
-   errored with a bare `fetch failed` twice (Dec 16 22:05, Dec 17 11:58).
-   If it fails a third consecutive time, treat it as a stuck editor and read
-   the full job log for the request that's failing.
+> **Correction, 2026-12-19** (from the Neuron cleanup pass reviewed on this
+> PR, 2026-12-17): items 1 and 2 as first written overstated the problem.
+> The "same technician" phrase was never in the saved NeuronWriter editors —
+> it was in the Narrator's *unsaved candidate* drafts, which the compliance
+> gate rejected before any import, so there is nothing for the cleanup agent
+> to rewrite; the next fill run writes a fresh candidate. Separately, the
+> critic holds on `move in pest control huntsville al` and `office pest
+> control birmingham al` (Dec 17 18:51 UTC) were a code bug — reviews
+> truncated at the 1500-token cap and parsed as unreadable JSON — fixed in
+> PR #428, not a copy problem. Items 1–2 below are kept as written for the
+> record but are superseded by that correction: the only follow-up is to
+> confirm a later fill run imports Huntsville candidates once #428 lands.
+
+1. ~~**Unblock the two Huntsville editors the critic is holding.**~~ The
+   compliance gate rejected unsaved Narrator candidates containing the
+   banned staffing promise ("same technician every visit" → "familiar local
+   team", AGENTS.md §2); the saved editors were never changed. Nothing to
+   rewrite — superseded, see correction above. Huntsville remains the
+   office with the AI-Overview collapse, so its candidates are still the
+   ones the Narrator should land first once the critic fix (#428) is in.
+2. ~~**Retry `office pest control birmingham al`**~~ — the repeated errors
+   trace to the critic token-cap bug fixed in #428, not a stuck editor.
+   Superseded, see correction above.
 3. **Watch, don't act yet, on the two platform drops.** If the Dec 21 AIV
    run confirms Huntsville AI Overview below ~20 visibility or Birmingham
    AI Mode below ~25, escalate to Phillip with the competitor detail above.
