@@ -1,0 +1,23 @@
+# Dependabot: weekly dependency PRs, grouped and capped so they don't flood the
+# review queue. These PRs run the same guards and Vercel previews as any other
+# and are merged by Phillip like any other PR (they are NOT an auto-merge lane).
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Chicago"
+    open-pull-requests-limit: 2
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    labels: ["dependencies", "hold"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 1
+    labels: ["dependencies", "hold"]

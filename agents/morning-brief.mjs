@@ -418,7 +418,10 @@ Write today's Morning Brief.`;
 
 async function upsertBrief(content) {
   const body = [{ brief_date: briefDate(), content }];
-  const res = await fetch(`${BASE}/morning_brief`, {
+  // on_conflict=brief_date: without it PostgREST matches on the primary key (id),
+  // so a second run on the same Central day hit the unique brief_date index and
+  // failed 409 instead of updating (2026-12-13 05:19 UTC run, brief_date 12-12).
+  const res = await fetch(`${BASE}/morning_brief?on_conflict=brief_date`, {
     method: 'POST',
     headers: sbHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
     body: JSON.stringify(body),
