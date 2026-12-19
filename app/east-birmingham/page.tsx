@@ -27,6 +27,13 @@ export const metadata = {
 
 const cfg: ClusterConfig = {
   "slug": "east-birmingham",
+  "office": {
+    "name": "Birmingham",
+    "phone": "(205) 991-2882",
+    "tel": "2059912882",
+    "street": "2120 16th Ave S, Ste 302",
+    "cityStateZip": "Birmingham, AL 35205"
+  },
   "name": "East Birmingham",
   "h1": "Pest Control in East Birmingham — Trussville, Leeds, Moody & Irondale",
   "intro": [

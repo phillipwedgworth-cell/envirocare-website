@@ -167,9 +167,7 @@ the subpage with a descriptive anchor (e.g. "Huntsville mosquito control"). On t
 service and city, and that the hub isn't also using that exact service+city phrase in its title. Use the `manifold:fix-keyword-cannibalization` skill
 if your client has it. Touch only existing pages: **no new pages, no new claims, no prices**. Mosquito copy stays "reduce", eight treatments March–October, $45/month.
 **Don't touch:** `/madison` vs `/huntsville` (separate towns), the homepage, or Lake Martin (`/` and `/alexander-city` both rank top 6; leave it).
-**Not ours to decide — list for Phillip, don't act:** "mosquito control auburn al" + "auburn mosquito control" = 1,577 impressions,
-but `/auburn` lists pest and termite only (live page, `seo_get_page` 2026-12-18) and Opelika hides mosquito
-(`hidePrograms` in `data/cities.ts`). Whether Auburn gets mosquito service is a service-area ruling. Ignore "bed bug exterminator auburn"
+**Ruled (Phillip, 2026-11-28, reaffirmed 2026-12-19):** no mosquito service in Auburn or Opelika, so leave the 1,577 impressions on "mosquito control auburn al" + "auburn mosquito control" alone. `/auburn` lists pest and termite only (live page, `seo_get_page` 2026-12-18) and Opelika hides mosquito (`hidePrograms` in `data/cities.ts`). Don't add mosquito copy there, and don't chase AI answers that say it's offered. Ignore "bed bug exterminator auburn"
 (bed bugs not offered) and "indoor air quality … alabaster" (458 impressions, not a service).
 **Deliver:** the edit pack (Claude lands it as one PR; it is not `site-autofix`, so it never auto-merges), plus the before table above so the after can be measured in 4–6 weeks.
 

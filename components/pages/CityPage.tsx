@@ -262,7 +262,9 @@ function buildCitySchema(city: City) {
       addressCountry: 'US',
     },
     ...(nap ? { geo: { '@type': 'GeoCoordinates', latitude: nap.lat, longitude: nap.lng } } : {}),
-    areaServed: { '@type': 'City', name: city.name, addressRegion: 'AL', addressCountry: 'US' },
+    // City has no addressRegion property (Ahrefs schema validation, 32 pages, 2026-12-14);
+    // the state goes on containedInPlace instead.
+    areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'State', name: 'Alabama' } },
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '17:00' }],
     hasOfferCatalog: SERVICE_CATALOG,
     sameAs,
@@ -383,6 +385,7 @@ export default function CityPage({ slug }: { slug: string }) {
                 <div className="prog-desc">
                   {city.programCopy?.mosquito?.description ?? '30-day yard barrier March–October. Make your outdoor space livable again.'}
                   {city.slug === 'huntsville' && <> See <a href="/huntsville-mosquito-control" style={{ color: 'var(--green-dk)', fontWeight: 700 }}>mosquito control in Huntsville</a> for the schedule and pricing.</>}
+                  {city.slug === 'decatur' && <> See <a href="/decatur-mosquito-control" style={{ color: 'var(--green-dk)', fontWeight: 700 }}>mosquito control in Decatur</a> for local treatment details.</>}
                 </div>
                 <ul className="prog-features">{(city.programCopy?.mosquito?.features ?? ['March–October coverage', '30-day refresh', 'Applied according to label directions once dry']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
                 <a href="/services/mosquito" className="prog-link">Learn more →</a></div></div>
