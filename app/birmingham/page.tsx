@@ -143,7 +143,7 @@ const jsonLd = {
       "@type": "Service",
       serviceType: "Pest Control",
       provider: { "@type": "LocalBusiness", "@id": "https://www.envirocarellc.com/#birmingham", name: "EnviroCare Pest Services", address: { "@type": "PostalAddress", streetAddress: "2120 16th Ave S, Ste 302", addressLocality: "Birmingham", addressRegion: "AL", postalCode: "35205", addressCountry: "US" } },
-      areaServed: { "@type": "City", name: "Birmingham", addressRegion: "AL" },
+      areaServed: { "@type": "City", name: "Birmingham", containedInPlace: { "@type": "State", name: "Alabama" } },
       name: "Pest Control & Exterminator Service Birmingham AL",
       description:
         "Bi-monthly exterior perimeter pest control for Birmingham homes — $35/month on ACH or $70 per visit. Covers 30+ Alabama pests with free re-services between visits.",
