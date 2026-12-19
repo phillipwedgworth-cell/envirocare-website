@@ -61,7 +61,7 @@ if (fs.existsSync(canonicalPath)) {
 const quoteSource = read('app/api/quote/route.ts');
 const requestBody = { name: 'Test Visitor', phone: '2055550100', zip: '35611', email: 'example@example.invalid' };
 function quoteHarness({ stored = true, email = { data: { id: 'test-message' }, error: null }, throws = false } = {}) {
-  const calls = [], inserts = [], notifications = [], statuses = [];
+  const calls = [], inserts = [], notifications = [], statuses = [], texts = [];
   class MockResend {
     emails = { send: async message => { calls.push('email'); notifications.push(message); if (throws) throw new Error('Provider rejected'); return email; } };
   }
@@ -76,14 +76,21 @@ function quoteHarness({ stored = true, email = { data: { id: 'test-message' }, e
     '@/lib/env-url': { cleanEnv: name => ({ SUPABASE_URL: 'https://example.invalid', SUPABASE_SERVICE_ROLE_KEY: 'unit-test-only' }[name] || '') },
     '@/data/zip-to-office': routing,
     '@/lib/leads/screen': screenModule,
+    '@/lib/leads/lead-text': { textLeadOwner: async lead => { texts.push(lead); return 'dry_run'; } },
   });
-  return { submit: (body = requestBody) => exports.POST({ json: async () => body }), calls, inserts, notifications, statuses };
+  return { submit: (body = requestBody) => exports.POST({ json: async () => body }), calls, inserts, notifications, statuses, texts };
 }
 await test('DB and accepted notification succeed; store precedes email', async () => {
   const h = quoteHarness(), r = await h.submit();
   assert.equal(r.status, 200); assert.equal(r.body.stored, true); assert.equal(r.body.emailed, true);
   assert.deepEqual(h.calls, ['store', 'email']);
   assert.deepEqual(Array.from(h.notifications[0].to), ['phillipwedgworth@gmail.com', 'service@envirocarellc.com']);
+});
+await test('A stored lead is handed to the owner text once, with its id; an unstored one is not', async () => {
+  const h = quoteHarness(); await h.submit();
+  assert.equal(h.texts.length, 1); assert.equal(h.texts[0].id, 'test-lead');
+  const h2 = quoteHarness({ stored: false }); await h2.submit();
+  assert.equal(h2.texts.length, 0);
 });
 await test('SDK-resolved error cannot be reported as an accepted email', async () => {
   const h = quoteHarness({ email: { data: null, error: { message: 'Invalid sender' } } });
@@ -259,6 +266,44 @@ await test('Article calendar date stays October 12 in Central time', () => {
 await test('Wide article content has scoped mobile overflow protection', () => {
   assert.ok(/\.bpp-body table\s*\{[^}]*overflow-x:\s*auto/.test(blogSource));
   assert.ok(/\.bpp-body img\s*\{[^}]*max-width:\s*100%/.test(blogSource));
+});
+// Lead text to the owner: Captivated wants { from, to, text } (its OpenAPI, read
+// 2026-12-17). The first live send used { to, body } and got HTTP 500
+// "The from URI is required". These pin the payload; no network is reached.
+function leadTextHarness(env) {
+  const calls = [];
+  const lt = load(read('lib/leads/lead-text.ts'), 'lib/leads/lead-text.ts', {
+    'node:crypto': require('node:crypto'),
+    '@/lib/env-url': { cleanEnv: (k, f = '') => String(lt.context.process.env[k] ?? f).trim() },
+  });
+  lt.context.process.env = env;
+  lt.context.fetch = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return { ok: true, status: 200, text: async () => '{"job_id":"j1"}' }; };
+  return { mod: lt.exports, calls };
+}
+await test('Lead text sends from the Captivated line to every owner number, as text', async () => {
+  const { mod, calls } = leadTextHarness({ CAPTIVATED_API: 'k', LEAD_TEXT_FROM: '(205) 555-0101', LEAD_TEXT_TO: '+12055550102, 205-555-0103', LEAD_TEXT_ENABLED: '1' });
+  const r = await mod.captivatedSendOne(['+12055550102', '205-555-0103'], 'hello');
+  assert.equal(r.status, 'sent'); assert.equal(calls.length, 1);
+  assert.ok(calls[0].url.endsWith('/messages/bulk_create'));
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[0].body)), { messages: [
+    { from: 'tel:+12055550101', to: 'tel:+12055550102', text: 'hello', type: 'message' },
+    { from: 'tel:+12055550101', to: 'tel:+12055550103', text: 'hello', type: 'message' },
+  ] });
+});
+await test('Lead text without a sending line fails closed and calls nothing', async () => {
+  const { mod, calls } = leadTextHarness({ CAPTIVATED_API: 'k', LEAD_TEXT_TO: '+12055550102' });
+  const r = await mod.captivatedSendOne('+12055550102', 'hello');
+  assert.equal(r.status, 'failed'); assert.equal(calls.length, 0);
+});
+await test('Owner text goes to LEAD_TEXT_TO and LEAD_TEXT_ALSO_TO, once each', async () => {
+  const { mod, calls } = leadTextHarness({ CAPTIVATED_API: 'k', LEAD_TEXT_FROM: '2055550101', LEAD_TEXT_TO: '2055550102', LEAD_TEXT_ALSO_TO: '205-555-0103, 2055550102', LEAD_TEXT_ENABLED: '1' });
+  const status = await mod.textLeadOwner({ id: 'x', firstName: 'A', lastName: 'B', phone: '2055550199', zip: '35007', officeName: 'Alabaster' }, null);
+  assert.equal(status, 'sent'); assert.equal(calls.length, 1);
+  assert.deepEqual(Array.from(calls[0].body.messages, m => m.to), ['tel:+12055550102', 'tel:+12055550103']);
+});
+await test('Owner number list keeps valid US numbers once and drops junk', () => {
+  const { mod } = leadTextHarness({});
+  assert.deepEqual(Array.from(mod.phoneList('+1 (205) 555-0102,2055550102; 123, tel:+12055550103')), ['tel:+12055550102', 'tel:+12055550103']);
 });
 console.log(`\n${passed} passed; ${failed} failed. No external services contacted.`);
 if (failed) process.exitCode = 1;

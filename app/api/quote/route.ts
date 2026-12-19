@@ -24,6 +24,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cleanEnv } from "@/lib/env-url";
 import { officeForZip, isInServiceArea, type OfficeId } from "@/data/zip-to-office";
 import { screenSubmission, OUT_OF_AREA_MESSAGE } from "@/lib/leads/screen";
+import { textLeadOwner } from "@/lib/leads/lead-text";
 
 export const dynamic = "force-dynamic";
 
@@ -432,6 +433,24 @@ export async function POST(request: Request) {
       console.error("[quote] lead stored but email failed:", emailError, {
         leadId: stored.id,
       });
+    }
+
+    // 3b. Text the lead owner (Todd) via Captivated. Off unless LEAD_TEXT_ENABLED=1;
+    //     otherwise only a dry-run record is written to lead_events. Never throws.
+    if (stored.ok) {
+      await textLeadOwner(
+        {
+          id: stored.id,
+          firstName: lead.firstName,
+          lastName: lead.lastName,
+          phone: lead.phone,
+          address: lead.address,
+          zip: lead.zip,
+          serviceType: lead.serviceType,
+          officeName: office.name,
+        },
+        getSupabase(),
+      ).catch(() => undefined);
     }
 
     // 4. Only a total loss is an error. If NEITHER path held the lead, say so
