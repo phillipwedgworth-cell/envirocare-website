@@ -383,6 +383,7 @@ export default function CityPage({ slug }: { slug: string }) {
                 <div className="prog-desc">
                   {city.programCopy?.mosquito?.description ?? '30-day yard barrier March–October. Make your outdoor space livable again.'}
                   {city.slug === 'huntsville' && <> See <a href="/huntsville-mosquito-control" style={{ color: 'var(--green-dk)', fontWeight: 700 }}>mosquito control in Huntsville</a> for the schedule and pricing.</>}
+                  {city.slug === 'decatur' && <> See <a href="/decatur-mosquito-control" style={{ color: 'var(--green-dk)', fontWeight: 700 }}>mosquito control in Decatur</a> for local treatment details.</>}
                 </div>
                 <ul className="prog-features">{(city.programCopy?.mosquito?.features ?? ['March–October coverage', '30-day refresh', 'Applied according to label directions once dry']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
                 <a href="/services/mosquito" className="prog-link">Learn more →</a></div></div>

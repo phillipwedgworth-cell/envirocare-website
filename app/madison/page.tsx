@@ -389,7 +389,7 @@ export default function MadisonPage() {
                 "No year-round contract",
                 "Treatments use EPA-registered products",
               ],
-              cta: "/services/mosquito",
+              cta: "/madison-mosquito-control",
             },
             {
               icon: "🕷️",
@@ -431,7 +431,7 @@ export default function MadisonPage() {
                   ...sans,
                 }}
               >
-                Learn more →
+                {cta === "/madison-mosquito-control" ? "Mosquito control in Madison" : "Learn more"} →
               </Link>
             </div>
           ))}
