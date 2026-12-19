@@ -74,7 +74,7 @@ instead of live data. On Jul 25 alone, five confident conclusions were wrong:
 |---|---|---|---|
 | Alabaster (Birmingham metro) | 2025 Butler Rd, Alabaster, AL 35007 | (205) 940-6360 | 62134 |
 | Alexander City | 1785 Tallapoosa St, Alexander City, AL 35010 | (256) 234-6162 | 62135 |
-| Huntsville | 7027 Old Madison Pike NW Ste 108, Huntsville, AL 35806 | (256) 937-7676 | 63766 |
+| Huntsville | 7027 Old Madison Pike, Ste 108, Huntsville, AL 35806 | (256) 937-7676 | 63766 |
 | **Birmingham** (added 2026-08-05) | **2120 16th Ave S, Ste 302, Birmingham, AL 35205** | **(205) 991-2882** | 62136 — GBP verified 2026-09-05 |
 
 ✅ **The Birmingham office IS now GBP-verified** (was not, until Sep 2026).
@@ -383,6 +383,10 @@ terms of the agreement` should appear too.
   and go stale (one page said 247 while another said 228 for the same office).
 - **Competitor names.** Never in customer-facing copy.
 - **Generation.** EnviroCare is **fourth generation**. Never third.
+- **1958 line (Phillip, 2026-12-19): two approved forms.** "The Wedgworth family's Alabama
+  pest-control history began in Alexander City in 1958" and "the family has been doing pest
+  control in Alabama since 1958" are both fine. Do not rewrite one into the other. Never
+  "founded in 1958" or "EnviroCare since 1958" (the company itself began in 1993).
 
 ## 3. Retired services and areas — a diff reintroducing these is a regression
 
@@ -427,6 +431,9 @@ terms of the agreement` should appear too.
   2026-12-16 ("ross bridge can stay at 991"): the page, directory listing and
   mapping all carry 991-2882 / 2120 16th Ave S. Until then `/ross-bridge` showed
   the Alabaster line only because no office was configured.
+- **Huntsville address form (Phillip, 2026-12-19):** `7027 Old Madison Pike, Ste 108`, with
+  no "NW", the form in `data/offices.ts` and the site schema. Do not add "NW". Bing already
+  shows this form; Yelp still shows neither "NW" nor the suite.
 - A Birmingham-region page must never show the Huntsville number, or the
   reverse. Seven city pages had this wrong in their **meta descriptions**.
 
@@ -450,6 +457,8 @@ JSON-LD block that contradicts it.
   figure such as "$30/month" or "$43.33/month" — $45 and $65 ARE the monthly
   prices now, so a second one contradicts them
 - **Tick and flea are quoted, never priced on-page** (`listOnPricingPage: false`)
+- **Fire ant treatment carries a one-year warranty** (Phillip, 2026-12-19: a real offer). Do not
+  remove it or flag it. "Warranty" stays banned next to the $1M termite figure (section 1).
 - **Interior on the bi-monthly pest plan (Phillip, 2026-12-01):** "for bimonthly yes if
   needed or need a respray." Visits are exterior-first; interior treatment is done when
   needed, and re-service between visits is at no extra charge. Correct wording: "interior

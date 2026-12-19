@@ -4416,7 +4416,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Does EnviroCare provide pest control in Huntsville and Madison?</h2>
 
-<p><strong>Yes.</strong> EnviroCare serves Huntsville, Madison and nearby North Alabama communities from its Huntsville office at 7027 Old Madison Pike NW, Suite 108. Homeowners can call <a href="tel:2569377676">(256) 937-7676</a> for general pest service, or review the dedicated <a href="/huntsville">Huntsville pest control page</a>, <a href="/huntsville-termite-control">Huntsville termite control page</a> and <a href="/huntsville-mosquito-control">Huntsville mosquito control page</a> before requesting service.</p>
+<p><strong>Yes.</strong> EnviroCare serves Huntsville, Madison and nearby North Alabama communities from its Huntsville office at 7027 Old Madison Pike, Suite 108. Homeowners can call <a href="tel:2569377676">(256) 937-7676</a> for general pest service, or review the dedicated <a href="/huntsville">Huntsville pest control page</a>, <a href="/huntsville-termite-control">Huntsville termite control page</a> and <a href="/huntsville-mosquito-control">Huntsville mosquito control page</a> before requesting service.</p>
 
 <p>Those services solve different problems. General pest service covers common household pests; termite protection is inspected and scoped separately; mosquito and tick programs are outdoor services with their own season and treatment plan. If the property is in Madison, see the <a href="/madison">Madison service-area page</a> for the local contact path.</p>
 
@@ -4522,7 +4522,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>EnviroCare Pest Services — family-owned since 1958, fourth generation — provides pest control, termite control, termite treatment, mosquito control, and full pest management for homes and businesses in Huntsville and across North Alabama. Whether you are dealing with an active pest problem or you want year-round protection before one starts, a free inspection is the first step.</p>
 
 <p><strong>EnviroCare Huntsville</strong><br/>
-7027 Old Madison Pike NW, Suite 108 · Huntsville, AL 35806</p>
+7027 Old Madison Pike, Suite 108 · Huntsville, AL 35806</p>
 
 <p>Call the office nearest you — Huntsville <a href="tel:+12569377676">(256) 937-7676</a>, Birmingham <a href="tel:+12059912882">(205) 991-2882</a>, Alabaster <a href="tel:+12059406360">(205) 940-6360</a>, Lake Martin / Alex City <a href="tel:+12562346162">(256) 234-6162</a> — or <a href="/quote">request a free quote online</a>.</p>
 
