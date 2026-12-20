@@ -5764,7 +5764,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'How to Identify Termites in Alabama: Signs of Termite Activity, Termite Swarms, and Pest Control Services for Alabama Homes',
     excerpt: 'Alabama sits in one of the highest termite infestation probability zones in the United States, and your homeowners insurance almost certainly excludes termite damage. Learn every termite species found in Alabama, when termites swarm, signs of termite activity, how to tell termites from ants, and what to do when you find evidence.',
     publishedAt: '2026-05-19',
-    updatedAt: '2026-10-12',
+    updatedAt: '2026-12-20',
     author: 'Kevin Wedgworth',
     category: 'Termites',
     readMinutes: 18,
@@ -5891,9 +5891,12 @@ export const BLOG_POSTS: BlogPost[] = [
 <h3>Does homeowners insurance cover termite damage?</h3>
 <p>Essentially never. Insurers treat termite damage as preventable maintenance and exclude it from standard homeowners insurance policies. This is why a standing termite control program with annual inspection matters — termites usually cause damage over years, not months, and the cost of repair far exceeds the cost of prevention and monitoring. For the details, see <a href="/blog/homeowners-insurance-termite-damage-alabama">does homeowners insurance cover termite damage in Alabama</a>.</p>
 
+<h3>Do I need a termite report to buy or sell a house in Alabama?</h3>
+<p>A home sale or refinance in Alabama may require the Official Alabama Wood Infestation Inspection Report, often called a WDO or termite letter. It is a separate, paid service, not the free termite protection inspection described above. Confirm which report your lender or closing attorney needs, then see how to <a href="/services/wdo-letters">request a WDO termite letter</a> and call the office nearest the property to discuss the fee, access and closing date.</p>
+
 <h2>Termite inspection and pest control services in Birmingham, Huntsville, and across Alabama</h2>
 
-<p>EnviroCare Pest Services — family-owned since 1958, fourth generation — provides termite inspection, termite and pest control, and full pest management across central and north Alabama. Whether you are seeing swarmers, finding mud tubes, or just want to protect your home before termite season, a free termite inspection is the first step. We identify the termite species, assess the damage, and recommend the right termite control program for your home.</p>
+<p>EnviroCare Pest Services is a fourth-generation, family-owned company, and the family has been doing pest control in Alabama since 1958. EnviroCare provides termite inspection, termite and pest control, and full pest management across central and north Alabama. Whether you are seeing swarmers, finding mud tubes, or just want to protect your home before termite season, a free termite inspection is the first step. We identify the termite species, assess the damage, and recommend the right termite control program for your home.</p>
 
 <p>Call the office nearest you — Birmingham <a href="tel:+12059912882">(205) 991-2882</a>, Alabaster <a href="tel:+12059406360">(205) 940-6360</a>, Lake Martin / Alex City <a href="tel:+12562346162">(256) 234-6162</a>, or Huntsville <a href="tel:+12569377676">(256) 937-7676</a> — or <a href="/quote">request a free quote online</a>.</p>
 
