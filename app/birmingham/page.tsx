@@ -326,6 +326,11 @@ export default function BirminghamPage() {
             our <Link href="/services/pest-control" style={{ color: F, fontWeight: 700 }}>pest control plans</Link>, or{" "}
             <Link href="/services/commercial" style={{ color: F, fontWeight: 700 }}>commercial pest control</Link> for Birmingham businesses.
           </p>
+          <p style={{ maxWidth: 760, margin: "0.8rem auto 0", textAlign: "center", color: "#4b5563", lineHeight: 1.7 }}>
+            Buying or selling a Birmingham home? A closing report is separate from the free termite protection inspection. Learn how to request a{" "}
+            <Link href="/services/wdo-letters" style={{ color: F, fontWeight: 700 }}>WDO termite letter</Link>{" "}
+            and confirm the fee and closing timeline with our office.
+          </p>
         </section>
 
         {/* BIRMINGHAM SUBURBS — internal links to deep pages */}
