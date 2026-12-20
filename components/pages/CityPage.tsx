@@ -378,7 +378,8 @@ export default function CityPage({ slug }: { slug: string }) {
               <div className="prog-body"><div className="prog-name">Termite Protection</div><div className="prog-desc">{city.programCopy?.termite?.description ?? 'Sentricon® Always Active™ bait stations, no drilling — with $1M EnviroCare repair coverage available on qualifying homes.'}</div>
                 <ul className="prog-features">{(city.programCopy?.termite?.features ?? ['$1M EnviroCare coverage on qualifying homes', 'No drilling, no tanks', 'WDO letters as low as $125']).map(feature => <li key={feature}><span className="prog-chk">✓</span>{feature}</li>)}</ul>
                 <a href={termiteLinkForCity(city.slug).href} className="prog-link">{termiteLinkForCity(city.slug).href === "/services/termite-control" ? "Learn more" : termiteLinkForCity(city.slug).label} →</a>
-                {COVERAGE_FAQ_CITIES.has(city.slug) && <><br /><a href="/faq/termite-warranty" className="prog-link">How EnviroCare&apos;s termite damage repair coverage works →</a></>}</div></div>
+                {COVERAGE_FAQ_CITIES.has(city.slug) && <><br /><a href="/faq/termite-warranty" className="prog-link">How EnviroCare&apos;s termite damage repair coverage works →</a></>}
+                {["huntsville", "alabaster", "alexander-city"].includes(city.slug) && <><br /><a href="/services/wdo-letters" className="prog-link">WDO letters for real estate closings (separate paid service) →</a></>}</div></div>
             {!city.hidePrograms?.includes('mosquito') && (
             <div className="prog-card"><div className="prog-art prog-art-3"><div className="prog-art-grid"></div></div>
               <div className="prog-body"><div className="prog-name">Mosquito Control</div>
