@@ -122,10 +122,10 @@ const jsonLd = {
         },
         {
           "@type": "Question",
-          name: "Do you offer termite inspections before buying a home in Madison?",
+          name: "Do you offer WDO inspection letters for real estate closings?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. We provide WDO (Wood Destroying Organism) inspection letters accepted by lenders and real estate transactions in Alabama. Call the Huntsville office at (256) 937-7676 to schedule.",
+            text: "Yes. We provide the Official Alabama Wood Infestation Inspection Report for transactions requiring it. This is a separately quoted, paid service, not the free termite protection inspection. Confirm the report your closing professional requires and call the Huntsville office at (256) 937-7676 to discuss the fee, property access and closing date.",
           },
         },
         {
@@ -658,7 +658,7 @@ export default function MadisonPage() {
             },
             {
               q: "Do you offer WDO inspection letters for real estate closings?",
-              a: "Yes. We provide Wood Destroying Organism (WDO) inspection letters accepted by lenders and real estate transactions in Alabama. Call the Huntsville office at (256) 937-7676 to schedule an inspection.",
+              a: "Yes. We provide the Official Alabama Wood Infestation Inspection Report for transactions requiring it. This is a separately quoted, paid service, not the free termite protection inspection. Confirm the report your closing professional requires and call the Huntsville office at (256) 937-7676 to discuss the fee, property access and closing date.",
             },
             {
               q: "How does the free termite inspection work?",
@@ -702,6 +702,13 @@ export default function MadisonPage() {
             </details>
           ))}
         </div>
+        <p style={{ margin: "22px 0 0", fontSize: 14.5, lineHeight: 1.75, color: "#374151" }}>
+          Closing on a home in Madison? Read about{" "}
+          <Link href="/services/wdo-letters" style={{ color: G, fontWeight: 700 }}>
+            Alabama WDO letters for home sales
+          </Link>{" "}
+          and what information to provide when scheduling.
+        </p>
       </section>
 
       {/* ── FINAL CTA ── */}
