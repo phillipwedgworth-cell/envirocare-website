@@ -197,7 +197,28 @@ async function fetchScoreboard() {
   const rows = arr(pageRows);
   const dates = [...new Set(rows.map((r) => r.snapshot_date))].sort().reverse();
   const [cur, prev] = [dates[0], dates[1]];
-  const byPage = (date) => Object.fromEntries(rows.filter((r) => r.snapshot_date === date).map((r) => [stripHost(r.page), r]));
+  // Several GSC rows map to one path (http vs https, www vs bare host). The
+  // old Object.fromEntries kept whichever came last, so on 2026-12-19 a stray
+  // `http://envirocarellc.com/` row with 1 impression replaced the real
+  // homepage row (828 impressions) and the brief reported a fake "position
+  // collapse" (Sunday audit 2026-12-20, R6). Sum clicks and impressions and
+  // weight position by impressions, as content-results.mjs does.
+  const byPage = (date) => {
+    const acc = {};
+    for (const r of rows.filter((x) => x.snapshot_date === date)) {
+      const k = stripHost(r.page);
+      const imp = num(r.impressions) || 0;
+      const a = (acc[k] ||= { page: k, clicks: 0, impressions: 0, posWeight: 0, posFallback: null });
+      a.clicks += num(r.clicks) || 0;
+      a.impressions += imp;
+      if (num(r.position) != null) {
+        a.posWeight += num(r.position) * imp;
+        if (a.posFallback == null) a.posFallback = num(r.position);
+      }
+    }
+    for (const a of Object.values(acc)) a.position = a.impressions > 0 ? a.posWeight / a.impressions : a.posFallback;
+    return acc;
+  };
   const C = byPage(cur), P = byPage(prev);
   const pageLines = MONEY_PAGES.map((pg) => {
     const c = C[pg], p = P[pg];
