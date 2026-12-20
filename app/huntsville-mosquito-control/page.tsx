@@ -36,7 +36,7 @@ const c: ComboContent = {
   h1Accent: "Built for the Tennessee Valley.",
   intro: [
     "EnviroCare provides seasonal mosquito control for Huntsville-area homes, with eight scheduled yard treatments from March through October. The program focuses on shaded places where mosquitoes rest, such as foliage, fence lines and areas under decks.",
-    "We also provide seasonal mosquito control for commercial properties in the Huntsville area. Service is dispatched from our Huntsville office at 7027 Old Madison Pike NW, Suite 108, (256) 937-7676.",
+    "We also provide seasonal mosquito control for commercial properties in the Huntsville area. Service is dispatched from our Huntsville office at 7027 Old Madison Pike, Suite 108, (256) 937-7676.",
     `An average-size residential yard is $${mosquitoMonthly} per month with equal ACH payments across the year. Request a yard inspection for a firm price based on your property.`,
   ],
   anglesHeading: "Huntsville's mosquito map, street by street",
