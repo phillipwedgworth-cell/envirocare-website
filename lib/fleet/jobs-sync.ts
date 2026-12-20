@@ -36,6 +36,10 @@ export async function syncJobsDay(day: string) {
     with_chemicals: rows.filter((r) => r.has_chemicals).length,
     chemical_rows: rows.reduce((n, r) => n + (r.chemicals?.length || 0), 0),
     detail_errors: rows.filter((r) => r.detail_error !== null).length,
+    // Per-tech split. On 12/16-12/17 the detail call failed on 22 of 22 Zane jobs
+    // and 24 of 27 Kaleb jobs while everyone else had 1 failure in 94, and the
+    // day total alone hid it (Sunday audit 2026-12-20, R1).
+    detail_errors_by_route: detailErrorsByRoute(rows),
     kept_earlier_detail: 0,
     removed: 0,
     stored: 0,
@@ -68,6 +72,29 @@ export async function syncJobsDay(day: string) {
 
   stats.stored = (await sbSelect("fleet_jobs", `report_date=eq.${day}&source=eq.fieldster_api&select=appt`)).length;
   return stats;
+}
+
+export function detailErrorsByRoute(rows: { route: string | null; detail_error: number | null }[]) {
+  const by: Record<string, { jobs: number; errors: number }> = {};
+  for (const r of rows) {
+    const k = r.route || "(no route)";
+    const a = (by[k] ||= { jobs: 0, errors: 0 });
+    a.jobs++;
+    if (r.detail_error !== null) a.errors++;
+  }
+  return by;
+}
+
+/** A warning for the run log when detail errors are high overall (over 25%) or
+ *  one tech's route is mostly unreadable (half or more of 5+ jobs). Empty when fine. */
+export function detailErrorWarning(stats: { jobs: number; detail_errors: number; detail_errors_by_route?: Record<string, { jobs: number; errors: number }> }) {
+  const routes = Object.entries(stats.detail_errors_by_route || {})
+    .filter(([, v]) => v.jobs >= 5 && v.errors / v.jobs >= 0.5)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .map(([k, v]) => `${k} ${v.errors}/${v.jobs}`);
+  const high = stats.jobs > 0 && stats.detail_errors / stats.jobs > 0.25;
+  if (!high && !routes.length) return "";
+  return ` — HIGH DETAIL ERRORS${high ? ` (${Math.round((100 * stats.detail_errors) / stats.jobs)}% of jobs)` : ""}${routes.length ? `: chemicals unreadable for ${routes.join(", ")}` : ""}`;
 }
 
 /** One agent_runs row per run, so the watchdog and the report routines can see it ran. */

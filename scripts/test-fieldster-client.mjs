@@ -50,14 +50,21 @@ const healthyRoutes = (u) => {
   const p = u.pathname.replace("/api/", "");
   if (p === "customers") return { status: 200, body: [{ id: 42 }] };
   if (p === "invoices") return { status: 200, body: [{ balance: "10.00", due_date: "2026-11-01", billing_customer: { id: 42, customer_number: "A1", customer_name: "Test" } }] };
-  if (p === "appointments") return { status: 200, body: [{ appointment_date: "2026-11-20", status: "completed" }] };
+  if (p === "appointments") return { status: 200, body: [{ id: 7, appointment_date: "2026-11-20", status: "completed", route: { name: "Tech A" } }] };
+  if (/^appointments\/\d+$/.test(p)) return { status: 200, body: {} };
   if (p === "agreements") return { status: 200, body: [{ id: 9 }] };
   if (p === "Customers/Storedcards") { assert.equal(u.searchParams.get("customer_id"), "42"); return { status: 200, body: [] }; }
   return { status: 404 };
 };
 let res = await runChecks({ config, fetchImpl: fake(healthyRoutes) });
 assert.equal(summarize(res).failed.length, 0, "healthy API passes");
-assert.equal(res.length, 5);
+assert.equal(res.length, 6);
+
+// The 2026-12-16 failure mode: the list works, the detail call answers 500.
+res = await runChecks({ config, fetchImpl: fake((u) => /\/appointments\/\d+$/.test(u.pathname) ? { status: 500 } : healthyRoutes(u)) });
+const det = summarize(res).failed;
+assert.equal(det.map((x) => x.path).join(), "appointments/{id}", "detail-call failures fail the health check");
+assert.match(det[0].note, /1\/1 detail calls failed/);
 
 // A renamed invoice field fails the run and names the field, not the data.
 res = await runChecks({ config, fetchImpl: fake((u) => u.pathname.endsWith("/invoices") ? { status: 200, body: [{ balance: "1", dueDate: "x", billing_customer: { id: 1, customer_number: "A", customer_name: "B" } }] } : healthyRoutes(u)) });
@@ -77,4 +84,4 @@ assert.equal(calls.length, 1);
 res = await runChecks({ config, fetchImpl: fake((u) => u.pathname.endsWith("/Customers/Storedcards") ? { status: 405 } : healthyRoutes(u)) });
 assert.equal(summarize(res).failed.map((x) => x.path).join(), "Customers/Storedcards");
 
-console.log("✓ Fieldster client: GET-only, Key7-Authentication, snake_case paging, key redacted; health check catches renamed fields, 401 and stored-card route changes");
+console.log("✓ Fieldster client: GET-only, Key7-Authentication, snake_case paging, key redacted; health check catches renamed fields, 401, stored-card route changes and appointment-detail failures");

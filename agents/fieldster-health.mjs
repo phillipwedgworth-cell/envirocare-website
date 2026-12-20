@@ -15,8 +15,11 @@
 // are still present. It records only statuses, row counts and missing FIELD
 // NAMES — never customer data, never stored-card bodies, never the API key.
 //
-// WHAT IT DOES NOT DO: write anything to Fieldster, read chemical usage (the API
-// has none; CHE-100D still needs the report screen), or touch payments.
+// It also tests the appointment DETAIL call on up to 25 recent jobs (statuses
+// only), because the chemical checks read chemicals from it (added 2026-12-20).
+//
+// WHAT IT DOES NOT DO: write anything to Fieldster, store chemical data, or
+// touch payments.
 //
 //   node agents/fieldster-health.mjs            # run the checks
 //   node agents/fieldster-health.mjs --dry-run  # print the plan, no network
@@ -77,6 +80,14 @@ export async function runChecks({ config = fieldsterConfig(), fetchImpl = fetch 
     if (r.status === 401) break;
   }
 
+  // Appointment DETAIL call. The list call above can be fine while the detail
+  // call fails: on 12/16-12/17 it returned HTTP 500 for 22 of 22 Zane jobs and
+  // 24 of 27 Kaleb jobs, and this check kept saying "5 checks passed" because
+  // it never made one (Sunday audit 2026-12-20, R1). The chemical checks read
+  // chemicals only from the detail record. Sample up to 25 recent appointments,
+  // retry each failure once, fail above 25% errors. Statuses only are kept.
+  if (!results.some((r) => r.status === 401)) results.push(await detailCheck({ config, fetchImpl }));
+
   // Stored-card endpoint: status only, body never read. 200 or 404 means the
   // route and its customer_id parameter are still accepted; 400/405 is the
   // failure mode seen 2026-10-30.
@@ -91,6 +102,42 @@ export async function runChecks({ config = fieldsterConfig(), fetchImpl = fetch 
     results.push(r);
   }
   return results;
+}
+
+export async function detailCheck({ config, fetchImpl, sample = 25, maxErrorRate = 0.25 } = {}) {
+  const r = { name: "appointment detail (chemicals)", path: "appointments/{id}", status: 0, rows: null, missing: [], ok: false, note: "" };
+  try {
+    const list = await fieldsterGet("appointments", { page: 0, page_size: 500, appointment_date_start: daysAgo(3), appointment_date_end: daysAgo(1) }, { config, fetchImpl, timeoutMs: 90_000 });
+    r.status = list.status;
+    const rows = list.ok ? (rowsOf(list.data) || []) : null;
+    if (!rows) { r.note = `appointment list HTTP ${list.status}`; return r; }
+    // Up to 3 jobs per tech route, so a failure tied to one route is sampled.
+    const perRoute = {};
+    const ids = [];
+    for (const a of rows) {
+      if (String(a.status || "").toLowerCase() === "cancelled" || a.id == null) continue;
+      const route = a.route?.name || "(none)";
+      if ((perRoute[route] = (perRoute[route] || 0) + 1) > 3) continue;
+      ids.push(a.id);
+      if (ids.length >= sample) break;
+    }
+    if (!ids.length) { r.note = "no recent appointments to test the detail call on"; return r; }
+    let errors = 0;
+    const codes = {};
+    for (const id of ids) {
+      let res = await fieldsterGet(`appointments/${id}`, {}, { config, fetchImpl, readBody: false, timeoutMs: 30_000 }).catch(() => ({ ok: false, status: 0 }));
+      if (!res.ok) res = await fieldsterGet(`appointments/${id}`, {}, { config, fetchImpl, readBody: false, timeoutMs: 30_000 }).catch(() => ({ ok: false, status: 0 }));
+      if (!res.ok) { errors++; codes[res.status] = (codes[res.status] || 0) + 1; }
+    }
+    r.rows = ids.length;
+    r.status = errors ? Number(Object.keys(codes)[0]) || 0 : 200;
+    r.ok = errors / ids.length <= maxErrorRate;
+    const codeText = Object.entries(codes).map(([c, n]) => `HTTP ${c || "no answer"} ×${n}`).join(", ");
+    r.note = errors ? `${errors}/${ids.length} detail calls failed after a retry (${codeText})${r.ok ? "" : ": chemicals unreadable for those jobs"}` : "";
+  } catch (e) {
+    r.note = e.message;
+  }
+  return r;
 }
 
 export function summarize(results) {

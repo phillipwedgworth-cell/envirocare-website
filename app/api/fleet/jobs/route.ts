@@ -9,7 +9,7 @@
 // which Vercel Authentication already limits to signed-in team members.
 import { NextRequest, NextResponse } from "next/server";
 import { skipIfDuplicateProject } from "@/lib/cron-guard";
-import { syncJobsDay, logSyncRun } from "@/lib/fleet/jobs-sync";
+import { syncJobsDay, logSyncRun, detailErrorWarning } from "@/lib/fleet/jobs-sync";
 import { syncDays } from "@/lib/fleet/sync-days";
 
 export const dynamic = "force-dynamic";
@@ -45,11 +45,14 @@ export async function GET(req: NextRequest) {
     }
   })));
 
+  // High detail errors stay status 'ok' on purpose: the cloud chemical checks and
+  // tech stops need an 'ok' row to run, and they already list the unreadable jobs.
+  // The warning goes in the output text, where the watchdog and the reports see it.
   const failed = results.filter((r) => !r.ok).length;
   const status = !results.length ? "ok" : failed === 0 ? "ok" : failed < results.length ? "partial" : "error";
   const output = results.length
     ? results.map((r) => r.ok
-      ? `${r.day}: ${r.jobs} jobs, ${r.finished} finished (${r.posted} posted), ${r.with_chemicals} with chemicals (${r.chemical_rows} lines), ${r.detail_errors} detail errors (${r.kept_earlier_detail} kept from an earlier pull), ${r.removed} removed, ${r.stored} stored`
+      ? `${r.day}: ${r.jobs} jobs, ${r.finished} finished (${r.posted} posted), ${r.with_chemicals} with chemicals (${r.chemical_rows} lines), ${r.detail_errors} detail errors (${r.kept_earlier_detail} kept from an earlier pull), ${r.removed} removed, ${r.stored} stored${detailErrorWarning(r as Parameters<typeof detailErrorWarning>[0])}`
       : `${r.day}: FAILED ${r.error}`).join("; ")
     : `${plan.run}: no dates to pull`;
   await logSyncRun(status, startedAt, { run: plan.run, results }, output);
