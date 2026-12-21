@@ -209,14 +209,23 @@ function stripFences(s) {
     .trim();
 }
 
-async function writeDraft(keyword, terms, lift = false, notes = "") {
+async function writeDraft(keyword, terms, lift = false, notes = "", previous = "") {
   if (!ANTHROPIC_KEY) throw new Error("ANTHROPIC_API_KEY not set -- cannot auto-write.");
   let prompt = userPrompt(keyword, terms);
   prompt += `\n\nEDITORIAL REQUIREMENTS: Directly after the single <h1>, put a 15–100 word <p class="lede"> that directly answers the search (the class attribute is required). Include useful question headings, a concrete next step and relevant internal links. Cite a supplied source beside the specific point it supports. Never invent URLs, evidence, prices, certification, data-center experience or performance numbers. Do not imply sources endorse EnviroCare. Only use the following external sources, within their stated scope:\n${sourcePrompt(keyword)}`;
   if (lift) prompt += `\n\nThis is a revision to improve SEO coverage. Work in MORE of the related terms `
     + `naturally and add depth (a richer FAQ, a short locally-specific section), while keeping every `
     + `compliance rule. Do not keyword-stuff. Aim for the 70-80 coverage range.`;
-  if (notes) prompt += `\n\nAN EDITOR REVIEWED YOUR LAST DRAFT AND SENT IT BACK. Rewrite the whole article and fix every point below, `
+  // 2026-12-21: the rewrite used to get only the notes, never the draft, so it
+  // wrote a fresh article from scratch. All 3 rewrites in run 50504848428
+  // (Dec 19) lost their source citation that way and failed the gate. Now the
+  // writer revises its own draft: it keeps what was right (lede, citations,
+  // headings, links) and fixes only what the notes name.
+  if (notes && previous) prompt += `\n\nREVISION. Below is your earlier draft and the problems found in it. Return the full revised article as HTML. `
+    + `Keep everything that is right in it, above all the <p class="lede">, every source citation and its link, the headings and the internal links, `
+    + `and change only what the problems below require. Keep every compliance rule and every requirement above. Do not mention the review.\n\n`
+    + `PROBLEMS TO FIX:\n${notes}\n\nEARLIER DRAFT:\n${previous}`;
+  else if (notes) prompt += `\n\nAN EDITOR REVIEWED YOUR LAST DRAFT AND SENT IT BACK. Rewrite the whole article and fix every point below, `
     + `keeping every compliance rule and every requirement above. Do not mention the review.\n${notes}`;
   const t0 = Date.now();
   const res = await fetch("https://api.anthropic.com/v1/messages", {
@@ -469,8 +478,15 @@ async function runFill() {
           let review = await reviewDraft({ keyword, html, terms, proposed, existing });
           if (review.verdict === "revise") {
             const notes = review.problems.map(p => `- ${p}`).join("\n");
-            const html3 = await writeDraft(keyword, terms, false, notes);
-            const gate3 = assessEditorialDraft(html3, { keyword, title, allowLeadingH1: true });
+            let html3 = await writeDraft(keyword, terms, false, notes, html);
+            let gate3 = assessEditorialDraft(html3, { keyword, title, allowLeadingH1: true });
+            // One gate fix: if the revision breaks a gate rule, hand the writer
+            // the gate's own words and that revision, once. Still bounded.
+            if (!gate3.pass) {
+              const gateNotes = gate3.problems.map(p => `- quality check: ${p}`).join("\n");
+              html3 = await writeDraft(keyword, terms, false, `${notes}\n${gateNotes}`, html3);
+              gate3 = assessEditorialDraft(html3, { keyword, title, allowLeadingH1: true });
+            }
             if (!gate3.pass) review = { verdict: "hold", problems: [`rewrite failed the gate: ${gate3.problems.join("; ")}`] };
             else {
               const score3 = await evaluateDraft(id, html3, title);
