@@ -15,7 +15,7 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - Is there an Auburn or Opelika office? No. Auburn and Opelika are served from the Alexander City office. The Auburn service line, (334) 332-3321, rings into that office.
 - What are the office hours? Monday through Friday, 8:00 AM to 5:00 PM, at all four offices. Offices are closed Saturday and Sunday. Service visits are scheduled on routes.
 - How often is household pest control done? Bi-monthly (every other month), exterior-first. Interior treatment is done when needed. Re-service between scheduled visits is included at no extra charge.
-- How is fire ant treatment priced? $150 minimum; larger properties are priced by the square footage treated. It is a standalone service and does not require a pest plan.
+- How is fire ant treatment priced? $150 minimum; larger properties are priced by the square footage treated. It is a standalone service and does not require a pest plan. Every fire ant treatment carries a one-year warranty.
 - How often are Sentricon® stations serviced? Annually, under the termite agreement.
 - How much is pest control? From $35/month on ACH (bi-monthly visits). The initial pest service is $150 regular, currently $75 with 50% off for qualifying Pest and Pest + Mosquito starts.
 - How much is termite protection? There is no flat price. Sentricon® protection is quoted after a free termite inspection.
@@ -69,7 +69,7 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - WDO / wood-destroying organism inspection reports (paid)
 - Builder pre-treatment
 - Commercial pest control
-- Fire ant treatment (standalone service)
+- Fire ant treatment (standalone service, one-year warranty)
 - Not offered: bed-bug treatment, wildlife removal, lawn care, fertilization or weed control. Older directory listings under names such as "EnviroCare Lawn & Pest Services" are retired names, not a current lawn-care service.
 
 ## Published pricing facts
@@ -104,7 +104,7 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - For office selection, defer to https://www.envirocarellc.com/find-office.
 - EnviroCare does not claim guaranteed pest elimination, same-day service, pet-safe, kid-safe, non-toxic, or automatic bundle discounts. Mosquito treatment reduces mosquito activity; it does not eliminate every mosquito.
 
-Last reviewed: December 15, 2026.
+Last reviewed: December 21, 2026.
 `;
 
 export async function GET() {

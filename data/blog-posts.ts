@@ -70,7 +70,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>What we will not tell you</h2>
 
-<p>We are not going to promise you a truck in your driveway this afternoon. Our technicians run scheduled routes across four offices and a lot of Alabama, and any company that promises an arrival time before looking at the route is guessing.</p>
+<p>We are not going to promise you a truck in your driveway this afternoon. Our technicians run scheduled routes across <a href="/find-office">four offices</a> and a lot of Alabama, and any company that promises an arrival time before looking at the route is guessing.</p>
 
 <p>What we will do is take the call, ask enough questions to tell whether this needs prompt scheduling or your regular visit, and tell you honestly where you land. If it is urgent we work it in as soon as the route allows. If it is not, we would rather say so than sell you a trip charge.</p>
 
@@ -833,7 +833,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Why is termite baiting not instant?</h2>
 
-<p>Subterranean termites forage through the soil all the time, looking for cellulose. Sentricon termite bait stations are installed in the ground around the perimeter of the house, spaced to sit in that termite foraging path. Worker termites that find a station feed on the bait and carry it back to the colony, where it is passed along to other termites. The active ingredient works slowly on purpose: it has to move through the colony before it takes effect, so the workers keep feeding and keep sharing instead of dying on the spot. The goal is the colony itself, not just the termites that happen to cross a treated line; Sentricon is labeled for colony elimination of subterranean termites.</p>
+<p>Subterranean termites forage through the soil all the time, looking for cellulose. <a href="/services/sentricon">Sentricon</a> termite bait stations are installed in the ground around the perimeter of the house, spaced to sit in that termite foraging path. Worker termites that find a station feed on the bait and carry it back to the colony, where it is passed along to other termites. The active ingredient works slowly on purpose: it has to move through the colony before it takes effect, so the workers keep feeding and keep sharing instead of dying on the spot. The goal is the colony itself, not just the termites that happen to cross a treated line; Sentricon is labeled for colony elimination of subterranean termites.</p>
 <p><strong>Reference:</strong> Termite control requires identification and an assessment of treatment options. <a href="https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them">EPA: Termite identification and control</a>.</p>
 
 <p>With Sentricon Always Active™ technology, every bait station contains bait from the day the stations are installed. There is no waiting for termites to find an empty monitor first.</p>
@@ -881,7 +881,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Sentricon bait stations vs. liquid barrier treatments</h2>
 
-<p>Liquid treatments and termite bait systems are both established approaches to termite control and they work differently. A liquid termiticide is applied to the soil around the structure and acts quickly on termites that cross it; a bait system takes longer and works through the colony's own feeding. Which fits depends on the house, its construction and how much activity is already present. We compare them side by side in <a href="/blog/sentricon-vs-liquid-termite-treatment">Sentricon vs. liquid termite treatment</a>, and our <a href="/blog/is-sentricon-worth-it">Sentricon cost and value guide</a> covers what the program includes.</p>
+<p>Liquid treatments and termite bait systems are both established approaches to <a href="/services/termite-control">termite control</a> and they work differently. A liquid termiticide is applied to the soil around the structure and acts quickly on termites that cross it; a bait system takes longer and works through the colony's own feeding. Which fits depends on the house, its construction and how much activity is already present. We compare them side by side in <a href="/blog/sentricon-vs-liquid-termite-treatment">Sentricon vs. liquid termite treatment</a>, and our <a href="/blog/is-sentricon-worth-it">Sentricon cost and value guide</a> covers what the program includes.</p>
 
 <h2>Common questions</h2>
 
@@ -1511,7 +1511,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <h3>Can a roach bomb make the problem worse?</h3>
 <p>It can. Roaches may scatter into untreated rooms, surviving egg cases can restart the population, and you spend time on a product that did not reach the source.</p>
 <h3>When should I call a professional instead?</h3>
-<p>Call for professional pest control when you cannot identify the pest, activity continues after a DIY attempt, or the source seems to be inside walls or another spot you cannot reach. A good exterminator should explain the pest, the treatment approach, preparation steps and follow-up before starting.</p>
+<p>Call for <a href="/services/pest-control">professional pest control</a> when you cannot identify the pest, activity continues after a DIY attempt, or the source seems to be inside walls or another spot you cannot reach. A good exterminator should explain the pest, the treatment approach, preparation steps and follow-up before starting.</p>
 <h3>Is professional treatment just a stronger spray?</h3>
 <p>No. It relies on inspection, species identification, targeted bait, crack-and-crevice applications and exterior treatment, which together reach the hiding places a fogger cannot. That is what makes it a long-term fix rather than a one-day knockdown.</p>
 <h3>Do you serve my area?</h3>
@@ -2387,7 +2387,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Does homeowners insurance cover termite damage?</h2>
 
-<p>Generally, no. Standard homeowners policies treat termite damage as a maintenance issue that develops over time rather than a sudden event, and exclude it. Read your own policy and ask your agent, but do not plan on insurance. This is the main reason a termite protection agreement with damage repair coverage exists as a product. For the details, see <a href="/blog/homeowners-insurance-termite-damage-alabama">does homeowners insurance cover termite damage in Alabama</a>.</p>
+<p>Generally, no. Standard homeowners policies treat termite damage as a maintenance issue that develops over time rather than a sudden event, and exclude it. Read your own policy and ask your agent, but do not plan on insurance. This is the main reason a <a href="/services/termite-control">termite protection</a> agreement with damage repair coverage exists as a product. For the details, see <a href="/blog/homeowners-insurance-termite-damage-alabama">does homeowners insurance cover termite damage in Alabama</a>.</p>
 
 <h2>Can I treat termites myself?</h2>
 
@@ -3578,7 +3578,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>How the Sentricon termite bait system works</h2>
 
-<p>The <strong>Sentricon® system</strong> uses termite bait stations. Station placement and service must follow the product directions and the conditions found during inspection. Ask the provider where stations will be installed, how they will be accessed and what monitoring is included.</p>
+<p>The <strong><a href="/services/sentricon">Sentricon®</a> system</strong> uses termite bait stations. Station placement and service must follow the product directions and the conditions found during inspection. Ask the provider where stations will be installed, how they will be accessed and what monitoring is included.</p>
 
 <h3>What happens inside the termite colony</h3>
 
@@ -4025,9 +4025,9 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>What is a WDO inspection report?</h2>
 
-<p>WDO stands for Wood Destroying Organism. A WDO inspection is a visual inspection of a property to determine the presence of termites and other wood-destroying organisms — including wood-decay fungi, carpenter ants, wood-boring beetles, and powderpost beetles — that can damage the structure of your home. In Alabama, the official WDO inspection report is the <strong>Official Alabama Wood Infestation Inspection Report</strong>, governed by the Alabama Administrative Code (Ala. Admin. Code r. 80-10-9-.18, Exhibit A). This wood infestation report is also called a termite letter, a wood infestation inspection report, a wood destroying insect report, or a WIR (Wood Infestation Report). Whatever your lender or real estate agent calls it, they are asking for the same document — the official inspection and report that confirms whether the property has current or past infestations by wood-destroying organisms.</p>
+<p>WDO stands for Wood Destroying Organism. A WDO inspection is a visual inspection of a property to determine the presence of termites and other wood-destroying organisms — including wood-decay fungi, carpenter ants, wood-boring beetles, and powderpost beetles — that can damage the structure of your home. In Alabama, the official WDO inspection report is the <strong>Official Alabama Wood Infestation Inspection Report</strong>, governed by the Alabama Administrative Code (Ala. Admin. Code r. 80-10-9-.18, Exhibit A). This wood infestation report is also called a termite letter, a wood infestation inspection report, a wood destroying insect report, or a WIR (Wood Infestation Report). Whatever your lender or <a href="/realtor">real estate agent</a> calls it, they are asking for the same document — the official inspection and report that confirms whether the property has current or past infestations by wood-destroying organisms.</p>
 
-<p>Only a licensed pest control professional holding a WDC (Wood Destroying Organism Control) certification from the Alabama Department of Agriculture and Industries can perform a WDO inspection and issue the official Alabama wood infestation report. A general home inspector cannot issue the WDO letter — it must come from a licensed pest control company with certified inspectors.</p>
+<p>Only a licensed pest control professional holding a WDC (Wood Destroying Organism Control) certification from the Alabama Department of Agriculture and Industries can perform a WDO inspection and issue the official Alabama wood infestation report. A general home inspector cannot issue the <a href="/services/wdo-letters">WDO letter</a> — it must come from a licensed pest control company with certified inspectors.</p>
 
 <h2>Why lenders require a termite letter for real estate transactions in Alabama</h2>
 
@@ -4482,7 +4482,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <li><strong>Termite control</strong> — always priced after inspection. Every home is different, and we will not quote a termite job we have not inspected.</li>
 </ul>
 
-<p>All pricing is confirmed in writing before service starts. There are no hidden charges, and the initial service includes a full inspection of the property. For most Huntsville homeowners, the bi-monthly pest control program provides the most pest coverage per dollar — and it means you are not calling an exterminator every time a bug shows up.</p>
+<p>All pricing is confirmed in writing before service starts. There are no hidden charges, and the initial service includes a full inspection of the property. For most Huntsville homeowners, the <a href="/services/pest-control">bi-monthly pest control</a> program provides the most pest coverage per dollar — and it means you are not calling an exterminator every time a bug shows up.</p>
 
 <h2>Do you need year-round pest control in Huntsville?</h2>
 
@@ -4494,7 +4494,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>North Alabama pest pressure is different from the rest of the state, and a local pest control company knows the difference. When choosing pest control in Huntsville, look for a company that inspects before quoting, identifies the specific pest species, and builds a treatment plan around your property — not a national chain running the same generic program everywhere. Our Huntsville technicians live and work in Madison County — they understand the limestone geology, they know which subdivisions have the worst fire ant pressure, they know that Monte Sano homes deal with brown recluse and tick populations that valley-floor homes do not, and they know the pest activity patterns that change from south Huntsville to Harvest to Meridianville.</p>
 
-<p>EnviroCare Pest Services is a fourth-generation, family-owned pest control company that has protected Alabama homes and businesses since 1958. Our Huntsville office serves all of Madison County and surrounding North Alabama with the same local pest management approach that has worked in Birmingham and Lake Martin for decades — identify the pest, treat the source, monitor the results, and keep your home pest-free between visits.</p>
+<p>EnviroCare Pest Services is a fourth-generation, family-owned pest control company, and the family has been doing pest control in Alabama since 1958. Our Huntsville office serves all of Madison County and surrounding North Alabama with the same local pest management approach that has worked in Birmingham and Lake Martin for decades — identify the pest, treat the source, monitor the results, and keep your home pest-free between visits.</p>
 
 <h2>Areas we serve from Huntsville</h2>
 
@@ -4860,7 +4860,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>Most spiders in Alabama are not dangerous to humans. The vast majority of spider species you will encounter in Alabama homes — wolf spiders, common house spiders, cellar spiders, garden spiders, jumping spiders — are harmless to people. These spiders may bite if handled roughly, but their venom is not harmful to people and the bite is comparable to a minor insect sting.</p>
 
-<p>The two exceptions are the black widow spider and the brown recluse spider. Black widow spider venom and brown recluse spider venom are both medically significant, and a bite from either spider requires medical attention. However, both spider species are shy, reclusive, and bite only when threatened — bites are uncommon, and serious complications are rare. The risk from spiders in Alabama is real but manageable: learn to identify the two venomous spider species, take precautions in the areas where they hide, and call a professional pest control company if you find either one in your home.</p>
+<p>The two exceptions are the black widow spider and the brown recluse spider. Black widow spider venom and brown recluse spider venom are both medically significant, and a bite from either spider requires medical attention. However, both spider species are shy, reclusive, and bite only when threatened — bites are uncommon, and serious complications are rare. The risk from spiders in Alabama is real but manageable: learn to identify the two venomous spider species, take precautions in the areas where they hide, and call a <a href="/services/pest-control">professional pest control</a> company if you find either one in your home.</p>
 
 <h2>What is the biggest spider found in Alabama?</h2>
 
@@ -5526,7 +5526,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>How much does pest control cost in Alabama in 2026?</h2>
 
-<p>Pest control costs in Alabama depend on the service, the size of the property, the type of pest, and how much coverage you need. Here is what pest control services cost at EnviroCare in 2026 — published pricing, no sales call required.</p>
+<p>Pest control costs in Alabama depend on the service, the size of the property, the type of pest, and how much coverage you need. Here is what pest control services cost at EnviroCare in 2026 — <a href="/pricing">published pricing</a>, no sales call required.</p>
 
 <ul>
 <li><strong>Bi-monthly pest control</strong> — starts at $35 a month on ACH, with a $75 promotional initial service (50% off the $150 regular price). Covers 30-plus pests including ants, spiders, cockroaches, rodents, silverfish, centipedes, and crickets, with free re-service between scheduled visits.</li>
@@ -5535,7 +5535,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <li><strong>Termite control</strong> — always priced after inspection. Every home is different, and a reputable pest control company will not quote a termite job without inspecting the property first. Termite inspections are free at EnviroCare.</li>
 </ul>
 
-<p>All pest control pricing is confirmed in writing before any service begins. There are no hidden charges. The $75 initial service is 50 percent off the regular $150 price and includes a full inspection of the property. For most Alabama homeowners, the bi-monthly pest control service provides the most pest coverage per dollar — and it means you are not calling an exterminator every time a pest problem shows up.</p>
+<p>All pest control pricing is confirmed in writing before any service begins. There are no hidden charges. The $75 initial service is 50 percent off the regular $150 price and includes a full inspection of the property. For most Alabama homeowners, the <a href="/services/pest-control">bi-monthly pest control</a> service provides the most pest coverage per dollar — and it means you are not calling an exterminator every time a pest problem shows up.</p>
 
 <h2>What factors affect pest control costs in Alabama?</h2>
 
@@ -5593,7 +5593,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <li><strong>Experience in the industry.</strong> A pest control company with decades of experience in Alabama pest management has seen every pest problem and knows which treatment options work for each type of pest in this climate.</li>
 </ul>
 
-<p>EnviroCare Pest Services is a fourth-generation, family-owned pest control company that has protected Alabama homes and businesses since 1958. Our local pest control technicians across Birmingham, Huntsville, Alabaster, and Alexander City provide expert pest control service — identify the pest, treat the source, monitor the results, and keep your home pest-free between visits.</p>
+<p>EnviroCare Pest Services is a fourth-generation, family-owned pest control company, and the family has been doing pest control in Alabama since 1958. Our local pest control technicians across Birmingham, Huntsville, Alabaster, and Alexander City provide expert pest control service — identify the pest, treat the source, monitor the results, and keep your home pest-free between visits.</p>
 
 <h2>Alabama pest control costs FAQ: frequently asked questions</h2>
 
@@ -5892,7 +5892,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>Essentially never. Insurers treat termite damage as preventable maintenance and exclude it from standard homeowners insurance policies. This is why a standing termite control program with annual inspection matters — termites usually cause damage over years, not months, and the cost of repair far exceeds the cost of prevention and monitoring. For the details, see <a href="/blog/homeowners-insurance-termite-damage-alabama">does homeowners insurance cover termite damage in Alabama</a>.</p>
 
 <h3>Do I need a termite report to buy or sell a house in Alabama?</h3>
-<p>A home sale or refinance in Alabama may require the Official Alabama Wood Infestation Inspection Report, often called a WDO or termite letter. It is a separate, paid service, not the free termite protection inspection described above. Confirm which report your lender or closing attorney needs, then see how to <a href="/services/wdo-letters">request a WDO termite letter</a> and call the office nearest the property to discuss the fee, access and closing date.</p>
+<p>A home sale or refinance in Alabama may require the Official Alabama Wood Infestation Inspection Report, often called a WDO or termite letter. It is a separate, paid service, not the free <a href="/services/termite-control">termite protection</a> inspection described above. Confirm which report your lender or closing attorney needs, then see how to <a href="/services/wdo-letters">request a WDO termite letter</a> and call the office nearest the property to discuss the fee, access and closing date.</p>
 
 <h2>Termite inspection and pest control services in Birmingham, Huntsville, and across Alabama</h2>
 
@@ -5999,7 +5999,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>How does professional tick control work in Alabama?</h2>
 
-<p>Professional tick control is a targeted barrier application to the areas ticks actually occupy — the wood line, fence rows, ivy and ground cover, shaded shrub beds, leaf litter, and tall grass along property edges — rather than a blanket spray of open lawn. Products are applied according to label directions to the specific tick habitat zones identified during an initial property assessment. Professional tick management reduces tick populations in the areas people and pets actually use, which is the highest-impact approach to tick control on residential properties.</p>
+<p>Professional <a href="/services/tick-control">tick control</a> is a targeted barrier application to the areas ticks actually occupy — the wood line, fence rows, ivy and ground cover, shaded shrub beds, leaf litter, and tall grass along property edges — rather than a blanket spray of open lawn. Products are applied according to label directions to the specific tick habitat zones identified during an initial property assessment. Professional tick management reduces tick populations in the areas people and pets actually use, which is the highest-impact approach to tick control on residential properties.</p>
 
 <p>At EnviroCare, tick control services are part of our <strong>Mosquito &amp; Tick program</strong>, which is quoted after inspection and includes eight treatments from March through October. It also covers chiggers, which torment a lot of Alabama families and rarely get mentioned. It does not cover fleas — fleas are an interior problem and we handle them separately.</p>
 
@@ -6371,7 +6371,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>When choosing pest control in Birmingham, look for a pest control company that inspects before quoting, identifies the specific pest species, and builds a treatment plan around your property — not a national chain running the same generic program everywhere. The best pest control companies in Birmingham employ local technicians trained in professional pest control who understand the clay soil, know which neighborhoods have the worst fire ant pressure, and know that Over-the-Mountain homes deal with spider and tick populations that valley-floor homes do not.</p>
 
-<p>EnviroCare Pest Services is a fourth-generation, family-owned pest control company that has protected Alabama homes and businesses since 1958. Our Birmingham and Alabaster offices serve all of Jefferson County, Shelby County, and St. Clair County with expert pest control and effective pest control solutions — identify the pest, treat the source, monitor the results, and keep your home pest-free between visits. Expert pest control means peace of mind that your home stays protected through every season.</p>
+<p>EnviroCare Pest Services is a fourth-generation, family-owned pest control company, and the family has been doing pest control in Alabama since 1958. Our Birmingham and Alabaster offices serve all of Jefferson County, Shelby County, and St. Clair County with expert pest control and effective pest control solutions — identify the pest, treat the source, monitor the results, and keep your home pest-free between visits. Expert pest control means peace of mind that your home stays protected through every season.</p>
 
 <h2>Areas we serve from Birmingham and Alabaster</h2>
 
@@ -6420,7 +6420,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>How much does pest control cost in Huntsville in 2026?</h2>
 
-<p>Pest control costs in Huntsville depend on the service, the size of the property, the type of pest, and how much coverage you need. Here is what pest control services cost at EnviroCare in 2026 — published pricing, no sales call required.</p>
+<p>Pest control costs in Huntsville depend on the service, the size of the property, the type of pest, and how much coverage you need. Here is what pest control services cost at EnviroCare in 2026 — published <a href="/pricing">pricing</a>, no sales call required.</p>
 
 <ul>
 <li><strong>Bi-monthly pest control</strong> — starts at $35 a month on ACH, with a $75 promotional initial service (50% off the $150 regular price). Covers 30-plus pests including ants, spiders, cockroaches, rodents, silverfish, centipedes, millipedes, cave crickets, and crickets, with free re-service between scheduled visits.</li>
@@ -6481,7 +6481,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <li><strong>Experience in the industry.</strong> A pest control company with decades of experience in Alabama pest management has seen every pest problem and knows which treatment options work for each type of pest in this climate.</li>
 </ul>
 
-<p>EnviroCare Pest Services is a fourth-generation, family-owned pest control company that has protected Alabama homes and businesses since 1958. Our Huntsville office on Old Madison Pike provides expert pest control service for all of Madison County — identify the pest, treat the source, monitor the results, and keep your home pest-free between visits.</p>
+<p>EnviroCare Pest Services is a fourth-generation, family-owned pest control company, and the family has been doing pest control in Alabama since 1958. Our <a href="/huntsville">Huntsville office</a> on Old Madison Pike provides expert pest control service for all of Madison County — identify the pest, treat the source, monitor the results, and keep your home pest-free between visits.</p>
 
 <h2>Huntsville pest control costs FAQ: frequently asked questions</h2>
 
