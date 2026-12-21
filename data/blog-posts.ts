@@ -115,7 +115,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>How the call actually goes</h2>
 
-<p>Call the office nearest you and describe what you are seeing, where, and how many. We will ask whether anyone in the house has a sting allergy, whether it is a home or a business, and whether you have seen it before. Then we will tell you where you fall in the list above and what the scheduling looks like.</p>
+<p>Call the office nearest you and describe what you are seeing, where, and how many. We will ask whether anyone in the house has a sting allergy, whether it is a home or a business, and whether you have seen it before. Then we will tell you where you fall in the list above and what the scheduling looks like. Learn about our <a href="/services/pest-control">recurring pest control service</a>.</p>
 
 <p>If you are already a pest customer, re-service between regular visits is included in your plan — call and we will get you on the route. If you are not, a new pest service starts at $75 for the initial visit, which is 50% off the regular $150, and then $35 a month on ACH. Termite work is priced after an inspection, always, because linear footage and foundation type decide it and no honest number exists before someone looks.</p>
 
@@ -2367,7 +2367,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: 'Termite Questions Alabama Homeowners Ask Most — Answered | EnviroCare',
     metaDescription: 'Straight answers to Alabama termite questions: flying ants vs. termites, insurance, DIY, cost, how fast damage happens, bonds, and WDO inspections.',
     body: `
-<p class="lede">Termites generate more questions than any other pest we treat, and for good reason: they are the one pest that can cost a homeowner real money, they are hard to see, and the industry around them uses a vocabulary — bonds, baits, barriers, WDO letters — that nobody explains. The Wedgworth family has been doing termite work in Alabama since 1958. These are the questions we hear most often, from <a href="/birmingham">Birmingham</a> to <a href="/lake-martin">Lake Martin</a> to <a href="/huntsville">Huntsville</a>, with the plainest answers we can give.</p>
+<p class="lede">Termites generate more questions than any other pest we treat, and for good reason: they are the one pest that can cost a homeowner real money, they are hard to see, and the industry around them uses a vocabulary — bonds, baits, barriers, WDO letters — that nobody explains. The Wedgworth family has been doing termite work in Alabama since 1958. These are the questions we hear most often, from <a href="/birmingham-termite-control">Birmingham</a> to <a href="/lake-martin">Lake Martin</a> to <a href="/huntsville-termite-control">Huntsville</a>, with the plainest answers we can give.</p>
 
 <h2>Is that a flying ant or a termite?</h2>
 
@@ -3273,7 +3273,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>If you are not sure what you are holding, bring it to us. We will do a free termite inspection and read the bond with you — what is covered, what is excluded, whether it is still in force, and what it would take to ensure your home has the right protection if it does not. The Wedgworth family has been taking care of the termite problems Alabama homes face since 1958 — four generations of it, with the years of experience and local knowledge to help you choose the right bond for your home and your budget.</p>
 
-<p>Call the office nearest you — <a href="/birmingham">Birmingham</a> (205) 991-2882, Alabaster (205) 940-6360, Lake Martin / Alex City (256) 234-6162, <a href="/huntsville">Huntsville</a> (256) 937-7676 — or <a href="/quote">request your free termite inspection online</a>.</p>
+<p>Call the office nearest you — <a href="/birmingham-termite-control">Birmingham</a> (205) 991-2882, Alabaster (205) 940-6360, Lake Martin / Alex City (256) 234-6162, <a href="/huntsville-termite-control">Huntsville</a> (256) 937-7676 — or <a href="/quote">request your free termite inspection online</a>.</p>
 
 <p><strong>No One Cares Like EnviroCare.</strong></p>
 `,
