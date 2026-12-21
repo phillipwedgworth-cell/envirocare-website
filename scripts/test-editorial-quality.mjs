@@ -5,6 +5,7 @@ import * as url from 'node:url';
 import vm from 'node:vm';
 import { COMPLIANCE_SYSTEM, userPrompt } from '../agents/lib/compliance.mjs';
 import { assessEditorialDraft, scanEditorialCopy, selectNarratorQueries, sourcePrompt, sourcesFor, narratorWriteLimit } from '../agents/lib/editorial-quality.mjs';
+import * as rotationLib from '../agents/lib/narrator-rotation.mjs';
 
 const good = `<p class="lede">A useful pest inspection identifies the insect, records where activity occurs and looks for the conditions that keep bringing it back.</p><h2>What should you check first?</h2><p>Review food, water and entry points. <a href="https://www.epa.gov/safepestcontrol/dos-and-donts-pest-control">EPA prevention guidance</a>.</p>`;
 const qualifiedRepair = 'Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.';
@@ -112,33 +113,36 @@ assert.equal(coveredBy('termite treatment inspection cost birmingham',existingTo
 // Execute the actual narrator in a VM with fake editor/LLM endpoints. This verifies
 // the gate sits before import-content for hand drafts, auto drafts and FORCE;
 // none of these tests uses credentials, sends email or changes an editor.
-async function runNarrator({critic=['{"verdict":"pass","problems":[]}'],criticStops=[],criticEnv,rewriteHtml,html=good,stopReason='end_turn',force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages}={}) {
+async function runNarrator({critic=['{"verdict":"pass","problems":[]}'],criticStops=[],criticEnv,rewriteHtml,html=good,stopReason='end_turn',force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages,rotation,netFailOnce=[],editorScores,evalScores}={}) {
  const calls=[];const findings=[];const logs=[];const costs=[];
  let criticCalls=0,rewriteCalls=0;const env={NEURONWRITER_API_KEY:'test-only',ANTHROPIC_API_KEY:'test-only',NARRATOR_SLEEP_MS:'0',...(criticEnv?{NARRATOR_CRITIC:criticEnv}:{}),...(maxWrites?{NARRATOR_MAX_WRITES:maxWrites}:{}),...(force?{NARRATOR_FORCE:'1'}:{}),...(protectAt?{NARRATOR_PROTECT_AT:protectAt}:{})};
  const context=vm.createContext({console:{log(){},warn(){},error(){}},process:{env,argv:['node','narrator','fill'],exit(code){throw Error(`exit ${code}`);}},setTimeout(cb){cb();},URL,fetch:async (target,opts)=>{
   const method=String(target).split('/').pop();const req=JSON.parse(opts.body);calls.push({method,req});
+  const nf=netFailOnce.indexOf(method);if(nf>=0){netFailOnce.splice(nf,1);throw new TypeError('fetch failed');}
   let out;
   if(String(target).includes('anthropic.com')){const msg=req.messages?.[0]?.content||'';if(msg.startsWith('CRITIC REVIEW')){out={content:[{type:'text',text:critic[Math.min(criticCalls,critic.length-1)]}],stop_reason:criticStops[criticCalls]||'end_turn'};criticCalls++;}else{const isRewrite=msg.includes('AN EDITOR REVIEWED')||msg.includes('REVISION. Below is your earlier draft');const rw=Array.isArray(rewriteHtml)?rewriteHtml[Math.min(rewriteCalls,rewriteHtml.length-1)]:rewriteHtml;if(isRewrite)rewriteCalls++;out={content:[{type:'text',text:(rewriteHtml&&isRewrite)?rw:html}],stop_reason:stopReason};}}
   else if(method==='list-queries')out=[{id:'q',keyword:'pest control',updated:'2026-10-20',...(listedScore!==undefined?{content_score:listedScore}:{})},{id:'older',keyword:' pest  control ',updated:'2026-01-01'},...(multi||handPages?[{id:'second',keyword:'general pest control',updated:'2026-10-20'}]:[])];
   else if(method==='get-content'){
     if(readFails)return {ok:false,status:503,text:async()=>'{"error":"unavailable"}'};
-    out=req.revision_type==='all'&&getContentAll!==undefined?getContentAll:getContent!==undefined?getContent:existingScore===null?{content:''}:{content:good,score:existingScore};
+    const es=editorScores&&req.query in editorScores?editorScores[req.query]:existingScore;
+    out=req.revision_type==='all'&&getContentAll!==undefined?getContentAll:getContent!==undefined?getContent:es===null?{content:''}:{content:good,score:es};
   }
   else if(method==='get-query')out=getQuery!==undefined?getQuery:{};
-  else if(method==='evaluate-content')out=currentScoreResponse!==undefined&&calls.at(-2)?.method==='get-content'?currentScoreResponse:{content_score:75};
+  else if(method==='evaluate-content')out=currentScoreResponse!==undefined&&calls.at(-2)?.method==='get-content'?currentScoreResponse:{content_score:evalScores&&req.query in evalScores?evalScores[req.query]:75};
   else if(method==='import-content')out={content_score:75};
   else throw Error(`unexpected fetch ${target}`);
   return {ok:true,status:200,text:async()=>JSON.stringify(out),json:async()=>out};
  }});
  const asModule=(key,exports)=>new vm.SyntheticModule(Object.keys(exports),function(){for(const [k,v]of Object.entries(exports))this.setExport(k,v);},{context,identifier:key});
  const modules={
-  'node:fs':asModule('fs',{readFileSync(p){if(handPages){const hit=handPages.find(x=>String(p).endsWith(x.file));if(String(p).endsWith('manifest.json'))return JSON.stringify({pages:handPages.map(({keyword,file})=>({keyword,file,title:keyword}))});if(hit)return hit.html;}if(String(p).endsWith('manifest.json'))return JSON.stringify({pages:hand?[{keyword:'pest control',file:'hand.html',title:'Pest Control'}]:[]});if(String(p).endsWith('editorial-batch-36.json'))return '{"posts":[]}';return html;},existsSync(){return true;},writeFileSync(){}}),
+  'node:fs':asModule('fs',{readFileSync(p){if(String(p).endsWith('.narrator-rotation.json')){if(rotation?.text==null)throw Error('ENOENT');return rotation.text;}if(handPages){const hit=handPages.find(x=>String(p).endsWith(x.file));if(String(p).endsWith('manifest.json'))return JSON.stringify({pages:handPages.map(({keyword,file})=>({keyword,file,title:keyword}))});if(hit)return hit.html;}if(String(p).endsWith('manifest.json'))return JSON.stringify({pages:hand?[{keyword:'pest control',file:'hand.html',title:'Pest Control'}]:[]});if(String(p).endsWith('editorial-batch-36.json'))return '{"posts":[]}';return html;},existsSync(p){if(String(p).endsWith('.narrator-rotation.json'))return rotation?.text!=null;return true;},writeFileSync(p,t){if(String(p).endsWith('.narrator-rotation.json')&&rotation)rotation.text=t;}}),
   'node:path':asModule('path',{dirname:path.dirname,join:path.join}),
   'node:url':asModule('url',{fileURLToPath:url.fileURLToPath}),
   './lib/compliance.mjs':asModule('compliance',{COMPLIANCE_SYSTEM:'',userPrompt(){return 'Write a draft.';}}),
   './lib/run-log.mjs':asModule('run-log',{async logRunREST(...args){logs.push(args);},async logFindingREST(f){findings.push(f);},async logCostREST(...args){costs.push(args);}}),
   './lib/knowledge.mjs':asModule('knowledge',{knowledgeBlock(){return '';}}),
   './lib/editorial-quality.mjs':asModule('quality',{assessEditorialDraft,sourcePrompt,selectNarratorQueries,narratorWriteLimit}),
+  './lib/narrator-rotation.mjs':asModule('rotation',{...rotationLib}),
  };
  const mod=new vm.SourceTextModule(fs.readFileSync('agents/neuronwriter-narrator.mjs','utf8'),{context,identifier:new URL('../agents/neuronwriter-narrator.mjs',import.meta.url).href,initializeImportMeta(meta){meta.url=new URL('../agents/neuronwriter-narrator.mjs',import.meta.url).href;}});
  await mod.link(key=>{if(!modules[key])throw Error(`unexpected import ${key}`);return modules[key];});await mod.evaluate();return {calls,findings,logs,costs};
@@ -344,6 +348,57 @@ assert.equal(imports(cTruncEmpty).length,0,'a truncated reply with no verdict is
 const cHeldEmpty=await runNarrator({hand:false,existingScore:null,critic:[HOLD]});
 assert.equal(imports(cHeldEmpty).length,0);
 assert.equal(cHeldEmpty.logs.at(-1)?.[1],'ok','a held empty editor is not an error');
+
+// 2026-12-21: rotation. Runs 50504848428, 50706489047 and 50709809443 each tried
+// the same five editors near the line and never read 162-164 others.
+{
+ const R=rotationLib, now=Date.parse('2026-12-21T14:00:00Z'), day=864e5;
+ const qs=['a','b','c','d','e'].map(k=>({id:k,keyword:`kw ${k}`}));
+ const at=(d)=>new Date(now-d*day).toISOString();
+ assert.deepEqual(R.orderForRun(qs,R.emptyState(),{now}).ordered.map(q=>q.id),['a','b','c','d','e'],'an empty record keeps the old order');
+ const st={version:1,editors:{a:{keyword:'kw a',outcome:'tied',score:66,at:at(1)},b:{keyword:'kw b',outcome:'kept',score:60,at:at(8)},c:{keyword:'kw c',outcome:'error',score:null,at:at(2)},d:{keyword:'kw d',outcome:'protected',score:90,at:at(3)}}};
+ const o=R.orderForRun(qs,R.parseState(JSON.stringify(st)),{now});
+ assert.deepEqual(o.ordered.map(q=>q.id),['e','c','b','a','d'],'never tried first, then due (empty before low score), then backing off by due date');
+ assert.deepEqual(o.counts,{hand:0,fresh:1,due:2,cooling:2});
+ assert.deepEqual(R.orderForRun(qs,R.parseState(JSON.stringify(st)),{now,handKeywords:['KW  A']}).ordered[0].id,'a','hand drafts stay first');
+ for(const bad of ['', 'not json', '[]', '{"version":2,"editors":{}}', '{"version":1,"editors":[]}', null]) assert.deepEqual(R.parseState(bad),R.emptyState(),'an unreadable record is empty');
+ assert.deepEqual(Object.keys(R.parseState(JSON.stringify({version:1,editors:{x:{outcome:'nonsense',at:at(1)},y:{outcome:'kept',at:'never'},z:{outcome:'kept',score:'61',at:at(1)}}})).editors),['z'],'bad rows are dropped');
+ assert.equal(R.parseState(JSON.stringify({version:1,editors:{z:{outcome:'kept',score:'61',at:at(1)}}})).editors.z.score,null,'a non-number score is not trusted');
+ const pr=R.pruneState(R.parseState(JSON.stringify(st)),['a','e']);assert.deepEqual(Object.keys(pr.editors),['a'],'editors gone from the project are pruned');
+ assert.equal(R.recordOutcome(R.emptyState(),'q','k','bogus',1).editors.q,undefined,'unknown outcomes are not recorded');
+}
+{
+ const rot={text:null};
+ const two={hand:false,multi:true,maxWrites:'1',existingScore:50,rotation:rot};
+ const r1=await runNarrator(two);
+ assert.equal(imports(r1).length,1);
+ const first=imports(r1)[0].req.query;
+ assert.equal(JSON.parse(rot.text).editors[first].outcome,'imported','the attempt is recorded');
+ const r2=await runNarrator(two);
+ assert.equal(imports(r2).length,1);
+ assert.notEqual(imports(r2)[0].req.query,first,'the next run starts with the editor the last run did not reach');
+ assert.match(r2.logs.at(-1)?.[2]||'',/1 never tried, 1 backing off/,'the run summary carries the rotation counts');
+ const tie={text:null};
+ await runNarrator({hand:false,existingScore:66,protectAt:'70',evalScores:{q:66},rotation:tie});
+ assert.equal(JSON.parse(tie.text).editors.q.outcome,'tied','a draft that only ties the editor backs off as tied');
+ const held={text:null};
+ await runNarrator({hand:false,existingScore:40,critic:[HOLD],rotation:held});
+ assert.equal(JSON.parse(held.text).editors.q.outcome,'held','a held draft backs off as held');
+ const prot={text:null};
+ const rp=await runNarrator({hand:false,multi:true,maxWrites:'1',existingScore:50,editorScores:{second:90},rotation:prot});
+ assert.equal(JSON.parse(prot.text).editors.second.outcome,'protected','an editor at the protect line is recorded so later runs read it last');
+ assert.equal(imports(rp).length,1);
+ const junk={text:'{oops'};
+ const rj=await runNarrator({hand:false,existingScore:40,rotation:junk});
+ assert.equal(imports(rj).length,1,'an unreadable record does not stop the run');
+}
+{
+ const n1=await runNarrator({hand:false,existingScore:40,netFailOnce:['get-content']});
+ assert.equal(imports(n1).length,1,'one network failure on a read is retried');
+ const n2=await runNarrator({hand:false,existingScore:40,netFailOnce:['import-content']});
+ assert.equal(imports(n2).length,1,'import-content is called once and never retried');
+ assert.match(n2.logs.at(-1)?.[2]||'',/fetch failed/,'a lost write is reported, not retried');
+}
 const handWorseForced=await runNarrator({existingScore:80,protectAt:'90',force:true});
 assert.equal(handWorseForced.calls.filter(c=>c.method==='import-content').length,1,'FORCE still allows replacing with a hand draft');
 for (const bad of ['0', '-1', '41', 'NaN', '1.5']) assert.throws(()=>narratorWriteLimit(bad));

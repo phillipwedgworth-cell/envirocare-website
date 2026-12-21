@@ -63,20 +63,39 @@ import { COMPLIANCE_SYSTEM, userPrompt } from "./lib/compliance.mjs";
 import { logRunREST, logFindingREST, logCostREST } from "./lib/run-log.mjs";
 import { knowledgeBlock } from "./lib/knowledge.mjs";
 import { assessEditorialDraft, sourcePrompt, selectNarratorQueries, narratorWriteLimit } from "./lib/editorial-quality.mjs";
+import { parseState, serializeState, orderForRun, recordOutcome, pruneState } from "./lib/narrator-rotation.mjs";
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = join(__dir, "neuronwriter-content");
+// Per-editor record of the last outcome, carried between runs by actions/cache
+// (see lib/narrator-rotation.mjs). Not committed; a missing file is an empty record.
+const ROTATION_FILE = process.env.NARRATOR_ROTATION_FILE || join(__dir, ".narrator-rotation.json");
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 if (!KEY) { console.error("FATAL: NEURONWRITER_API_KEY not set."); process.exit(1); }
 
 // -- NeuronWriter client ------------------------------------------------------
+// Reads that change nothing in NeuronWriter. A network failure (the request
+// never got an HTTP answer, e.g. "fetch failed") on one of these is retried
+// once. Writes (import-content) are never retried here: a lost answer may
+// still have changed the editor. Added 2026-12-21: single "fetch failed" rows
+// (argentine ants alabama, mosquito control alabaster al) cost a whole editor
+// in runs 50709809443 and 50706489047.
+const READ_METHODS = new Set(["get-content", "get-query", "list-queries", "evaluate-content"]);
 async function nw(method, body) {
-  const res = await fetch(`${API_BASE}/${method}`, {
+  const send = () => fetch(`${API_BASE}/${method}`, {
     method: "POST",
     headers: { "X-API-KEY": KEY, "Content-Type": "application/json" },
     body: JSON.stringify(body || {}),
   });
+  let res;
+  try { res = await send(); }
+  catch (e) {
+    if (!READ_METHODS.has(method)) throw e;
+    console.error(`[narrator] ${method} network failure, retrying once: ${e?.message || e}`);
+    await sleep(3000);
+    res = await send();
+  }
   const text = await res.text();
   let json; try { json = JSON.parse(text); } catch { json = { _raw: text }; }
   if (!res.ok) throw new Error(`NeuronWriter ${method} -> ${res.status}: ${text.slice(0,300)}`);
@@ -395,12 +414,28 @@ async function runFill() {
   const planned = existsSync(batchPath) ? JSON.parse(readFileSync(batchPath, "utf8")).posts.map(p => p.keyword) : [];
   const priorities = [...handFirst, ...planned];
   const allQueries = await listQueries();
-  const queries = selectNarratorQueries(allQueries, priorities);
+  const selected = selectNarratorQueries(allQueries, priorities);
+  // Rotation: start where earlier runs did not get to, and let editors that were
+  // just tried back off. A missing or unreadable record gives the old order.
+  let rotation;
+  let rotationNote = "";
+  try { rotation = parseState(existsSync(ROTATION_FILE) ? readFileSync(ROTATION_FILE, "utf8") : ""); }
+  catch { rotation = parseState(""); }
+  pruneState(rotation, selected.map(q => q.query || q.id));
+  const order = orderForRun(selected, rotation, { handKeywords: handFirst });
+  const queries = order.ordered;
+  rotationNote = `Rotation: ${order.counts.fresh} never tried, ${order.counts.due} due again, ${order.counts.cooling} backing off${order.counts.hand ? `, ${order.counts.hand} hand drafts first` : ""}.`;
+  console.log(`[narrator] ${rotationNote}`);
+  const note = (id, keyword, outcome, score) => {
+    recordOutcome(rotation, id, keyword, outcome, score);
+    try { writeFileSync(ROTATION_FILE, serializeState(rotation)); }
+    catch (e) { console.error(`[narrator] could not save the rotation record: ${e.message}`); }
+  };
   const results = [];
   const maxWrites = narratorWriteLimit(process.env.NARRATOR_MAX_WRITES);
   let attempted = 0;
   let haltedReason = "";
-  console.log(`[narrator] ${allQueries.length} query rows -> ${queries.length} unique keyword editors; planned topics first`);
+  console.log(`[narrator] ${allQueries.length} query rows -> ${queries.length} unique keyword editors; hand drafts first, then the rotation order`);
 
   for (const q of queries) {
     if (attempted >= maxWrites) break;
@@ -424,6 +459,7 @@ async function runFill() {
       const existing = await readScore(id, true);
       if (!FORCE && existing !== null && existing >= PROTECT_AT) {
         results.push({ keyword, score: existing, source: `kept (already ${existing}%)` });
+        note(id, keyword, "protected", existing);
         await sleep(SLEEP_MS);
         continue;
       }
@@ -438,6 +474,7 @@ async function runFill() {
         if (!quality.pass) throw new Error(`editor unchanged: ${quality.problems.join("; ")}`);
         if (!FORCE && lastEditorHtml.has(id) && plainText(lastEditorHtml.get(id)) === plainText(html)) {
           results.push({ keyword, score: existing, source: "kept (editor already matches the hand draft)" });
+          note(id, keyword, "hand-kept", existing);
           await sleep(SLEEP_MS);
           continue;
         }
@@ -446,6 +483,7 @@ async function runFill() {
         const proposed = await evaluateDraft(id, html, title);
         if (!FORCE && existing !== null && proposed < existing) {
           results.push({ keyword, score: existing, source: `kept (hand draft ${proposed}% vs current ${existing}%)` });
+          note(id, keyword, "hand-kept", existing);
           await sleep(SLEEP_MS);
           continue;
         }
@@ -474,6 +512,7 @@ async function runFill() {
         // replace it with an equal or worse machine draft unless forced.
         if (!FORCE && existing !== null && proposed <= existing) {
           results.push({ keyword, score: existing, source: `kept (candidate ${proposed}% vs current ${existing}%)` });
+          note(id, keyword, proposed === existing ? "tied" : "kept", existing);
           await sleep(SLEEP_MS);
           continue;
         }
@@ -509,6 +548,7 @@ async function runFill() {
           if (review.verdict !== "pass") {
             const why = review.problems.slice(0, 3).join("; ").replace(/[\r\n|]+/g, " ").slice(0, 160);
             results.push({ keyword, score: existing, source: `kept (critic held: ${why || "no reason given"})`, held: true });
+            note(id, keyword, "held", existing);
             await logFindingREST({ agent_name: "neuronwriter-narrator", category: "content", severity: "info", finding: `Critic held the auto-draft for "${keyword}" (${proposed}% vs current ${existing ?? "empty"}): ${why}. First review asked: ${firstProblems.slice(0, 4).join(" | ").slice(0, 400) || "nothing"}` }).catch(() => {});
             await sleep(SLEEP_MS);
             continue;
@@ -517,10 +557,12 @@ async function runFill() {
         score = await pushAndScore(id, html, title, keyword);
       }
       results.push({ keyword, score, source });
+      note(id, keyword, "imported", score);
     } catch (e) {
       if (!counted) attempted++;
       const reason = String(e?.message || e);
       results.push({ keyword, score: null, source: `ERROR -- ${reason}` });
+      note(id, keyword, "error", null);
       // Do not keep hammering the account after auth, quota, rate-limit or
       // malformed editor responses; these are NOT scores below the floor.
       if (/^NeuronWriter [a-z-]+ -> (401|403|429|5[0-9][0-9])\b|^Anthropic (401|403|429|5[0-9][0-9])\b|^get-content returned no valid|^evaluate-content returned no valid/.test(reason)) {
@@ -559,6 +601,7 @@ async function runFill() {
   }
   const deferred = Math.max(0, queries.length - results.length);
   md += `\nCandidate attempts: ${attempted}/${maxWrites}; ${deferred} unique editors not visited${haltedReason ? " because the run stopped on an account/provider error" : " after the batch limit"}.\n`;
+  md += `${rotationNote}\n`;
   if (haltedReason) md += `**Stopped without retry:** ${haltedReason.replace(/[\r\n]+/g, " ").slice(0, 180)}\n`;
   md += `\nOnly imported drafts changed NeuronWriter; kept and error rows did not. Score-ready is not publication approval. Check originality, sources, imagery and built-page guards before merge.\n`;
   toSummary(md); await email("Neuron Narrator -- score-ready drafts (unchecked)", md.replace(/\n/g,"<br>"));
@@ -581,7 +624,7 @@ async function runFill() {
   const reasons = [...new Set(failures.map(r => r.source.replace(/^ERROR -- /, "").slice(0, 80)))].slice(0, 5);
   const why = reasons.length ? ` [${reasons.join(" | ")}]` : "";
   const held = results.filter(r => r.held).length;
-  return { status: failures.length ? (failures.length === results.length ? "error" : "partial") : "ok", summary: `fill: ${results.length} editors checked, ${imported} imported, ${held} held by critic, ${low.length} below floor, ${failures.length} unscored errors, ${queries.length - results.length} deferred${haltedReason ? " [stopped for provider failure]" : ""}${why}` };
+  return { status: failures.length ? (failures.length === results.length ? "error" : "partial") : "ok", summary: `fill: ${results.length} editors checked, ${imported} imported, ${held} held by critic, ${low.length} below floor, ${failures.length} unscored errors, ${queries.length - results.length} deferred (${order.counts.fresh} never tried, ${order.counts.cooling} backing off)${haltedReason ? " [stopped for provider failure]" : ""}${why}` };
 }
 
 // -- main ---------------------------------------------------------------------

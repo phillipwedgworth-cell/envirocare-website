@@ -52,6 +52,12 @@ on:
     - cron: "0 13 * * 1"   # score: weekly (was daily — 2026-09-27 consolidation)
     - cron: "0 14 * * 1-5" # fill: weekdays (was Mondays only — 2026-11-29, "constantly working")
 
+# One Narrator run at a time: a push run and the 14:00 run must not write the
+# same editor or overwrite each other's rotation record. Queued, never cancelled.
+concurrency:
+  group: neuronwriter-narrator
+  cancel-in-progress: false
+
 jobs:
   narrator:
     name: Neuron Narrator
@@ -65,6 +71,16 @@ jobs:
           node-version: "20"
       - name: Test editorial gates (no credentials or network)
         run: node --experimental-vm-modules --no-warnings scripts/test-editorial-quality.mjs
+      # Rotation record (agents/lib/narrator-rotation.mjs): which editors were
+      # tried and how they came out, so each run starts where the last one
+      # stopped. Restores the newest record; if none is found the Narrator uses
+      # the old fixed order. Holds query ids, keywords, scores and dates only.
+      - name: Restore the rotation record
+        uses: actions/cache/restore@v4
+        with:
+          path: agents/.narrator-rotation.json
+          key: narrator-rotation-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: narrator-rotation-
       - name: Run narrator
         env:
           NARRATOR_MAX_WRITES: ${{ inputs.max_writes || '5' }}
@@ -81,3 +97,9 @@ jobs:
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
           NOTIFY_FROM: ${{ secrets.NOTIFY_FROM }}
         run: node agents/neuronwriter-narrator.mjs "$MODE"
+      - name: Save the rotation record
+        if: always() && hashFiles('agents/.narrator-rotation.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: agents/.narrator-rotation.json
+          key: narrator-rotation-${{ github.run_id }}-${{ github.run_attempt }}
