@@ -37,3 +37,6 @@ agents/.content-results-manifest.json
 # Python bytecode from local script runs
 __pycache__/
 *.pyc
+
+# Narrator rotation record (carried between runs by actions/cache, never committed)
+agents/.narrator-rotation.json
