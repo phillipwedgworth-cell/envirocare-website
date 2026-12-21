@@ -320,6 +320,10 @@ assert.equal(rewriteMsgs(cGateFix).length,2);
 assert.ok(rewriteMsgs(cGateFix)[1].includes('quality check:'),'the gate fix carries the gate problems');
 assert.ok(rewriteMsgs(cGateFix)[1].includes(good.replace('useful','pet-safe')),'the gate fix revises the failed revision');
 assert.equal(imports(cReviseGate).length,0,'two gate failures in a row still hold');
+const criticMsgs=r=>r.calls.filter(c=>String(c.req?.messages?.[0]?.content||'').startsWith('CRITIC REVIEW')).map(c=>c.req.messages[0].content);
+assert.ok(criticMsgs(cPass)[0].includes('VERIFIED SOURCES')&&criticMsgs(cPass)[0].includes('https://'),'the critic sees the verified source list');
+assert.ok(rewriteMsgs(cGateFix)[1].indexOf('quality check:')<rewriteMsgs(cGateFix)[1].indexOf('add the Alabaster office line'),'gate problems come before the editor notes in the gate fix');
+assert.ok(cReviseGate.findings.some(f=>/First review asked: add the Alabaster office line/.test(f.finding)),'a held draft logs what the first review asked for');
 const cStringProblem=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":"invented office"}','{"verdict":"pass","problems":"still there"}'],rewriteHtml:rewritten});
 assert.equal(imports(cStringProblem).length,0,'a pass whose problems is a string is not a pass');
 // 2026-12-17, run 50131058734: both live reviews hit the old 1500-token cap,

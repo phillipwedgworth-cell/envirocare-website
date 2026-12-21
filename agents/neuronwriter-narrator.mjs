@@ -287,6 +287,12 @@ async function reviewDraft({ keyword, html, terms, proposed, existing }) {
     + `Decide whether it may be imported into NeuronWriter as EnviroCare's article for that search.\n\n`
     + `NeuronWriter content score: ${proposed}% (current editor: ${existing === null ? "empty" : existing + "%"}). `
     + `Recommended terms the draft does not use yet: ${missing.length ? missing.join(", ") : "none"}.\n\n`
+    // 2026-12-21: the critic never saw the verified source list, so it could
+    // read a required citation as an invented URL and ask to drop it. Every
+    // rewrite in runs 50504848428 and 50706489047 then failed the gate for
+    // having no verified source.
+    + `VERIFIED SOURCES for this search. They are approved, not invented, and the quality check REQUIRES the article to cite at least one of them. `
+    + `Never ask to remove the last citation to one of these. If a citation is used beyond its supported point, ask to narrow that sentence and keep the link.\n${sourcePrompt(keyword)}\n\n`
     + `Check, in this order:\n`
     + `1. Every compliance rule in your instructions (banned words and claims, the exact repair-coverage sentence, prices, phones, offices, services offered).\n`
     + `2. Every local fact against the knowledge in your instructions: office, address, phone, service area, history. Anything not supported there is a problem.\n`
@@ -476,6 +482,7 @@ async function runFill() {
           const gate = assessEditorialDraft(html, { keyword, title, allowLeadingH1: true });
           if (!gate.pass) throw new Error(`editor unchanged: ${gate.problems.join("; ")}`);
           let review = await reviewDraft({ keyword, html, terms, proposed, existing });
+          let firstProblems = review.problems.slice();
           if (review.verdict === "revise") {
             const notes = review.problems.map(p => `- ${p}`).join("\n");
             let html3 = await writeDraft(keyword, terms, false, notes, html);
@@ -484,7 +491,8 @@ async function runFill() {
             // the gate's own words and that revision, once. Still bounded.
             if (!gate3.pass) {
               const gateNotes = gate3.problems.map(p => `- quality check: ${p}`).join("\n");
-              html3 = await writeDraft(keyword, terms, false, `${notes}\n${gateNotes}`, html3);
+              const gateFirst = `${gateNotes}\nThe quality-check rules above override any editor note below.\n${notes}`;
+              html3 = await writeDraft(keyword, terms, false, gateFirst, html3);
               gate3 = assessEditorialDraft(html3, { keyword, title, allowLeadingH1: true });
             }
             if (!gate3.pass) review = { verdict: "hold", problems: [`rewrite failed the gate: ${gate3.problems.join("; ")}`] };
@@ -501,7 +509,7 @@ async function runFill() {
           if (review.verdict !== "pass") {
             const why = review.problems.slice(0, 3).join("; ").replace(/[\r\n|]+/g, " ").slice(0, 160);
             results.push({ keyword, score: existing, source: `kept (critic held: ${why || "no reason given"})`, held: true });
-            await logFindingREST({ agent_name: "neuronwriter-narrator", category: "content", severity: "info", finding: `Critic held the auto-draft for "${keyword}" (${proposed}% vs current ${existing ?? "empty"}): ${why}` }).catch(() => {});
+            await logFindingREST({ agent_name: "neuronwriter-narrator", category: "content", severity: "info", finding: `Critic held the auto-draft for "${keyword}" (${proposed}% vs current ${existing ?? "empty"}): ${why}. First review asked: ${firstProblems.slice(0, 4).join(" | ").slice(0, 400) || "nothing"}` }).catch(() => {});
             await sleep(SLEEP_MS);
             continue;
           }
