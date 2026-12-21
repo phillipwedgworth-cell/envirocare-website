@@ -114,11 +114,11 @@ assert.equal(coveredBy('termite treatment inspection cost birmingham',existingTo
 // none of these tests uses credentials, sends email or changes an editor.
 async function runNarrator({critic=['{"verdict":"pass","problems":[]}'],criticStops=[],criticEnv,rewriteHtml,html=good,stopReason='end_turn',force=false,protectAt,existingScore=null,hand=true,readFails=false,multi=false,maxWrites,getContent,getContentAll,getQuery,currentScoreResponse,listedScore,handPages}={}) {
  const calls=[];const findings=[];const logs=[];const costs=[];
- let criticCalls=0;const env={NEURONWRITER_API_KEY:'test-only',ANTHROPIC_API_KEY:'test-only',NARRATOR_SLEEP_MS:'0',...(criticEnv?{NARRATOR_CRITIC:criticEnv}:{}),...(maxWrites?{NARRATOR_MAX_WRITES:maxWrites}:{}),...(force?{NARRATOR_FORCE:'1'}:{}),...(protectAt?{NARRATOR_PROTECT_AT:protectAt}:{})};
+ let criticCalls=0,rewriteCalls=0;const env={NEURONWRITER_API_KEY:'test-only',ANTHROPIC_API_KEY:'test-only',NARRATOR_SLEEP_MS:'0',...(criticEnv?{NARRATOR_CRITIC:criticEnv}:{}),...(maxWrites?{NARRATOR_MAX_WRITES:maxWrites}:{}),...(force?{NARRATOR_FORCE:'1'}:{}),...(protectAt?{NARRATOR_PROTECT_AT:protectAt}:{})};
  const context=vm.createContext({console:{log(){},warn(){},error(){}},process:{env,argv:['node','narrator','fill'],exit(code){throw Error(`exit ${code}`);}},setTimeout(cb){cb();},URL,fetch:async (target,opts)=>{
   const method=String(target).split('/').pop();const req=JSON.parse(opts.body);calls.push({method,req});
   let out;
-  if(String(target).includes('anthropic.com')){const msg=req.messages?.[0]?.content||'';if(msg.startsWith('CRITIC REVIEW')){out={content:[{type:'text',text:critic[Math.min(criticCalls,critic.length-1)]}],stop_reason:criticStops[criticCalls]||'end_turn'};criticCalls++;}else out={content:[{type:'text',text:(rewriteHtml&&msg.includes('AN EDITOR REVIEWED'))?rewriteHtml:html}],stop_reason:stopReason};}
+  if(String(target).includes('anthropic.com')){const msg=req.messages?.[0]?.content||'';if(msg.startsWith('CRITIC REVIEW')){out={content:[{type:'text',text:critic[Math.min(criticCalls,critic.length-1)]}],stop_reason:criticStops[criticCalls]||'end_turn'};criticCalls++;}else{const isRewrite=msg.includes('AN EDITOR REVIEWED')||msg.includes('REVISION. Below is your earlier draft');const rw=Array.isArray(rewriteHtml)?rewriteHtml[Math.min(rewriteCalls,rewriteHtml.length-1)]:rewriteHtml;if(isRewrite)rewriteCalls++;out={content:[{type:'text',text:(rewriteHtml&&isRewrite)?rw:html}],stop_reason:stopReason};}}
   else if(method==='list-queries')out=[{id:'q',keyword:'pest control',updated:'2026-10-20',...(listedScore!==undefined?{content_score:listedScore}:{})},{id:'older',keyword:' pest  control ',updated:'2026-01-01'},...(multi||handPages?[{id:'second',keyword:'general pest control',updated:'2026-10-20'}]:[])];
   else if(method==='get-content'){
     if(readFails)return {ok:false,status:503,text:async()=>'{"error":"unavailable"}'};
@@ -304,6 +304,22 @@ const cOff=await runNarrator({hand:false,existingScore:40,critic:[HOLD],criticEn
 assert.equal(imports(cOff).length,1,'NARRATOR_CRITIC=off skips the review');assert.equal(criticN(cOff),0);
 const cHand=await runNarrator({existingScore:40,critic:[HOLD],html:rewritten});
 assert.equal(criticN(cHand),0,'hand drafts are not re-reviewed');assert.equal(imports(cHand).length,1);
+
+// 2026-12-21: the rewrite revises the earlier draft (run 50504848428 lost every
+// citation because each rewrite started from scratch), and one gate failure is
+// handed back to the writer once.
+const rewriteMsgs=r=>r.calls.filter(c=>String(c.req?.messages?.[0]?.content||'').includes('REVISION. Below is your earlier draft')).map(c=>c.req.messages[0].content);
+const cRevSees=await runNarrator({hand:false,existingScore:40,critic:[REVISE,PASS],rewriteHtml:rewritten});
+assert.equal(rewriteMsgs(cRevSees).length,1,'the rewrite is a revision of the earlier draft');
+assert.ok(rewriteMsgs(cRevSees)[0].includes(good),'the revision prompt carries the earlier draft');
+assert.ok(rewriteMsgs(cRevSees)[0].includes('add the Alabaster office line'),'the revision prompt carries the critic notes');
+const cGateFix=await runNarrator({hand:false,existingScore:40,critic:[REVISE,PASS],rewriteHtml:[good.replace('useful','pet-safe'),rewritten]});
+assert.equal(imports(cGateFix).length,1,'a revision that fails the gate gets one gate fix, which can import');
+assert.equal(imports(cGateFix)[0].req.html,rewritten);
+assert.equal(rewriteMsgs(cGateFix).length,2);
+assert.ok(rewriteMsgs(cGateFix)[1].includes('quality check:'),'the gate fix carries the gate problems');
+assert.ok(rewriteMsgs(cGateFix)[1].includes(good.replace('useful','pet-safe')),'the gate fix revises the failed revision');
+assert.equal(imports(cReviseGate).length,0,'two gate failures in a row still hold');
 const cStringProblem=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":"invented office"}','{"verdict":"pass","problems":"still there"}'],rewriteHtml:rewritten});
 assert.equal(imports(cStringProblem).length,0,'a pass whose problems is a string is not a pass');
 // 2026-12-17, run 50131058734: both live reviews hit the old 1500-token cap,
