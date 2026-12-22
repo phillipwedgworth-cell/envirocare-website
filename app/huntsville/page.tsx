@@ -29,5 +29,13 @@ export const metadata: Metadata = withOpenGraph({
 });
 
 export default function HuntsvillePage() {
-  return <CityPage slug="huntsville" />;
+  return <>
+      <CityPage slug="huntsville" />
+      <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Choosing a Huntsville exterminator for recurring pests</h2>
+        <p style={{ marginTop: '0.8rem' }}>If ants return between visits, tell us where the trail starts and when you last saw it. For recurring kitchen roaches, identify the cabinets or appliances involved and request an interior inspection. Ask which pests qualify for a return visit and whether it costs extra.</p>
+        <p style={{ marginTop: '0.8rem' }}>Comparing local alternatives to Wayne’s? Look for recent Huntsville reviews describing follow-up visits. Compare the initial treatment plus four quarterly or six every-other-month visits, counting the first visit only once. Ask for the renewal price and cancellation terms in writing.</p>
+        <p style={{ marginTop: '0.8rem' }}>New homeowners can bring their existing termite paperwork and request separate prices for pest control, termite protection and mosquito service. Compare the combined annual quote with those individual totals.</p>
+      </section>
+    </>;
 }

@@ -273,6 +273,11 @@ export default function BestPestControlBirminghamPage() {
             <a href="/service-areas" style={{ color: GREEN, fontWeight: 600, textDecoration: 'none' }}>All Service Areas</a>
           </div>
         </section>
+      <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Comparing Birmingham pest control companies</h2>
+        <p style={{ marginTop: '0.8rem' }}>If you are considering switching from Wayne’s, pull out your last invoice and renewal notice. Compare the initial fee, routine visits, interior service, callbacks and cancellation terms over the same twelve months. Ask who will handle a return visit in your neighborhood.</p>
+        <p style={{ marginTop: '0.8rem' }}>For a more useful review search, look for recent Birmingham customers who describe the original pest, what happened when it returned and whether the company followed up. A star rating alone leaves out that second visit.</p>
+      </section>
       </main>
     </>
   );

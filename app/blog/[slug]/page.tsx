@@ -124,6 +124,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         />
       )}
       <BlogPostPage slug={slug} />
+      {slug === 'mosquito-season-birmingham-al' && (<section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Estimating a Birmingham backyard mosquito plan</h2>
+        <p style={{ marginTop: '0.8rem' }}>Ask for the first and last treatment dates and count the scheduled visits remaining this season. Multiply that number by your quoted visit price. If you start in June, compare the remaining summer visits with the same dates on any competing quote. Confirm whether shaded fence lines and the plants around your patio are included.</p>
+      </section>)}
+      {slug === 'termite-bond-alabama-explained' && (<section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Taking over a termite bond in Birmingham or Huntsville</h2>
+        <p style={{ marginTop: '0.8rem' }}>Before closing, ask the current provider whether the agreement transfers to the buyer. Request the transfer deadline, inspection requirement, fee and next renewal date in writing. Add any transfer fee to the renewal due during your first year to compare with a new plan.</p>
+        <p style={{ marginTop: '0.8rem' }}>Retreatment pays for another treatment under the agreement. Repair coverage addresses qualifying damage. Ask the provider to identify existing damage, excluded areas, repair limits and any inspection requirements that could affect a future claim.</p>
+      </section>)}
     </>
   );
 }
