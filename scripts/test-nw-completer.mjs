@@ -20,7 +20,9 @@ const { makeCompleter, parseJson, nw, nwCallCounts } = await import("../agents/l
 const json = (body) => ({ ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) });
 const GOOD = '{"heading":"H","paragraphs":["p1"],"faqs":[]}';
 let script = [];
-globalThis.fetch = async (url) => {
+const sent = [];
+globalThis.fetch = async (url, init) => {
+  sent.push({ url: String(url), body: init?.body ? JSON.parse(init.body) : null });
   const next = script.shift();
   if (!next) throw new Error(`unexpected fetch ${url}`);
   return next(String(url));
@@ -96,6 +98,24 @@ assert.deepEqual(parseJson("noise " + GOOD + " noise").heading, "H");
   assert.equal(logged.length, 1);
   assert.match(logged[0], /\/rest\/v1\/agent_costs$/);
   delete process.env.SUPABASE_KEY; delete process.env.SUPABASE_URL;
+}
+
+// 8. Run 51154602814 (2026-12-22): retired Gemini model, 3,000-token cut-off, GPT
+//    answering in HTML. Pin the live alias, the budget, and JSON mode when asked.
+{
+  sent.length = 0;
+  const complete = makeCompleter({ agent: "test" });
+  script = [openaiProse, geminiGood];
+  await complete(null, "sys", "Return ONLY JSON", { validate: parseJson, json: true });
+  const [gpt, gem] = sent;
+  assert.deepEqual(gpt.body.response_format, { type: "json_object" });
+  assert.equal(gpt.body.max_completion_tokens, 8000);
+  assert.equal(gem.body.generationConfig.responseMimeType, "application/json");
+  assert.match(gem.url, /models\/gemini-flash-latest:/);
+  sent.length = 0;
+  script = [geminiGood];
+  await complete(null, "sys", "slug or NONE", { tokens: 400 });
+  assert.equal(sent[0].body.generationConfig.responseMimeType, undefined, "plain-text calls must not ask for JSON");
 }
 
 console.log("✓ nw-completer: empty/non-JSON replies fall through; errors name providers; NW calls counted; GPT/Gemini cost logged");

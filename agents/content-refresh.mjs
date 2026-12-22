@@ -172,7 +172,7 @@ Rules: 300-600 words of new copy. Original sentences only — never reuse wordin
 Return ONLY JSON: {"heading": "...", "paragraphs": ["..."], "faqs": [{"q": "...", "a": "..."}]} with 3-5 paragraphs and 1-4 FAQs.`;
   // validate: a reply with no usable JSON section fails THAT provider and the next is tried.
   const usable = (t) => { const x = parseJson(t); if (!Array.isArray(x.paragraphs) || !x.paragraphs.length) throw new Error('no paragraphs'); return x; };
-  const { provider, text: txt } = await complete(anthropic, COMPLIANCE_SYSTEM, user, { validate: usable });
+  const { provider, text: txt } = await complete(anthropic, COMPLIANCE_SYSTEM, user, { validate: usable, json: true });
   const j = usable(txt);
   return { provider, heading: String(j.heading || ''), paragraphs: j.paragraphs.map(String), faqs: (j.faqs || []).map((f) => ({ q: String(f.q), a: String(f.a) })) };
 }
