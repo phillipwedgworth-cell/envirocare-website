@@ -442,6 +442,11 @@ export default function BirminghamPage() {
             </div>
           </div>
         </section>
+      <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>What should a Birmingham homeowner include in a first-year quote?</h2>
+        <p style={{ marginTop: '0.8rem' }}>Quarterly service schedules four routine visits a year. Every other month schedules six. Ask whether the initial treatment counts as a visit and what you would pay if ants return between visits. With EnviroCare Pest Services, re-service between scheduled visits is included at no extra charge. Monthly billing describes payments, not how often an exterminator comes out.</p>
+        <p style={{ marginTop: '0.8rem' }}>Moving in? Bring any existing termite agreement to the estimate. Ask for separate annual totals for household pests, termite protection and seasonal mosquito service before comparing a bundle. For indoor roaches, tell us which rooms are affected so we can plan access and check entry points.</p>
+      </section>
       </main>
     </>
   );

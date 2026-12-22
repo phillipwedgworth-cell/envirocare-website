@@ -21,6 +21,7 @@ jobs:
       contents: write
       pull-requests: write
       issues: write
+      id-token: write   # claude-code-action@v1 signs in with a GitHub OIDC token
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
