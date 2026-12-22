@@ -134,6 +134,180 @@ export const BLOG_POSTS: BlogPost[] = [
   //     text. New topic: no existing post covers kudzu bugs (stink bugs / lady beetles
   //     post is linked, not duplicated). Reduction language only; no bug-proof promise.
   {
+    slug: 'move-in-pest-control-in-birmingham-al',
+    title: 'Move-In Pest Control in Birmingham, AL: What to Do Before You Unpack',
+    excerpt: 'The best time to treat a Birmingham home is before the boxes come in. Here is what a move-in pest service covers, which pests come with a new house, and why a free termite inspection belongs on your moving checklist.',
+    publishedAt: '2026-12-22',
+    author: 'Kevin Wedgworth',
+    category: 'Real Estate',
+    readMinutes: 7,
+    heroEmoji: '📦',
+    heroImage: {
+      src: '/images/blog/move-in-pest-control-in-birmingham-al.webp',
+      og: '/images/blog/move-in-pest-control-in-birmingham-al-og.jpg',
+      width: 1600,
+      height: 900,
+      alt: 'Illustrated EnviroCare title card for the article "Move-In Pest Control in Birmingham, AL: What to Do Before You Unpack", with a simple house graphic.',
+    },
+    metaTitle: 'Move-In Pest Control in Birmingham, AL | EnviroCare',
+    metaDescription: 'Moving into a Birmingham home? Treat it while the rooms are empty. What move-in pest control covers, common pests, and a free termite inspection.',
+    body: `
+<p class="lede">Yes, schedule pest control before you move into a Birmingham home if you can. An empty house is the easiest house to treat. Baseboards, closets and cabinet bases are open, and moving boxes have not brought in any hitchhikers yet. EnviroCare Pest Services starts with an exterior-first initial service, adds interior treatment when needed, and offers a free termite inspection so you know where the house stands.</p>
+
+<h2>Should I Schedule Pest Control Before Moving Into a New Home?</h2>
+<p>If you have the choice, yes. A few weeks after move-in day, the gap behind the refrigerator, the garage corners and the bottom of every closet will be blocked by sofas, storage bins and kitchen gear. Move-in pest control uses that short window to reach the spots that are hardest to get to later.</p>
+<p>You also rarely know how the last owners handled pest prevention. Many houses sit vacant for weeks or months during a sale, and roaches, ants, spiders and rodents settle easily into a quiet house. Moving brings in new pests too. Cardboard boxes that sat in basements, garages and storage units are a common way for cockroaches and spiders to ride into a new kitchen.</p>
+<p>Alabama's humid climate makes all of this worse. Long summers, mild winters and wooded lots along Shades Creek, Village Creek and the slopes of Red Mountain give pests food, water and shelter for most of the year. That is why pest pressure in Birmingham homes is a year-round issue, not just a summer one.</p>
+
+<h2>What Does a General Pest Control Service Include?</h2>
+<p>Your move-in visit is the initial service on our residential pest plan. Our technicians walk the property, look for signs of activity, such as droppings, trails and shed skins, and treat where it matters most:</p>
+<ul>
+<li><strong>Exterior perimeter treatment</strong> around the foundation, where most ants, roaches and spiders try to get in.</li>
+<li><strong>Entry points</strong>, including door thresholds, window frames, utility lines, weep holes and garage door seals.</li>
+<li><strong>Eave treatment</strong> along the roofline that discourages paper wasps and other wasps from building.</li>
+<li><strong>Interior treatment when needed</strong> in kitchens, baths, laundry rooms and garages. This is much easier while the rooms are empty.</li>
+<li><strong>Notes on conditions that invite pests</strong>, such as mulch against the siding, gutter overflow or gaps around plumbing.</li>
+</ul>
+<p>Every product we use is an EPA-registered product applied according to label directions. After the first visit, scheduled service comes every other month, six visits a year. The plan covers 30+ Alabama pests, and if pests show up between scheduled visits, we come back for a re-service at no extra charge.</p>
+<p>Many people expect quarterly pest control. In Alabama we schedule bi-monthly because pest activity rarely takes a long break here. We explain the reasoning in <a href="/blog/how-often-pest-control-alabama">How Often Should Pest Control Come?</a>, and you can see the first visit step by step in <a href="/blog/first-pest-control-visit-what-to-expect">What Happens on Your First Pest Control Visit</a>.</p>
+
+<h2>Which Pests Come With a New Birmingham Home?</h2>
+<h3>Cockroaches</h3>
+<p>German cockroaches often arrive in boxes and used appliances. Larger American and smokybrown roaches move in from storm drains and leaf litter. Both turn up in older Southside, Avondale and Crestwood homes.</p>
+<h3>Ants</h3>
+<p>Odorous house ants and other sugar ants show up in kitchens after spring rains, and you may notice increased ant movement along counters and window sills. Carpenter ants look for damp wood around decks and window frames.</p>
+<h3>Spiders, silverfish and centipedes</h3>
+<p>Wolf spiders and brown recluses both live in Alabama. Recluses like undisturbed storage, so packed boxes and unused closets suit them well. Silverfish and centipedes usually point to moisture in a basement, bathroom or laundry room. Fixing the dampness matters as much as any treatment.</p>
+<h3>Rodents</h3>
+<p>Mice and rats move indoors as nights cool in the fall. Rodent control is available with regular pest service, and the move-in visit is a good time to find the gaps they use.</p>
+<h3>Wasps</h3>
+<p>Routine eave treatment discourages nest building. If a nest is already active when you move in, treating it is an add-on for pest customers at an additional charge.</p>
+<h3>Mosquitoes, fire ants, fleas and ticks</h3>
+<p>These are not part of the base pest plan. Mosquito service is a separate add-on with eight treatments from March through October that helps reduce mosquito populations in your outdoor areas. It will not stop every mosquito. If your new yard has fire ants, or the previous owners had pets, ask about fire ant, flea or tick service. Those are quoted based on property size and conditions.</p>
+
+<h2>Should I Get a Termite Inspection After Moving In?</h2>
+<p>Yes. Termites are active across central Alabama, and many buyers never learn what termite coverage came with the house. Ask your seller or closing agent whether a termite agreement exists and whether it can transfer. Some lapsed years ago, and some homes never had one.</p>
+<p>A free termite inspection from EnviroCare Pest Services checks the foundation, slab edges and wood-to-soil contact points, then walks you through your options. We are a Sentricon Certified Specialist and install the Sentricon Always Active system. Termite work is quoted after a free termite inspection, never over the phone. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.</p>
+<p>If you are still under contract and your lender needs an Official Alabama Wood Infestation Inspection Report, often called a WDO report or closing letter, that is a separate paid service. It is not free, and it is a lender requirement rather than something state law requires on every sale. Sellers can find more in <a href="/blog/selling-house-alabama-pest-checklist">our Alabama seller's pest checklist</a>.</p>
+
+<h2>What Does Move-In Pest Control Cost in Birmingham?</h2>
+<p>Current residential plan prices are posted on our <a href="/pricing">pricing page</a>, so you can compare them before you call. Monthly plans are billed on a 12-month ACH agreement. You can also pay per visit, billed as serviced. Termite work and anything not listed there is priced after a free on-site inspection.</p>
+<p>When you compare any monthly price, look at what it actually buys: how often the visits come, whether re-service between visits costs extra, how many pests are covered, and what is left out. A lower number with fewer visits or paid callbacks is not always the better deal.</p>
+
+<h2>What Can I Do During My First Week?</h2>
+<p>Treatment works best when the house is not feeding the problem. The EPA advises homeowners to remove pests' food, water and shelter, seal the places where they get in, and always follow product label directions (<a href="https://www.epa.gov/safepestcontrol/dos-and-donts-pest-control">EPA: pest prevention and pesticide use</a>). In a new Birmingham home, that means:</p>
+<p>Unpack the kitchen first and break down cardboard quickly instead of stacking it in the garage. Store food in sealed containers. Fix dripping faucets and check under sinks for leaks. Pull mulch and pine straw a few inches back from the foundation, clean the gutters, and check door sweeps and screens, which previous owners often let go.</p>
+
+<h2>Where Do We Provide Move-In Pest Control?</h2>
+<p>Our Birmingham office serves Jefferson and St Clair Counties, including Hoover, Five Points South, Forest Park, Crestwood, Avondale, Lakeview, Redmont, Homewood, Vestavia Hills, Mountain Brook, Trussville, Irondale and Fultondale. If you are moving into Shelby County, including Pelham, Helena, Chelsea or the Highway 280 corridor around Greystone and Inverness, our Alabaster office at (205) 940-6360 handles your area.</p>
+<p>Our family has been doing pest control in Alabama since 1958, and the family business now spans four generations. A familiar local team looks after your home.</p>
+
+<h2>Move-In Pest Control FAQ</h2>
+<h3>How soon can I get pest control service in Birmingham?</h3>
+<p>Call and tell us your closing and move-in dates. We will check current openings and try to plan the first visit around them. Between closing and moving day is ideal, but it is still worth scheduling after you move in.</p>
+<h3>What is the best pest control company in Birmingham?</h3>
+<p>We will not rank ourselves. Look for a local company that explains what each visit includes, uses EPA-registered products applied according to label directions, re-services between visits, and puts termite pricing in writing after an inspection.</p>
+<h3>Do I need to leave the house during treatment?</h3>
+<p>Your technician will explain what is applied and any label directions for those products. Because visits are exterior-first, much of the work happens outside.</p>
+<h3>Will one treatment make the house pest-free?</h3>
+<p>No. One visit gives you a strong start. Ongoing service every other month, with re-service between visits at no extra charge, keeps activity down over time.</p>
+<h3>Do you treat businesses too?</h3>
+<p>Yes. To protect your business, call the Birmingham office and we will talk through what the property needs.</p>
+
+<h2>Schedule Your Birmingham Move-In Service</h2>
+<p>Start life in your new home without the last owner's pests. Call EnviroCare Pest Services at (205) 991-2882 to book your move-in pest control and free termite inspection. Tell us your move-in date, and we will help you plan the first visit around it.</p>
+<p><strong>No One Cares Like EnviroCare.</strong></p>
+`,
+  },
+  {
+    slug: 'move-in-pest-control-in-huntsville-al',
+    title: 'Move-In Pest Control in Huntsville, AL: A New Home Checklist',
+    excerpt: 'The best time for move-in pest control in Huntsville is before the boxes arrive. Here is what a first visit should include, what to ask the builder about termites, and how to compare plans.',
+    publishedAt: '2026-12-22',
+    author: 'Kevin Wedgworth',
+    category: 'Local',
+    readMinutes: 6,
+    heroEmoji: '📦',
+    heroImage: {
+      src: '/images/blog/move-in-pest-control-in-huntsville-al.webp',
+      og: '/images/blog/move-in-pest-control-in-huntsville-al-og.jpg',
+      width: 1600,
+      height: 900,
+      alt: 'Illustrated EnviroCare title card for the article "Move-In Pest Control in Huntsville, AL: A New Home Checklist", with a simple house graphic.',
+    },
+    metaTitle: 'Move-In Pest Control in Huntsville, AL | EnviroCare',
+    metaDescription: 'Moving into a Huntsville home? When to schedule pest control, what the first visit covers, termite questions for your builder, and how to compare plans.',
+    body: `
+<p class="lede">Move-in pest control in Huntsville works best before the boxes arrive, while baseboards, garage walls and sink cabinets are still easy to reach. A good first visit covers the exterior perimeter, entry points and eaves, includes interior treatment when needed, and starts recurring service every other month. Termite protection is a separate question, so confirm what came with the house before you assume it is covered.</p>
+
+<p>Our family has been doing pest control in Alabama since 1958, and the business now spans four generations. It is easy to unpack first, notice ants on the counter later, and leave the technician working around a full garage. This checklist is meant to help you avoid that.</p>
+
+<h2>When should I schedule pest control before moving into a home?</h2>
+<p>If you can, book the first visit between closing and move-in day. An empty house lets a technician see the slab edge in the garage, the plumbing openings under each sink and the gaps behind appliances. If that window is too tight, aim for the first week, before storage rooms and basements fill up. Any timing works, but it gets harder the more you unpack.</p>
+<p>We do not promise a specific day over the phone. Call the Huntsville office, tell us your move date, and we will work out the earliest open appointment.</p>
+
+<h2>What should move-in pest control include?</h2>
+<p>A useful first visit is more than a spray. It should include:</p>
+<ul>
+<li>An exterior perimeter treatment along the foundation, with attention to entry points, door thresholds, weep holes and eaves</li>
+<li>A look at moisture sources, such as downspouts, gutters, leaking hose bibs and plumbing penetrations</li>
+<li>Interior treatment when needed, in kitchens, baths, the garage and utility rooms</li>
+<li>A clear explanation of which pests the plan covers and which require separate service</li>
+<li>A recurring schedule, so the barrier is refreshed instead of left to fade</li>
+</ul>
+<p>Our general pest service covers 30+ Alabama pests, including ants, spiders, cockroaches and rodents. Re-service between scheduled visits is at no extra charge. Fire ant, flea, tick and mosquito work are separate add-ons. Routine visits include eave treatment that discourages wasps and hornets from building. Treating an active nest is an add-on at an additional charge. For a step-by-step look, see <a href="/blog/first-pest-control-visit-what-to-expect">what happens on your first pest control visit</a>.</p>
+
+<h2>What pests are common in Huntsville homes?</h2>
+<p>Huntsville's warm, humid summers and mild winters keep insects active for much of the year. Pressure tends to follow the landscape. Homes on the wooded slopes of Monte Sano and Hampton Cove see more spiders, wasps and occasional invaders moving in from the tree line. Newer subdivisions in Madison, Harvest and Meridianville, built on freshly graded soil, often get ant colonies working the slab edge in the first year. Neighborhoods near Aldridge Creek and the Flint River deal with more moisture-loving pests.</p>
+<p>The usual list is odorous house ants and other ant species, German cockroaches and larger outdoor roaches, house spiders, mice, and subterranean termites in the soil under the foundation. North Alabama's limestone and clay soils hold moisture, which suits termites well.</p>
+
+<h2>Builder walkthrough checklist for new construction</h2>
+<p>Walk the garage with the exterior door closed. Look for daylight at the corners and ask the builder to check any gap under the threshold. Open the cabinet under each sink and check for moisture where plumbing enters the wall. Put unfinished openings on the punch list.</p>
+<p>Outside, check where downspouts empty. After the first rain, look for water collecting along the slab, take a picture, and note how long it stays. Ask the builder about drainage before you change the grade or add planting beds against the foundation.</p>
+
+<h2>What termite service comes with the house?</h2>
+<p>A new home may have had a termite treatment during construction and still have no ongoing pest plan. A routine visit for ants or spiders also does not tell you whether termite service is active. Ask the builder or seller:</p>
+<p>Was a treatment applied during construction, and can you get the record? It should show the date, product, areas treated and applicator details. Are bait stations installed, and who services them? When is renewal due, and what happens if you switch providers? Keep the paperwork with your home records.</p>
+<p>If stations are already in the yard, ask where they are before you landscape, how much clearance to leave, and who to call if one gets disturbed. Mud tubes on the foundation or discarded wings near windows are signs of termites. Seeing nothing does not rule out hidden activity.</p>
+<p>For new termite customers, we install Sentricon Always Active bait stations. Termite work is quoted after a free termite inspection, never over the phone. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.</p>
+
+<h2>When the first deliveries arrive</h2>
+<p>Unpack food and kitchen supplies first. Toss torn packages and spilled dry goods, and keep cereal, flour and pet food in closed containers. Flatten cardboard as you go so the garage walls stay visible, and leave room to reach plumbing shutoffs and the utility panel.</p>
+<p>The EPA's <a href="https://www.epa.gov/safepestcontrol/dos-and-donts-pest-control">guidance on pest prevention</a> comes down to removing the food, water and shelter pests need, sealing entry points, and following product labels. That is good advice for the first month in any house.</p>
+<p>Over the first few weeks, watch for repeat activity indoors. If ants follow the same path each morning, photograph where they come in. If you see cockroaches near the dishwasher or droppings along a garage wall, note the location. Those details tell a technician where to start.</p>
+
+<h2>How often should a home receive pest control service?</h2>
+<p>In North Alabama, we service every other month, six visits a year. Pest pressure here does not shut down for long in winter, so we treat it as a year-round job. We explain why in <a href="/blog/how-often-pest-control-alabama">how often pest control should come</a>.</p>
+
+<h2>Mosquitoes before your first summer</h2>
+<p>Mosquitoes breed in small amounts of standing water, including birdbaths, clogged gutters, toy bins and plant saucers. Empty anything that holds rain. Our mosquito service runs March through October and is separate from household pest control. It is designed to reduce and knock down mosquito populations, not to eliminate every mosquito. If the previous owners had pets, fleas can be waiting in the carpet. Our post on <a href="/blog/flea-control-in-huntsville-al">flea control in Huntsville</a> covers that.</p>
+
+<h2>How much does move-in pest control cost in Huntsville, AL?</h2>
+<p>Our current plan prices are listed on the <a href="/pricing">pricing page</a>. Monthly plans are billed on a 12-month ACH agreement. You can also pay per visit, billed as serviced. Anything outside the standard plans is priced after a free on-site inspection.</p>
+
+<h2>Pest control FAQs</h2>
+
+<h3>What is the best pest control company in Huntsville?</h3>
+<p>We will not rank anyone. Ask each company what the first visit includes, how often they come back, which pests are excluded, and whether re-service between visits costs extra. Ask for the full first-year cost in writing so you are comparing the same things.</p>
+
+<h3>How do I judge a monthly pest control price?</h3>
+<p>The monthly number matters less than what it buys. Check the visit frequency, the initial service fee, and whether fire ants or mosquitoes are add-ons. A low monthly price with infrequent visits can cost you more in callbacks.</p>
+
+<h3>What is the hardest pest to get rid of?</h3>
+<p>German cockroaches are among the toughest. They breed fast, hide in appliances and often arrive in moving boxes. Store sprays rarely solve the problem. It takes targeted pest treatment, sanitation and follow-up.</p>
+
+<h3>Do I need a wood infestation report to close?</h3>
+<p>Many lenders require the Official Alabama Wood Infestation Inspection Report. It is not required by law, and it is a separate paid service, apart from our free termite inspection. Confirm timing with your agent early. Sellers can see <a href="/blog/selling-house-alabama-pest-checklist">our pre-inspection checklist</a>.</p>
+
+<h3>Do you serve areas near Huntsville?</h3>
+<p>Our North Alabama team serves Huntsville and Madison. If you are moving into Limestone or Morgan County, such as Athens or Decatur, call to confirm coverage. Commercial pest control is quoted separately.</p>
+
+<p>Moving soon? Call EnviroCare at (256) 937-7676 to set up move-in service and a free inspection for your Huntsville or Madison home. A familiar local team will walk you through the plan before the first box comes off the truck.</p>
+
+<p><strong>No One Cares Like EnviroCare.</strong></p>
+`,
+  },
+  {
     slug: 'va-loan-termite-inspection-in-alabama',
     title: 'VA Loan Termite Inspection in Alabama: A Buyer\'s Guide',
     excerpt: 'A VA purchase loan in Alabama will normally need a termite inspection report before closing. Here is what the report covers, who can pay for it, how to time it and what happens if termites or damage turn up.',

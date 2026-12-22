@@ -850,6 +850,89 @@ const PAGE_REFRESH_JSON = {
     },
     "source": "content-refresh-agent",
     "updatedAt": "2026-12-09"
+  },
+  "/services/termite-control#bond-cost": {
+    "provider": "gpt:gpt-5.6-luna",
+    "heading": "How Much Does a Termite Bond Cost in Alabama?",
+    "paragraphs": [
+      "The cost of a termite bond in Alabama varies by property, so a responsible provider should inspect the home before giving a firm proposal. Factors can include the foundation perimeter, construction type, access around the structure, signs of an active infestation, moisture conditions, previous termite treatment and the inspection and service obligations in the agreement. Termite control services for a larger or more complex property may require a different station layout and more service time than a smaller home. EnviroCare confirms termite pricing after a free termite inspection and provides the proposal before installation.",
+      "A termite bond is generally a written service agreement for ongoing termite monitoring and control services. It may also provide repair coverage when the home qualifies and the agreement includes that coverage. The written terms matter: they explain inspection access, renewal requirements, exclusions, limits, covered damage repairs and the steps a homeowner must follow to keep the agreement active. Ask any pest control companies you are comparing to explain those details in plain language rather than comparing only the initial installation cost.",
+      "Homeowners often ask whether insurance will cover termite damage. Homeowners insurance policies do not cover termite damage under many standard policies because termite activity is treated as a maintenance concern rather than a sudden event. That is why homeowners should review both their insurance policies and the termite agreement before assuming a future termite damage claim will be covered. A termite agreement is not a substitute for insurance, and insurance is not a substitute for regular termite inspections and required service.",
+      "A transferable termite bond can be useful during a home sale, but transfer is not automatic. Whether an agreement can move to a buyer depends on its written terms, the property's inspection status and approval by the provider. Start early enough to gather service records and inspection reports for the buyer, lender or closing professional. For a real-estate transaction, a WDO letter is a separate paid service from ongoing termite control. EnviroCare serves homeowners across Central and North Alabama, including the Birmingham area, Shelby County, Lake Martin and Huntsville.",
+      "The right termite bond is the one that matches the property and clearly states what the provider will do, how often inspections occur, what renewal involves and what limitations apply. Look for a defined service schedule, documentation of visits, a clear process for reporting pest activity and written terms for any repair coverage. A free inspection is the practical first step when you need to protect your home from termites without relying on a generic estimate."
+    ],
+    "faqs": [
+      {
+        "q": "Do I need a termite bond in Alabama?",
+        "a": "There is no single answer for every homeowner. Subterranean termites are a concern across Alabama, and an inspection can identify conducive conditions, previous treatment, active activity or areas that need attention. The inspection findings and your home's construction help determine whether an ongoing termite agreement fits your needs."
+      },
+      {
+        "q": "How much does it cost to renew a termite bond each year?",
+        "a": "Renewal terms vary by the agreement and the property. EnviroCare confirms termite pricing after inspecting the home and reviewing the service requirements. Ask for the renewal obligation, inspection schedule and any coverage conditions in writing before choosing a provider."
+      },
+      {
+        "q": "Is a termite bond transferable when I sell my home?",
+        "a": "It may be, but transfer depends on the written agreement, current service status, inspection findings and provider approval. Contact the provider before closing so the buyer can receive accurate documentation and understand any steps needed to continue the agreement."
+      },
+      {
+        "q": "What should I compare when choosing a termite bond?",
+        "a": "Compare the inspection process, station or treatment approach, service frequency, records provided, reporting procedure, renewal terms, exclusions and any repair coverage available under the agreement. The lowest starting quote may not describe the same obligations or services as another termite control proposal."
+      }
+    ],
+    "neuron": {
+      "queryId": "2de5ca802639d50c",
+      "keyword": "how much does a termite bond cost in alabama",
+      "before": 52,
+      "after": 66,
+      "checkedAt": "2026-12-22"
+    },
+    "originality": {
+      "maxCompetitorOverlap": 0.002,
+      "maxSiteOverlap": 0.006,
+      "competitorsChecked": 29,
+      "checkedAt": "2026-12-22"
+    },
+    "source": "content-refresh-agent",
+    "updatedAt": "2026-12-22"
+  },
+  "/fultondale#mosquito": {
+    "provider": "gpt:gpt-5.6-luna",
+    "heading": "Fultondale Mosquito Control: What Homeowners Should Know",
+    "paragraphs": [
+      "Mosquito pressure in Fultondale typically builds as temperatures rise in spring and continues through October. Properties near Shoal Creek, Black Creek, wooded drainage areas, and shaded fence lines can hold the moisture and vegetation that support mosquito activity. After rain, inspect gutters, flowerpot saucers, children's toys, birdbaths, clogged drains, and other containers where water may collect. Removing standing water helps reduce local breeding sites, although mosquitoes can continue moving onto a property from nearby yards and natural areas.",
+      "A mosquito barrier treatment is designed around the places adult mosquitoes rest during the day. Service may include shaded shrubs, the underside of foliage, ornamental plantings, fence lines, and the outer areas around a home. EnviroCare applies EPA-registered products according to label directions. Seasonal service is scheduled from March through October, with treatment timing intended to address changing mosquito and tick pressure during the Alabama season. Results can vary with rainfall, temperature, vegetation, property layout, and mosquito activity beyond the property line.",
+      "Mosquitoes are more than an outdoor nuisance. They can transmit illnesses, including West Nile virus and eastern equine encephalitis, so homeowners should also use personal protection such as long sleeves, repellents used according to their labels, and screens in good repair. A local pest control service can address the yard conditions and resting areas that homeowners cannot manage with container cleanup alone. For a broader pest problem, EnviroCare can also discuss routine pest control for ants, spiders, cockroaches, wasps, rodents, and other household pests. The appropriate service depends on the type of pest, where it is active, and whether the issue is an isolated sighting or an established infestation.",
+      "Homeowners sometimes search for an exterminator or extermination service when they need help quickly, but a careful inspection is the starting point for responsible pest management. EnviroCare's Fultondale routes cover homes and businesses in Jefferson County, while nearby service questions may involve Gardendale, Hoover, or communities in Shelby County. The Birmingham office can help identify whether mosquito service, routine pest control or another program fits the property. Call (205) 991-2882 to discuss the yard, the pest problem, and the next practical step."
+    ],
+    "faqs": [
+      {
+        "q": "When should I start mosquito treatment in Fultondale?",
+        "a": "Mosquito service can begin in March and continues through October. Starting near the beginning of the season gives a treatment plan time to address shaded resting areas before mosquito activity becomes more noticeable during the warmer months."
+      },
+      {
+        "q": "What mosquito control options are available for a Fultondale home?",
+        "a": "Options include seasonal mosquito barrier treatments focused on vegetation, shaded areas, and property edges. Homeowners can also reduce standing water, improve drainage where practical, maintain screens, and ask about combining mosquito service with tick control when wooded or brushy areas create additional pressure."
+      },
+      {
+        "q": "Will mosquito treatment address every mosquito around my property?",
+        "a": "No service can control mosquitoes that continuously move in from surrounding properties or natural areas. Treatment is intended to reduce mosquito populations in the treated areas, while water removal and regular property maintenance help support the overall approach."
+      }
+    ],
+    "neuron": {
+      "queryId": "4a5088592a974934",
+      "keyword": "fultondale mosquito control",
+      "before": 50,
+      "after": 67,
+      "checkedAt": "2026-12-22"
+    },
+    "originality": {
+      "maxCompetitorOverlap": 0,
+      "maxSiteOverlap": 0.004,
+      "competitorsChecked": 27,
+      "checkedAt": "2026-12-22"
+    },
+    "source": "content-refresh-agent",
+    "updatedAt": "2026-12-22"
   }
 } as const;
 /* END PAGE_REFRESH_JSON */
