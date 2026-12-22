@@ -1,7 +1,12 @@
 import Header from '@/components/shared/Header';
 import Footer from '@/components/shared/Footer';
-import { GREEN, GOLD, INK, CREAM, displayFont, bodyFont } from '@/lib/brand';
+import { GREEN, INK, CREAM, displayFont, bodyFont } from '@/lib/brand';
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
+
+// Brand gold darkened for text on light backgrounds: 4.87:1 on cream, 4.96:1 on
+// white, against 1.97:1 for #F5A800. Brand GOLD is unchanged everywhere it sits
+// on a dark background. Same value as app/faq/termite-warranty/page.tsx.
+const GOLD_INK = '#9A6500';
 
 export const metadata = {
   alternates: { canonical: '/service-areas' },
@@ -154,7 +159,7 @@ export default function ServiceAreasPage() {
           `}</style>
           <div className="wws-offices">
             <div style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto' }}>
-              <div style={{ textTransform: 'uppercase', letterSpacing: 2, fontSize: 13, fontWeight: 700, color: GOLD }}>Our Alabama Offices</div>
+              <div style={{ textTransform: 'uppercase', letterSpacing: 2, fontSize: 13, fontWeight: 700, color: GOLD_INK }}>Our Alabama Offices</div>
               <h2 style={{ fontFamily: displayFont, fontSize: 'clamp(24px,4vw,34px)', color: INK, margin: '8px 0 12px' }}>Four Generations, Right Down the Road</h2>
               <p style={{ fontSize: 17, lineHeight: 1.7, color: INK, margin: 0 }}>Four Alabama offices — each with its own local phone, a familiar local team, and the neighborhoods they know best. You reach people here, not a national call center.</p>
             </div>
@@ -219,7 +224,7 @@ export default function ServiceAreasPage() {
                 <h2 style={{ fontFamily: displayFont, fontSize: 20, color: GREEN, margin: '0 0 4px' }}>
                   {g.office}
                 </h2>
-                <a href={`tel:${g.phone.replace(/[^0-9]/g, '')}`} style={{ color: GOLD, fontWeight: 700, textDecoration: 'none', fontSize: 15 }}>
+                <a href={`tel:${g.phone.replace(/[^0-9]/g, '')}`} style={{ color: GOLD_INK, fontWeight: 700, textDecoration: 'none', fontSize: 15 }}>
                   {g.phone}
                 </a>
                 <ul style={{ listStyle: 'none', padding: 0, margin: '14px 0 0' }}>
