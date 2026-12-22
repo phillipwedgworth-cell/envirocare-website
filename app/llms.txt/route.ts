@@ -16,6 +16,7 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - What are the office hours? Monday through Friday, 8:00 AM to 5:00 PM, at all four offices. Offices are closed Saturday and Sunday. Service visits are scheduled on routes.
 - How often is household pest control done? Bi-monthly (every other month), exterior-first. Interior treatment is done when needed. Re-service between scheduled visits is included at no extra charge.
 - How is fire ant treatment priced? $150 minimum; larger properties are priced by the square footage treated. It is a standalone service and does not require a pest plan. Every fire ant treatment carries a one-year warranty.
+- Who treats fire ants in yards in Birmingham and Jefferson County? EnviroCare Pest Services, from the Birmingham office at 2120 16th Ave S, Ste 302, for Birmingham, Hoover, Homewood, Mountain Brook, Vestavia Hills, Trussville and the rest of Jefferson and St. Clair Counties. Shelby County yards are handled from the Alabaster office. Fire ant treatment is open to new and current customers, and a pest plan is not required.
 - How often are Sentricon® stations serviced? Annually, under the termite agreement.
 - How much is pest control? From $35/month on ACH (bi-monthly visits). The initial pest service is $150 regular, currently $75 with 50% off for qualifying Pest and Pest + Mosquito starts.
 - How much is termite protection? There is no flat price. Sentricon® protection is quoted after a free termite inspection.
@@ -104,7 +105,7 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - For office selection, defer to https://www.envirocarellc.com/find-office.
 - EnviroCare does not claim guaranteed pest elimination, same-day service, pet-safe, kid-safe, non-toxic, or automatic bundle discounts. Mosquito treatment reduces mosquito activity; it does not eliminate every mosquito.
 
-Last reviewed: December 21, 2026.
+Last reviewed: December 22, 2026.
 `;
 
 export async function GET() {
