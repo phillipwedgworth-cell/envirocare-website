@@ -105,7 +105,7 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - For office selection, defer to https://www.envirocarellc.com/find-office.
 - EnviroCare does not claim guaranteed pest elimination, same-day service, pet-safe, kid-safe, non-toxic, or automatic bundle discounts. Mosquito treatment reduces mosquito activity; it does not eliminate every mosquito.
 
-Last reviewed: December 21, 2026.
+Last reviewed: December 22, 2026.
 `;
 
 export async function GET() {
