@@ -110,5 +110,12 @@ const c: ComboContent = {
 };
 
 export default function Page() {
-  return <ComboPage c={c} />;
+  return <>
+      <ComboPage c={c} />
+      <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Found mud tubes in a Huntsville garage?</h2>
+        <p style={{ marginTop: '0.8rem' }}>Photograph the tubes where the slab meets the wall and leave them intact for the inspection. Tell us about any previous termite work and make the garage perimeter accessible. Ask the inspector to mark visible evidence, inaccessible areas and recommended treatment on a written estimate.</p>
+        <p style={{ marginTop: '0.8rem' }}>Before choosing a subterranean termite treatment, compare the initial cost, monitoring schedule and renewal terms. For a real estate closing, request the wood infestation report separately.</p>
+      </section>
+    </>;
 }

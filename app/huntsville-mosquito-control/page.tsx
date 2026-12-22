@@ -107,5 +107,11 @@ const c: ComboContent = {
 };
 
 export default function Page() {
-  return <ComboPage c={c} />;
+  return <>
+      <ComboPage c={c} />
+      <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>How to budget for a full mosquito season in Huntsville</h2>
+        <p style={{ marginTop: '0.8rem' }}>For a backyard estimate, tell us whether you want the entire property treated or just the area around the patio and play space. Ask which shaded borders the quote includes. Ask how many of the eight March–October treatments remain from your start date. The monthly price is confirmed for your yard, and ACH payments are spread evenly across the year.</p>
+      </section>
+    </>;
 }

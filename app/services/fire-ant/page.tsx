@@ -341,6 +341,11 @@ export default function FireAntPage() {
           `,
         }}
       />
-    </main>
+    <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Planning a whole-yard fire ant treatment</h2>
+        <p style={{ marginTop: '0.8rem' }}>For a Birmingham or Huntsville yard, mark the lawn, play areas and beds you want included. EnviroCare Pest Services prices fire ant treatment by the square footage treated, so compare treated square footage rather than the number of mounds.</p>
+        <p style={{ marginTop: '0.8rem' }}>If another mound appears, photograph its location and call the office with your treatment date. Ask how the one-year warranty applies to that spot and what follow-up is included.</p>
+      </section>
+      </main>
   );
 }

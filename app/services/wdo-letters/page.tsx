@@ -385,6 +385,11 @@ export default function WDOLettersPage() {
           </div>
         </section>
 
+      <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Working backward from a Birmingham or Huntsville closing</h2>
+        <p style={{ marginTop: '0.8rem' }}>Give the office the property address, closing date, report deadline and the name of the person arranging access. Confirm the inspection fee and the expected report delivery date separately. The appointment date alone does not tell your agent when the letter will arrive.</p>
+        <p style={{ marginTop: '0.8rem' }}>Ask who should receive the completed wood infestation report and provide the approved email address. If the inspector cannot reach part of the property, ask whether another visit is needed and whether it changes the fee.</p>
+      </section>
       </main>
     </>
   );
