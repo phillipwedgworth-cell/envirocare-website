@@ -126,7 +126,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <BlogPostPage slug={slug} />
       {slug === 'mosquito-season-birmingham-al' && (<section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
         <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Estimating a Birmingham backyard mosquito plan</h2>
-        <p style={{ marginTop: '0.8rem' }}>Ask for the first and last treatment dates and count the scheduled visits remaining this season. Multiply that number by your quoted visit price. If you start in June, compare the remaining summer visits with the same dates on any competing quote. Confirm whether shaded fence lines and the plants around your patio are included.</p>
+        <p style={{ marginTop: '0.8rem' }}>Ask for the first and last treatment dates and how many treatments remain this season. EnviroCare’s mosquito program runs eight treatments from March through October at a monthly price confirmed for your yard, with ACH payments spread evenly across the year. If you start in June, compare the treatments remaining with the same dates on any other quote. Confirm whether shaded fence lines and the plants around your patio are included.</p>
       </section>)}
       {slug === 'termite-bond-alabama-explained' && (<section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
         <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Taking over a termite bond in Birmingham or Huntsville</h2>
