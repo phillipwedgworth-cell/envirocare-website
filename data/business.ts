@@ -45,7 +45,7 @@ export const BUSINESS = {
   brand: {
     colors: {
       gold: '#F5A800',
-      green: '#0E8E40', // vibrant mint — NOT dark forest #1B7A3C
+      green: '#0A7935', // vibrant mint — NOT dark forest #1B7A3C
       forest: '#0A7935',
       deep: '#07642B',
       cream: '#FEFDF8',

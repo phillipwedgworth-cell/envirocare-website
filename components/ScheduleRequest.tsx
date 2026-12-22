@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useOfficePhone } from "../lib/use-office-phone";
 import { leadAttribution } from '@/lib/leads/attribution';
 
-const G = "#0E8E40";
+const G = "#0A7935";
 const GOLD = "#F5A800";
 const INK = "#0E1A0F";
 const CREAM = "#FEFDF8";
@@ -298,7 +298,7 @@ export default function ScheduleRequest({ city }: { city?: string }) {
 
         {/* Services — optional */}
         <p style={{ ...body, fontSize: 13.5, fontWeight: 600, color: INK, margin: "4px 0 8px" }}>
-          What can we help with? <span style={{ color: "#8a948c", fontWeight: 400 }}>(optional)</span>
+          What can we help with? <span style={{ color: "#5A6660", fontWeight: 400 }}>(optional)</span>
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
           {SERVICES.map((s) => {

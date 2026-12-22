@@ -167,7 +167,7 @@ export default function WhatPestProblemPage() {
             </a>
           </div>
 
-          <p style={{ marginTop: 30, fontSize: 14.5, color: '#7a887e', maxWidth: 780, lineHeight: 1.7 }}>
+          <p style={{ marginTop: 30, fontSize: 14.5, color: '#5A6660', maxWidth: 780, lineHeight: 1.7 }}>
             Honest scope note: we don&apos;t treat bed bugs, wildlife (raccoons, squirrels, bats),
             or lawn care. Earwigs and routine rodents are handled within a pest plan; wasp nests and
             carpenter bees are add-on services for active pest customers. Need bed bug or wildlife help?

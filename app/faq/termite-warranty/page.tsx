@@ -90,10 +90,11 @@ const SCHEMA = {
 const G = "#0A7935";
 const GT = "#0A7935";
 const GOLD = "#F5A800";
+const GOLD_INK = "#9A6500"; // gold darkened for text on light backgrounds (4.87:1 on cream; #F5A800 is 1.97)
 const DARK = "#0E1A0F";
 const CREAM = "#FEFDF8";
 const PAPER = "#F8F6EE";
-const GREY = "#6B7569";
+const GREY = "#5A6660";
 const LINE = "rgba(14,26,15,0.12)";
 const sf = { fontFamily: "var(--font-sans)" } as const;
 const ss = { fontFamily: "'Fraunces', var(--font-serif)" } as const;
@@ -289,7 +290,7 @@ export default function TermiteWarrantyFAQ() {
                 n: "$1,000,000",
                 label: "EnviroCare damage repair coverage",
                 note: "Subject to the terms of the agreement",
-                color: GOLD,
+                color: GOLD_INK,
               },
               {
                 n: "No drilling",
@@ -373,7 +374,7 @@ export default function TermiteWarrantyFAQ() {
           <p style={{ color: GREY, fontSize: 14, marginBottom: 28 }}>
             Compare methods, installation, follow-up and coverage terms; details depend on the treatment plan.
           </p>
-          <div style={{ overflowX: "auto" }}>
+          <div style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label="Comparison table, scrollable">
             <table
               style={{
                 width: "100%",

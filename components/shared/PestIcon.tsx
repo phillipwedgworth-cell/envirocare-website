@@ -44,9 +44,9 @@ export const EMOJI_TO_ICON: Record<string, PestIconName> = {
 
 // Brand-cohesive, per-pest accent colors (match the homepage service grid).
 export const ICON_COLOR: Record<PestIconName, string> = {
-  pest: "#0E8E40",
+  pest: "#0A7935",
   termite: "#C77A00",
-  ant: "#0E8E40",
+  ant: "#0A7935",
   mosquito: "#0E7490",
   spider: "#3F6184",
   tick: "#9A5B2E",
@@ -54,9 +54,9 @@ export const ICON_COLOR: Record<PestIconName, string> = {
   rodent: "#6B4F3A",
   roach: "#7A5A2E",
   wasp: "#C77A00",
-  phone: "#0E8E40",
-  check: "#0E8E40",
-  leaf: "#0E8E40",
+  phone: "#0A7935",
+  check: "#0A7935",
+  leaf: "#0A7935",
   home: "#0A7935",
   building: "#0A7935",
 };
