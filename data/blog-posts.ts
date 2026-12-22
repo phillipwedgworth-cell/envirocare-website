@@ -183,7 +183,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <h3>Wasps</h3>
 <p>Routine eave treatment discourages nest building. If a nest is already active when you move in, treating it is an add-on for pest customers at an additional charge.</p>
 <h3>Mosquitoes, fire ants, fleas and ticks</h3>
-<p>These are not part of the base pest plan. Mosquito service is a separate add-on with eight treatments from March through October that helps reduce mosquito populations in your outdoor areas. It will not make a yard mosquito-free, and no honest company should say it will. If your new yard has fire ants, or the previous owners had pets, ask about fire ant, flea or tick service. Those are quoted based on property size and conditions.</p>
+<p>These are not part of the base pest plan. Mosquito service is a separate add-on with eight treatments from March through October that helps reduce mosquito populations in your outdoor areas. It will not stop every mosquito. If your new yard has fire ants, or the previous owners had pets, ask about fire ant, flea or tick service. Those are quoted based on property size and conditions.</p>
 
 <h2>Should I Get a Termite Inspection After Moving In?</h2>
 <p>Yes. Termites are active across central Alabama, and many buyers never learn what termite coverage came with the house. Ask your seller or closing agent whether a termite agreement exists and whether it can transfer. Some lapsed years ago, and some homes never had one.</p>
@@ -192,7 +192,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>What Does Move-In Pest Control Cost in Birmingham?</h2>
 <p>Current residential plan prices are posted on our <a href="/pricing">pricing page</a>, so you can compare them before you call. Monthly plans are billed on a 12-month ACH agreement. You can also pay per visit, billed as serviced. Termite work and anything not listed there is priced after a free on-site inspection.</p>
-<p>When you compare any monthly price, whether it is $45 or $50, look at what it actually buys: how often the visits come, whether re-service between visits costs extra, how many pests are covered, and what is left out. A lower number with fewer visits or paid callbacks is not always the better deal.</p>
+<p>When you compare any monthly price, look at what it actually buys: how often the visits come, whether re-service between visits costs extra, how many pests are covered, and what is left out. A lower number with fewer visits or paid callbacks is not always the better deal.</p>
 
 <h2>What Can I Do During My First Week?</h2>
 <p>Treatment works best when the house is not feeding the problem. The EPA advises homeowners to remove pests' food, water and shelter, seal the places where they get in, and always follow product label directions (<a href="https://www.epa.gov/safepestcontrol/dos-and-donts-pest-control">EPA: pest prevention and pesticide use</a>). In a new Birmingham home, that means:</p>
@@ -200,7 +200,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Where Do We Provide Move-In Pest Control?</h2>
 <p>Our Birmingham office serves Jefferson and St Clair Counties, including Hoover, Five Points South, Forest Park, Crestwood, Avondale, Lakeview, Redmont, Homewood, Vestavia Hills, Mountain Brook, Trussville, Irondale and Fultondale. If you are moving into Shelby County, including Pelham, Helena, Chelsea or the Highway 280 corridor around Greystone and Inverness, our Alabaster office at (205) 940-6360 handles your area.</p>
-<p>Our family has been doing pest control in Alabama since 1958, and the family business now spans four generations. When you call, a local person answers, and a familiar local team looks after your home.</p>
+<p>Our family has been doing pest control in Alabama since 1958, and the family business now spans four generations. A familiar local team looks after your home.</p>
 
 <h2>Move-In Pest Control FAQ</h2>
 <h3>How soon can I get pest control service in Birmingham?</h3>
@@ -240,7 +240,7 @@ export const BLOG_POSTS: BlogPost[] = [
     body: `
 <p class="lede">Move-in pest control in Huntsville works best before the boxes arrive, while baseboards, garage walls and sink cabinets are still easy to reach. A good first visit covers the exterior perimeter, entry points and eaves, includes interior treatment when needed, and starts recurring service every other month. Termite protection is a separate question, so confirm what came with the house before you assume it is covered.</p>
 
-<p>Our family has been doing pest control in Alabama since 1958, and the business now spans four generations. We see the same pattern every year across Huntsville homes. New owners unpack first, then notice ants on the counter in week two, and the technician has to work around a garage stacked to the ceiling. This checklist is meant to help you avoid that.</p>
+<p>Our family has been doing pest control in Alabama since 1958, and the business now spans four generations. It is easy to unpack first, notice ants on the counter later, and leave the technician working around a full garage. This checklist is meant to help you avoid that.</p>
 
 <h2>When should I schedule pest control before moving into a home?</h2>
 <p>If you can, book the first visit between closing and move-in day. An empty house lets a technician see the slab edge in the garage, the plumbing openings under each sink and the gaps behind appliances. If that window is too tight, aim for the first week, before storage rooms and basements fill up. Any timing works, but it gets harder the more you unpack.</p>
@@ -290,7 +290,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <h3>What is the best pest control company in Huntsville?</h3>
 <p>We will not rank anyone. Ask each company what the first visit includes, how often they come back, which pests are excluded, and whether re-service between visits costs extra. Ask for the full first-year cost in writing so you are comparing the same things.</p>
 
-<h3>Is $50 a month good for pest control?</h3>
+<h3>How do I judge a monthly pest control price?</h3>
 <p>The monthly number matters less than what it buys. Check the visit frequency, the initial service fee, and whether fire ants or mosquitoes are add-ons. A low monthly price with infrequent visits can cost you more in callbacks.</p>
 
 <h3>What is the hardest pest to get rid of?</h3>
