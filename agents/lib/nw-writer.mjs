@@ -90,17 +90,23 @@ export function openQuestions(q, limit = 10) {
 // use). Every provider's output goes through the SAME gates in the calling agent —
 // compliance, originality, NeuronWriter score — so the model never changes what is
 // allowed to ship. A provider with no key or an API error falls through to the next.
-export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 3000 } = {}) {
+//
+// 2026-12-22 (run 51154602814): two pages were lost because all three providers
+// failed at once. Gemini 404'd on the retired gemini-2.0-flash (now the -latest
+// alias ai-citation-probe already uses), Claude hit the 3,000-token default mid-JSON
+// (now 8,000, as blog-from-drafts uses), and GPT answered in HTML (json: true now
+// turns on each API's JSON mode).
+export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 8000 } = {}) {
   const providers = (process.env.CONTENT_REFRESH_PROVIDERS || 'anthropic,openai,gemini').split(',').map((x) => x.trim()).filter(Boolean);
   const openaiModel = process.env.CONTENT_REFRESH_OPENAI_MODEL || 'gpt-5.6-luna';
-  const geminiModel = process.env.CONTENT_REFRESH_GEMINI_MODEL || 'gemini-2.0-flash';
+  const geminiModel = process.env.CONTENT_REFRESH_GEMINI_MODEL || 'gemini-flash-latest';
   let rot = 0;
   // `validate(text)` may throw; a reply that is empty or fails validation counts as
   // that provider FAILING and the next one is tried. Until 2026-12-09 an empty
   // reply was returned as a success, the caller's JSON.parse('') threw
   // "Unexpected end of JSON input", and the ledger recorded no provider (PR #382:
   // four pages lost that way in one run).
-  return async function complete(anthropic, system, user, { tokens = maxTokens, validate = null } = {}) {
+  return async function complete(anthropic, system, user, { tokens = maxTokens, validate = null, json = false } = {}) {
     const order = providers.map((_, i) => providers[(i + rot) % providers.length]);
     rot++;
     const errs = [];
@@ -121,7 +127,7 @@ export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 
         if (p === 'openai' && process.env.OPENAI_API_KEY) {
           const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'content-type': 'application/json' },
             // GPT-5-family models reject max_tokens; max_completion_tokens is the current field.
-            body: JSON.stringify({ model: openaiModel, max_completion_tokens: tokens, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }) });
+            body: JSON.stringify({ model: openaiModel, max_completion_tokens: tokens, ...(json ? { response_format: { type: 'json_object' } } : {}), messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }) });
           const d = await r.json();
           if (!r.ok) throw new Error(`openai ${r.status}: ${JSON.stringify(d).slice(0, 160)}`);
           // GPT/Gemini spend was never written to agent_costs (Dec 10 2026 handoff:
@@ -131,7 +137,7 @@ export function makeCompleter({ agent, model = 'claude-sonnet-4-6', maxTokens = 
         }
         if (p === 'gemini' && process.env.GEMINI_API_KEY) {
           const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${geminiModel}:generateContent?key=${process.env.GEMINI_API_KEY}`, { method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ parts: [{ text: user }] }], generationConfig: { maxOutputTokens: tokens } }) });
+            body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ parts: [{ text: user }] }], generationConfig: { maxOutputTokens: tokens, ...(json ? { responseMimeType: 'application/json' } : {}) } }) });
           const d = await r.json();
           if (!r.ok) throw new Error(`gemini ${r.status}: ${JSON.stringify(d).slice(0, 160)}`);
           await logCostREST(agent, geminiModel, { input_tokens: d?.usageMetadata?.promptTokenCount ?? 0, output_tokens: d?.usageMetadata?.candidatesTokenCount ?? 0 }, { role: 'writer', durationMs: Date.now() - t0 });
