@@ -519,7 +519,7 @@ export default function MadisonPage() {
               }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
                   <h3 style={{ ...serif, fontSize: 17, margin: 0, color: D }}>{name}</h3>
-                  <span style={{ fontSize: 11, color: "#9ca3af", fontWeight: 600 }}>{zip}</span>
+                  <span style={{ fontSize: 11, color: "#5A6660", fontWeight: 600 }}>{zip}</span>
                 </div>
                 <p style={{ fontSize: 13.5, lineHeight: 1.65, margin: "0 0 14px", color: "#374151" }}>{note}</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
