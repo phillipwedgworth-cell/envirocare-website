@@ -305,5 +305,10 @@ await test('Owner number list keeps valid US numbers once and drops junk', () =>
   const { mod } = leadTextHarness({});
   assert.deepEqual(Array.from(mod.phoneList('+1 (205) 555-0102,2055550102; 123, tel:+12055550103')), ['tel:+12055550102', 'tel:+12055550103']);
 });
+await test('compliance-rules loads inside the Vercel bundle: no webpack asset URL, file traced (review-responder, 2026-12-21)', () => {
+  const code = read('scripts/lib/compliance-rules.mjs').replace(/^\s*\/\/.*$/gm, '');
+  assert.doesNotMatch(code, /new URL\(/);
+  assert.match(read('next.config.ts'), /outputFileTracingIncludes[\s\S]*?\.\/data\/compliance\.ts/);
+});
 console.log(`\n${passed} passed; ${failed} failed. No external services contacted.`);
 if (failed) process.exitCode = 1;

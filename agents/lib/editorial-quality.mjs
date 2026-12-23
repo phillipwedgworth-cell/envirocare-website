@@ -1,11 +1,8 @@
 // Pure gates used before NeuronNarrator changes an editor. No API calls or credits.
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { compileRules, scanText } from '../../scripts/lib/compliance-rules.mjs';
 
-// Path STRING, not a URL object: readFileSync(URL) throws "Received an instance of
-// URL" in a bundled runtime (see scripts/lib/compliance-rules.mjs). Hardened 2026-12-23.
-export const SOURCES = JSON.parse(readFileSync(fileURLToPath(new URL('../knowledge/editorial-sources.json', import.meta.url)), 'utf8')).sources;
+export const SOURCES = JSON.parse(readFileSync(new URL('../knowledge/editorial-sources.json', import.meta.url), 'utf8')).sources;
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const strip = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
 // The narrator workflow runs without npm install. Decode the named references

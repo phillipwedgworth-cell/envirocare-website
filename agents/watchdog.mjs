@@ -15,7 +15,7 @@
 // Emails on any problem immediately; emails a green digest every Monday so Phillip
 // knows the watchdog itself is alive (no Monday email = watchdog down = backstop).
 
-import { pathToFileURL, fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { google } from 'googleapis';
 import { supabase, logAgentRun } from './lib/supabase.mjs';
@@ -45,9 +45,7 @@ const ANTHROPIC_CAP_SIGNATURE = 'specified API usage limits';
 // Built from agents/ROSTER.json — the one list of scheduled automations, enforced
 // by `npm run test:roster`. The hand-kept table that used to live here drifted
 // from the real schedules twice (Sunday audits 2026-09-27). maxAgeH comes from the roster.
-// Path STRING, not a URL object: readFileSync(URL) throws "Received an instance of
-// URL" in a bundled runtime (see scripts/lib/compliance-rules.mjs). Hardened 2026-12-23.
-const ROSTER = JSON.parse(readFileSync(fileURLToPath(new URL("./ROSTER.json", import.meta.url)), "utf8"));
+const ROSTER = JSON.parse(readFileSync(new URL("./ROSTER.json", import.meta.url), "utf8"));
 const EXPECTED = [...Object.entries(ROSTER.workflows), ...Object.entries(ROSTER.vercel)]
   .flatMap(([source, entry]) => Object.entries(entry.agents ?? {})
     .filter(([, maxAgeH]) => Number.isFinite(maxAgeH))

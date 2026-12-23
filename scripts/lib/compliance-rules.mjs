@@ -20,16 +20,20 @@
 // So nobody hand-copies rules again. The repo guard and the proposer both import
 // from here, and compileRules below is the SAME function the repo guard uses,
 // moved rather than retyped.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Resolve to a filesystem path STRING, not a URL object. readFileSync(URL) throws
-// "The 'path' argument ... Received an instance of URL" when this module is bundled
-// (e.g. Vercel serverless), because the bundle's URL constructor is not the native
-// URL that fs checks `instanceof` against. fileURLToPath is immune in both plain
-// Node and bundled contexts. (review-responder hit this once the retired-Notion
-// gate stopped short-circuiting before compileRules — fixed 2026-12-23.)
-const COMPLIANCE_TS = fileURLToPath(new URL('../../data/compliance.ts', import.meta.url));
+// Do NOT write `new URL('<literal>', import.meta.url)` here. Webpack treats that as an
+// asset import and swaps in its own URL object, so review-responder died on Vercel
+// ("path ... Received an instance of URL", 2026-12-21) while plain-Node guards passed.
+// Wrapping it in fileURLToPath fails too, and at import time. On Vercel the source path
+// does not exist, so fall back to the working directory; next.config.ts
+// outputFileTracingIncludes ships data/compliance.ts with the API routes.
+const COMPLIANCE_TS = (() => {
+  const beside = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'compliance.ts');
+  return existsSync(beside) ? beside : join(process.cwd(), 'data', 'compliance.ts');
+})();
 
 export function compileRules() {
   const src = readFileSync(COMPLIANCE_TS, 'utf8');
