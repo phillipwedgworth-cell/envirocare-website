@@ -20,9 +20,20 @@
 // So nobody hand-copies rules again. The repo guard and the proposer both import
 // from here, and compileRules below is the SAME function the repo guard uses,
 // moved rather than retyped.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const COMPLIANCE_TS = new URL('../../data/compliance.ts', import.meta.url);
+// Do NOT write `new URL('<literal>', import.meta.url)` here. Webpack treats that as an
+// asset import and swaps in its own URL object, so review-responder died on Vercel
+// ("path ... Received an instance of URL", 2026-12-21) while plain-Node guards passed.
+// Wrapping it in fileURLToPath fails too, and at import time. On Vercel the source path
+// does not exist, so fall back to the working directory; next.config.ts
+// outputFileTracingIncludes ships data/compliance.ts with the API routes.
+const COMPLIANCE_TS = (() => {
+  const beside = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'compliance.ts');
+  return existsSync(beside) ? beside : join(process.cwd(), 'data', 'compliance.ts');
+})();
 
 export function compileRules() {
   const src = readFileSync(COMPLIANCE_TS, 'utf8');

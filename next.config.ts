@@ -40,7 +40,8 @@ const nextConfig: NextConfig = {
     // GitHub Actions the repo is on disk, so this only ever broke on Vercel.
     // NOTE: top-level in Next 15.5, NOT under `experimental`.
     outputFileTracingIncludes: {
-      '/api/**/*': ['./agents/knowledge/**/*'],
+      // data/compliance.ts is read as text by scripts/lib/compliance-rules.mjs.
+      '/api/**/*': ['./agents/knowledge/**/*', './data/compliance.ts'],
     },
     images: {
           // AVIF/WebP shrink the hero + city imagery substantially and are the
