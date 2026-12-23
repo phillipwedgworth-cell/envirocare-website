@@ -1,5 +1,3 @@
-"use client";
-
 // ─── CLAUDE CODE: DEPLOY THIS FILE ───
 // Repo: phillipwedgworth-cell/envirocare-website (PUBLIC)
 // Path: components/pages/CityPage.tsx
@@ -20,6 +18,9 @@
  * Requires in /public: logo.png, truck.jpg
  */
 
+// Server component on purpose: it has no state or handlers. As a client component it
+// sent data/cities.ts (every city record) and data/page-refresh.ts to the browser on
+// every city page. Keep "use client" out; Header and ScheduleRequest carry their own.
 import { getCityBySlug, type City } from '@/data/cities';
 import { SERVICE_CATALOG } from '@/lib/schema';
 import CityDepth from '@/components/CityDepth';

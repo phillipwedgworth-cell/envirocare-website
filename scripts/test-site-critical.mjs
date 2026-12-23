@@ -305,5 +305,8 @@ await test('Owner number list keeps valid US numbers once and drops junk', () =>
   const { mod } = leadTextHarness({});
   assert.deepEqual(Array.from(mod.phoneList('+1 (205) 555-0102,2055550102; 123, tel:+12055550103')), ['tel:+12055550102', 'tel:+12055550103']);
 });
+await test('CityPage stays a server component (as a client one it shipped every city record to the browser, 2026-12-23)', () => {
+  assert.doesNotMatch(read('components/pages/CityPage.tsx'), /^\s*['"]use client['"]/m);
+});
 console.log(`\n${passed} passed; ${failed} failed. No external services contacted.`);
 if (failed) process.exitCode = 1;
