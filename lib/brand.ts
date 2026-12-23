@@ -1,7 +1,7 @@
 // lib/brand.ts — EnviroCare locked design tokens (single source of truth).
 // Locked by Phillip 2026-06-10. Do not introduce greens/fonts outside this set.
 
-export const GREEN = "#0E8E40";
+export const GREEN = "#0A7935";
 export const GOLD = "#F5A800";
 export const FOREST = "#0A7935";
 export const DEEP = "#07642B";

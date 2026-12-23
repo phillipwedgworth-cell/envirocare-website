@@ -176,7 +176,7 @@ export default function ClusterAreaPage({ cfg }: { cfg: ClusterConfig }) {
             <a href="/service-areas" style={{ color: GREEN, fontWeight: 600, textDecoration: 'none' }}>All Service Areas</a>
           </div>
 
-          <p style={{ marginTop: 26, fontSize: 14, color: '#7a887e', maxWidth: 780 }}>
+          <p style={{ marginTop: 26, fontSize: 14, color: '#5A6660', maxWidth: 780 }}>
             EnviroCare serves {cfg.name} as a service area — routes run daily from our staffed
             office at {office.street}, {office.cityStateZip}. Family-owned since 1958.
           </p>

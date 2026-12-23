@@ -54,7 +54,7 @@ export default function QuotePage() {
         Need help choosing?{' '}
         <a
           href="/pricing"
-          style={{ color: '#0E8E40', textDecoration: 'underline', fontWeight: 600 }}
+          style={{ color: '#0A7935', textDecoration: 'underline', fontWeight: 600 }}
         >
           View our transparent pricing →
         </a>
