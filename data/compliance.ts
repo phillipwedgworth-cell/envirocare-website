@@ -664,6 +664,11 @@ export const BANNED_PATTERNS: BannedTerm[] = [
   { pattern: '\\bEnviroCare Pest (&|&amp;|and) Termite( Services)?\\b|\\bPest (&|&amp;|and) Termite Services\\b', severity: 'warn',
     reason: 'retired name — appears on no sign, plate or letterhead',
     approvedInstead: 'per-location: "EnviroCare" (Alexander City, Alabaster, Huntsville), "EnviroCare Pest Services" (Birmingham)' },
+  // CARPENTER BEES — existing customers only (AGENTS.md §3). It was only a SOFT rule
+  // (prose), so content PR #457 offered "a carpenter bee add-on" to Fultondale
+  // searchers and every guard passed. Vercel Agent caught it, 2026-12-22.
+  { pattern: '\\bcarpenter[\\s-]?bees?\\s+add-?ons?\\b', notIf: '\\b(existing|active|current)\\s+([a-z]+\\s+){0,3}customers?\\b',
+    reason: 'carpenter bee service offered without the existing-customers-only limit', approvedInstead: 'Carpenter bee service is available to existing customers only.' },
 ];
 
 /** Hard rules that need human judgment (auditor flags as WARN, not auto-block). */

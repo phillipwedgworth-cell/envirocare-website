@@ -231,6 +231,9 @@ const cases = [
   ["Homes on the plan get scheduled station checks; repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.", false, "approved sentence after a plan clause must pass"],
   // --- $1M: must NOT flag ---
   ["Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.", false, "Phillip's approved wording"],
+  // --- carpenter bees, existing customers only: ---
+  ["The Birmingham office can help identify whether mosquito service, routine pest control, a carpenter bee add-on, or another program fits the property.", true, "PR #457 /fultondale#mosquito"],
+  ["Carpenter bee service is available to existing customers only.", false, "limit stated"],
   // --- templated city-page copy (2026-12-01): must FLAG ---
   ["It uses Sentricon baiting with no drilling, with EnviroCare damage repair coverage up to $1,000,000 subject to the terms of the agreement.", true, "repair coverage with no qualifying-home limit"],
   ["EnviroCare's damage repair coverage runs up to $1,000,000, subject to the terms of the agreement.", true, "'coverage runs up to' with no limit"],
