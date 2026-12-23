@@ -308,5 +308,10 @@ await test('Owner number list keeps valid US numbers once and drops junk', () =>
 await test('CityPage stays a server component (as a client one it shipped every city record to the browser, 2026-12-23)', () => {
   assert.doesNotMatch(read('components/pages/CityPage.tsx'), /^\s*['"]use client['"]/m);
 });
+await test('compliance-rules loads inside the Vercel bundle: no webpack asset URL, file traced (review-responder, 2026-12-21)', () => {
+  const code = read('scripts/lib/compliance-rules.mjs').replace(/^\s*\/\/.*$/gm, '');
+  assert.doesNotMatch(code, /new URL\(/);
+  assert.match(read('next.config.ts'), /outputFileTracingIncludes[\s\S]*?\.\/data\/compliance\.ts/);
+});
 console.log(`\n${passed} passed; ${failed} failed. No external services contacted.`);
 if (failed) process.exitCode = 1;
