@@ -9,6 +9,7 @@ import {
   validateStatusChange, flagsFor, responseMinutes, digitsOnly, alertsFor, autoOutcome,
 } from '../lib/leads/core.ts';
 import { ownerFor } from '../data/lead-owners.ts';
+import { overdueAlertDecision } from '../agents/lib/alert-dedupe.mjs';
 
 let n = 0;
 const ok = (cond, msg) => { assert.ok(cond, msg); n++; };
@@ -114,5 +115,17 @@ ok(flagsFor({ ...base, status: 'booked', fieldster_ref: '1', status_updated_at: 
 ok(flagsFor({ ...base, owner: null, status: 'new' }, now).includes('no owner'));
 eq(responseMinutes({ ...base, first_contact_at: '2026-10-06T15:04:00Z' }), 4);
 eq(responseMinutes({ ...base }), null, 'no recorded contact is not a fast response');
+
+// ── A-4 (2026-12-23): overdue alert at most once a day unless the list changes ──
+{
+  const day = '2026-12-23';
+  const first = overdueAlertDecision(null, ['a', 'b'], day);
+  eq(first.send, true, 'first overdue alert of the day is sent');
+  eq(overdueAlertDecision(first.next, ['b', 'a'], day).send, false, 'THE DEFECT: same overdue list again the same day is NOT re-sent (order ignored)');
+  eq(overdueAlertDecision(first.next, ['a', 'b', 'c'], day).send, true, 'a new overdue lead is alerted the same day');
+  eq(overdueAlertDecision(first.next, ['a'], day).send, true, 'a lead leaving the list is a change and is alerted');
+  eq(overdueAlertDecision(first.next, ['a', 'b'], '2026-12-24').send, true, 'the next Central day alerts again');
+  eq(overdueAlertDecision(first.next, [], day).send, false, 'nothing overdue sends nothing');
+}
 
 console.log(`✓ lead coordinator: ${n} checks — Sameday parse (inbound + outbound), alerts, kind, deadlines (DST/weekend), status rules, flags`);
