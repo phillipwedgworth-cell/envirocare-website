@@ -143,6 +143,8 @@ async function runNarrator({critic=['{"verdict":"pass","problems":[]}'],criticSt
   './lib/knowledge.mjs':asModule('knowledge',{knowledgeBlock(){return '';}}),
   './lib/editorial-quality.mjs':asModule('quality',{assessEditorialDraft,sourcePrompt,selectNarratorQueries,narratorWriteLimit}),
   './lib/narrator-rotation.mjs':asModule('rotation',{...rotationLib}),
+  // F11 breaker: no run history in tests, so it never trips here; its cases are in test-narrator-breaker.mjs.
+  './lib/narrator-breaker.mjs':asModule('breaker',{breakerDecision(){return {skip:false,reason:'test',considered:0};},async recentNarratorRuns(){return null;}}),
  };
  const mod=new vm.SourceTextModule(fs.readFileSync('agents/neuronwriter-narrator.mjs','utf8'),{context,identifier:new URL('../agents/neuronwriter-narrator.mjs',import.meta.url).href,initializeImportMeta(meta){meta.url=new URL('../agents/neuronwriter-narrator.mjs',import.meta.url).href;}});
  await mod.link(key=>{if(!modules[key])throw Error(`unexpected import ${key}`);return modules[key];});await mod.evaluate();return {calls,findings,logs,costs};

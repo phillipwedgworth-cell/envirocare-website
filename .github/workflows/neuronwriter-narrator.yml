@@ -85,6 +85,8 @@ jobs:
         env:
           NARRATOR_MAX_WRITES: ${{ inputs.max_writes || '5' }}
           NARRATOR_FORCE: ${{ inputs.force == 'true' && '1' || '' }}
+          # F11 breaker: a manual run always goes ahead; schedule/push runs stop after 3 zero-import FILL runs.
+          NARRATOR_IGNORE_BREAKER: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
           NEURONWRITER_API_KEY: ${{ secrets.NEURONWRITER_API_KEY }}
           NEURONWRITER_PROJECT: 9d0bec3a70f4743c
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

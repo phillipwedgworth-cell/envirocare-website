@@ -64,6 +64,7 @@ import { logRunREST, logFindingREST, logCostREST } from "./lib/run-log.mjs";
 import { knowledgeBlock } from "./lib/knowledge.mjs";
 import { assessEditorialDraft, sourcePrompt, selectNarratorQueries, narratorWriteLimit } from "./lib/editorial-quality.mjs";
 import { parseState, serializeState, orderForRun, recordOutcome, pruneState } from "./lib/narrator-rotation.mjs";
+import { breakerDecision, recentNarratorRuns } from "./lib/narrator-breaker.mjs";
 
 const __dir = dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = join(__dir, "neuronwriter-content");
@@ -404,6 +405,19 @@ async function runScore() {
 
 // -- FILL: write/use draft for every query, push, score, lift-if-low, rank ----
 async function runFill() {
+  // F11 breaker (2026-12-23): stop paying for FILL runs that import nothing.
+  // Read before any model call; a failed read never trips it.
+  const recent = await recentNarratorRuns();
+  if (recent) {
+    const gate = breakerDecision(recent, { override: process.env.NARRATOR_IGNORE_BREAKER === "1" });
+    console.log(`[narrator] breaker: ${gate.reason}`);
+    if (gate.skip) {
+      await logFindingREST({ agent_name: "neuronwriter-narrator", category: "cost", severity: "warning", finding: `FILL skipped: ${gate.reason}` }).catch(() => {});
+      return { status: "escalated", summary: `fill: skipped, 0 imported, 0 model calls -- ${gate.reason}` };
+    }
+  } else {
+    console.log("[narrator] breaker: run history unreadable; not tripping");
+  }
   const manifest = loadManifest();
   const batchPath = join(__dir, "knowledge/editorial-batch-36.json");
   // Reviewed hand drafts (manifest.json) go first, then the planned batch. Before
