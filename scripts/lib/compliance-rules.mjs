@@ -23,16 +23,20 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-// Resolve to a filesystem path STRING, not a URL object. readFileSync(URL) throws
-// "The 'path' argument ... Received an instance of URL" when this module is bundled
-// (e.g. Vercel serverless), because the bundle's URL constructor is not the native
-// URL that fs checks `instanceof` against. fileURLToPath is immune in both plain
-// Node and bundled contexts. (review-responder hit this once the retired-Notion
-// gate stopped short-circuiting before compileRules — fixed 2026-12-23.)
-const COMPLIANCE_TS = fileURLToPath(new URL('../../data/compliance.ts', import.meta.url));
+// A URL object at module scope (build-safe: `next build` collects routes that
+// import this and must not run fs or fileURLToPath at module load). Keep the
+// read LAZY, inside compileRules.
+const COMPLIANCE_URL = new URL('../../data/compliance.ts', import.meta.url);
 
 export function compileRules() {
-  const src = readFileSync(COMPLIANCE_TS, 'utf8');
+  // Pass a filesystem path STRING to readFileSync, not a URL object. readFileSync(URL)
+  // throws "The 'path' argument ... Received an instance of URL" in the bundled Vercel
+  // serverless runtime, because the bundle's URL constructor is not the native URL that
+  // fs checks `instanceof` against. fileURLToPath is immune in plain Node and bundled.
+  // (review-responder hit this at runtime once the retired-Notion gate stopped
+  // short-circuiting before compileRules — fixed 2026-12-23. Done here, at call time,
+  // NOT at module load, so `next build` route-collection never executes it.)
+  const src = readFileSync(fileURLToPath(COMPLIANCE_URL), 'utf8');
   const body = src.slice(src.indexOf('BANNED_PATTERNS'), src.indexOf('SOFT_RULES'));
   const rules = [];
 
