@@ -50,7 +50,7 @@ const SERVICE_ART_SVG: Record<string, string> = {
 <path d="M50 50 Q80 70 90 95" stroke="#fff" stroke-width="2" fill="none" opacity="0.7"/>
 </g>
 <g fill="#F5A800" opacity="0.7"><circle cx="40" cy="60" r="2"/><circle cx="340" cy="50" r="2"/><circle cx="380" cy="280" r="1.5"/></g>
-<text x="60" y="280" font-family="DM Sans" font-size="9" fill="#fff" opacity="0.4" font-weight="700">EXIT, STAGE LEFT →</text>
+<text x="60" y="280" style="font-family:var(--font-sans)" font-size="9" fill="#fff" opacity="0.4" font-weight="700">EXIT, STAGE LEFT →</text>
 </svg>`,
   'termite': `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="tmFade" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity="0.32"/><stop offset="100%" stop-color="#fff" stop-opacity="0.08"/></linearGradient></defs>
@@ -61,10 +61,10 @@ const SERVICE_ART_SVG: Record<string, string> = {
 <rect x="-65" y="20" width="22" height="22" fill="#F5A800" opacity="0.85"/>
 <rect x="43" y="20" width="22" height="22" fill="#F5A800" opacity="0.85"/>
 </g>
-<g transform="translate(120,250)" fill="#fff" opacity="0.85"><circle r="14" stroke="#0F5C2E" stroke-width="3" fill="#fff"/><text x="0" y="5" font-family="DM Sans" font-size="14" font-weight="900" fill="#0F5C2E" text-anchor="middle">S</text></g>
-<g transform="translate(200,255)" fill="#fff" opacity="0.85"><circle r="14" stroke="#0F5C2E" stroke-width="3" fill="#fff"/><text x="0" y="5" font-family="DM Sans" font-size="14" font-weight="900" fill="#0F5C2E" text-anchor="middle">S</text></g>
-<g transform="translate(280,250)" fill="#fff" opacity="0.85"><circle r="14" stroke="#0F5C2E" stroke-width="3" fill="#fff"/><text x="0" y="5" font-family="DM Sans" font-size="14" font-weight="900" fill="#0F5C2E" text-anchor="middle">S</text></g>
-<g transform="translate(40,280)"><rect width="80" height="22" rx="4" fill="#F5A800"/><text x="40" y="15" font-family="DM Sans" font-size="11" font-weight="900" fill="#0A1A0E" text-anchor="middle">PROTECTED</text></g>
+<g transform="translate(120,250)" fill="#fff" opacity="0.85"><circle r="14" stroke="#0F5C2E" stroke-width="3" fill="#fff"/><text x="0" y="5" style="font-family:var(--font-sans)" font-size="14" font-weight="900" fill="#0F5C2E" text-anchor="middle">S</text></g>
+<g transform="translate(200,255)" fill="#fff" opacity="0.85"><circle r="14" stroke="#0F5C2E" stroke-width="3" fill="#fff"/><text x="0" y="5" style="font-family:var(--font-sans)" font-size="14" font-weight="900" fill="#0F5C2E" text-anchor="middle">S</text></g>
+<g transform="translate(280,250)" fill="#fff" opacity="0.85"><circle r="14" stroke="#0F5C2E" stroke-width="3" fill="#fff"/><text x="0" y="5" style="font-family:var(--font-sans)" font-size="14" font-weight="900" fill="#0F5C2E" text-anchor="middle">S</text></g>
+<g transform="translate(40,280)"><rect width="80" height="22" rx="4" fill="#F5A800"/><text x="40" y="15" style="font-family:var(--font-sans)" font-size="11" font-weight="900" fill="#0A1A0E" text-anchor="middle">PROTECTED</text></g>
 <line x1="120" y1="240" x2="200" y2="240" stroke="#F5A800" stroke-width="2" stroke-dasharray="4,3" opacity="0.7"/>
 <line x1="200" y1="240" x2="280" y2="240" stroke="#F5A800" stroke-width="2" stroke-dasharray="4,3" opacity="0.7"/>
 </svg>`,
@@ -83,7 +83,7 @@ const SERVICE_ART_SVG: Record<string, string> = {
 </g>
 <g transform="translate(200,160)"><circle r="100" fill="none" stroke="#F5A800" stroke-width="3" opacity="0.85"/><line x1="-78" y1="-78" x2="78" y2="78" stroke="#F5A800" stroke-width="5" opacity="0.85"/></g>
 <g fill="#F5A800" opacity="0.7"><circle cx="60" cy="40" r="2"/><circle cx="340" cy="50" r="2"/><circle cx="380" cy="280" r="1.5"/></g>
-<text x="200" y="295" font-family="DM Sans" font-size="11" font-weight="700" fill="#fff" opacity="0.5" text-anchor="middle">30-DAY BARRIER · MAR–OCT</text>
+<text x="200" y="295" style="font-family:var(--font-sans)" font-size="11" font-weight="700" fill="#fff" opacity="0.5" text-anchor="middle">30-DAY BARRIER · MAR–OCT</text>
 </svg>`,
   'tick': `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
 <g transform="translate(200,160)" opacity="0.92">
@@ -97,7 +97,7 @@ const SERVICE_ART_SVG: Record<string, string> = {
 </g>
 <g transform="translate(200,160)"><circle r="100" fill="none" stroke="#F5A800" stroke-width="3" opacity="0.85"/><line x1="-78" y1="-78" x2="78" y2="78" stroke="#F5A800" stroke-width="5" opacity="0.85"/></g>
 <g fill="#F5A800" opacity="0.7"><circle cx="60" cy="40" r="2"/><circle cx="340" cy="50" r="2"/></g>
-<text x="200" y="295" font-family="DM Sans" font-size="11" font-weight="700" fill="#fff" opacity="0.5" text-anchor="middle">YARD HARBORAGE TARGETED</text>
+<text x="200" y="295" style="font-family:var(--font-sans)" font-size="11" font-weight="700" fill="#fff" opacity="0.5" text-anchor="middle">YARD HARBORAGE TARGETED</text>
 </svg>`,
   'fireant': `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
 <defs><radialGradient id="fmGrad" cx="50%" cy="100%"><stop offset="0%" stop-color="#F5A800" stop-opacity="0.85"/><stop offset="100%" stop-color="#fff" stop-opacity="0.5"/></radialGradient></defs>
@@ -110,7 +110,7 @@ const SERVICE_ART_SVG: Record<string, string> = {
 </g>
 <g transform="translate(290,140)" opacity="0.92"><rect x="-25" y="-15" width="50" height="35" rx="3" fill="#fff"/><polygon points="-25,-15 25,-15 0,-30" fill="#fff" opacity="0.7"/><rect x="-5" y="5" width="10" height="15" fill="#0F5C2E"/></g>
 <g fill="#F5A800" opacity="0.7"><circle cx="40" cy="50" r="2"/><circle cx="350" cy="40" r="2"/></g>
-<text x="200" y="295" font-family="DM Sans" font-size="11" font-weight="700" fill="#fff" opacity="0.55" text-anchor="middle">YARD-WIDE ELIMINATION</text>
+<text x="200" y="295" style="font-family:var(--font-sans)" font-size="11" font-weight="700" fill="#fff" opacity="0.55" text-anchor="middle">YARD-WIDE ELIMINATION</text>
 </svg>`,
   'flea': `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
 <g transform="translate(150,180)" opacity="0.92">
@@ -131,7 +131,7 @@ const SERVICE_ART_SVG: Record<string, string> = {
 <g transform="scale(0.9)"><path d="M-5 -22 C-15 -22 -22 -12 -22 0 C-22 12 -10 18 0 22 C10 18 22 12 22 0 C22 -12 15 -22 5 -22 C2 -22 0 -20 0 -18 C0 -20 -2 -22 -5 -22 Z" fill="#fff"/><circle cx="-7" cy="-8" r="3" fill="#0F5C2E"/><circle cx="7" cy="-8" r="3" fill="#0F5C2E"/></g>
 </g>
 <g fill="#F5A800" opacity="0.7"><circle cx="40" cy="40" r="2"/><circle cx="370" cy="60" r="2"/></g>
-<text x="200" y="295" font-family="DM Sans" font-size="11" font-weight="700" fill="#fff" opacity="0.55" text-anchor="middle">BREAK THE LIFECYCLE</text>
+<text x="200" y="295" style="font-family:var(--font-sans)" font-size="11" font-weight="700" fill="#fff" opacity="0.55" text-anchor="middle">BREAK THE LIFECYCLE</text>
 </svg>`,
   'builder': `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="bdFade" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity="0.32"/><stop offset="100%" stop-color="#fff" stop-opacity="0.08"/></linearGradient></defs>
@@ -145,7 +145,7 @@ const SERVICE_ART_SVG: Record<string, string> = {
 </g>
 <rect x="50" y="280" width="300" height="6" fill="#F5A800" opacity="0.85"/>
 <g fill="#F5A800" opacity="0.7"><circle cx="55" cy="290" r="3"/><circle cx="120" cy="290" r="3"/><circle cx="200" cy="290" r="3"/><circle cx="280" cy="290" r="3"/><circle cx="345" cy="290" r="3"/></g>
-<g transform="translate(80,260)"><rect width="110" height="22" rx="4" fill="#F5A800"/><text x="55" y="15" font-family="DM Sans" font-size="11" font-weight="900" fill="#0A1A0E" text-anchor="middle">SENTRICON READY</text></g>
+<g transform="translate(80,260)"><rect width="110" height="22" rx="4" fill="#F5A800"/><text x="55" y="15" style="font-family:var(--font-sans)" font-size="11" font-weight="900" fill="#0A1A0E" text-anchor="middle">SENTRICON READY</text></g>
 <g fill="#F5A800" opacity="0.7"><circle cx="50" cy="40" r="1.5"/><circle cx="350" cy="50" r="2"/></g>
 </svg>`,
   'wdo': `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
@@ -157,10 +157,10 @@ const SERVICE_ART_SVG: Record<string, string> = {
 </g>
 <g transform="translate(40,55)" fill="#F5A800"><circle r="20"/><path d="M-8 0 L-3 6 L9 -7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 <rect x="-70" y="-90" width="140" height="20" fill="#0F5C2E"/>
-<text x="0" y="-75" font-family="DM Sans" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">WDO LETTER</text>
+<text x="0" y="-75" style="font-family:var(--font-sans)" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">WDO LETTER</text>
 </g>
 <g fill="#F5A800" opacity="0.7"><circle cx="50" cy="40" r="2"/><circle cx="350" cy="50" r="2"/></g>
-<text x="200" y="295" font-family="DM Sans" font-size="11" font-weight="700" fill="#fff" opacity="0.55" text-anchor="middle">WDO LETTER LENDER-READY</text>
+<text x="200" y="295" style="font-family:var(--font-sans)" font-size="11" font-weight="700" fill="#fff" opacity="0.55" text-anchor="middle">WDO LETTER LENDER-READY</text>
 </svg>`,
   'crawlspace': `<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="csFade" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff" stop-opacity="0.32"/><stop offset="100%" stop-color="#fff" stop-opacity="0.08"/></linearGradient></defs>
@@ -172,8 +172,8 @@ const SERVICE_ART_SVG: Record<string, string> = {
 <rect x="43" y="15" width="22" height="22" fill="#F5A800" opacity="0.85"/>
 </g>
 <rect x="100" y="190" width="200" height="60" fill="#fff" opacity="0.18" stroke="#fff" stroke-width="2" stroke-dasharray="6,4" opacity="0.55"/>
-<text x="200" y="218" font-family="DM Sans" font-size="11" font-weight="800" fill="#fff" opacity="0.85" text-anchor="middle">CRAWLSPACE ZONE</text>
-<text x="200" y="234" font-family="DM Sans" font-size="9" font-weight="500" fill="#fff" opacity="0.65" text-anchor="middle">VAPOR BARRIER · MOISTURE CONTROL</text>
+<text x="200" y="218" style="font-family:var(--font-sans)" font-size="11" font-weight="800" fill="#fff" opacity="0.85" text-anchor="middle">CRAWLSPACE ZONE</text>
+<text x="200" y="234" style="font-family:var(--font-sans)" font-size="9" font-weight="500" fill="#fff" opacity="0.65" text-anchor="middle">VAPOR BARRIER · MOISTURE CONTROL</text>
 <g stroke="#F5A800" stroke-width="2" fill="none" opacity="0.7"><circle cx="140" cy="220" r="4"/><circle cx="200" cy="220" r="4"/><circle cx="260" cy="220" r="4"/></g>
 <g fill="#F5A800" opacity="0.7"><circle cx="50" cy="40" r="2"/><circle cx="350" cy="50" r="2"/></g>
 </svg>`,
@@ -195,7 +195,7 @@ const SERVICE_ART_SVG: Record<string, string> = {
 <rect x="15" y="100" width="20" height="25" fill="#0A7935"/>
 </g>
 <g fill="#F5A800" opacity="0.7"><circle cx="60" cy="40" r="2"/><circle cx="200" cy="30" r="2"/><circle cx="340" cy="50" r="2"/></g>
-<text x="200" y="298" font-family="DM Sans" font-size="11" font-weight="700" fill="#fff" opacity="0.55" text-anchor="middle">IPM · HACCP · DISCRETE</text>
+<text x="200" y="298" style="font-family:var(--font-sans)" font-size="11" font-weight="700" fill="#fff" opacity="0.55" text-anchor="middle">IPM · HACCP · DISCRETE</text>
 </svg>`,
 };
 

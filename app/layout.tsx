@@ -29,7 +29,7 @@
  */
 
 import type { Metadata, Viewport } from 'next';
-import { Playfair_Display, DM_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import ChatWidgetLazy from '../components/ChatWidgetLazy';
 import DeferredTracking from '../components/DeferredTracking';
 import LeadAttribution from '../components/LeadAttribution';
@@ -41,17 +41,23 @@ import Footer from '../components/shared/Footer';
 // Self-hosted via next/font — removes the render-blocking Google Fonts
 // stylesheet, applies font-display: swap, and preloads only what we use.
 // This is the biggest lever on mobile LCP.
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['700', '900'],
-  style: ['normal', 'italic'],
+// Fonts live in the repo. next/font/google downloads them on every build, and when Google
+// returns a font URL without a file extension the build crashes ("reading '1'"), which
+// kept failing Guards and Vercel at random (Dec 22-23 2026). Weight ranges match what
+// Google served before, so text keeps its thickness.
+const playfair = localFont({
+  src: [
+    { path: './fonts/playfair-display-latin-wght-normal.woff2', weight: '700 900', style: 'normal' },
+    { path: './fonts/playfair-display-latin-wght-italic.woff2', weight: '700 900', style: 'italic' },
+  ],
   display: 'swap',
+  adjustFontFallback: 'Times New Roman',
   variable: '--font-playfair',
 });
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+const dmSans = localFont({
+  src: './fonts/dm-sans-latin-wght-normal.woff2',
+  weight: '300 700',
   display: 'swap',
   variable: '--font-dm-sans',
 });
