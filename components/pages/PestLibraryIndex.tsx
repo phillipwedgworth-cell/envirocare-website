@@ -61,7 +61,7 @@ export default function PestLibraryIndex() {
 const PLI_CSS = `
   .pli-inner { max-width: 980px; margin: 0 auto; padding: 0 clamp(20px,5vw,32px); }
   .pli-hero {
-    background: linear-gradient(135deg, #07642B 0%, #0A7935 55%, #0E8E40 100%);
+    background: linear-gradient(135deg, #07642B 0%, #0A7935 55%, #0A7935 100%);
     color: #fff; padding: clamp(48px,7vw,80px) 0 clamp(44px,6vw,64px);
   }
   .pli-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; opacity: 0.85; margin-bottom: 14px; }
@@ -83,7 +83,7 @@ const PLI_CSS = `
   @media (min-width: 920px) { .pli-grid { grid-template-columns: 1fr 1fr 1fr; } }
   .pli-card {
     display: flex; align-items: center; gap: 14px; background: #fff;
-    border: 1px solid rgba(14,142,64,0.16); border-left: 4px solid #0E8E40;
+    border: 1px solid rgba(14,142,64,0.16); border-left: 4px solid #0A7935;
     border-radius: 14px; padding: 16px 18px; text-decoration: none; color: #0E1A0F;
     transition: box-shadow 0.2s, transform 0.15s;
   }

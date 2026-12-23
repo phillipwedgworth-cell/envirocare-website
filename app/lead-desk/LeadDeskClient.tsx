@@ -112,7 +112,7 @@ function LeadCard({ l, onUpdate, closed }: { l: DeskLead; onUpdate: (id: string,
   }
 
   return (
-    <article style={{ ...S.card, borderLeftColor: l.flags.includes('callback overdue') ? '#B4231F' : l.flags.length ? '#F5A800' : '#0E8E40' }}>
+    <article style={{ ...S.card, borderLeftColor: l.flags.includes('callback overdue') ? '#B4231F' : l.flags.length ? '#F5A800' : '#0A7935' }}>
       <div style={S.row}>
         <strong style={{ fontSize: 16 }}>{name}</strong>
         <span style={S.badge}>{l.kind ?? '—'} · {l.customer_type ?? '—'} · {l.source ?? 'web'}{l.direction === 'outbound' ? ' · campaign call' : ''}</span>
@@ -172,17 +172,17 @@ const S: Record<string, React.CSSProperties> = {
   card: { background: '#fff', border: '1px solid #E4E0D4', borderLeft: '5px solid', borderRadius: 12, padding: 14, marginBottom: 12, display: 'grid', gap: 6 },
   row: { display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' },
   badge: { fontSize: 12, background: '#F1EEE4', borderRadius: 999, padding: '3px 10px' },
-  phone: { fontSize: 17, fontWeight: 700, color: '#0E8E40', textDecoration: 'none', minHeight: 44, display: 'inline-flex', alignItems: 'center' },
+  phone: { fontSize: 17, fontWeight: 700, color: '#0A7935', textDecoration: 'none', minHeight: 44, display: 'inline-flex', alignItems: 'center' },
   muted: { fontSize: 13, color: '#5b6f60' },
-  small: { fontSize: 13, color: '#0E8E40' },
+  small: { fontSize: 13, color: '#0A7935' },
   summary: { fontSize: 14, lineHeight: 1.5, margin: '4px 0', color: '#374151' },
   flags: { fontSize: 13, fontWeight: 700, color: '#B4231F' },
   actions: { display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 },
   form: { display: 'flex', gap: 8, flexWrap: 'wrap' },
   btn: { minHeight: 44, padding: '0 16px', borderRadius: 999, border: '1.5px solid #E4E0D4', background: '#fff', fontWeight: 600, cursor: 'pointer' },
-  btnPrimary: { minHeight: 44, padding: '0 16px', borderRadius: 999, border: 'none', background: '#0E8E40', color: '#fff', fontWeight: 700, cursor: 'pointer' },
+  btnPrimary: { minHeight: 44, padding: '0 16px', borderRadius: 999, border: 'none', background: '#0A7935', color: '#fff', fontWeight: 700, cursor: 'pointer' },
   input: { minHeight: 44, padding: '0 12px', borderRadius: 10, border: '1px solid #E4E0D4', fontSize: 15, background: '#fff' },
-  link: { background: 'none', border: 'none', color: '#0E8E40', fontWeight: 700, padding: '12px 0', cursor: 'pointer', minHeight: 44 },
+  link: { background: 'none', border: 'none', color: '#0A7935', fontWeight: 700, padding: '12px 0', cursor: 'pointer', minHeight: 44 },
   alert: { fontSize: 13, fontWeight: 600, color: '#7A4B00', background: '#FFF6E0', borderRadius: 8, padding: '6px 10px' },
   toast: { display: 'none', fontSize: 13, background: '#FDECEA', color: '#B4231F', borderRadius: 8, padding: '8px 10px' },
 };

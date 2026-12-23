@@ -189,7 +189,7 @@ export default function FamilyOwnedVsChainsPage() {
           <h2 style={{ fontFamily: displayFont, fontSize: 'clamp(22px,3.4vw,30px)', color: GREEN, margin: '46px 0 16px' }}>
             Side by Side: Local Family Company vs National Chain
           </h2>
-          <div style={{ overflowX: 'auto' }}>
+          <div style={{ overflowX: 'auto' }} tabIndex={0} role="region" aria-label="Comparison table, scrollable">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15, minWidth: 640, background: '#fff', borderRadius: 12, boxShadow: '0 4px 16px rgba(14,26,15,.06)' }}>
               <thead>
                 <tr style={{ textAlign: 'left', background: DEEP, color: '#fff' }}>
@@ -209,7 +209,7 @@ export default function FamilyOwnedVsChainsPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 13.5, color: '#7a887e', marginTop: 10, maxWidth: 780 }}>
+          <p style={{ fontSize: 13.5, color: '#5A6660', marginTop: 10, maxWidth: 780 }}>
             &ldquo;Typical national / regional chain&rdquo; describes common industry practice, not any
             specific company — policies vary by brand and branch. Termite coverage terms are defined
             in each customer&apos;s signed service agreement.

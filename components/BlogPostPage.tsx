@@ -82,9 +82,9 @@ export default function BlogPostPage({ slug }: { slug: string }) {
           )}
           <div className="bpp-body" dangerouslySetInnerHTML={{ __html: post.body }} />
           {TERMITE_GUIDE_SLUGS.has(post.slug) && (
-            <p className="bpp-guide-link" style={{ margin: '28px 0 0', padding: '14px 18px', background: '#F3F8F4', borderLeft: '4px solid #0E8E40', borderRadius: 6, fontSize: 16, lineHeight: 1.6 }}>
+            <p className="bpp-guide-link" style={{ margin: '28px 0 0', padding: '14px 18px', background: '#F3F8F4', borderLeft: '4px solid #0A7935', borderRadius: 6, fontSize: 16, lineHeight: 1.6 }}>
               Part of our{' '}
-              <Link href="/termite-protection-alabama" style={{ color: '#0E8E40', fontWeight: 700 }}>
+              <Link href="/termite-protection-alabama" style={{ color: '#0A7935', fontWeight: 700 }}>
                 Alabama termite protection guide
               </Link>
               : termite bonds, Sentricon®, inspection costs, WDO letters, new construction and lake homes in one place.

@@ -62,7 +62,7 @@ export default function AntControlContent() {
               <div key={i} style={{ background: "#fff", border: "1px solid rgba(14,142,64,0.1)", borderRadius: 10, overflow: "hidden" }}>
                 <button onClick={() => setFaqOpen(faqOpen === i ? null : i)} style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px", background: "none", border: "none", cursor: "pointer", textAlign: "left" }}>
                   <span style={{ fontWeight: 700, color: DARK, fontSize: 14, ...sf, paddingRight: 16 }}>{item.q}</span>
-                  <ChevronDown size={18} color="#9ca3af" style={{ flexShrink: 0, transform: faqOpen === i ? "rotate(180deg)" : "none", transition: "transform 0.15s" }} />
+                  <ChevronDown size={18} color="#5A6660" style={{ flexShrink: 0, transform: faqOpen === i ? "rotate(180deg)" : "none", transition: "transform 0.15s" }} />
                 </button>
                 {faqOpen === i && (
                   <div style={{ padding: "12px 20px 16px", color: "#4b5563", fontSize: 14, lineHeight: 1.7, ...sf, borderTop: "1px solid rgba(0,0,0,0.05)" }}>{item.a}</div>
