@@ -21,6 +21,8 @@
 
 import { supabase, logAgentRun } from './lib/supabase.mjs';
 import { sendEmail } from './lib/notify.mjs';
+import { stateGet, stateSet } from './lib/kv.mjs';
+import { overdueAlertDecision } from './lib/alert-dedupe.mjs';
 import { callbackDue, classifyInquiry, digitsOnly, flagsFor, responseMinutes, SLA_MIN_IN_HOURS, OPEN_STATUSES } from '../lib/leads/core.ts';
 import { ownerFor, isPlaceholderOwner } from '../data/lead-owners.ts';
 import { officeForZip, isInServiceArea } from '../data/zip-to-office.ts';
@@ -202,7 +204,7 @@ function buildReport(leads, ctx) {
   out.push('  • Revenue: only what staff enter on the Lead Desk; Fieldster invoices are not read yet.');
   if (ctx.errors.length) { out.push(''); out.push('ERRORS'); ctx.errors.forEach((e) => out.push('  • ' + e)); }
 
-  return { text: out.join('\n'), overdue: overdue.length, flagged: flagged.length, last7: last7.length };
+  return { text: out.join('\n'), overdue: overdue.length, overdueIds: overdue.map((x) => x.l.id), flagged: flagged.length, last7: last7.length };
 }
 
 async function main() {
@@ -233,13 +235,21 @@ async function main() {
   if (isMorningRun()) {
     emailed = await sendEmail(`${report.overdue ? '⚠️' : '✅'} Leads: ${report.overdue} overdue · ${report.flagged} need attention · ${report.last7} this week`, report.text);
   } else if (report.overdue > 0) {
-    emailed = await sendEmail(`⚠️ ${report.overdue} lead callback(s) overdue`, report.text);
+    // A-4: one alert per Central day unless the overdue list changed (dedupe in agent_state).
+    const ctDay = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+    const prev = await stateGet('lead-coordinator:overdue-alert').catch(() => null);
+    const gate = overdueAlertDecision(prev, report.overdueIds, ctDay);
+    ctx.alertGate = gate.reason;
+    if (gate.send) {
+      emailed = await sendEmail(`⚠️ ${report.overdue} lead callback(s) overdue`, report.text);
+      if (emailed) await stateSet('lead-coordinator:overdue-alert', gate.next).catch(() => {});
+    }
   }
 
   const status = ctx.errors.length ? 'partial' : 'ok';
   await logAgentRun(AGENT, status, {
     mode: isMorningRun() ? 'full' : 'overdue-only', ct: ctNow(), leads: leads.length, assigned: ctx.assigned,
-    overdue: report.overdue, flagged: report.flagged, fieldster: ctx.verify, emailed, errors: ctx.errors.slice(0, 5),
+    overdue: report.overdue, flagged: report.flagged, fieldster: ctx.verify, emailed, alert_gate: ctx.alertGate ?? null, errors: ctx.errors.slice(0, 5),
   });
 }
 
