@@ -38,13 +38,13 @@ export default function BlogPage() {
             <div className="blog-card"><div className="blog-thumb"><div className="blog-thumb-icon"><PestIcon name="termite" size={32} style={{ color: "#C77A00" }} /></div></div><div className="blog-body"><div className="blog-cat">Termite</div><div className="blog-title">Sentricon® vs Liquid Treatments: The Real Difference</div><div className="blog-excerpt">Why bait stations beat liquid barriers for Alabama homes — and what the chemical industry doesn\'t want you to know about retreat cycles.</div><div className="blog-meta"><span>Coming Soon</span><span>~8 min read</span></div></div></div>
             <div className="blog-card"><div className="blog-thumb"><div className="blog-thumb-icon"><PestIcon name="mosquito" size={32} style={{ color: "#0E7490" }} /></div></div><div className="blog-body"><div className="blog-cat">Mosquito</div><div className="blog-title">When To Start Mosquito Service In Alabama</div><div className="blog-excerpt">The March-October window most homeowners get wrong. Why starting in March beats waiting for the first bite — and what that means for your yard.</div><div className="blog-meta"><span>Coming Soon</span><span>~5 min read</span></div></div></div>
             <div className="blog-card"><div className="blog-thumb"><div className="blog-thumb-icon"><PestIcon name="home" size={32} style={{ color: "#0A7935" }} /></div></div><div className="blog-body"><div className="blog-cat">Home</div><div className="blog-title">5 Signs You Have Termites You\'re Missing</div><div className="blog-excerpt">It\'s not just hollow wood. The subtle Alabama-specific signs of subterranean termite activity that even experienced homeowners overlook.</div><div className="blog-meta"><span>Coming Soon</span><span>~6 min read</span></div></div></div>
-            <div className="blog-card"><div className="blog-thumb"><div className="blog-thumb-icon"><PestIcon name="leaf" size={32} style={{ color: "#0E8E40" }} /></div></div><div className="blog-body"><div className="blog-cat">Seasonal</div><div className="blog-title">Alabama Pest Calendar: What To Expect Each Month</div><div className="blog-excerpt">From spring ant invasions to fall mouse migration, what every Alabama homeowner should expect — and prepare for — month by month.</div><div className="blog-meta"><span>Coming Soon</span><span>~10 min read</span></div></div></div>
+            <div className="blog-card"><div className="blog-thumb"><div className="blog-thumb-icon"><PestIcon name="leaf" size={32} style={{ color: "#0A7935" }} /></div></div><div className="blog-body"><div className="blog-cat">Seasonal</div><div className="blog-title">Alabama Pest Calendar: What To Expect Each Month</div><div className="blog-excerpt">From spring ant invasions to fall mouse migration, what every Alabama homeowner should expect — and prepare for — month by month.</div><div className="blog-meta"><span>Coming Soon</span><span>~10 min read</span></div></div></div>
             <div className="blog-card"><div className="blog-thumb"><div className="blog-thumb-icon"><PestIcon name="building" size={32} style={{ color: "#0A7935" }} /></div></div><div className="blog-body"><div className="blog-cat">Builders</div><div className="blog-title">Pre-Slab Termite Treatment: A Builder\'s Guide</div><div className="blog-excerpt">Alabama code requirements, the right timing, and why coordinating with your pest pro before pour day saves money on the back end.</div><div className="blog-meta"><span>Coming Soon</span><span>~7 min read</span></div></div></div>
             <div className="blog-card"><div className="blog-thumb"><div className="blog-thumb-icon"><ScrollText size={32} color="#9A5B2E" /></div></div><div className="blog-body"><div className="blog-cat">Heritage</div><div className="blog-title">68 Years: A History Of EnviroCare</div><div className="blog-excerpt">From a 1958 single-truck operation in Alexander City to four offices across Alabama — the Wedgworth family story, told by the fourth generation.</div><div className="blog-meta"><span>Coming Soon</span><span>~12 min read</span></div></div></div>
           </div>
 
           <div className="blog-empty">
-            <div className="blog-empty-icon"><PenLine size={36} color="#0E8E40" /></div>
+            <div className="blog-empty-icon"><PenLine size={36} color="#0A7935" /></div>
             <div className="blog-empty-h">Blog Launching Soon</div>
             <div className="blog-empty-p">Real Alabama pest knowledge from four generations in the field. Want a specific topic covered? Call us — your question might become the next post.</div>
           </div>
@@ -53,7 +53,7 @@ export default function BlogPage() {
 
       <section className="office-cta">
         <div className="office-cta-inner">
-          <div className="section-eyebrow" style={{color:'rgba(255,255,255,.7)'}}>Got A Question Now?</div>
+          <div className="section-eyebrow">Got A Question Now?</div>
           <h3>Talk To A Pest Pro</h3>
           <div className="office-cta-addr">Birmingham · Lake Martin · Huntsville · Auburn</div>
           <div className="office-cta-row">
@@ -71,7 +71,7 @@ const PAGE_CSS = `
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   /* REAL ENVIROCARE BRAND — vibrant mint, not generic emerald */
-  --green:#0E8E40; --green-mid:#22C55E; --green-dk:#0A7935; --green-deep:#07642B; --green-darkest:#062514;
+  --green:#0A7935; --green-mid:#22C55E; --green-dk:#0A7935; --green-deep:#07642B; --green-darkest:#062514;
   --green-lt:#DCFCE7; --green-xlt:#F0FDF4;
   --gold:#F5A800; --gold-dk:#CA8A04; --gold-lt:#FEF3C7; --gold-deep:#A16207;
   --white:#fff; --cream:#FFFDF8;

@@ -357,7 +357,7 @@ export default function ChatWidget() {
             }}><img src="/icon-512.png" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }} /></div>
             <div style={{
               background: "#fff", border: "1px solid #E8E2D8", padding: "11px 16px",
-              borderRadius: 14, borderBottomLeftRadius: 4, fontSize: 14, color: "#9ca3af",
+              borderRadius: 14, borderBottomLeftRadius: 4, fontSize: 14, color: "#5A6660",
             }}>Scout is typing…</div>
           </div>
         )}
@@ -441,7 +441,7 @@ export default function ChatWidget() {
       {/* Footer */}
       <div style={{
         padding: "6px 16px 10px", textAlign: "center", fontSize: 10,
-        color: "#9ca3af", background: CREAM, flexShrink: 0,
+        color: "#5A6660", background: CREAM, flexShrink: 0,
       }}>
         Scout is an AI assistant · Call{" "}
         <a href="tel:2059406360" style={{ color: BRAND_GREEN, textDecoration: "none", fontWeight: 600 }}>

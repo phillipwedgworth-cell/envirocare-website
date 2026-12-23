@@ -26,7 +26,7 @@ import PestIcon from "@/components/shared/PestIcon";
 import { ACH_TERMS, PRICING } from "@/data/pricing";
 
 // ---------- BRAND TOKENS ----------
-const GREEN = "#0E8E40";
+const GREEN = "#0A7935";
 const FOREST = "#0A7935";
 const DEEP = "#07642B";
 const GOLD = "#F5A800";
@@ -34,7 +34,7 @@ const GOLD_DARK = "#C18400";
 const INK = "#0E1A0F";
 const CREAM = "#FEFDF8";
 const PAPER = "#F8F6EE";
-const GREY = "#6B7569";
+const GREY = "#5A6660";
 const LINE = "rgba(14,26,15,0.12)";
 
 // ---------- DATA ----------
@@ -191,7 +191,7 @@ export default function PricingContent() {
     <main style={{ background: CREAM, color: INK, minHeight: "100vh", fontFamily: "var(--font-sans)" }}>
       <style>{`
         .pc-lift { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-        .pc-lift:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(14,26,15,0.10); border-color: #0E8E40; }
+        .pc-lift:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(14,26,15,0.10); border-color: #0A7935; }
         .pc-btn { transition: transform .2s ease, box-shadow .2s ease; }
         .pc-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(245,168,0,0.40); }
         .pc-btn-ghost { transition: background .2s ease, border-color .2s ease; }
@@ -260,7 +260,7 @@ export default function PricingContent() {
           <p style={{ fontSize: 14, color: GREY, marginBottom: 20 }}>
             &ldquo;From&rdquo; rates for standard property sizes. Termite is quoted after a free termite inspection — see the note below.
           </p>
-          <div style={{ overflowX: "auto" }}>
+          <div style={{ overflowX: "auto" }} tabIndex={0} role="region" aria-label="Plan comparison table, scrollable">
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 720 }}>
               <thead>
                 <tr>

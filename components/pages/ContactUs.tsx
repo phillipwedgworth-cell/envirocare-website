@@ -48,7 +48,7 @@ const PRESENTATION: Record<OfficeId, { label: string; serves: string; note: stri
     // Shelby County routes, per data/city-offices.ts.
     serves: "Alabaster · Pelham · Helena · Calera · Chelsea · Greystone · Mt Laurel · Inverness · Highland Lakes · Eagle Point · Brook Highland · Meadow Brook",
     note: "Our Shelby County office on Butler Road — fastest response south of the mountain.",
-    accent: "#0E8E40",
+    accent: "#0A7935",
   },
   'lake-martin': {
     label: "Alexander City / Lake Martin",
@@ -356,7 +356,7 @@ export default function ContactUs() {
                 </div>
               </div>
               <div style={{ marginBottom: 16 }}>
-                <label htmlFor="contact-address" style={{ display: "block", fontSize: 12, color: "#374151", fontWeight: 600, ...sf, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.06em" }}>Street Address <span style={{ textTransform: "none", letterSpacing: 0, color: "#9ca3af", fontWeight: 400 }}>(optional)</span></label>
+                <label htmlFor="contact-address" style={{ display: "block", fontSize: 12, color: "#374151", fontWeight: 600, ...sf, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.06em" }}>Street Address <span style={{ textTransform: "none", letterSpacing: 0, color: "#5A6660", fontWeight: 400 }}>(optional)</span></label>
                 <input id="contact-address" name="address" value={form.address} autoComplete="street-address" onChange={(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setForm({ ...form, address: e.target.value })}
                   placeholder="123 Main St (optional — or just tell us your city below)"
                   style={{ width: "100%", padding: "11px 14px", border: "1px solid #e5e7eb", borderRadius: 8, fontSize: 14, ...sf, boxSizing: "border-box" }} />
