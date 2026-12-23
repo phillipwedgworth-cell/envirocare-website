@@ -81,7 +81,7 @@
   .desktopCard { display: flex; flex-direction: column; border: 1px solid #d9e2d9; border-radius: 12px; background: #fff; overflow: hidden; }
   .desktopCard:first-child { border-color: #94ad97; }
   .cardHeading { position: relative; padding: 28px 25px 24px; border-bottom: 1px solid #e3e9df; background: #fafbf7; }
-  .planNumber { display: block; margin-bottom: 22px; color: #667d68; font-size: 13px; font-weight: 600; letter-spacing: .12em; }
+  .planNumber { display: block; margin-bottom: 22px; color: #5A6660; font-size: 13px; font-weight: 600; letter-spacing: .12em; }
   .planName { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
   .planDescription { min-height: 52px; margin: 0; color: #52645a; font-size: 16px; line-height: 1.6; }
   .priceGroup { min-height: 93px; margin-top: 22px; justify-content: end; }

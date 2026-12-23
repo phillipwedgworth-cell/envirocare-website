@@ -288,7 +288,7 @@ export default function TermiteProtectionAlabamaPage() {
           <section id="agreement-worksheet" aria-labelledby="agreement-worksheet-heading" style={{ maxWidth: 920 }}>
             <h2 id="agreement-worksheet-heading" style={h2}>Termite agreement comparison worksheet</h2>
             <p style={p}>Use this checklist before renewing coverage or comparing quotes for the same property. Copy or print the questions and write the answers from each proposal side by side. Keep the written documents and ask the provider to explain any blank or unclear answer.</p>
-            <div style={{ overflowX: 'auto', background: '#fff', border: '1px solid #d7dfd8', borderRadius: 8 }}>
+            <div style={{ overflowX: 'auto', background: '#fff', border: '1px solid #d7dfd8', borderRadius: 8 }} tabIndex={0} role="region" aria-label="Comparison table, scrollable">
               <table style={{ width: '100%', minWidth: 520, borderCollapse: 'collapse', fontSize: 15, lineHeight: 1.5 }}>
                 <caption style={{ textAlign: 'left', padding: 14, fontWeight: 600 }}>Questions to compare before signing or renewing</caption>
                 <thead><tr><th scope="col" style={{ padding: 12, textAlign: 'left', width: '25%', background: '#edf3ee' }}>Item</th><th scope="col" style={{ padding: 12, textAlign: 'left', background: '#edf3ee' }}>What to confirm</th></tr></thead>

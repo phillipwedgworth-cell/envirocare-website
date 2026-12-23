@@ -162,7 +162,7 @@ export default function PestLibraryPage({ slug }: { slug: string }) {
 const PL_CSS = `
   .pl-inner { max-width: 820px; margin: 0 auto; padding: 0 clamp(20px,5vw,32px); }
   .pl-hero {
-    background: linear-gradient(135deg, #07642B 0%, #0A7935 55%, #0E8E40 100%);
+    background: linear-gradient(135deg, #07642B 0%, #0A7935 55%, #0A7935 100%);
     color: #fff; padding: clamp(48px,7vw,76px) 0 clamp(40px,6vw,60px);
   }
   .pl-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; opacity: 0.85; margin-bottom: 18px; }
@@ -187,7 +187,7 @@ const PL_CSS = `
     padding: 11px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center;
   }
   .pl-cta-green {
-    background: #0E8E40; color: #fff !important; text-decoration: none;
+    background: #0A7935; color: #fff !important; text-decoration: none;
     padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 15px;
     display: inline-flex; align-items: center; margin-top: 6px;
   }
@@ -202,7 +202,7 @@ const PL_CSS = `
   @media (min-width: 640px) { .pl-grid { grid-template-columns: 1fr 1fr; } }
   .pl-card {
     display: flex; align-items: flex-start; gap: 10px; background: #fff;
-    border: 1px solid rgba(14,142,64,0.16); border-left: 4px solid #0E8E40;
+    border: 1px solid rgba(14,142,64,0.16); border-left: 4px solid #0A7935;
     border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5; color: #2f3b33;
   }
   .pl-check { color: #0A7935; flex-shrink: 0; display: inline-flex; margin-top: 1px; }

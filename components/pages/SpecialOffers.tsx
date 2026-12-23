@@ -11,7 +11,7 @@ import { Phone, Clock, CheckCircle, Calendar, Truck, Tag } from "lucide-react";
 import Header from "@/components/shared/Header";
 import PestIcon, { resolveIconName } from "@/components/shared/PestIcon";
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
-const G = "#0E8E40";
+const G = "#0A7935";
 const GOLD = "#F5A800";
 const DARK = "#0E1A0F";
 const sf = { fontFamily: "system-ui, -apple-system, sans-serif" };
@@ -126,7 +126,7 @@ export default function SpecialOffers() {
                 <p style={{ fontSize: 14, color: "#4b5563", lineHeight: 1.75, ...sf, marginBottom: 18 }}>{offer.description}</p>
 
                 <div style={{ marginBottom: 20 }}>
-                  <div style={{ fontSize: 11, color: "#9ca3af", fontWeight: 700, letterSpacing: "0.08em", ...sf, textTransform: "uppercase", marginBottom: 8 }}>Includes</div>
+                  <div style={{ fontSize: 11, color: "#5A6660", fontWeight: 700, letterSpacing: "0.08em", ...sf, textTransform: "uppercase", marginBottom: 8 }}>Includes</div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     {offer.includes.map((item, j) => (
                       <div key={j} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13, color: "#374151", ...sf }}>
@@ -142,8 +142,8 @@ export default function SpecialOffers() {
                 </button>
 
                 <div style={{ background: "#f9fafb", borderRadius: 8, padding: "10px 14px" }}>
-                  <div style={{ fontSize: 11, color: "#9ca3af", fontWeight: 700, letterSpacing: "0.06em", ...sf, textTransform: "uppercase", marginBottom: 4 }}>Terms</div>
-                  <p style={{ fontSize: 11, color: "#9ca3af", ...sf, lineHeight: 1.5, margin: 0 }}>{offer.terms}</p>
+                  <div style={{ fontSize: 11, color: "#5A6660", fontWeight: 700, letterSpacing: "0.06em", ...sf, textTransform: "uppercase", marginBottom: 4 }}>Terms</div>
+                  <p style={{ fontSize: 11, color: "#5A6660", ...sf, lineHeight: 1.5, margin: 0 }}>{offer.terms}</p>
                 </div>
               </div>
             </div>
@@ -193,7 +193,7 @@ export default function SpecialOffers() {
                 <a href={`tel:${tel}`} style={{ display: "flex", alignItems: "center", gap: 6, color: G, fontWeight: 800, fontSize: 18, ...sf, textDecoration: "none", justifyContent: "center", marginBottom: 10 }}>
                   <Phone size={16} /> {phone}
                 </a>
-                <div style={{ fontSize: 11, color: "#9ca3af", ...sf, lineHeight: 1.5 }}>{serves}</div>
+                <div style={{ fontSize: 11, color: "#5A6660", ...sf, lineHeight: 1.5 }}>{serves}</div>
               </div>
             ))}
           </div>
@@ -222,12 +222,12 @@ export default function SpecialOffers() {
                       <div style={{ fontSize: 12, color: "#6b7280", ...sf }}>{label}</div>
                       <div style={{ fontWeight: 800, color: G, marginTop: 2, ...sf }}>{phone}</div>
                     </div>
-                    <Phone size={14} color="#9ca3af" />
+                    <Phone size={14} color="#5A6660" />
                   </a>
                 ))}
               </div>
               <div style={{ background: "#f9fafb", borderRadius: 8, padding: "10px 14px" }}>
-                <p style={{ fontSize: 11, color: "#9ca3af", ...sf, lineHeight: 1.5, margin: 0 }}>{OFFERS[claiming].terms}</p>
+                <p style={{ fontSize: 11, color: "#5A6660", ...sf, lineHeight: 1.5, margin: 0 }}>{OFFERS[claiming].terms}</p>
               </div>
             </div>
           </div>

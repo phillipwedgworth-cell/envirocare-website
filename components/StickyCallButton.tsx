@@ -112,7 +112,7 @@ const STICKY_CSS = `
 .sc-hidden { transform: translateY(180%); opacity: 0; pointer-events: none; }
 .sc-call {
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  background: #0E8E40; color: #fff !important; text-decoration: none;
+  background: #0A7935; color: #fff !important; text-decoration: none;
   padding: 10px 18px; border-radius: 14px; min-height: 52px;
   transition: transform 0.1s;
 }

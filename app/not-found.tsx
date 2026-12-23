@@ -14,7 +14,7 @@ export default function NotFound() {
       <style dangerouslySetInnerHTML={{ __html: NF_CSS }} />
 
       <div className="ann">
-        <span style={{ display: 'inline-flex', verticalAlign: 'middle', marginRight: 6, color: '#0E8E40' }}><PestIcon name="leaf" size={15} /></span><strong>Family-owned since 1958</strong> · Four generations of the Wedgworth family
+        <span style={{ display: 'inline-flex', verticalAlign: 'middle', marginRight: 6, color: '#0A7935' }}><PestIcon name="leaf" size={15} /></span><strong>Family-owned since 1958</strong> · Four generations of the Wedgworth family
         <a href="tel:2059406360">Call (205) 940-6360 →</a>
       </div>
 
@@ -86,7 +86,7 @@ const NF_CSS = `
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   /* REAL ENVIROCARE BRAND — vibrant mint, not generic emerald */
-  --green:#0E8E40; --green-mid:#22C55E; --green-dk:#0A7935; --green-deep:#07642B; --green-darkest:#062514;
+  --green:#0A7935; --green-mid:#22C55E; --green-dk:#0A7935; --green-deep:#07642B; --green-darkest:#062514;
   --green-lt:#DCFCE7; --green-xlt:#F0FDF4;
   --gold:#F5A800; --gold-dk:#CA8A04; --gold-lt:#FEF3C7; --gold-deep:#A16207;
   --white:#fff; --cream:#FFFDF8;
