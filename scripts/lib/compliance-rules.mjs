@@ -21,8 +21,15 @@
 // from here, and compileRules below is the SAME function the repo guard uses,
 // moved rather than retyped.
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const COMPLIANCE_TS = new URL('../../data/compliance.ts', import.meta.url);
+// Resolve to a filesystem path STRING, not a URL object. readFileSync(URL) throws
+// "The 'path' argument ... Received an instance of URL" when this module is bundled
+// (e.g. Vercel serverless), because the bundle's URL constructor is not the native
+// URL that fs checks `instanceof` against. fileURLToPath is immune in both plain
+// Node and bundled contexts. (review-responder hit this once the retired-Notion
+// gate stopped short-circuiting before compileRules — fixed 2026-12-23.)
+const COMPLIANCE_TS = fileURLToPath(new URL('../../data/compliance.ts', import.meta.url));
 
 export function compileRules() {
   const src = readFileSync(COMPLIANCE_TS, 'utf8');
