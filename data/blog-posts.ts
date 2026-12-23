@@ -300,7 +300,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>Many lenders require the Official Alabama Wood Infestation Inspection Report. It is not required by law, and it is a separate paid service, apart from our free termite inspection. Confirm timing with your agent early. Sellers can see <a href="/blog/selling-house-alabama-pest-checklist">our pre-inspection checklist</a>.</p>
 
 <h3>Do you serve areas near Huntsville?</h3>
-<p>Our North Alabama team serves Huntsville and Madison. If you are moving into Limestone or Morgan County, such as Athens or Decatur, call to confirm coverage. Commercial pest control is quoted separately.</p>
+<p>Yes. Our Huntsville office also serves Madison, Hampton Cove, Harvest, Meridianville, Athens, Decatur and Hartselle. Commercial pest control is quoted separately.</p>
 
 <p>Moving soon? Call EnviroCare at (256) 937-7676 to set up move-in service and a free inspection for your Huntsville or Madison home. A familiar local team will walk you through the plan before the first box comes off the truck.</p>
 
