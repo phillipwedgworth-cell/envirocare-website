@@ -90,7 +90,6 @@ const COVER_BY_SLUG: Record<string, VisualKey> = {
   'termite-treatment-cost-alabama': 'sentricon',
   'green-caps-in-yard-sentricon': 'baitStations',
   'more-bugs-after-pest-control-treatment': 'ants',
-  'pest-control-cost-huntsville': 'familyHome',
   'fleas-in-house-no-pets': 'familyYard',
   'termite-bond-alabama-explained': 'baitStations',
   'termite-inspection-before-buying-home-alabama': 'southernHome',
