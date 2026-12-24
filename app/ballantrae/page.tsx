@@ -28,7 +28,7 @@ const config: DeepCityConfig = {
   heroIntro:
     "Complete pest, termite, and mosquito protection for the Ballantrae golf community in Pelham. Sitting against Oak Mountain with fairway ponds and wooded lots, Ballantrae gets real tick and mosquito pressure — EnviroCare's 30-day barrier and no-drill Sentricon® are built for exactly this.",
   summary:
-    "On a sloped lot off Ballantrae Parkway, the garage entrance and the back patio may meet the ground a full story apart. If insects appear downstairs after rain, start with the lower threshold. If you see fresh mounds along the fairway side of the lawn, mark those locations separately when you request a quote.",
+    "EnviroCare offers pest control, Sentricon® termite protection and seasonal mosquito service in Ballantrae, in Pelham, Alabama. On a sloped lot off Ballantrae Parkway, the garage entrance and the back patio may meet the ground a full story apart. If insects appear downstairs after rain, start with the lower threshold. If you see fresh mounds along the fairway side of the lawn, mark those locations separately when you request a quote.",
   whyHeadline: "Ballantrae's golf-course water, Oak Mountain tree line, and graded lots keep pest pressure working most of the year.",
   whySub: "The patterns we treat most across the Ballantrae community.",
   pressureCards: [
