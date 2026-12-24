@@ -194,7 +194,8 @@ async function registryStatus(supabase) {
   const { data, error } = await supabase.from("agent_registry").select("status").eq("agent_name", AGENT_NAME).maybeSingle();
   if (error) return { active: false, reason: "agent_registry could not be read" };
   if (!data) return { active: false, reason: "not registered — run agents/sql/0011 and set status to 'active' to enable" };
-  return data.status === "active" ? { active: true } : { active: false, reason: `agent_registry.status is '${data.status}'` };
+  // A row that says anything but 'active' is a deliberate switch-off, not a fault.
+  return data.status === "active" ? { active: true } : { active: false, paused: true, reason: `agent_registry.status is '${data.status}'` };
 }
 
 export async function run({ argv = process.argv.slice(2), env = process.env, fetchImpl = fetch, db = null, now = new Date() } = {}) {
@@ -218,14 +219,20 @@ export async function run({ argv = process.argv.slice(2), env = process.env, fet
   };
 
   const gate = await registryStatus(supabase);
-  if (!gate.active) return finish("skipped", `not activated: ${gate.reason}`);
+  // 2026-12-24: a deliberate pause logged "skipped", which the watchdog reads
+  // as a missed heartbeat, so the Dec 23 health email paged OVERDUE for an agent
+  // that was switched off on purpose (agent_registry row created paused Dec 15).
+  // "blocked" is the watchdog's word for a deliberate pause. A registry that
+  // cannot be read, or no row at all, stays "skipped": that is not a choice.
+  if (!gate.active) return finish(gate.paused ? "blocked" : "skipped", `not activated: ${gate.reason}`);
 
   // Spend guard. Fail closed.
   let usage;
   try { usage = await monthRowsUsed(creds, fetchImpl, now); }
   catch (e) { return finish("skipped", `could not read SpyFu usage (${safeText(e?.message, creds, 40)}) — not spending blind`); }
   summary.month_rows_before = usage.rows;
-  if (usage.rows + runCap > MONTH_ROW_BUDGET) return finish("skipped", `month budget: ${usage.rows} rows used + ${runCap} cap > ${MONTH_ROW_BUDGET}`);
+  // The month budget is also a deliberate pause that lifts itself next month.
+  if (usage.rows + runCap > MONTH_ROW_BUDGET) return finish("blocked", `month budget: ${usage.rows} rows used + ${runCap} cap > ${MONTH_ROW_BUDGET}`);
 
   const byDomain = {};
   const counted = () => summary.rows_billed + summary.rows_uncertain;
