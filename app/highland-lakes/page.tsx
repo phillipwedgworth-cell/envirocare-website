@@ -25,8 +25,8 @@ const cfg: NeighborhoodConfig = {
   "parentCity": "Birmingham",
   "zipCodes": "35242",
   "heroTagline": "Highland Lakes' family-owned pest, termite, and mosquito service",
-  "heroIntro": "Bi-monthly perimeter service, no-drilling Sentricon® termite protection, and Mosquito + Tick mosquito + tick yard treatment for every Highland Lakes home — gate access, wooded lots, and lakefront acreage included.",
-  "pressureHeadline": "Highland Lakes' lakefront homes and wooded acreage make this one of the highest-pressure mosquito and tick areas in the Birmingham metro.",
+  "heroIntro": "In Highland Lakes, a screened porch can sit above a shaded walkout basement. When mosquitoes gather near the lower door, check the space beneath the porch after rain. A folded furniture cover, a planter saucer or a blocked drain can hold water even when the upper deck looks dry.",
+  "pressureHeadline": "Where to check for pests around Highland Lakes homes",
   "pressureSubhead": "The six programs we run most often on Highland Lakes properties.",
   "pressureCards": [
     {
@@ -75,6 +75,7 @@ const cfg: NeighborhoodConfig = {
     "Greystone nearby"
   ],
   "faqs": [
+    {"q":"What should I check if insects keep appearing in my Highland Lakes walkout basement?","a":"Note which side of the house gets wet after a storm. Outside, look at the downspout outlet, the bottom of the steps and the seal beneath the walkout door. Inside, photograph any wings or mud tubes before disturbing them. Tell us whether the sightings follow rain or continue through dry weather."},
     {
       "q": "How is pest pressure different in Highland Lakes than in the rest of 35242?",
       "a": "Two things make Highland Lakes higher pressure: lake proximity (mosquitoes and the moisture chain that feeds them) and wooded perimeter / common areas (ticks, chiggers, and seasonal rodent migration). Most Highland Lakes homes do best on the Mosquito + Tick mosquito + tick plan rather than mosquito-only."
