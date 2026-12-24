@@ -44,8 +44,8 @@
 //     "key": "<COLLECTIONS_ROUTE_KEY>",
 //     "queued_by": "Sabrena",
 //     "entries": [
-//       { "account": "232-00001496", "template_key": "past_due_30" },
-//       { "account": "232-00126437", "template_key": "past_due_60" }
+//       { "account": "232-00000001", "template_key": "past_due_30" },
+//       { "account": "232-00000002", "template_key": "past_due_60" }
 //     ]
 //   }
 //
