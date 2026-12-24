@@ -298,7 +298,10 @@ function truncatedReview(raw) {
   return { verdict: "hold", problems: [reason, ...problems].slice(0, 12) };
 }
 
-// Returns { verdict: "pass" | "revise" | "hold", problems: string[] }.
+// Labels the critic uses for notes it does not require ("Optional: add ...").
+const OPTIONAL_NOTE = /^\s*[\(\[]?\s*(optional|minor|nit|nitpick|suggestion|nice[- ]to[- ]have)\b\s*[\)\]]?\s*[:\-–—]/i;
+
+// Returns { verdict: "pass" | "revise" | "hold", problems: string[], suggestions: string[] }.
 // Fails closed: an unreadable reply is a hold, never a pass.
 async function reviewDraft({ keyword, html, terms, proposed, existing }) {
   const missing = missingTerms(html, terms);
@@ -316,12 +319,19 @@ async function reviewDraft({ keyword, html, terms, proposed, existing }) {
     + `1. Every compliance rule in your instructions (banned words and claims, the exact repair-coverage sentence, prices, phones, offices, services offered).\n`
     + `2. Every local fact against the knowledge in your instructions: office, address, phone, service area, history. Anything not supported there is a problem.\n`
     + `3. Invented facts: statistics, studies, URLs, certifications, guarantees, customer stories.\n`
-    + `4. Whether it answers the search better than a typical competitor page: direct answer up top, useful local detail, clear next step. Name recommended terms that would fit naturally.\n`
+    + `4. Whether it answers the search better than a typical competitor page: direct answer up top, useful local detail, clear next step.\n`
     + `5. Readability: no keyword stuffing, no repetition, no filler.\n\n`
-    + `Verdict: "pass" only if there is nothing to fix under 1-3 and nothing important under 4-5. "revise" when every problem can be fixed by rewriting. `
+    // 2026-12-24: "problems" used to hold every note, including the optional
+    // term ideas that point 4 asked for, and any note at all turned a pass into
+    // a fail. Runs 50908826092, 51159129221 and 51422962896 held drafts whose
+    // only reasons began "Optional:" or "Minor:". Must-fix and nice-to-have now
+    // go in separate lists, and only must-fix items stop an import.
+    + `Put each note in ONE of two lists. "problems": only what MUST change before import (anything under 1-3, and anything important under 4-5). `
+    + `"suggestions": optional improvements, such as recommended terms that would fit naturally, small wording or flow polish. Never put a must-fix item in suggestions.\n`
+    + `Verdict: "pass" when "problems" is empty (suggestions are allowed with a pass). "revise" when there are problems and every one can be fixed by rewriting. `
     + `"hold" when the topic or keyword cannot be written within the rules or the knowledge does not support it.\n`
-    + `List at most 8 problems, most important first, each one sentence of 30 words or fewer.\n`
-    + `Reply with JSON only, no prose: {"verdict":"pass|revise|hold","problems":["specific problem and the fix", ...]}\n\nDRAFT:\n${html}`;
+    + `List at most 8 problems and 5 suggestions, most important first, each one sentence of 30 words or fewer.\n`
+    + `Reply with JSON only, no prose: {"verdict":"pass|revise|hold","problems":["specific problem and the fix", ...],"suggestions":["optional improvement", ...]}\n\nDRAFT:\n${html}`;
   const t0 = Date.now();
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -339,12 +349,21 @@ async function reviewDraft({ keyword, html, terms, proposed, existing }) {
     const verdict = ["pass", "revise", "hold"].includes(o.verdict) ? o.verdict : null;
     // Any problem text counts, whatever shape it comes in: a string or an object
     // must not be dropped and turn a reported problem into a clean pass.
-    const given = o.problems;
-    const list = Array.isArray(given) ? given : (given === undefined || given === null || given === "" ? [] : [given]);
-    const problems = list.map(x => (typeof x === "string" ? x : JSON.stringify(x))).map(x => x.trim()).filter(Boolean).slice(0, 12);
-    if (!verdict) return { verdict: "hold", problems: ["critic gave no valid verdict"] };
-    if (verdict === "pass" && problems.length) return { verdict: "revise", problems }; // a pass with problems is not a pass
-    return { verdict, problems };
+    const asList = (given) => {
+      const list = Array.isArray(given) ? given : (given === undefined || given === null || given === "" ? [] : [given]);
+      return list.map(x => (typeof x === "string" ? x : JSON.stringify(x))).map(x => x.trim()).filter(Boolean).slice(0, 12);
+    };
+    const listed = asList(o.problems);
+    // A note the critic itself labels optional, minor or a nit is a suggestion,
+    // even when it lands in "problems". Anything unlabelled stays a problem.
+    const problems = listed.filter(p => !OPTIONAL_NOTE.test(p));
+    const suggestions = [...listed.filter(p => OPTIONAL_NOTE.test(p)), ...asList(o.suggestions)].slice(0, 12);
+    if (!verdict) return { verdict: "hold", problems: ["critic gave no valid verdict"], suggestions };
+    if (verdict === "hold") return { verdict, problems: listed.length ? listed : problems, suggestions };
+    if (verdict === "pass" && problems.length) return { verdict: "revise", problems, suggestions }; // a pass with problems is not a pass
+    // A revise whose every note is optional asks for nothing that must change.
+    if (verdict === "revise" && !problems.length) return { verdict: suggestions.length ? "pass" : "revise", problems, suggestions };
+    return { verdict, problems, suggestions };
   } catch {
     return { verdict: "hold", problems: ["critic reply was not readable JSON"] };
   }
@@ -508,6 +527,23 @@ async function runFill() {
             source = "auto-written (lifted)";
           }
         }
+        // 2026-12-24: a first draft that broke a quality-check rule was dropped
+        // with no second try (runs 50908826092, 51159129221: "founded 1958",
+        // "same day"). Hand the writer the check's own words and the draft,
+        // once, as the review rewrite already does. It must still pass the
+        // check, beat the editor and pass the review below.
+        {
+          const gate0 = assessEditorialDraft(html, { keyword, title, allowLeadingH1: true });
+          if (!gate0.pass) {
+            const gateNotes = gate0.problems.map(p => `- quality check: ${p}`).join("\n");
+            const fixed = await writeDraft(keyword, terms, false, gateNotes, html);
+            if (assessEditorialDraft(fixed, { keyword, title, allowLeadingH1: true }).pass) {
+              html = fixed;
+              proposed = await evaluateDraft(id, html, title);
+              source += " (gate fixed)";
+            }
+          }
+        }
         // A low-scoring existing editor still deserves protection: never
         // replace it with an equal or worse machine draft unless forced.
         if (!FORCE && existing !== null && proposed <= existing) {
@@ -523,7 +559,8 @@ async function runFill() {
           let review = await reviewDraft({ keyword, html, terms, proposed, existing });
           let firstProblems = review.problems.slice();
           if (review.verdict === "revise") {
-            const notes = review.problems.map(p => `- ${p}`).join("\n");
+            const optional = (review.suggestions || []).slice(0, 5).map(p => `- (optional, only if it fits naturally) ${p}`);
+            const notes = [...review.problems.map(p => `- ${p}`), ...optional].join("\n");
             let html3 = await writeDraft(keyword, terms, false, notes, html);
             let gate3 = assessEditorialDraft(html3, { keyword, title, allowLeadingH1: true });
             // One gate fix: if the revision breaks a gate rule, hand the writer
