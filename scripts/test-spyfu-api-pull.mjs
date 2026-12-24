@@ -83,15 +83,16 @@ const go = (over = {}) => silence(() => run({ argv: [], env, db: makeDb(), now: 
 }
 
 // The switch fails CLOSED: anything but an 'active' registry row spends nothing — dry run included.
-for (const [label, dbOver, argv] of [
-  ["not registered", { registry: null }, []],
-  ["paused", { registry: { status: "paused" } }, []],
-  ["registry unreadable", { registryError: { message: "x" } }, []],
-  ["paused, dry run", { registry: { status: "paused" } }, ["--dry-run"]],
+for (const [label, dbOver, argv, want] of [
+  ["not registered", { registry: null }, [], "skipped"],
+  ["paused", { registry: { status: "paused" } }, [], "blocked"],
+  ["registry unreadable", { registryError: { message: "x" } }, [], "skipped"],
+  ["paused, dry run", { registry: { status: "paused" } }, ["--dry-run"], "blocked"],
 ]) {
   let called = 0;
   const [s] = await go({ argv, db: makeDb(dbOver), fetchImpl: async () => { called++; return page(5, 5); } });
-  assert.equal(s.status, "skipped", label); assert.equal(called, 0, `${label}: no SpyFu request at all`);
+  // A deliberate pause logs "blocked" (the watchdog shows it as paused, not OVERDUE); a fault stays "skipped".
+  assert.equal(s.status, want, label); assert.equal(called, 0, `${label}: no SpyFu request at all`);
 }
 
 // Usage must be a real non-negative integer. null/""/false coerce to 0 and would open the guard.
@@ -106,7 +107,7 @@ await assert.rejects(() => monthRowsUsed({ id: ID, secret: SECRET }, async () =>
 {
   const db = makeDb(); let billed = 0;
   const [s] = await go({ db, fetchImpl: async (u) => { if (isUsage(u)) return usage(MONTH_ROW_BUDGET - 10); billed++; return page(5, 5); } });
-  assert.equal(s.status, "skipped"); assert.equal(billed, 0); assert.equal(db.upserts.length, 0);
+  assert.equal(s.status, "blocked", "the month budget is a deliberate pause"); assert.equal(billed, 0); assert.equal(db.upserts.length, 0);
   const [e] = await go({ fetchImpl: async (u) => { if (isUsage(u)) return { ok: false, status: 500, text: async () => `boom ${SECRET}` }; billed++; return page(5, 5); } });
   assert.equal(e.status, "skipped"); assert.equal(billed, 0);
   assert.ok(!JSON.stringify(e).includes(SECRET) && !JSON.stringify(e).includes("boom"), "no server body in the report");

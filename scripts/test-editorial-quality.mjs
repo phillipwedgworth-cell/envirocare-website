@@ -399,6 +399,32 @@ assert.equal(cHeldEmpty.logs.at(-1)?.[1],'ok','a held empty editor is not an err
  assert.equal(imports(n2).length,1,'import-content is called once and never retried');
  assert.match(n2.logs.at(-1)?.[2]||'',/fetch failed/,'a lost write is reported, not retried');
 }
+
+// 2026-12-24: a pass that carried only optional notes was turned into a fail.
+// Runs 50908826092, 51159129221 and 51422962896 held drafts whose only reasons
+// began "Optional:" or "Minor:".
+{
+ const sug=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":[],"suggestions":["work in pest management naturally"]}']});
+ assert.equal(imports(sug).length,1,'a pass with suggestions imports');assert.equal(criticN(sug),1,'and needs no rewrite or second review');
+ const optP=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":["Optional: mention ZIP 35023 once","Minor: vary the closing line"]}']});
+ assert.equal(imports(optP).length,1,'a pass whose notes are all labelled optional or minor imports');assert.equal(criticN(optP),1);
+ const optR=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"revise","problems":["Nit: tighten the lede"]}']});
+ assert.equal(imports(optR).length,1,'a revise that asks only for optional changes imports');assert.equal(criticN(optR),1);
+ const mixed=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"pass","problems":["Optional: add rats","the Calera office does not exist"]}','{"verdict":"revise","problems":["still invents an office"]}'],rewriteHtml:rewritten});
+ assert.equal(imports(mixed).length,0,'an unlabelled problem still blocks the import');
+ assert.ok(mixed.calls.some(c=>String(c.req?.messages?.[0]?.content||'').includes('(optional, only if it fits naturally) Optional: add rats')),'suggestions reach the rewrite marked optional');
+ const holdOpt=await runNarrator({hand:false,existingScore:40,critic:['{"verdict":"hold","problems":["Optional: topic not supported"]}']});
+ assert.equal(imports(holdOpt).length,0,'a hold is a hold whatever its notes say');
+ const askAll=criticMsgs(sug)[0];
+ assert.ok(askAll.includes('"suggestions"')&&askAll.includes('MUST change'),'the critic is asked to keep must-fix and optional notes apart');
+ const gateFix0=await runNarrator({hand:false,existingScore:40,html:good.replace('useful','pet-safe'),rewriteHtml:rewritten});
+ assert.equal(imports(gateFix0).length,1,'a first draft that fails the gate gets one fix');assert.equal(imports(gateFix0)[0].req.html,rewritten);
+ assert.ok(rewriteMsgs(gateFix0)[0].includes('quality check:'),'the fix carries the gate problems');
+ const gateFix0Bad=await runNarrator({hand:false,existingScore:40,html:good.replace('useful','pet-safe'),rewriteHtml:good.replace('useful','pet-safe')});
+ assert.equal(imports(gateFix0Bad).length,0,'a fix that still fails the gate never imports');
+ const gateFix0Off=await runNarrator({hand:false,existingScore:40,criticEnv:'off',html:good.replace('useful','pet-safe'),rewriteHtml:rewritten});
+ assert.equal(imports(gateFix0Off).length,1,'the first gate fix also works with the critic off');
+}
 const handWorseForced=await runNarrator({existingScore:80,protectAt:'90',force:true});
 assert.equal(handWorseForced.calls.filter(c=>c.method==='import-content').length,1,'FORCE still allows replacing with a hand draft');
 for (const bad of ['0', '-1', '41', 'NaN', '1.5']) assert.throws(()=>narratorWriteLimit(bad));

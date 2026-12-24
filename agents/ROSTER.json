@@ -3,7 +3,8 @@
   "workflows": {
     "brightlocal.yml":            { "job": "rankings",    "agents": { "brightlocal": 192 } },
     "content-refresh.yml":        { "job": "content",     "agents": { "content-refresh": 192, "blog-from-drafts": 192, "content-results": 192 } },
-    "collections-suppression.yml":{ "job": "collections", "agents": { "captivated-suppress-sync": 80, "fieldster-health": 80 } },
+    "collections-suppression.yml":{ "job": "collections", "agents": { "captivated-suppress-sync": 80 } },
+    "fieldster-health.yml":       { "job": "collections", "agents": { "fieldster-health": 80 } },
     "lead-coordinator.yml":       { "job": "leads",       "agents": { "lead-coordinator": 80 } },
     "payment-returns-audit.yml":  { "job": "collections", "agents": { "payment-returns-audit": null } },
     "indexnow.yml":               { "job": "tool",        "agents": {} },

@@ -66,6 +66,36 @@ const det = summarize(res).failed;
 assert.equal(det.map((x) => x.path).join(), "appointments/{id}", "detail-call failures fail the health check");
 assert.match(det[0].note, /1\/1 detail calls failed/);
 
+// 2026-12-24: one HTTP 500 on a list call is retried once; a 401 is not.
+{
+  let n = 0;
+  calls.length = 0;
+  res = await runChecks({ config, fetchImpl: fake((u) => (u.pathname.endsWith("/customers") && n++ === 0) ? { status: 500 } : healthyRoutes(u)) });
+  assert.equal(summarize(res).failed.length, 0, "a single list-call 500 is retried and passes");
+  assert.equal(calls.filter((c) => c.path.endsWith("/customers")).length, 2);
+  res = await runChecks({ config, fetchImpl: fake((u) => u.pathname.endsWith("/customers") ? { status: 500 } : healthyRoutes(u)) });
+  assert.equal(summarize(res).failed.map((x) => x.path).join(), "customers", "a list call that fails twice still fails");
+}
+// The known Key7 detail fault (16-34% of jobs, Dec 16-23) is DEGRADED, not FAILED; above half it fails.
+{
+  const many = (bad) => (u) => {
+    const p = u.pathname.replace("/api/", "");
+    if (p === "appointments") return { status: 200, body: Array.from({ length: 10 }, (_, i) => ({ id: i + 1, appointment_date: "2026-12-20", status: "completed", route: { name: `Tech ${i}` } })) };
+    const m = p.match(/^appointments\/(\d+)$/);
+    if (m) return Number(m[1]) <= bad ? { status: 500 } : { status: 200, body: {} };
+    return healthyRoutes(u);
+  };
+  res = await runChecks({ config, fetchImpl: fake(many(3)) });
+  let s = summarize(res);
+  assert.equal(s.failed.length, 0, "3/10 detail failures do not fail the check");
+  assert.equal(s.degraded.map((x) => x.path).join(), "appointments/{id}", "they are reported as degraded");
+  assert.match(s.md, /degraded: 3\/10 detail calls failed/);
+  res = await runChecks({ config, fetchImpl: fake(many(2)) });
+  assert.equal(summarize(res).degraded.length, 0, "2/10 is inside the normal band");
+  res = await runChecks({ config, fetchImpl: fake(many(6)) });
+  assert.equal(summarize(res).failed.map((x) => x.path).join(), "appointments/{id}", "more than half failing still fails");
+}
+
 // A renamed invoice field fails the run and names the field, not the data.
 res = await runChecks({ config, fetchImpl: fake((u) => u.pathname.endsWith("/invoices") ? { status: 200, body: [{ balance: "1", dueDate: "x", billing_customer: { id: 1, customer_number: "A", customer_name: "B" } }] } : healthyRoutes(u)) });
 const bad = summarize(res).failed;
