@@ -63,7 +63,8 @@
     "test:local-termite": "node scripts/test-local-termite-links.mjs",
     "test:service-guides": "node scripts/test-service-guides.mjs",
     "test:hand-drafts": "node scripts/test-hand-drafts.mjs",
-    "test:narrator-automerge": "node scripts/test-narrator-automerge.mjs"
+    "test:narrator-automerge": "node scripts/test-narrator-automerge.mjs",
+    "test:collections-dnc": "node scripts/test-collections-dnc.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.96.0",
