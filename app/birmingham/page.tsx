@@ -64,9 +64,9 @@ export const metadata: Metadata = {
   // City; the Birmingham office opened in 2026. Head term and "Exterminator" kept.
   // Nov 26 2026: 63 chars was past BrightLocal's 50-60 target. Head term and
   // "Exterminator" kept; termite searches have /birmingham-termite-control.
-  title: "Pest Control Birmingham AL | Exterminator | EnviroCare",
+  title: "Birmingham Pest Control & Exterminator | From $35/mo",
   description:
-    "Pest control in Birmingham, AL from our 16th Ave S office. Bi-monthly service from $35/mo, Sentricon® termite & mosquito programs. (205) 991-2882.",
+    "Birmingham pest control from $35/month on ACH. Visits every other month for 30+ pests, with free return visits for covered pests. Call (205) 991-2882.",
   alternates: { canonical: "/birmingham" },
   openGraph: {
     images: ["/og/og-birmingham.png"],
@@ -254,10 +254,7 @@ export default function BirminghamPage() {
               <span style={{ color: Au, fontStyle: "italic", fontWeight: 700 }}>&amp; Exterminator Service</span>
             </h1>
             <p style={{ fontSize: "1.12rem", lineHeight: 1.7, color: "rgba(255,255,255,.88)", maxWidth: 620, marginBottom: "2rem" }}>
-              The Wedgworth family's Alabama pest-control history began in Alexander City in 1958. Today
-              we serve Birmingham from our office at 2120 16th Ave S, Ste 302: bi-monthly perimeter
-              service, Sentricon® termite protection, and seasonal mosquito and tick treatment — from
-              Mountain Brook to Hoover, Vestavia to Pelham, the city to the foothills.
+              From our 16th Avenue South office, we serve Birmingham homes for ants, roaches and other household pests. Plans start at $35 a month on ACH, with exterior visits every other month. If a covered pest comes back between visits, call us for a return visit at no extra charge.
             </p>
             <div style={{ display: "flex", gap: 18, flexWrap: "wrap", marginBottom: "2rem", color: "rgba(255,255,255,.85)", fontSize: ".95rem" }}>
               <span style={{ borderLeft: `3px solid ${Au}`, paddingLeft: 12 }}><strong style={{ color: "#fff", fontSize: "1.1rem", display: "block" }}>68+</strong> Years serving AL</span>
@@ -321,7 +318,7 @@ export default function BirminghamPage() {
           </div>
           <p style={{ maxWidth: 760, margin: "1.75rem auto 0", textAlign: "center", color: "#4b5563", lineHeight: 1.7 }}>
             Looking for one service in detail? Read about{" "}
-            <Link href="/birmingham-termite-control" style={{ color: F, fontWeight: 700 }}>termite control in Birmingham</Link>,{" "}
+            <Link href="/birmingham-termite-control" style={{ color: F, fontWeight: 700 }}>Birmingham termite inspections and treatment</Link>,{" "}
             <Link href="/birmingham-mosquito-control" style={{ color: F, fontWeight: 700 }}>Birmingham mosquito control</Link>,{" "}
             our <Link href="/services/pest-control" style={{ color: F, fontWeight: 700 }}>pest control plans</Link>, or{" "}
             <Link href="/services/commercial" style={{ color: F, fontWeight: 700 }}>commercial pest control</Link> for Birmingham businesses.
