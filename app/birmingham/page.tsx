@@ -64,13 +64,13 @@ export const metadata: Metadata = {
   // City; the Birmingham office opened in 2026. Head term and "Exterminator" kept.
   // Nov 26 2026: 63 chars was past BrightLocal's 50-60 target. Head term and
   // "Exterminator" kept; termite searches have /birmingham-termite-control.
-  title: "Birmingham Pest Control & Exterminator | From $35/mo",
+  title: "Birmingham Pest Control From $35/mo | EnviroCare",
   description:
     "Birmingham pest control from $35/month on ACH. Visits every other month for 30+ pests, with free return visits for covered pests. Call (205) 991-2882.",
   alternates: { canonical: "/birmingham" },
   openGraph: {
     images: ["/og/og-birmingham.png"],
-    title: "Birmingham Pest Control & Exterminator | EnviroCare",
+    title: "Birmingham Pest Control From $35/mo | EnviroCare",
     description:
       "Birmingham's family-owned pest control and termite service. Four generations of Wedgworths, four Alabama offices, two ways to pay.",
     url: "https://www.envirocarellc.com/birmingham",
