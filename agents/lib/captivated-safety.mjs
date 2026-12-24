@@ -183,9 +183,9 @@ export async function mergeSuppressed(newIds) {
 // Neither of those knows a Captivated contact id, and Captivated does not know
 // a Fieldster account number. The only identifier both sides hold is the phone
 // number — Fieldster stores primary_phone/primary_mobile, Captivated stores
-// phone_numbers[].phone_number as E.164 ("+12568616611"). So suppression by
+// phone_numbers[].phone_number as E.164 ("+12565550123"). So suppression by
 // phone is the bridge, and it is normalised to the last 10 digits so that
-// "+1 256 861 6611", "(256) 861-6611" and "2568616611" are one person.
+// "+1 256 555 0123", "(256) 555-0123" and "2565550123" are one person.
 //
 // Without this, the workbook's Do Not Contact tab is decorative: the sender
 // screens on contact id, so someone Sabrena adds there is still textable.

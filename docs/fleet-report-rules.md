@@ -3,7 +3,7 @@
 These rules are used by `lib/fleet/rules.ts` and by the daily report. Minimum times were set by Phillip on 12/1/2026; change them in `minimumMinutes()`.
 
 1. **Time at a job (Ford trucks).** From the first to the last location reading within 150 m (about 500 ft) of the job's Fieldster pin, engine on or off. Do not cut a visit on a short "moving" event: that turned 34-minute visits into 2-minute ones in the first 11/30 draft. A trip out of the circle and back is a second visit.
-2. **Pins that are off.** If no reading is within 150 m but the truck stayed within 500 m around the app's check-in time, the visit counts and is marked "pin off". Example: 729 and 732 Raintree Dr share one pin; 7330 and 7335 Bayberry Rd are pinned 650 m apart.
+2. **Pins that are off.** If no reading is within 150 m but the truck stayed within 500 m around the app's check-in time, the visit counts and is marked "pin off". Example: two houses next door to each other can share one pin, while two houses a few doors apart on another street were pinned 650 m apart.
 3. **Time at a job (Bouncie trucks).** Bouncie records trips, not readings, so time at a job is the engine-off time between trips there. Engine left on = minutes "unknown", not a flag by itself.
 4. **Which source wins.** Truck GPS decides whether and how long the truck was there. Fieldster app times are what the tech entered and are checked against the truck. CHE-100D decides chemicals. PRO-100D decides finished or open.
 5. **Minimum minutes on site.** Monthly pest (GPM, EPM) 15. Bi-monthly pest (GPB) 15. Quarterly pest (GPQ, EPQ) 20. Sentricon inspection or service 20. Annual termite inspection 20. Sentricon install 45. Any initial service 30.
