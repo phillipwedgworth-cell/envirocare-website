@@ -115,9 +115,9 @@ export default function ServicesIndexPage() {
       <section className="services-grid-section">
         <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 20px", lineHeight: 1.7 }}>
           <h2>Which service fits your property?</h2>
-          <p>Along US 280, compare <a href="/inverness">ant entry points in Inverness</a> with <a href="/highland-lakes">walkout basement checks in Highland Lakes</a>. In Pelham, see how <a href="/ballantrae">Ballantrae lot boundaries</a> affect a yard treatment quote.</p>
+          <p>Along US 280, check for <a href="/inverness">ant entry points in Inverness</a> or see <a href="/highland-lakes">where to look for pests in Highland Lakes basements</a>. In Pelham, see how <a href="/ballantrae">Ballantrae lot boundaries</a> affect a yard treatment quote.</p>
           <p>Buying a home? Start with <a href="/blog/va-loan-termite-inspection-in-alabama">VA loan termite inspections</a> and <a href="/blog/homeowners-insurance-termite-damage-alabama">questions about termite damage and homeowners insurance</a>.</p>
-          <p>For outdoor visits, see <a href="/the-heritage">service at The Heritage</a>, the <a href="/blog/lake-martin-mosquito-guide">Lake Martin mosquito guide</a> and <a href="/blog/mosquito-borne-diseases-alabama">mosquito-borne diseases in Alabama</a>.</p>
+          <p>At Lake Martin, explore <a href="/the-heritage">service at The Heritage</a>, the <a href="/blog/lake-martin-mosquito-guide">Lake Martin mosquito guide</a> and <a href="/blog/mosquito-borne-diseases-alabama">mosquito-borne diseases in Alabama</a>.</p>
           <p>Finding insects indoors? Read about <a href="/blog/pests-after-rain-alabama">pests after rain</a> and <a href="/blog/centipede-millipede-control-alabama">identifying centipedes and millipedes</a>.</p>
           <p>Data center teams can review <a href="/blog/data-center-pest-control-construction-handover">construction handover checks</a> or <a href="/blog/data-center-pest-activity-response">how to respond to pest activity</a>.</p>
         </div>
