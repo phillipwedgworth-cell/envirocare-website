@@ -56,6 +56,7 @@ SCHEDULE (Windows Task Scheduler, every weekday 7:00 AM)
 """
 
 import os
+import re
 import sys
 import datetime
 import time
@@ -70,6 +71,56 @@ WORKBOOK = os.environ.get("COLLECTIONS_XLSX", "EnviroCare_Collections.xlsx")
 KEY = os.environ.get("FIELDSTER_API_TOKEN") or os.environ.get("FIELDSTER_API_KEY")
 HEADER = os.environ.get("FIELDSTER_API_HEADER", "Key7-Authentication")
 TODAY = datetime.date.today()
+
+# ---- do not contact -------------------------------------------------------
+# ADDED 2026-12-24. Until now this rebuild put EVERY past-due customer on the
+# Call List and Today tabs, including customers whose Fieldster note says they
+# were sent to collections / must not be called. Nothing here read a
+# do-not-contact list; only the texting route did, from a table that
+# agents/captivated-suppress-sync.mjs fills. That sync is meant to run at
+# 6:30am, before this 7am rebuild, but GitHub has been starting it 5-17 hours
+# late (Dec 2026 run history), so even a rebuild that read the table would have
+# read yesterday's flags.
+#
+# So the rebuild now works the flag out itself, from the SAME Fieldster pull it
+# already makes: the billing_customer.notes on the open invoices, with the same
+# pattern the sync uses. It cannot be staler than the list it builds. On top of
+# that (each source can only ADD a hold, never remove one):
+#   - every account in Supabase collections_do_not_contact (history: that table
+#     never removes a row), when SUPABASE_URL and a key are set;
+#   - every account number typed on a workbook tab whose name contains
+#     "Do Not Contact" (the staff-kept tab COLLECTIONS_STAFF_GUIDE.md describes).
+# Held accounts stay on All Accounts (the A/R picture is unchanged) but are left
+# off Call List, Today and the Supabase call list the texting route reads.
+#
+# KEEP IN STEP with DO_NOT_CONTACT_RE in agents/captivated-suppress-sync.mjs;
+# scripts/test-collections-dnc.mjs fails the build if the two differ.
+DO_NOT_CONTACT_RE = re.compile(r"do\s*not\s*(call|text|contact)|don'?t\s*(call|text|contact)|in\s+collections|sent\s+to\s+collections|no\s+(call|text)\b", re.I)
+ACCOUNT_RE = re.compile(r"\b\d{3}-\d{8}\b")
+
+
+def notes_say_do_not_contact(notes):
+    return bool(DO_NOT_CONTACT_RE.search(str(notes or "")))
+
+
+def call_targets(accounts, held_accounts=frozenset()):
+    """(past_due_to_contact, held) — past due 30+, worst first, minus every hold."""
+    past_due = sorted([a for a in accounts if a["pd30"] > 0], key=lambda x: -x["balance"])
+    held = [a for a in past_due if a.get("dnc") or a["account"] in held_accounts]
+    keep = [a for a in past_due if not (a.get("dnc") or a["account"] in held_accounts)]
+    return keep, held
+
+
+def workbook_dnc_accounts(wb):
+    """Account numbers typed anywhere on a 'Do Not Contact' tab, if there is one."""
+    found = set()
+    for name in wb.sheetnames:
+        if "do not contact" not in name.lower():
+            continue
+        for row in wb[name].iter_rows(values_only=True):
+            for v in row:
+                found.update(ACCOUNT_RE.findall(str(v or "")))
+    return found
 
 
 def die(msg):
@@ -177,6 +228,8 @@ def pull_accounts(session):
             "city": c.get("city") or "",
             "phone": c.get("primary_phone") or c.get("primary_mobile") or "",
             "email": c.get("primary_email") or "",
+            # Same test as agents/captivated-suppress-sync.mjs, on the same pull.
+            "dnc": notes_say_do_not_contact(c.get("notes")),
             "balance": round(bal, 2),
             # "current" is anything not yet past due, i.e. due today or later.
             "current": round(sum(v for d, v in ages if d <= 0), 2),
@@ -240,22 +293,29 @@ def segment(a):
 
 
 # ---- write workbook -------------------------------------------------------
-def rebuild(accounts, monthly=False, dry=False):
-    past_due = sorted([a for a in accounts if a["pd30"] > 0], key=lambda x: -x["balance"])
+def rebuild(accounts, monthly=False, dry=False, cloud_dnc=frozenset()):
+    """Writes the workbook. Returns the call list it published (holds removed)."""
+    # Read the staff Do Not Contact tab first, so a --dry-run preview holds
+    # the same accounts a real run would (Vercel Agent review, PR #471).
+    tab_dnc = set()
+    if os.path.exists(WORKBOOK):
+        tab_dnc = workbook_dnc_accounts(load_workbook(WORKBOOK, read_only=dry))
+    elif not dry:
+        die(f"Workbook not found: {WORKBOOK}. Set COLLECTIONS_XLSX to its full path.")
+    past_due, held = call_targets(accounts, set(cloud_dnc) | tab_dnc)
 
     if dry:
         tot = round(sum(a["balance"] for a in accounts), 2)
         pd30 = round(sum(a["pd30"] for a in accounts), 2)
         pd60 = round(sum(a["pd60"] for a in accounts), 2)
         print(f"DRY RUN — {len(accounts)} accounts with a balance | A/R ${tot:,.2f} | "
-              f"past due 30+ ${pd30:,.2f} | 60+ ${pd60:,.2f} | call list {len(past_due)}")
+              f"past due 30+ ${pd30:,.2f} | 60+ ${pd60:,.2f} | call list {len(past_due)} "
+              f"| held as do-not-contact {len(held)}")
         for a in past_due[:5]:
             print(f"    {a['account']:<16} {a['customer'][:28]:<28} "
                   f"${a['balance']:>10,.2f}  oldest {a['oldest']}d")
-        return
+        return past_due
 
-    if not os.path.exists(WORKBOOK):
-        die(f"Workbook not found: {WORKBOOK}. Set COLLECTIONS_XLSX to its full path.")
     wb = load_workbook(WORKBOOK)
 
     ws = wb["All Accounts"]
@@ -293,7 +353,9 @@ def rebuild(accounts, monthly=False, dry=False):
         print("  (monthly Trend / Getting Worse rebuild would run here)")
 
     wb.save(WORKBOOK)
-    print(f"Saved {WORKBOOK} — {len(accounts)} accounts, {len(past_due)} past due.")
+    print(f"Saved {WORKBOOK} — {len(accounts)} accounts, {len(past_due)} past due to contact, "
+          f"{len(held)} held off the lists as do-not-contact.")
+    return past_due
 
 
 def _clear_below_header(ws, header_row=1):
@@ -337,6 +399,27 @@ def normalize_phone(raw):
     if len(digits) != 10 or digits[0] in "01":
         return ""
     return digits
+
+
+def load_cloud_dnc():
+    """Accounts in collections_do_not_contact, or None when it can't be read.
+
+    None is not fatal: the Fieldster notes check above still holds every
+    customer flagged today. The table only adds older flags to that."""
+    if not SUPABASE_URL or not SUPABASE_KEY:
+        print("  NOTE: SUPABASE_URL / key not set — do-not-contact comes from today's Fieldster notes only.")
+        return None
+    try:
+        r = requests.get(f"{SUPABASE_URL}/rest/v1/collections_do_not_contact",
+                         headers={"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}"},
+                         params={"select": "account", "or": "(no_call.eq.true,no_text.eq.true)"},
+                         timeout=60)
+        r.raise_for_status()
+        return {row["account"] for row in r.json() if row.get("account")}
+    except (requests.RequestException, ValueError, TypeError, KeyError) as e:
+        print(f"  WARNING: could not read collections_do_not_contact ({type(e).__name__}); "
+              "using today's Fieldster notes only.", file=sys.stderr)
+        return None
 
 
 def push_to_supabase(accounts, past_due):
@@ -406,11 +489,12 @@ if __name__ == "__main__":
     monthly = "--monthly" in sys.argv
     session = make_session()
     accounts = pull_accounts(session)
-    rebuild(accounts, monthly=monthly, dry=dry)
+    cloud_dnc = load_cloud_dnc() or set()
+    past_due = rebuild(accounts, monthly=monthly, dry=dry, cloud_dnc=cloud_dnc)
 
     if dry:
         sys.exit(0)
     # Workbook is already saved. Supabase is best-effort but loud on failure.
-    past_due = sorted([a for a in accounts if a["pd30"] > 0], key=lambda x: -x["balance"])
+    # The call list pushed is the one the workbook published: holds removed.
     if not push_to_supabase(accounts, past_due):
         sys.exit(1)

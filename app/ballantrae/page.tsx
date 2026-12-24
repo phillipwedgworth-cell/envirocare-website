@@ -26,7 +26,7 @@ const config: DeepCityConfig = {
   zip: "35124",
   neighborhoods: ["Ballantrae Golf community", "Ballantrae Parkway", "Ballantrae Estates"],
   heroIntro:
-    "Complete pest, termite, and mosquito protection for the Ballantrae golf community in Pelham. Sitting against Oak Mountain with fairway ponds and wooded lots, Ballantrae gets real tick and mosquito pressure — EnviroCare's 30-day barrier and no-drill Sentricon® are built for exactly this.",
+    "On a sloped lot off Ballantrae Parkway, the garage and back patio can meet the ground a story apart. If insects appear downstairs after rain, show us the lower threshold. Flag any fire ant mounds along the fairway side separately when you request a quote.",
   summary:
     "EnviroCare provides pest control, termite protection, mosquito, and tick service in the Ballantrae golf community of Pelham, Alabama (35124). Bi-monthly pest control is $35/month and covers 30+ common household pests with free re-service between visits. Termite protection uses the Sentricon® baiting system with no drilling and up to $1,000,000 in EnviroCare damage repair coverage, subject to the terms of the agreement. EnviroCare is a family-owned Alabama company, and the Wedgworth family has been doing pest control in Alabama since 1958. Call (205) 940-6360.",
   whyHeadline: "Ballantrae's golf-course water, Oak Mountain tree line, and graded lots keep pest pressure working most of the year.",
@@ -47,6 +47,7 @@ const config: DeepCityConfig = {
     { title: "Commercial Pest Control in Ballantrae", body: (<>EnviroCare services the <Link href="/services/commercial" style={{ color: G, fontWeight: 600 }}>clubhouse, HOA common areas, and Highway 119 businesses</Link> around Ballantrae with documented, inspection-ready service. Call (205)&nbsp;940-6360 for a walkthrough.</>) },
   ],
   faqs: [
+    {"q":"My Ballantrae yard borders the golf course. Where does service stop?","a":"Show us the property line and point out any shared drainage strip before the visit. A mound beside the driveway and one beyond the lot line may look like the same problem, but the second location may need attention from the course or association. Ask us to identify the areas included in your quote."},
     { q: "How much is termite treatment in Ballantrae?", a: "EnviroCare termite protection in Ballantrae is priced after a free on-site termite inspection. It uses Sentricon baiting with no drilling. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement." },
     { q: "Do you treat ticks and mosquitoes in Ballantrae?", a: "Yes. The Mosquito + Tick program (chiggers covered) treats every 30 days, March through October, for $65 per month — built for the Oak Mountain tree line and fairway ponds." },
     { q: "Can you protect a Ballantrae home from termites without drilling?", a: "Yes. Sentricon® Always Active™ uses in-ground bait stations around the home — no drilling, no trenching — with up to $1M in EnviroCare damage coverage available on qualifying homes subject to the terms of the agreement. The inspection is free." },

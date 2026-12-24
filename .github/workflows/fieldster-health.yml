@@ -1,0 +1,47 @@
+name: Fieldster API health check
+
+# Weekday READ-ONLY contract check of the Fieldster (Key7) endpoints the fleet
+# reads (customers, open invoices, appointments, appointment detail, agreements,
+# stored-card route status). It records statuses and missing field NAMES only,
+# never customer data. See agents/fieldster-health.mjs.
+#
+# Until 2026-12-24 this was a step inside collections-suppression.yml. A
+# Fieldster hiccup there made the do-not-contact sync look failed when the sync
+# had worked, so the check now runs, and fails, under its own name.
+
+on:
+  schedule:
+    - cron: '35 11 * * 1-5'   # weekdays 11:35 UTC, just after the do-not-contact sync
+  workflow_dispatch: {}
+
+concurrency:
+  group: fieldster-health
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci || npm install
+
+      - name: Fieldster API health check (read-only)
+        env:
+          FIELDSTER_API_TOKEN:       ${{ secrets.FIELDSTER_API_TOKEN || secrets.FIELDSTER_API_KEY }}
+          SUPABASE_URL:              ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY:              ${{ secrets.SUPABASE_KEY }}
+          SUPABASE_SERVICE_KEY:      ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+        run: |
+          node --no-warnings scripts/test-fieldster-client.mjs
+          npm run fieldster:health
