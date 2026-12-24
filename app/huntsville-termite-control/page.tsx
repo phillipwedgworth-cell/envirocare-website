@@ -8,35 +8,35 @@ import type { Metadata } from "next";
 import ComboPage, { type ComboContent } from "@/components/ComboPage";
 
 export const metadata: Metadata = {
-  title: "Termite Control in Huntsville, AL | EnviroCare",
+  title: "Huntsville Termite Control & Bonds | Sentricon® | EnviroCare",
   description:
-    "Termite control in Huntsville AL — Sentricon® in-ground baiting, usually no drilling. Free termite inspection; priced after inspection. Call (256) 937-7676.",
+    "Compare Huntsville termite bonds, Sentricon® service and repair options for qualifying homes. Schedule a free inspection at (256) 937-7676.",
   alternates: { canonical: "./" },
   openGraph: { url: 'https://www.envirocarellc.com/huntsville-termite-control',
-    title: "Termite Control in Huntsville, AL | EnviroCare",
-    description: "Termite control in Huntsville AL — Sentricon® in-ground baiting, usually no drilling. Free termite inspection; priced after inspection. Call (256) 937-7676.",
+    title: "Huntsville Termite Control & Bonds | Sentricon® | EnviroCare",
+    description: "Compare Huntsville termite bonds, Sentricon® service and repair options for qualifying homes. Schedule a free inspection at (256) 937-7676.",
     images: ['/og-image.png'],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Termite Control in Huntsville, AL | EnviroCare",
-    description: "Termite control in Huntsville AL — Sentricon® in-ground baiting, usually no drilling. Free termite inspection; priced after inspection. Call (256) 937-7676.",
+    title: "Huntsville Termite Control & Bonds | Sentricon® | EnviroCare",
+    description: "Compare Huntsville termite bonds, Sentricon® service and repair options for qualifying homes. Schedule a free inspection at (256) 937-7676.",
     images: ['/og-image.png'],
   },
 };
 
 const c: ComboContent = {
   eyebrow: "Termite Control · Huntsville, Alabama",
-  h1: "Termite Control in Huntsville,",
-  h1Accent: "Where New Construction Meets Old Pressure.",
+  h1: "Termite Control in Huntsville —",
+  h1Accent: "Termite Bonds & Sentricon® Service",
   intro: [
     "EnviroCare provides termite inspections and Sentricon® termite protection for Huntsville homeowners. The first termite inspection is free; treatment and the continuing service agreement are quoted after inspection. A WDO report for a real estate closing is a separate paid service.",
     "Huntsville homes range from new slab construction along the Research Park corridor, in Providence, and out toward Hampton Cove to older houses near downtown. New construction can still face termite activity, so an inspection is a useful starting point.",
     "On the other end of the spectrum, Twickenham, Five Points, and Monte Sano have many historic homes with original foundations. EnviroCare offers Sentricon® protection for both. Most agreements are retreatment-only. Repair coverage of up to $1,000,000 is available on qualifying homes under an EnviroCare repair agreement, subject to inspection and approval and subject to the terms of the agreement.",
   ],
   introLinks: [{ name: "Huntsville pest control", href: "/huntsville" }],
-  anglesHeading: "Huntsville termite pressure, both ends of the market",
+  anglesHeading: "Where we check for termites in Huntsville homes",
   localAngles: [
     {
       title: "New builds still need an inspection",
@@ -68,6 +68,7 @@ const c: ComboContent = {
     ],
   },
   faqs: [
+    {"q":"My Huntsville builder’s termite agreement is about to expire. What should I bring?","a":"Bring the agreement, renewal notice and any station diagram from closing. Check the expiration date, who owns the stations and whether the agreement covers retreatment alone or also includes repairs. Ask for the proposed start date and annual renewal cost in writing before changing providers."},
     {
       q: "My Huntsville home is brand new — do I really need termite protection?",
       a: "New homes can still have termite activity. Review the builder's pretreatment records and request a property inspection. We can then explain whether a monitored Sentricon® program is appropriate for the foundation and any existing service agreement.",
