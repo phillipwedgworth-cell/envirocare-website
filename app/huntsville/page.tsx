@@ -6,6 +6,7 @@
 // ─────────────────────────────────────
 import type { Metadata } from 'next';
 import { withOpenGraph } from '@/lib/seo/open-graph';
+import Link from 'next/link';
 import CityPage from '@/components/pages/CityPage';
 
 export const metadata: Metadata = withOpenGraph({
@@ -24,7 +25,7 @@ export const metadata: Metadata = withOpenGraph({
   // AGENTS.md / data/compliance.ts). Description now names Madison and the three
   // services the Local Falcon AI scans showed Huntsville losing on (pest, termite,
   // commercial).
-  title: "Huntsville Pest Control & Exterminator | From $35/mo",
+  title: "Huntsville Pest Control From $35/mo | EnviroCare",
   description: 'Compare Huntsville pest control at $35/month on ACH or $70 every other month. Ask about the initial visit and covered pest re-service. Call (256) 937-7676.',
 });
 
@@ -32,10 +33,10 @@ export default function HuntsvillePage() {
   return <>
       <CityPage slug="huntsville" />
       <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
-        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>How much does pest control cost in Huntsville?</h2>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Monthly payments or pay per visit?</h2>
         <p style={{ marginTop: '0.8rem' }}>At the starting rate for a full renewal year, 12 monthly ACH payments of $35 and six visits at $70 each both total $420. The monthly payment spreads out the cost. Your technician still visits every other month. Ask for the initial service charge and first-year payment schedule separately.</p>
         <p style={{ marginTop: '0.8rem' }}>If ants return between visits, tell us where the trail starts and when you last saw it. For recurring kitchen roaches, identify the cabinets or appliances involved and request an interior inspection. With EnviroCare Pest Services, re-service for covered pests between scheduled visits is included at no extra charge.</p>
-        <p style={{ marginTop: '0.8rem' }}>Moving into a new home in Madison or Hampton Cove? Bring the builder’s paperwork so you can compare your existing agreement with <a href="/huntsville-termite-control">Huntsville termite bond options</a>. Termite protection is quoted separately.</p>
+        <p style={{ marginTop: '0.8rem' }}>Moving into a new home in Madison or Hampton Cove? Bring the builder’s paperwork so you can compare your existing agreement with <Link href="/huntsville-termite-control">Huntsville termite bond options</Link>. Termite protection is quoted separately.</p>
       </section>
     </>;
 }
