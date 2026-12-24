@@ -35,7 +35,7 @@ on:
     types: [completed]
   status: {}               # Vercel reports by commit status, often after guards
   schedule:
-    - cron: "17,47 * * * *" # backstop sweep, e.g. a PR marked ready after its checks finished
+    - cron: "17 * * * *"    # hourly backstop sweep, e.g. a PR marked ready after its checks finished (was twice hourly until 2026-12-24)
   workflow_dispatch:
     inputs:
       pr:
@@ -59,9 +59,19 @@ concurrency:
 jobs:
   narrator-automerge:
     runs-on: ubuntu-latest
+    # Fewer billed runs (2026-12-24). A skipped job costs no Actions minutes, so
+    # events that can never merge anything stop here:
+    #   - Guards finishing on a push to main (only pull_request runs matter);
+    #   - a Vercel status on a commit that is already on main (no open PR has it).
+    # Pull request events, the hourly sweep and manual runs still go through, and
+    # every merge rule (hold label, guards, Vercel, clean state) is unchanged.
     if: >-
-      github.event_name != 'status' ||
-      (github.event.state == 'success' && startsWith(github.event.context, 'Vercel'))
+      github.event_name == 'schedule' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request') ||
+      (github.event_name == 'status' && github.event.state == 'success' &&
+        startsWith(github.event.context, 'Vercel') &&
+        !contains(github.event.branches.*.name, 'main'))
     steps:
       - uses: actions/checkout@v4
         with:

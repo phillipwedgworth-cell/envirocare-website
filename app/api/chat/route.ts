@@ -47,7 +47,7 @@ function getSupabase(): SupabaseClient | null {
 
 // DURABILITY, 2026-08-18. A chat callback used to exist ONLY as an email, so a
 // single Resend rejection destroyed it. That is not theoretical: on 2026-08-18
-// at 12:42 UTC a real customer (205-577-6334) asked for a callback, Resend
+// at 12:42 UTC a real customer asked for a callback, Resend
 // answered 422, the 4xx branch correctly did not retry, and the lead survived
 // only because the phone number happened to be inside a console.error string.
 //
