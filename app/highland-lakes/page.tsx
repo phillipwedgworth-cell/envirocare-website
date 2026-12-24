@@ -25,9 +25,9 @@ const cfg: NeighborhoodConfig = {
   "parentCity": "Birmingham",
   "zipCodes": "35242",
   "heroTagline": "Highland Lakes' family-owned pest, termite, and mosquito service",
-  "heroIntro": "In Highland Lakes, a screened porch can sit above a shaded walkout basement. When mosquitoes gather near the lower door, check the space beneath the porch after rain. A folded furniture cover, a planter saucer or a blocked drain can hold water even when the upper deck looks dry.",
-  "pressureHeadline": "Where to check for pests around Highland Lakes homes",
-  "pressureSubhead": "The six programs we run most often on Highland Lakes properties.",
+  "heroIntro": "For mosquito service in Highland Lakes, show us where you spend time outdoors. A screened porch can sit above a shaded walkout basement. When mosquitoes gather near the lower door, check the space beneath the porch after rain. A folded furniture cover, a planter saucer or a blocked drain can hold water even when the upper deck looks dry.",
+  "pressureHeadline": "Pest and termite services for Highland Lakes homes",
+  "pressureSubhead": "Choose a program based on where you see activity, from the walkout basement to the wooded edge of the yard.",
   "pressureCards": [
     {
       "emoji": "💧",
@@ -196,48 +196,11 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How is pest pressure different in Highland Lakes than in the rest of 35242?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Two things make Highland Lakes higher pressure: lake proximity (mosquitoes and the moisture chain that feeds them) and wooded perimeter / common areas (ticks, chiggers, and seasonal rodent migration). Most Highland Lakes homes do best on the Mosquito + Tick mosquito + tick plan rather than mosquito-only."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can you service homes with gate access?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Our Birmingham office is familiar with the Highland Lakes gate procedures. Your technician will work with the gate process the same way trash service, lawn service, and other regular vendors do."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you treat the lakefront yard differently?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Lake-adjacent treatments focus on harborage zones away from the water itself — shrub bases, tree lines, mulched beds, gutters, and shaded back-of-house areas. We use only EPA-registered products and apply them according to label directions, including any aquatic-buffer language on the labels."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does EnviroCare's termite damage repair coverage work on a Highland Lakes home?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "On qualifying homes, EnviroCare carries the damage-coverage commitment up to $1M. If active termite damage occurs to the protected structure during the active service period, EnviroCare covers repair, subject to inspection and the terms of the agreement. The coverage is EnviroCare's own, not a manufacturer's, and it requires annual re-inspection to remain active."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is there a long-term contract?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "There are two ways to pay, and the terms of each are confirmed in writing before service starts. Monthly pricing uses a 12-month billing agreement, billed by ACH auto-draft in equal, averaged monthly payments."
-          }
-        }
-      ]
+      "mainEntity": cfg.faqs.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a }
+      }))
     }
   ]
 };
