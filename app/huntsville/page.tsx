@@ -34,7 +34,7 @@ export default function HuntsvillePage() {
       <CityPage slug="huntsville" />
       <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
         <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Monthly payments or pay per visit?</h2>
-        <p style={{ marginTop: '0.8rem' }}>At the starting rate for a full renewal year, 12 monthly ACH payments of $35 and six visits at $70 each both total $420. The monthly payment spreads out the cost. Your technician still visits every other month. Ask for the initial service charge and first-year payment schedule separately.</p>
+        <p style={{ marginTop: '0.8rem' }}>At the starting rate, the monthly plan is $35 a month on a 12-month ACH agreement, and the per-visit option is $70 at each of the six visits a year. The monthly payment spreads out the cost. We still visit every other month either way. Ask for the initial service charge and first-year payment schedule separately.</p>
         <p style={{ marginTop: '0.8rem' }}>If ants return between visits, tell us where the trail starts and when you last saw it. For recurring kitchen roaches, identify the cabinets or appliances involved and request an interior inspection. With EnviroCare Pest Services, re-service for covered pests between scheduled visits is included at no extra charge.</p>
         <p style={{ marginTop: '0.8rem' }}>Moving into a new home in Madison or Hampton Cove? Bring the builder’s paperwork so you can compare your existing agreement with <Link href="/huntsville-termite-control">Huntsville termite bond options</Link>. Termite protection is quoted separately.</p>
       </section>
