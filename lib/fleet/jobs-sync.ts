@@ -13,6 +13,7 @@
 // (gps_visited, gps_minutes, rule_flags) are left as they are.
 import { fieldsterJobs } from "@/lib/fleet/pull";
 import { sbInsert, sbDelete, sbSelect } from "@/lib/fleet/supabase-rest";
+import { keepEarlierDetail, type StoredDetail } from "@/lib/fleet/keep-detail";
 
 export const SYNC_AGENT = "fleet-jobs-sync";
 
@@ -47,15 +48,16 @@ export async function syncJobsDay(day: string) {
   if (!rows.length) return stats; // never prune on an empty pull: zero jobs on a weekday is a source problem
 
   // Each date is pulled more than once (midday, then the next two mornings). When a
-  // job's detail fails now but was read before, keep the stored check-in times and
-  // chemicals instead of overwriting them with nulls.
-  const stored = new Map((await sbSelect("fleet_jobs", `report_date=eq.${day}&source=eq.fieldster_api&select=appt,detail_error,has_chemicals`))
-    .map((r: { appt: string; detail_error: number | null; has_chemicals: boolean | null }) => [r.appt, r]));
+  // job's detail fails now but was read after the visit before, keep the stored
+  // check-in times and chemicals instead of overwriting them with nulls. A read from
+  // before the visit is not kept: the row then shows the error (lib/fleet/keep-detail.ts).
+  const stored = new Map<string, StoredDetail>((await sbSelect("fleet_jobs", `report_date=eq.${day}&source=eq.fieldster_api&select=appt,detail_error,has_chemicals,mobile_time_out`))
+    .map((r: StoredDetail & { appt: string }) => [r.appt, r]));
   const DETAIL = ["mobile_time_in", "mobile_time_out", "detail_error", "chemicals", "has_chemicals"];
   const full: typeof rows = [], keepDetail: Record<string, unknown>[] = [];
   for (const r of rows) {
     const before = stored.get(r.appt);
-    if (r.detail_error !== null && before && before.detail_error === null && before.has_chemicals !== null) {
+    if (keepEarlierDetail(r.detail_error, before)) {
       keepDetail.push(Object.fromEntries(Object.entries(r).filter(([k]) => !DETAIL.includes(k))));
       stats.kept_earlier_detail++;
     } else full.push(r);
