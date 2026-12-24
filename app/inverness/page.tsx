@@ -28,7 +28,7 @@ const config: DeepCityConfig = {
   heroIntro:
     "Full pest, termite, and mosquito protection for the Inverness community along the US-280 corridor — Inverness Cove, Inverness Point, and the homes around Lake Heather. No-drill Sentricon® that leaves your landscaping untouched, plus a 30-day mosquito and tick barrier built for wooded, water-adjacent lots.",
   summary:
-    "In Inverness Cove and Inverness Point, a line of ants at the kitchen window can be easier to trace from the driveway than from the sink. Look for a branch touching the siding or a trail along a utility line. Near Lake Heather, tell us whether the trouble is indoors or mostly on the deck at dusk. Those two calls start with different inspections.",
+    "EnviroCare offers pest control, Sentricon® termite protection and seasonal mosquito service in Inverness, along the US 280 corridor in Hoover. In Inverness Cove and Inverness Point, a line of ants at the kitchen window can be easier to trace from the driveway than from the sink. Look for a branch touching the siding or a trail along a utility line. Near Lake Heather, tell us whether the trouble is indoors or mostly on the deck at dusk. Those two calls start with different inspections.",
   whyHeadline: "Inverness's established homes, lake, and wooded 280-corridor lots keep pest pressure working year-round.",
   whySub: "The patterns we treat most across Inverness Cove, Inverness Point, and Lake Heather.",
   pressureCards: [
