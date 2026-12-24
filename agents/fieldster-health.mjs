@@ -1,7 +1,7 @@
 // agents/fieldster-health.mjs
 // Weekday READ-ONLY contract check of the Fieldster (Key7) API endpoints the
-// fleet depends on. Runs inside .github/workflows/collections-suppression.yml,
-// right after the do-not-contact sync, at 6:30am CT.
+// fleet depends on. Runs in .github/workflows/fieldster-health.yml (its own
+// workflow since 2026-12-24), just after the do-not-contact sync.
 //
 // WHY: on 2026-10-30 Fieldster changed the stored-card endpoint's query
 // parameter (customerId -> customer_id). Nothing in the fleet checked, and
@@ -50,13 +50,22 @@ function daysAgo(n) {
   return d.toISOString().slice(0, 10);
 }
 
+// One retry for a list call that got a server error or no answer. 401/4xx are
+// answers, not blips, and are never retried. Added 2026-12-24: single HTTP 500s
+// on the appointments list (Dec 11, 12 and 16) turned the whole check red.
+async function getOnceMore(path, params, opts) {
+  const first = await fieldsterGet(path, params, opts).catch(() => ({ ok: false, status: 0 }));
+  if (first.ok || (first.status > 0 && first.status < 500)) return first;
+  return fieldsterGet(path, params, opts);
+}
+
 export async function runChecks({ config = fieldsterConfig(), fetchImpl = fetch } = {}) {
   const results = [];
   let customerId = null;
   for (const c of CHECKS) {
     const r = { name: c.name, path: c.path, status: 0, rows: null, missing: [], ok: false, note: "" };
     try {
-      const res = await fieldsterGet(c.path, c.params, { config, fetchImpl, timeoutMs: 90_000 });
+      const res = await getOnceMore(c.path, c.params, { config, fetchImpl, timeoutMs: 90_000 });
       r.status = res.status;
       const rows = res.ok ? rowsOf(res.data) : null;
       if (!res.ok) r.note = res.status === 401 ? "API key rejected or missing (401)" : `HTTP ${res.status}`;
@@ -104,10 +113,16 @@ export async function runChecks({ config = fieldsterConfig(), fetchImpl = fetch 
   return results;
 }
 
-export async function detailCheck({ config, fetchImpl, sample = 25, maxErrorRate = 0.25 } = {}) {
+// Fieldster/Key7 answers HTTP 500 for a share of appointment detail calls as a
+// known, ongoing vendor fault: fleet_jobs.detail_error ran 16-34% of jobs from
+// Dec 16 to Dec 23. A fixed 25% line sat inside that band, so a 25-job sample
+// flipped the check between ok and FAILED from day to day (7/25 on Dec 23).
+// Above warnRate the check is DEGRADED: logged and reported, no failure. Above
+// maxErrorRate, or when every call fails, it fails as before.
+export async function detailCheck({ config, fetchImpl, sample = 25, maxErrorRate = 0.5, warnRate = 0.25 } = {}) {
   const r = { name: "appointment detail (chemicals)", path: "appointments/{id}", status: 0, rows: null, missing: [], ok: false, note: "" };
   try {
-    const list = await fieldsterGet("appointments", { page: 0, page_size: 500, appointment_date_start: daysAgo(3), appointment_date_end: daysAgo(1) }, { config, fetchImpl, timeoutMs: 90_000 });
+    const list = await getOnceMore("appointments", { page: 0, page_size: 500, appointment_date_start: daysAgo(3), appointment_date_end: daysAgo(1) }, { config, fetchImpl, timeoutMs: 90_000 });
     r.status = list.status;
     const rows = list.ok ? (rowsOf(list.data) || []) : null;
     if (!rows) { r.note = `appointment list HTTP ${list.status}`; return r; }
@@ -131,9 +146,11 @@ export async function detailCheck({ config, fetchImpl, sample = 25, maxErrorRate
     }
     r.rows = ids.length;
     r.status = errors ? Number(Object.keys(codes)[0]) || 0 : 200;
-    r.ok = errors / ids.length <= maxErrorRate;
+    const rate = errors / ids.length;
+    r.ok = errors < ids.length && rate <= maxErrorRate;
+    r.degraded = r.ok && rate > warnRate;
     const codeText = Object.entries(codes).map(([c, n]) => `HTTP ${c || "no answer"} ×${n}`).join(", ");
-    r.note = errors ? `${errors}/${ids.length} detail calls failed after a retry (${codeText})${r.ok ? "" : ": chemicals unreadable for those jobs"}` : "";
+    r.note = errors ? `${errors}/${ids.length} detail calls failed after a retry (${codeText})${r.ok ? (r.degraded ? ": degraded, chemicals unreadable for those jobs (known Key7 fault)" : "") : ": chemicals unreadable for those jobs"}` : "";
   } catch (e) {
     r.note = e.message;
   }
@@ -144,8 +161,9 @@ export function summarize(results) {
   const failed = results.filter((r) => !r.ok);
   let md = `## Fieldster API health -- ${failed.length ? `${failed.length} problem(s)` : "all checks passed"}\n\n`;
   md += "| Check | HTTP | Rows | Result |\n|---|---|---|---|\n";
-  for (const r of results) md += `| ${r.name} | ${r.status || "—"} | ${r.rows ?? "—"} | ${r.ok ? "ok" : (r.note || "failed").replace(/\|/g, "/")} |\n`;
-  return { failed, md };
+  const degraded = results.filter((r) => r.ok && r.degraded);
+  for (const r of results) md += `| ${r.name} | ${r.status || "—"} | ${r.rows ?? "—"} | ${r.ok ? (r.degraded ? `degraded: ${(r.note || "").replace(/\|/g, "/")}` : "ok") : (r.note || "failed").replace(/\|/g, "/")} |\n`;
+  return { failed, degraded, md };
 }
 
 async function main() {
@@ -162,17 +180,20 @@ async function main() {
     return;
   }
   const results = await runChecks({ config });
-  const { failed, md } = summarize(results);
+  const { failed, degraded, md } = summarize(results);
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) { try { writeFileSync(process.env.GITHUB_STEP_SUMMARY, md, { flag: "a" }); } catch {} }
   const line = failed.length
     ? `${failed.length}/${results.length} Fieldster checks failed: ${failed.map((r) => `${r.name} (${r.note || r.status})`).join("; ")}`
-    : `${results.length} Fieldster checks passed`;
+    : `${results.length} Fieldster checks passed${degraded.length ? `; degraded: ${degraded.map((r) => `${r.name} (${r.note})`).join("; ")}` : ""}`;
   await logRunREST(AGENT, failed.length ? "error" : "ok", line).catch(() => {});
   if (failed.length) {
     await logFindingREST({ agent_name: AGENT, category: "integration", severity: "warning",
       finding: `${line}. Collections rebuild, do-not-contact sync and lead verification read these endpoints.` }).catch(() => {});
     process.exitCode = 1;
+  } else if (degraded.length) {
+    await logFindingREST({ agent_name: AGENT, category: "integration", severity: "info",
+      finding: `${line}. Known Key7 detail-call fault; the chemical reports show "Detail unavailable" for those jobs.` }).catch(() => {});
   }
 }
 

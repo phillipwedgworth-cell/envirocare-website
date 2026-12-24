@@ -72,19 +72,8 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
         run: npm run captivated:suppress
 
-      # Read-only contract check of the Fieldster (Key7) endpoints the fleet
-      # reads (customers, open invoices, appointments, agreements, stored-card
-      # route status). Runs even if the sync above failed, so a rejected key or a
-      # renamed field shows up here in one place instead of breaking the
-      # collections rebuild silently, as the 2026-10-30 customer_id change did.
-      # It records statuses and missing field NAMES only, never customer data.
-      - name: Fieldster API health check (read-only)
-        if: always()
-        env:
-          FIELDSTER_API_TOKEN:       ${{ secrets.FIELDSTER_API_TOKEN || secrets.FIELDSTER_API_KEY }}
-          SUPABASE_URL:              ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY:              ${{ secrets.SUPABASE_KEY }}
-          SUPABASE_SERVICE_KEY:      ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
-        run: |
-          node --no-warnings scripts/test-fieldster-client.mjs
-          npm run fieldster:health
+      # The Fieldster API health check moved to its own workflow,
+      # fieldster-health.yml, on 2026-12-24. As a step here, a Fieldster (Key7)
+      # HTTP 500 on its sample turned this sync red although the sync itself
+      # succeeded (runs 51401673798 Dec 23, 49723911125 Dec 16, 48930543537
+      # Dec 12, 48714291779 Dec 11), so the alert named the wrong problem.
