@@ -19,7 +19,7 @@ export default function ServicesIndexPage() {
       <section className="page-hero">
         <div className="page-hero-inner">
           <div className="city-eyebrow"><span className="city-eyebrow-txt">Every Service We Offer</span></div>
-          <h1>Core Protection Plus{" "}<em>Specialty Service</em></h1>
+          <h1>Alabama Pest Control,{" "}<em>Termite &amp; Mosquito Services</em></h1>
           <p className="page-hero-sub">EnviroCare Pest Services provides bi-monthly pest control, seasonal mosquito service with quoted tick options, and Sentricon® termite protection with up to $1M in EnviroCare damage repair coverage on qualifying homes, subject to the terms of the agreement — plus specialty options for fire ants, fleas, builders, real estate, and commercial properties.</p>
           <div className="page-hero-cta">
             <a href="tel:2059406360" className="btn-gold" style={{overflow:'visible'}}>Call (205) 940-6360</a>
@@ -109,6 +109,17 @@ export default function ServicesIndexPage() {
             {/* Crawlspace card removed 2026-07-12 — service killed Jun 13 compliance scrub;
                 /services/crawlspace 308s to termite-control. Restore card if Phillip revives the service. */}
           </div>
+        </div>
+      </section>
+
+      <section className="services-grid-section">
+        <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 20px", lineHeight: 1.7 }}>
+          <h2 style={{ fontSize: "clamp(24px, 3vw, 32px)", lineHeight: 1.2, marginBottom: 16 }}>Which service fits your property?</h2>
+          <p style={{ marginBottom: 14 }}>Along US-280, check for <a href="/inverness" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>ant entry points in Inverness</a> or see <a href="/highland-lakes" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>where to look for pests in Highland Lakes basements</a>. In Pelham, see how <a href="/ballantrae" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Ballantrae lot boundaries</a> affect a yard treatment quote.</p>
+          <p style={{ marginBottom: 14 }}>Buying a home? Start with <a href="/blog/va-loan-termite-inspection-in-alabama" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>VA loan termite inspections</a> and <a href="/blog/homeowners-insurance-termite-damage-alabama" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>questions about termite damage and homeowners insurance</a>.</p>
+          <p style={{ marginBottom: 14 }}>At Lake Martin, explore <a href="/the-heritage" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>service at The Heritage</a>, the <a href="/blog/lake-martin-mosquito-guide" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>Lake Martin mosquito guide</a> and <a href="/blog/mosquito-borne-diseases-alabama" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>mosquito-borne diseases in Alabama</a>.</p>
+          <p style={{ marginBottom: 14 }}>Finding insects indoors? Read about <a href="/blog/pests-after-rain-alabama" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>pests after rain</a> and <a href="/blog/centipede-millipede-control-alabama" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>identifying centipedes and millipedes</a>.</p>
+          <p style={{ marginBottom: 14 }}>Data center teams can review <a href="/blog/data-center-pest-control-construction-handover" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>construction handover checks</a> or <a href="/blog/data-center-pest-activity-response" style={{ color: "#0A7935", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>how to respond to pest activity</a>.</p>
         </div>
       </section>
 
