@@ -576,7 +576,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Who is responsible for pest control during construction and after handover?</h2>
 <p>The EPA's guidance on IPM in buildings treats pest prevention as a shared building-management responsibility that depends on coordinated roles and documentation (<a href="https://www.epa.gov/sites/default/files/2015-11/documents/ipm_in_buildings.pdf">EPA: IPM in Buildings</a>). That is general building guidance, not a data center standard. Applying it to a facility transition is our editorial approach.</p>
-<p>The EPA also describes IPM as combining monitoring, action thresholds, prevention and control decisions (<a href="https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles">EPA: IPM Principles</a>). On a build, that means monitoring during construction, agreeing ahead of time on what level of activity triggers a response, preventing with exclusion and sanitation, and treating only when monitoring shows a need. A few habits help:</p>
+<p>The EPA also describes IPM as combining monitoring, action thresholds, prevention and control decisions (<a href="https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles">EPA: IPM Principles</a>). On a build, that means monitoring during construction, agreeing ahead of time on <a href="/blog/data-center-pest-activity-response">what level of activity triggers a response</a>, preventing with exclusion and sanitation, and treating only when monitoring shows a need. A few habits help:</p>
 <p><strong>Treat exclusion as a design requirement.</strong> Sealing standards for penetrations and door hardware are easier to enforce when they are written into the specifications. Adding them late creates change orders and coordination issues.</p>
 <p><strong>Tie inspections to construction sequences.</strong> Schedule them at existing milestones such as dry-in, before ceiling close-up and before commissioning, so they stay off the critical path.</p>
 <p><strong>Name the receiving role.</strong> The record should say who in building management takes over monitoring. Without clear requirements, the work stops when the contractor leaves.</p>
@@ -628,7 +628,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>It should mean that the specified location was inspected and no relevant evidence was found during that inspection. It does not establish that the whole facility contains no pests. Read the statement alongside the inspection scope, the accessible locations and the monitoring history.</p>
 <p>A device with no capture can still be near an unresolved entry point. Conversely, an inaccessible device contributes no new observation at all. Ask the provider to use clear, separate status descriptions so a dashboard does not turn missing access into a favorable result.</p>
 <h2>How should a finding lead to an action?</h2>
-<p>Follow one observation through the report. If a technician finds evidence at a receiving entrance, can you tell what was identified, who was notified and which task followed? The response might include further inspection, an approved monitoring change or a repair request; the correct step depends on the circumstances.</p>
+<p>Follow one observation through the report. If a technician finds evidence at a receiving entrance, can you tell what was identified, who was notified and which task followed? <a href="/blog/data-center-pest-activity-response">The response</a> might include further inspection, an approved monitoring change or a repair request; the correct step depends on the circumstances.</p>
 <ul><li><strong>Observation:</strong> what was actually seen, with location and permitted photos.</li><li><strong>Assessment:</strong> confirmed identification or the information still needed.</li><li><strong>Action:</strong> work completed within the approved scope.</li><li><strong>Assignment:</strong> facility or provider tasks with named owners.</li><li><strong>Verification:</strong> how and when completion will be checked.</li></ul>
 <h2>What should a data center pest control service report template include?</h2>
 <p>A pest control service report template for a critical facility works best when every visit fills the same fields, so reports can be compared over time. A practical structure:</p>
@@ -649,7 +649,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>Group findings by the same zone and issue rather than counting every note as a new incident. A recurring door defect might appear across several reports because it remains unresolved. That is different from several separate entry points, and it calls for a different management conversation.</p>
 <p>Compare activity with access and repair records before judging performance. A lower number of observations may reflect fewer inspected locations. A higher number may follow better monitoring. The report should give enough context to ask the right questions rather than encouraging a conclusion from one total.</p>
 <h2>What belongs in a periodic review?</h2>
-<p>Discuss recurring evidence, open repairs, changes to access and any approved method changes. Confirm which recommendations were completed and which need a new owner or revised plan. Review whether the service scope still fits the building's use, especially after construction, a new receiving area or occupancy changes.</p>
+<p>Discuss recurring evidence, open repairs, changes to access and any approved method changes. Confirm which recommendations were completed and which need a new owner or revised plan. Review whether the service scope still fits the building's use, especially <a href="/blog/data-center-pest-control-construction-handover">after construction</a>, a new receiving area or occupancy changes.</p>
 <p>A concise review can use one resolved example and one open example. The resolved issue should show evidence of completion; the open issue should end with a specific next action. That is more useful than treating every report as a document to file without reading.</p>
 <h2>How should sensitive information be handled?</h2>
 <p>Keep floor plans, equipment identifiers, access instructions and incident photographs in the systems your facility authorizes. Public case studies should not expose them. Agree in advance on what the provider records, where it is stored and who may receive it.</p>
@@ -706,7 +706,7 @@ export const BLOG_POSTS: BlogPost[] = [
     body: `
 <p class="lede">A data center Integrated Pest Management (IPM) plan should identify the areas to inspect, the evidence to record, the conditions that trigger action and the person authorized to approve that action. It should connect pest prevention with the facility's access and change-control procedures. A calendar of spray visits alone does not answer those questions.</p>
 <h2>Where should planning start?</h2>
-<p>Start with a joint walkthrough by the facility representative and pest-management provider. Separate outdoor areas, loading docks, staff spaces and critical rooms. Record door gaps, damaged seals, deliveries, moisture sources and recent construction. A finding outside a loading dock has a different operational significance from evidence inside an electrical room.</p>
+<p>Start with a joint walkthrough by the facility representative and pest-management provider. Separate outdoor areas, loading docks, staff spaces and critical rooms. Record door gaps, damaged seals, deliveries, moisture sources and <a href="/blog/data-center-pest-control-construction-handover">recent construction</a>. A finding outside a loading dock has a different operational significance from evidence inside an electrical room.</p>
 <p>The <a href="https://www.epa.gov/safepestcontrol/integrated-pest-management-ipm-principles">EPA's IPM framework</a> combines identification and monitoring, action thresholds, prevention and appropriate control. Applying that framework to a critical facility requires site-specific decisions; it is not a data-center certification.</p>
 <h2>What belongs in the written plan?</h2>
 <ul><li><strong>Scope:</strong> buildings, zones, pests covered and exclusions.</li><li><strong>Inspection map:</strong> approved monitoring locations, device identifiers and restricted areas.</li><li><strong>Access:</strong> named contacts, escort rules, permitted visit windows and areas requiring separate authorization.</li><li><strong>Methods:</strong> permitted equipment and products, prohibited applications and the approval process for changes.</li><li><strong>Escalation:</strong> which observations require notification and who decides the next step.</li><li><strong>Corrective actions:</strong> the owner, due date, evidence of completion and follow-up inspection.</li></ul>
@@ -1685,7 +1685,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <h3>Can a roach bomb make the problem worse?</h3>
 <p>It can. Roaches may scatter into untreated rooms, surviving egg cases can restart the population, and you spend time on a product that did not reach the source.</p>
 <h3>When should I call a professional instead?</h3>
-<p>Call for <a href="/services/pest-control">professional pest control</a> when you cannot identify the pest, activity continues after a DIY attempt, or the source seems to be inside walls or another spot you cannot reach. A good exterminator should explain the pest, the treatment approach, preparation steps and follow-up before starting.</p>
+<p>Call for <a href="/services/pest-control">professional pest control</a> when you cannot identify the pest, activity continues after <a href="/blog/diy-pest-control-mistakes">a DIY attempt</a>, or the source seems to be inside walls or another spot you cannot reach. A good exterminator should explain the pest, the treatment approach, preparation steps and follow-up before starting.</p>
 <h3>Is professional treatment just a stronger spray?</h3>
 <p>No. It relies on inspection, species identification, targeted bait, crack-and-crevice applications and exterior treatment, which together reach the hiding places a fogger cannot. That is what makes it a long-term fix rather than a one-day knockdown.</p>
 <h3>Do you serve my area?</h3>
@@ -1751,7 +1751,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: 'What to Expect on Your First Pest Control Visit (Alabama)',
     metaDescription: "Prepare for a first pest-control visit with notes on activity, access to inspection areas and questions about the proposed treatment and follow-up.",
     body: `
-<p class="lede">A first pest-control visit should begin with your observations and a property inspection. Explain where activity occurs, make relevant areas accessible and ask what will be treated, what preparation is required and how follow-up will work.</p>
+<p class="lede">A first pest-control visit should begin with your observations and a property inspection. Explain where activity occurs, make relevant areas accessible and ask what will be treated, <a href="/blog/prepare-home-for-pest-control">what preparation is required</a> and how follow-up will work.</p>
 
 <h2>How to prepare for your first pest control visit</h2>
 <p>You do not have to clean the house. It helps to have the areas where you have seen pests accessible — under the kitchen sink, the pantry floor, the garage corners — and to have pets secured. If you know where you have seen activity, tell the technician; a photo of the insect saves time. Have the gate unlocked if the backyard is fenced. If nobody is home, exterior service can still happen; interior work waits for a time you are there.</p>
@@ -2121,7 +2121,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <h2>Frequently asked questions about getting rid of ants</h2>
 
 <h3>Why is there suddenly a lot of ants in my house?</h3>
-<p>The most common trigger is a change in weather or food access. A heavy rain floods the colony outside and pushes foragers indoors. A drought sends them searching for water inside your house. A new food source — a spill behind the stove, a bag of dog food left open, or a sticky residue in the pantry — attracts scouts, and the scouts lay pheromone trails that recruit hundreds more within hours. In Alabama, ant invasions peak in late spring and early summer when colonies are growing fast and foraging activity is at its highest.</p>
+<p>The most common trigger is a change in weather or food access. <a href="/blog/pests-after-rain-alabama">A heavy rain</a> floods the colony outside and pushes foragers indoors. A drought sends them searching for water inside your house. A new food source — a spill behind the stove, a bag of dog food left open, or a sticky residue in the pantry — attracts scouts, and the scouts lay pheromone trails that recruit hundreds more within hours. In Alabama, ant invasions peak in late spring and early summer when colonies are growing fast and foraging activity is at its highest.</p>
 
 <h3>How do you get rid of ants when you do not know where they are coming from?</h3>
 <p>Follow the ant trail in the direction opposite to where the ants are heading with food. They carry crumbs toward the nest. The trail usually leads to a gap around a window, a crack at the baseboard, a pipe penetration, or a weep hole in the brick. If you cannot find the entry point, a professional inspection can trace the trail back to where ants enter the house. Ask which entry gaps can appropriately be repaired, and use any bait only as its label directs.</p>
@@ -2443,7 +2443,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>How to get rid of cockroaches — DIY cockroach control that works</h2>
 
-<p>Most DIY cockroach control fails because homeowners reach for the wrong product — foggers and aerosol sprays — which scatter cockroaches into new areas and make the cockroach problem worse. Here is the approach that actually works for getting rid of roaches, in the order that matters.</p>
+<p><a href="/blog/diy-pest-control-mistakes">Most DIY cockroach control fails</a> because homeowners reach for the wrong product — foggers and aerosol sprays — which scatter cockroaches into new areas and make the cockroach problem worse. Here is the approach that actually works for getting rid of roaches, in the order that matters.</p>
 
 <p><strong>1. Eliminate moisture and water sources.</strong> Fix dripping faucets, repair leaking pipes under the sink, dry the sink at night, empty pet water bowls overnight, and check the dishwasher gasket and refrigerator drip pan. Roaches can survive weeks without food but only days without water. Eliminating water sources is the single most impactful step in any roach control solution.</p>
 
@@ -2801,7 +2801,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>Do not spray the mud tube or tear out the trim. Both destroy the evidence the inspector needs to judge how active and how extensive the termite problem is. Photograph it, leave it undisturbed, and schedule the inspection. Termite damage is slow enough — the colony takes years, not weeks — that there is time to get a proper evaluation rather than a rushed decision.</p>
 
-<p>If termite treatment is needed, the Sentricon® Always Active™ bait system protects the structure with in-ground stations and no drilling, and qualifying homes on an EnviroCare protection agreement carry up to $1,000,000 in damage repair coverage provided by EnviroCare, subject to the terms of the agreement. Eligibility and any covered repair depend on the protection agreement and its terms. Protect your home before the colony causes costly damage. The broader questions — <a href="/blog/termite-bond-alabama-explained">bonds</a>, <a href="/blog/pest-control-cost-alabama">cost</a>, insurance — are in our related guides.</p>
+<p>If termite treatment is needed, the Sentricon® Always Active™ bait system protects the structure with in-ground stations and no drilling, and qualifying homes on an EnviroCare protection agreement carry up to $1,000,000 in damage repair coverage provided by EnviroCare, subject to the terms of the agreement. Eligibility and any covered repair depend on the protection agreement and its terms. Protect your home before the colony causes costly damage. The broader questions — <a href="/blog/termite-bond-alabama-explained">bonds</a>, <a href="/blog/pest-control-cost-alabama">cost</a>, <a href="/blog/homeowners-insurance-termite-damage-alabama">insurance</a> — are in our related guides.</p>
 
 <h2>Frequently asked questions about termite damage</h2>
 
@@ -3068,7 +3068,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Is termite treatment worth it in Alabama?</h2>
 
-<p>Central Alabama sits in one of the heaviest subterranean termite pressure zones in the country. Warm ground, long seasons, and clay soil that holds moisture mean the foraging never really stops. And the part homeowners find out too late: standard homeowners insurance does not cover termite damage — it is classified as preventable maintenance, not a sudden loss.</p>
+<p>Central Alabama sits in one of the heaviest subterranean termite pressure zones in the country. Warm ground, long seasons, and clay soil that holds moisture mean the foraging never really stops. And the part homeowners find out too late: standard <a href="/blog/homeowners-insurance-termite-damage-alabama">homeowners insurance does not cover termite damage</a> — it is classified as preventable maintenance, not a sudden loss.</p>
 
 <p>So the comparison is not treatment cost against zero. It is treatment cost against sill plate and floor joist repair, which in an older home in <a href="/helena">Helena</a> or Pelham runs well past what a lifetime of protection would have.</p>
 
@@ -3191,7 +3191,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: 'Why You See More Bugs After Treatment | EnviroCare',
     metaDescription: "More insects after treatment do not prove success or failure. Record the pest, location and timing, and ask your provider about follow-up.",
     body: `
-<p class="lede">Seeing more insects after a treatment does not by itself prove success or failure. Record the pest, location and timing, follow the preparation instructions and contact the provider if activity continues or changes unexpectedly.</p>
+<p class="lede">Seeing more insects after a treatment does not by itself prove success or failure. Record the pest, location and timing, follow the <a href="/blog/prepare-home-for-pest-control">preparation instructions</a> and contact the provider if activity continues or changes unexpectedly.</p>
 
 <h2>Why might bugs be more visible after treatment?</h2>
 
@@ -3335,7 +3335,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>A termite bond is a contract between a homeowner and a pest control company: the company agrees to provide regular termite inspections for as long as the bond is active, and if termites show up, the specific terms of the bond spell out what the company owes you. Some pest control companies call this agreement a termite warranty — the name varies, but the document works the same way. In Alabama — where building-code maps put us in the "very heavy" termite probability zone, the highest category in the southeastern United States — a bond is less a nice-to-have and more the paperwork standing between you and a structural repair bill that can significantly affect your home's value.</p>
 
-<p>Homeowners insurance will not help. Insurers classify termite damage as preventable maintenance, so damage caused by termites is excluded from essentially every policy. That exclusion is why Alabama termite bonds exist: they shift the financial risk of a future termite infestation from you to the pest control company that holds the bond.</p>
+<p><a href="/blog/homeowners-insurance-termite-damage-alabama">Homeowners insurance</a> will not help. Insurers classify termite damage as preventable maintenance, so damage caused by termites is excluded from essentially every policy. That exclusion is why Alabama termite bonds exist: they shift the financial risk of a future termite infestation from you to the pest control company that holds the bond.</p>
 
 <h2>Types of termite bonds</h2>
 
@@ -3478,7 +3478,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>Whether a termite inspection is required to buy a home in Alabama depends on the loan type and the lender. There is no blanket Alabama state law requiring a termite inspection for every real estate transaction — the requirement comes from the lender, not the state.</p>
 
-<p><strong>VA loans.</strong> VA loans require a wood-destroying organism inspection in Alabama — no exceptions. The Department of Veterans Affairs mandates a clear termite letter before closing on any VA-backed mortgage. If the inspection finds an active infestation or visible termite damage, the seller must treat and repair before closing, or the loan will not fund.</p>
+<p><strong>VA loans.</strong> <a href="/blog/va-loan-termite-inspection-in-alabama">VA loans</a> require a wood-destroying organism inspection in Alabama — no exceptions. The Department of Veterans Affairs mandates a clear termite letter before closing on any VA-backed mortgage. If the inspection finds an active infestation or visible termite damage, the seller must treat and repair before closing, or the loan will not fund.</p>
 
 <p><strong>FHA loans.</strong> FHA loans require a termite inspection in Alabama when the appraiser notes evidence of a termite problem or when the property is in a state designated as a termite-probable area. Alabama qualifies under both conditions. In practice, most FHA lenders in Alabama require a termite letter as a standard condition of the loan.</p>
 
@@ -3885,7 +3885,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>What about everything outside that holds water?</h2>
 
-<p>Walk the deck and the yard once. Flowerpot saucers, buckets, kids' toys, a kayak left upright, a tarp that sags. Each one holds rainwater, and standing water is where mosquitoes breed. The CDC recommends emptying, scrubbing, turning over, or covering water-holding containers once a week (<a href="https://www.cdc.gov/mosquitoes/mosquito-control/mosquito-control-at-home.html" target="_blank" rel="noopener">CDC home mosquito guidance</a>).</p>
+<p>Walk the deck and the yard once. Flowerpot saucers, buckets, kids' toys, a kayak left upright, a tarp that sags. Each one holds rainwater, and standing water is where <a href="/blog/lake-martin-mosquito-guide">mosquitoes breed</a>. The CDC recommends emptying, scrubbing, turning over, or covering water-holding containers once a week (<a href="https://www.cdc.gov/mosquitoes/mosquito-control/mosquito-control-at-home.html" target="_blank" rel="noopener">CDC home mosquito guidance</a>).</p>
 
 <p>Here is the catch for a lake house: once a week means after every rain, not just the day you leave. If you will be gone a while, put this on the list for whoever checks on the place. For the yard itself, our <a href="/services/mosquito">mosquito service</a> runs on a regular schedule from March through October, and it works best alongside this kind of cleanup. Treatment reduces mosquito activity; it does not replace dumping the bucket.</p>
 
@@ -4195,7 +4195,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: 'WDO Inspection & Termite Letter for Alabama Home Sales',
     metaDescription: 'The Alabama WDO letter explained: what the termite inspection covers, what happens if termites are found, and how to keep it off the closing critical path.',
     body: `
-<p class="lede">If your Alabama home purchase involves a loan, you almost certainly need a WDO letter — the Official Alabama Wood Infestation Inspection Report — before you can close. VA loans require it outright, FHA loans require evidence of no active infestation, and most conventional lenders require a termite letter or WDO inspection report as a condition of funding. This guide explains what a WDO inspection covers in Alabama, what the Alabama wood infestation report includes, how much a WDO inspection costs, what happens if termites or other wood-destroying organisms are found, and how to keep the WDO letter off the closing critical path for buyers and sellers.</p>
+<p class="lede">If your Alabama home purchase involves a loan, you almost certainly need a WDO letter — the Official Alabama Wood Infestation Inspection Report — before you can close. <a href="/blog/va-loan-termite-inspection-in-alabama">VA loans</a> require it outright, FHA loans require evidence of no active infestation, and most conventional lenders require a termite letter or WDO inspection report as a condition of funding. This guide explains what a WDO inspection covers in Alabama, what the Alabama wood infestation report includes, how much a WDO inspection costs, what happens if termites or other wood-destroying organisms are found, and how to keep the WDO letter off the closing critical path for buyers and sellers.</p>
 
 <h2>What is a WDO inspection report?</h2>
 
@@ -4337,7 +4337,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <p>American cockroaches live in storm drains, sewer lines, and crawlspaces. A flooded drain system pushes them up and out, into bathrooms through floor drains and into crawlspaces that are now wet. Smokybrowns get flushed out of gutters and tree holes. Both end up looking for a dry, warm place, and the garage and the bathroom are it.</p>
 
 <h2>Millipedes, centipedes, and springtails: the surface army</h2>
-<p>Saturated soil drives millipedes, centipedes, earwigs, and springtails to the surface by the thousand, and they migrate across pavement toward any wall. They are harmless, they die indoors within a day or two, and they are almost impossible to prevent entirely in the week after a flood. What reduces them is the same thing every time: a dry band along the foundation, no mulch against the slab, no leaf litter piled by the door, and a treated perimeter.</p>
+<p>Saturated soil drives <a href="/blog/centipede-millipede-control-alabama">millipedes, centipedes</a>, earwigs, and springtails to the surface by the thousand, and they migrate across pavement toward any wall. They are harmless, they die indoors within a day or two, and they are almost impossible to prevent entirely in the week after a flood. What reduces them is the same thing every time: a dry band along the foundation, no mulch against the slab, no leaf litter piled by the door, and a treated perimeter.</p>
 
 <h2>Mosquitoes: the seven-day clock</h2>
 <p>This is the one that arrives late. Every container, gutter, tarp, wheelbarrow, and low spot that filled during the storm is a mosquito nursery, and in summer heat the cycle from egg to biting adult runs about a week. The storm was Saturday; the mosquito cloud is the following weekend. Dumping standing water within a couple of days of a big rain is the single most effective mosquito step there is. The seasonal program treats the resting sites; it cannot empty your flowerpot saucers.</p>
@@ -4601,7 +4601,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p><strong>Limestone geology.</strong> North Alabama sits on a limestone karst formation full of natural voids, fissures, and caves. Pests and bugs use these underground passages as highways — centipedes, millipedes, cave crickets, and spiders move through limestone channels and emerge inside homes through foundation cracks and crawl space openings. Huntsville homeowners on limestone see pest activity from species that homes on clay soil further south rarely encounter. Any homeowner on a limestone lot should have the crawl space and foundation inspected annually — limestone pest pressure does not let up on its own.</p>
 
-<p><strong>Rapid suburban development.</strong> Explosive growth in Madison, Harvest, Meridianville, and south Huntsville means new construction constantly disturbs established pest habitats. When a developer clears a field for a subdivision, the fire ants, termites, rodents, and spiders do not disappear — they relocate to nearby existing structures. New-construction homes in Huntsville face immediate pest pressure from displaced populations before the landscaping is even finished. A local pest control company that knows the development patterns in each part of the county can identify which bug and pest problems a new homeowner is most likely to face.</p>
+<p><strong>Rapid suburban development.</strong> Explosive growth in Madison, Harvest, Meridianville, and south Huntsville means new construction constantly disturbs established pest habitats. When a developer clears a field for a subdivision, the fire ants, termites, rodents, and spiders do not disappear — they relocate to nearby existing structures. New-construction homes in Huntsville face immediate pest pressure from displaced populations before the landscaping is even finished. A local pest control company that knows the development patterns in each part of the county can identify which bug and pest problems <a href="/blog/move-in-pest-control-in-huntsville-al">a new homeowner</a> is most likely to face.</p>
 
 <p><strong>Tennessee River and valley moisture.</strong> The Tennessee River and its tributaries create above-average moisture throughout the valley. Standing water from poor drainage, irrigation runoff, and low-lying areas near the river produces mosquito breeding habitat across Huntsville and North Alabama from March through October. The valley humidity also supports roach, ant, and termite populations that thrive in warm, moist conditions.</p>
 
@@ -5333,7 +5333,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>Silverfish are not dangerous to humans. They do not bite or sting, they do not transmit diseases, and they are not venomous. Silverfish are a nuisance pest and a property pest, not a health threat.</p>
 
-<p>The damage silverfish cause is to your belongings and your home. Silverfish cause damage to books by eating the starch in bindings and pages. They damage wallpaper by eating the paste behind it. They chew small holes in cotton, linen, and silk clothing. They destroy stored documents, photographs, and paper-based keepsakes. In homes with large silverfish populations, the cumulative damage can be significant — especially to irreplaceable items like family photos, important documents, and heirloom textiles. A silverfish infestation left unchecked for years can also attract other pests that feed on silverfish, including spiders and centipedes.</p>
+<p>The damage silverfish cause is to your belongings and your home. Silverfish cause damage to books by eating the starch in bindings and pages. They damage wallpaper by eating the paste behind it. They chew small holes in cotton, linen, and silk clothing. They destroy stored documents, photographs, and paper-based keepsakes. In homes with large silverfish populations, the cumulative damage can be significant — especially to irreplaceable items like family photos, important documents, and heirloom textiles. A silverfish infestation left unchecked for years can also attract other pests that feed on silverfish, including spiders and <a href="/blog/centipede-millipede-control-alabama">centipedes</a>.</p>
 
 <h2>How do I get rid of silverfish in my house?</h2>
 
@@ -5413,7 +5413,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <p>Camel crickets are the humpbacked, wingless, long-legged crickets Alabama homeowners find in basements, crawl spaces, garages, and storage areas. They are also called spider crickets or cave crickets because of their spider-like appearance and preference for dark, cave-like environments. Camel crickets are tan to dark brown, with long legs and extremely long antennae. They do not chirp — camel crickets don't chirp at all because they are wingless and lack the wing structures house crickets use to produce sound.</p>
 
-<p>What makes camel crickets alarming is their jumping. When disturbed, they leap erratically — sometimes toward you — which is startling but harmless. Camel crickets are drawn to humid, damp areas and will invade basements and crawl spaces in large numbers when outdoor humidity rises or when heavy rain saturates the soil around your foundation. Finding a lot of camel crickets in the basement is a sign of excess moisture and entry points that need to be addressed. A pest management technician can identify where they are getting in and treat the harborage areas where spider crickets concentrate.</p>
+<p>What makes camel crickets alarming is their jumping. When disturbed, they leap erratically — sometimes toward you — which is startling but harmless. Camel crickets are drawn to humid, damp areas and will invade basements and crawl spaces in large numbers when outdoor humidity rises or when <a href="/blog/pests-after-rain-alabama">heavy rain saturates the soil</a> around your foundation. Finding a lot of camel crickets in the basement is a sign of excess moisture and entry points that need to be addressed. A pest management technician can identify where they are getting in and treat the harborage areas where spider crickets concentrate.</p>
 
 <h2>Field crickets in Alabama</h2>
 
@@ -6567,7 +6567,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
 <h2>Pest control in Birmingham from EnviroCare Pest Services</h2>
 
-<p>EnviroCare Pest Services — family-owned since 1958, fourth generation — provides pest control, termite control, termite treatment, mosquito control, and full pest management for homes and businesses in Birmingham and across central Alabama. Whether you are dealing with an active pest problem or you want year-round pest control before one starts, a free inspection is the first step. Get a free estimate today.</p>
+<p>EnviroCare Pest Services — family-owned since 1958, fourth generation — provides pest control, termite control, termite treatment, mosquito control, and full pest management for homes and businesses in Birmingham and across central Alabama. Whether you are dealing with an active pest problem or you want year-round pest control before one starts, a free inspection is the first step. Moving into a new home? See our <a href="/blog/move-in-pest-control-in-birmingham-al">Birmingham move-in pest control guide</a>. Get a free estimate today.</p>
 
 <p><strong>EnviroCare Birmingham</strong><br/>
 2120 16th Ave S, Ste 302 · Birmingham, AL 35205</p>
