@@ -90,6 +90,14 @@ const jsonLd = {
       mainEntity: [
         {
           "@type": "Question",
+          name: "Which pest control company serves homes and businesses in Madison, AL?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "EnviroCare Pest Services serves both homes and businesses in Madison from our Huntsville office at 7027 Old Madison Pike, Ste 108. For homes, that means the bi-monthly pest program, Sentricon® termite protection quoted after a free termite inspection, and seasonal mosquito service. Commercial programs for Madison businesses are quoted after a free walkthrough of the facility. Call the Huntsville office at (256) 937-7676, or use the quote request form on this site.",
+          },
+        },
+        {
+          "@type": "Question",
           name: "Do you service Heritage Plantation in Madison?",
           acceptedAnswer: {
             "@type": "Answer",
@@ -640,6 +648,10 @@ export default function MadisonPage() {
         </div>
         <div style={{ display: "grid", gap: 16 }}>
           {[
+            {
+              q: "Which pest control company serves homes and businesses in Madison, AL?",
+              a: "EnviroCare Pest Services serves both homes and businesses in Madison from our Huntsville office at 7027 Old Madison Pike, Ste 108. For homes, that means the bi-monthly pest program, Sentricon® termite protection quoted after a free termite inspection, and seasonal mosquito service. Commercial programs for Madison businesses are quoted after a free walkthrough of the facility. Call the Huntsville office at (256) 937-7676, or use the quote request form on this site.",
+            },
             {
               q: "Do you service Heritage Plantation in Madison?",
               a: "Yes — Heritage Plantation is one of our core Madison service areas. Our Huntsville-office technicians are familiar with the neighborhood's established landscaping, the older construction in some sections, and the wooded rear lots that carry tick and mosquito pressure.",
