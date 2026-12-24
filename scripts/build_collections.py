@@ -295,7 +295,14 @@ def segment(a):
 # ---- write workbook -------------------------------------------------------
 def rebuild(accounts, monthly=False, dry=False, cloud_dnc=frozenset()):
     """Writes the workbook. Returns the call list it published (holds removed)."""
-    past_due, held = call_targets(accounts, cloud_dnc)
+    # Read the staff Do Not Contact tab first, so a --dry-run preview holds
+    # the same accounts a real run would (Vercel Agent review, PR #471).
+    tab_dnc = set()
+    if os.path.exists(WORKBOOK):
+        tab_dnc = workbook_dnc_accounts(load_workbook(WORKBOOK, read_only=dry))
+    elif not dry:
+        die(f"Workbook not found: {WORKBOOK}. Set COLLECTIONS_XLSX to its full path.")
+    past_due, held = call_targets(accounts, set(cloud_dnc) | tab_dnc)
 
     if dry:
         tot = round(sum(a["balance"] for a in accounts), 2)
@@ -309,12 +316,7 @@ def rebuild(accounts, monthly=False, dry=False, cloud_dnc=frozenset()):
                   f"${a['balance']:>10,.2f}  oldest {a['oldest']}d")
         return past_due
 
-    if not os.path.exists(WORKBOOK):
-        die(f"Workbook not found: {WORKBOOK}. Set COLLECTIONS_XLSX to its full path.")
     wb = load_workbook(WORKBOOK)
-    tab_dnc = workbook_dnc_accounts(wb)
-    if tab_dnc:
-        past_due, held = call_targets(accounts, set(cloud_dnc) | tab_dnc)
 
     ws = wb["All Accounts"]
     _clear_below_header(ws)
