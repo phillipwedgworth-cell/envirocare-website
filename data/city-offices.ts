@@ -157,7 +157,6 @@ export function officeForPath(pathname: string): OfficeId {
  */
 export const BLOG_POST_OFFICE: Record<string, OfficeId> = {
   'huntsville-pest-control-guide': 'huntsville',
-  'pest-control-cost-huntsville': 'huntsville',
   'lake-martin-mosquito-guide': 'lake-martin',
   'lake-martin-home-pest-checklist': 'lake-martin',
   'spiders-on-boat-docks-lake-martin': 'lake-martin',

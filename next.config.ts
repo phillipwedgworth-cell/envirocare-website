@@ -304,6 +304,13 @@ const nextConfig: NextConfig = {
             // (gsc_pages, snapshot 2026-12-10): identify 57 impressions, Formosan 1.
             // Same rule as the 10-12 merges: the URL with the impressions keeps the post.
             { source: '/blog/formosan-termites-alabama', destination: '/blog/how-to-identify-termites-alabama', permanent: true },
+            // 2026-12-24: /blog/pest-control-cost-huntsville was 71-75% the same text as
+            // /blog/pest-control-cost-alabama, whose "Pest control costs in Huntsville, AL"
+            // section already carries the Huntsville specifics (limestone karst, Tennessee
+            // River mosquitoes, Madison County office) at the same published prices. GSC
+            // (Sep 21-Dec 21): Alabama 4,295 impressions, Huntsville 246. Same rule as the
+            // Formosan merge: the URL with the impressions keeps the post.
+            { source: '/blog/pest-control-cost-huntsville', destination: '/blog/pest-control-cost-alabama', permanent: true },
 
             // ─── BLOG: legacy Scorpion /blog/{year}/{month}/{slug} URLs ─────
             // Now owned by middleware.ts, which 301s each legacy post to the
