@@ -73,6 +73,7 @@ const config: DeepCityConfig = {
     ["Ross Bridge", "/ross-bridge"],
     ["Inverness", "/inverness"],
     ["Greystone", "/greystone"],
+    ["Ballantrae", "/ballantrae"],
     ["Vestavia Hills", "/vestavia-hills"],
     ["Mountain Brook", "/mountain-brook"],
     ["Birmingham", "/birmingham"],
