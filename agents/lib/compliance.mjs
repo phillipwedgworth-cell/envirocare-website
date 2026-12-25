@@ -153,6 +153,12 @@ PRICING (only mention when natural; otherwise point to a free inspection / quote
   null deliberately. All termite pricing is "confirmed after a free termite inspection".
   The termite inspection is free; a WDO (wood-destroying organism) report/letter for a
   real-estate transaction is a SEPARATE PAID service. Never call a WDO report free.
+- Liquid termite treatment is for existing liquid customers only (Phillip, 2026-11-23;
+  AGENTS.md section 3). New termite customers are offered Sentricon only. Explaining how
+  liquid and bait differ, with a source, is fine. Never write that Sentricon is "one of the
+  tools we use" or "part of" our termite work, or that we choose between methods for a new
+  customer. When a draft discusses liquid treatment, add this wording:
+      "New termite customers are protected with the Sentricon Always Active system. Liquid service continues for existing liquid customers."
 - Any price NOT listed above is unverified and must NOT appear. For those write:
       "priced after a free on-site inspection"
 - When unsure on price, say pricing is confirmed after a free inspection. Do not invent numbers.
@@ -166,11 +172,10 @@ SERVICES WE DO NOT OFFER
   topical signal. Omit the subject entirely.
 - Rodent CONTROL is offered (with regular pest control, and commercially for restaurants,
   commercial and governmental buildings) — rodent copy is fine; wildlife copy is not.
-- Carpenter bees ARE offered. Honeybee removal is not.
-- ⚠️ CRAWLSPACE IS UNRESOLVED. This file previously said "no crawlspace encapsulation";
-  canonical facts §4 lists crawlspace as a service offered. Until that is settled, do not
-  write crawlspace copy in either direction. Note also that /services/crawlspace currently
-  returns 200 but serves the termite page verbatim.
+- Carpenter bee service is for existing customers only; never market it to new customers.
+  Honeybee removal is not offered.
+- Crawlspace service is RETIRED (AGENTS.md section 3). Never offer it. Naming a crawl space
+  as a place termites enter, or that an inspection covers, is fine.
 
 FORMAT
 - Return clean HTML only (no <html>/<head>/<body>, no markdown). Start with one <h1>.
