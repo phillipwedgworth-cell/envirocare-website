@@ -8,20 +8,20 @@ import type { Metadata } from "next";
 import ComboPage, { type ComboContent } from "@/components/ComboPage";
 
 export const metadata: Metadata = {
-  title: "Termite Control in Birmingham, AL | EnviroCare",
+  title: "Birmingham Termite Treatment & Control | EnviroCare",
   description:
-    "Birmingham, AL termite control: a free inspection, then Sentricon® baiting, usually with no drilling. Repair agreements available. (205) 991-2882.",
+    "Get a free Birmingham termite inspection and a Sentricon® treatment quote. Ask about repair coverage for qualifying homes. Call (205) 991-2882.",
   alternates: { canonical: "./" },
   openGraph: { url: 'https://www.envirocarellc.com/birmingham-termite-control',
-    title: "Termite Control in Birmingham, AL | EnviroCare",
-    description: "Birmingham, AL termite control: a free inspection, then Sentricon® baiting, usually with no drilling. Repair agreements available. (205) 991-2882.",
+    title: "Birmingham Termite Treatment & Control | EnviroCare",
+    description: "Get a free Birmingham termite inspection and a Sentricon® treatment quote. Ask about repair coverage for qualifying homes. Call (205) 991-2882.",
     images: ['/og-image.png'],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Termite Control in Birmingham, AL | EnviroCare",
-    description: "Birmingham, AL termite control: a free inspection, then Sentricon® baiting, usually with no drilling. Repair agreements available. (205) 991-2882.",
+    title: "Birmingham Termite Treatment & Control | EnviroCare",
+    description: "Get a free Birmingham termite inspection and a Sentricon® treatment quote. Ask about repair coverage for qualifying homes. Call (205) 991-2882.",
     images: ['/og-image.png'],
   },
 };
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
 const c: ComboContent = {
   eyebrow: "Termite Control · Birmingham, Alabama",
   h1: "Termite Control in Birmingham —",
-  h1Accent: "Protect the House, Not Just Treat It.",
+  h1Accent: "Free Inspection & Sentricon® Treatment",
   intro: [
-    "Birmingham has a lot of older homes, and central Alabama's warm, humid climate lets Eastern subterranean termites stay active most of the year. Standard homeowner's insurance policies generally exclude termite damage.",
+    "EnviroCare offers a free termite inspection in Birmingham and quotes Sentricon® treatment after inspecting your home. If your house has an original crawl space and a newer slab addition, show us where the two meet. A finished room can hide the foundation edge on one side even when the other side is easy to inspect.",
     "The Wedgworth family's Alabama pest-control history began in Alexander City in 1958. Today, EnviroCare serves Birmingham from its 16th Ave S office as a Sentricon® Certified Specialist, with up to $1,000,000 in EnviroCare damage repair coverage available on qualifying homes, subject to inspection and approval and subject to the terms of the agreement.",
   ],
   anglesHeading: "Why Birmingham homes are termite targets",
@@ -66,6 +66,7 @@ const c: ComboContent = {
     ],
   },
   faqs: [
+    {"q":"Can I get a termite treatment quote for a Birmingham home with a finished basement?","a":"Yes. Show the inspector where the basement walls are finished and where the foundation is still visible, such as a utility room or garage. Ask which areas were accessible, where Sentricon® stations could go outside and whether any areas need a second look before coverage is approved."},
     {
       q: "How do I know if my Birmingham home has termites?",
       a: "Mud tubes on the foundation, swarmers (flying termites) in spring, hollow-sounding wood, and bubbling paint are the classic signs — but most active colonies show nothing at all. The free inspection covers the foundation, crawlspace, and attic access.",

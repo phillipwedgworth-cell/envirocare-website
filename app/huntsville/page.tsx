@@ -6,6 +6,7 @@
 // ─────────────────────────────────────
 import type { Metadata } from 'next';
 import { withOpenGraph } from '@/lib/seo/open-graph';
+import Link from 'next/link';
 import CityPage from '@/components/pages/CityPage';
 
 export const metadata: Metadata = withOpenGraph({
@@ -24,18 +25,18 @@ export const metadata: Metadata = withOpenGraph({
   // AGENTS.md / data/compliance.ts). Description now names Madison and the three
   // services the Local Falcon AI scans showed Huntsville losing on (pest, termite,
   // commercial).
-  title: "Pest Control Huntsville AL | Exterminator | EnviroCare",
-  description: 'Pest control in Huntsville and Madison, AL from our Old Madison Pike office: recurring home service, Sentricon® termite protection and commercial programs.',
+  title: "Huntsville Pest Control From $35/mo | EnviroCare",
+  description: 'Compare Huntsville pest control at $35/month on ACH or $70 every other month. Ask about the initial visit and covered pest re-service. Call (256) 937-7676.',
 });
 
 export default function HuntsvillePage() {
   return <>
       <CityPage slug="huntsville" />
       <section style={{ maxWidth: 920, margin: '2rem auto', padding: '0 1.5rem', lineHeight: 1.65 }}>
-        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Choosing a Huntsville exterminator for recurring pests</h2>
+        <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>Monthly payments or pay per visit?</h2>
+        <p style={{ marginTop: '0.8rem' }}>At the starting rate, the monthly plan is $35 a month on a 12-month ACH agreement, and the per-visit option is $70 at each of the six visits a year. The monthly payment spreads out the cost. We still visit every other month either way. Ask for the initial service charge and first-year payment schedule separately.</p>
         <p style={{ marginTop: '0.8rem' }}>If ants return between visits, tell us where the trail starts and when you last saw it. For recurring kitchen roaches, identify the cabinets or appliances involved and request an interior inspection. With EnviroCare Pest Services, re-service for covered pests between scheduled visits is included at no extra charge.</p>
-        <p style={{ marginTop: '0.8rem' }}>Comparing local providers? Look for recent Huntsville reviews describing follow-up visits. Compare the initial treatment plus four quarterly or six every-other-month visits, counting the first visit only once. Ask for the renewal price and cancellation terms in writing.</p>
-        <p style={{ marginTop: '0.8rem' }}>New homeowners can bring their existing termite paperwork and request separate prices for pest control, termite protection and mosquito service. Compare the combined annual quote with those individual totals.</p>
+        <p style={{ marginTop: '0.8rem' }}>Moving into a new home in Madison or Hampton Cove? Bring the builder’s paperwork so you can compare your existing agreement with <Link href="/huntsville-termite-control">Huntsville termite bond options</Link>. Termite protection is quoted separately.</p>
       </section>
     </>;
 }
