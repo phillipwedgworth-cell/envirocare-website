@@ -29,6 +29,9 @@ for (const ask of [COMPLIANCE_SYSTEM, userPrompt('pest control', [])]) assert.ma
 // 2026-12-24: two imported drafts (Helena, Hoover termite inspection) implied new customers
 // can get liquid treatment, because the prompt never stated the rule (AGENTS.md section 3).
 assert.match(COMPLIANCE_SYSTEM, /liquid[^.]*existing\s+liquid\s+customers\s+only/i, 'the writer is told liquid termite treatment is for existing customers only');
+// 2026-12-25 run 51837516040: Mountain Brook ("our core termite system") and Meridianville
+// ("our main approach", "primarily the Sentricon ... system") said the same thing in new words.
+for (const word of ['core', 'main', 'primary', 'primarily']) assert.match(COMPLIANCE_SYSTEM, new RegExp(`"${word}"`), `the writer is told not to call Sentricon our "${word}" system`);
 assert.doesNotMatch(COMPLIANCE_SYSTEM, /carpenter bees are offered/i, 'carpenter bee service is existing customers only');
 assert.doesNotMatch(COMPLIANCE_SYSTEM, /crawlspace is unresolved/i, 'crawlspace service is retired, not unresolved');
 for (const [label, html] of [

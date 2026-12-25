@@ -156,8 +156,10 @@ PRICING (only mention when natural; otherwise point to a free inspection / quote
 - Liquid termite treatment is for existing liquid customers only (Phillip, 2026-11-23;
   AGENTS.md section 3). New termite customers are offered Sentricon only. Explaining how
   liquid and bait differ, with a source, is fine. Never write that Sentricon is "one of the
-  tools we use" or "part of" our termite work, or that we choose between methods for a new
-  customer. When a draft discusses liquid treatment, add this wording:
+  tools we use", "part of" our termite work, our "core", "main" or "primary" system or
+  approach, or what we use "primarily": each implies another method for new customers. Never
+  write that we choose between methods for a new customer. When a draft discusses liquid
+  treatment, add this wording:
       "New termite customers are protected with the Sentricon Always Active system. Liquid service continues for existing liquid customers."
 - Any price NOT listed above is unverified and must NOT appear. For those write:
       "priced after a free on-site inspection"
