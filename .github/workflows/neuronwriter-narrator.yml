@@ -35,22 +35,26 @@ on:
         description: "Maximum candidate attempts (1–40); default 5"
         default: "5"
         required: false
-  push:
-    branches:
-      - main
-    paths:
-      - "agents/neuronwriter-narrator.mjs"
-      - "agents/lib/compliance.mjs"
-      - "agents/lib/editorial-quality.mjs"
-      - "agents/knowledge/editorial-sources.json"
-      - "agents/knowledge/editorial-batch-36.json"
-      - "agents/neuronwriter-content/manifest.json"
-      - "agents/neuronwriter-content/**/*.html"
-      - "!agents/neuronwriter-content/review-*/**"
-      - ".github/workflows/neuronwriter-narrator.yml"
-  schedule:
-    - cron: "0 13 * * 1"   # score: weekly (was daily — 2026-09-27 consolidation)
-    - cron: "0 14 * * 1-5" # fill: weekdays (was Mondays only — 2026-11-29, "constantly working")
+  # PAUSED 2026-12-26 (Phillip): 91% of 30-day AI spend; it helped use up the monthly API limit that also runs the
+  # website chat. Manual runs still work. To turn it back on: uncomment this block, move the entry in
+  # agents/ROSTER.json from `paused` back to `workflows`, enable the workflow in GitHub Actions, and set
+  # agent_registry.status to 'active'.
+  # push:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - "agents/neuronwriter-narrator.mjs"
+  #     - "agents/lib/compliance.mjs"
+  #     - "agents/lib/editorial-quality.mjs"
+  #     - "agents/knowledge/editorial-sources.json"
+  #     - "agents/knowledge/editorial-batch-36.json"
+  #     - "agents/neuronwriter-content/manifest.json"
+  #     - "agents/neuronwriter-content/**/*.html"
+  #     - "!agents/neuronwriter-content/review-*/**"
+  #     - ".github/workflows/neuronwriter-narrator.yml"
+  # schedule:
+  #   - cron: "0 13 * * 1"   # score: weekly (was daily — 2026-09-27 consolidation)
+  #   - cron: "0 14 * * 1-5" # fill: weekdays (was Mondays only — 2026-11-29, "constantly working")
 
 # One Narrator run at a time: a push run and the 14:00 run must not write the
 # same editor or overwrite each other's rotation record. Queued, never cancelled.
