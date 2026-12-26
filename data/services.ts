@@ -221,6 +221,7 @@ export const SERVICES: Service[] = [
       lede: 'Local termite pages cover the neighborhoods, the office and the phone number for each area.',
       links: [
         { href: '/birmingham-termite-control', label: 'Birmingham termite control', note: 'Jefferson / St. Clair · 2120 16th Ave S · (205) 991-2882' },
+        { href: '/vestavia-hills-termite-control', label: 'Vestavia Hills termite control', note: 'Jefferson County · Birmingham office' },
         { href: '/huntsville-termite-control', label: 'Huntsville termite control', note: 'North Alabama · 7027 Old Madison Pike · (256) 937-7676' },
         { href: '/madison-termite-control', label: 'Madison termite control', note: 'North Alabama · Huntsville office' },
         { href: '/decatur-termite-control', label: 'Decatur termite control', note: 'Morgan County · Huntsville office' },
@@ -274,6 +275,17 @@ export const SERVICES: Service[] = [
       { q: 'What can I do to help reduce mosquitoes?', a: 'Empty standing water weekly — saucers under potted plants, birdbaths, kids\' toys, clogged gutters, and any container that collects rain. Removing those breeding sites makes every treatment more effective.' },
       { q: 'What about my pets and kids on treatment day?', a: 'We apply only EPA-registered products and follow the label directions for every treatment. Your technician will explain any simple, label-directed steps to follow on treatment day.' },
     ],
+    nearYou: {
+      heading: 'Mosquito Control Near You',
+      lede: 'Local mosquito pages cover the neighborhoods, the season and the office for each area.',
+      links: [
+        { href: '/birmingham-mosquito-control', label: 'Birmingham mosquito control', note: 'Jefferson / St. Clair · Birmingham office' },
+        { href: '/vestavia-hills-mosquito-control', label: 'Vestavia Hills mosquito control', note: 'Jefferson County · Birmingham office' },
+        { href: '/huntsville-mosquito-control', label: 'Huntsville mosquito control', note: 'North Alabama · Huntsville office' },
+        { href: '/madison-mosquito-control', label: 'Madison mosquito control', note: 'North Alabama · Huntsville office' },
+        { href: '/decatur-mosquito-control', label: 'Decatur mosquito control', note: 'Morgan County · Huntsville office' },
+      ],
+    },
   },
   {
     slug: 'tick-control',
