@@ -44,7 +44,7 @@
 .teamPhoto { margin:0; }
 .teamPhoto img { width:100%; height:auto; border-radius:14px; }
 .teamPhoto figcaption { font-size:12px; color:#677568; margin-top:10px; }
-.storyCopy h2 span { color:#087638; }
+.storyCopy h2 span { color:#087638; display:block; }
 .storyCopy>p:not(.storyQuote) { color:#5b685f; font-size:16px; margin-top:22px; line-height:1.8; }
 .storyCopy .storyQuote { color:#07642b; font-family:var(--font-serif); font-size:20px; line-height:1.45; margin-top:24px; }
 .ownerRow { display:flex; align-items:center; gap:12px; margin-top:25px; }

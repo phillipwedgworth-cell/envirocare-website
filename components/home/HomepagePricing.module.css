@@ -49,7 +49,7 @@
 .cardGrid { display: grid; gap: 14px; }
 .card { display: flex; flex-direction: column; padding: 22px 20px; border: 1px solid #d9e2d9; border-radius: 12px; background: #fff; }
 .planName { margin: 0; font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
-.planName a { display: inline-flex; align-items: center; min-height: 44px; color: #164f36; text-decoration: underline; text-decoration-color: #adc1a5; text-underline-offset: 5px; }
+.card .planName a { display: inline-flex; align-items: center; min-height: 44px; color: #164f36; text-decoration: underline; text-decoration-color: #7fa384; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .planName a:hover { text-decoration-color: currentColor; }
 
 @media (min-width: 680px) {
