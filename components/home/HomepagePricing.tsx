@@ -5,13 +5,18 @@ import Link from 'next/link';
 import { ACH_TERMS, PRICING } from '@/data/pricing';
 import styles from './HomepagePricing.module.css';
 
+// One set of cards for every screen size (2026-12-26). There used to be two: a
+// collapsed <details> list for phones and a separate desktop grid. Both were in
+// the HTML, so every plan, price and quote link was repeated, and phone visitors
+// had to open a card to see the terms. All terms are now visible text.
+
 type BillingMode = 'perservice' | 'monthly';
 type PlanKey = 'pest' | 'mosquito' | 'termite';
 
 interface Plan {
   key: PlanKey;
   name: string;
-  description: string;
+  href: string;
   bullets: string[];
   cta: string;
 }
@@ -20,38 +25,35 @@ const PLANS: Plan[] = [
   {
     key: 'pest',
     name: 'Pest Control',
-    description: 'Regular care for the place you call home.',
+    href: '/services/pest-control',
     bullets: [
-      'Exterior treatment every other month; interior treatment when needed',
+      `${PRICING.plans.pest.visitsPerYear} exterior treatments a year; interior treatment when needed`,
       '30+ covered pests, including mice and rats',
       'Free re-service for covered pests between scheduled visits',
-      'EPA-registered products applied per label directions',
     ],
     cta: 'Get a pest control quote',
   },
   {
-    key: 'mosquito',
-    name: 'Mosquito Control',
-    description: 'Spend more time enjoying your yard.',
-    bullets: [
-      '8 seasonal yard treatments, March–October',
-      'Targets adult mosquitoes and their harborage areas',
-      'Free re-treatment between scheduled visits',
-      'Mosquito reduction; tick coverage available by quote',
-    ],
-    cta: 'Get a mosquito quote',
-  },
-  {
     key: 'termite',
     name: 'Termite Protection',
-    description: 'A plan built around your property.',
+    href: '/services/termite-control',
     bullets: [
       'Sentricon® Always Active™ bait system',
-      'Free termite inspection included',
       'No drilling or trenching in your yard',
-      'Annual renewal priced for your home',
+      'Annual inspection; renewal priced for your home',
     ],
     cta: 'Request a termite inspection',
+  },
+  {
+    key: 'mosquito',
+    name: 'Mosquito Control',
+    href: '/services/mosquito',
+    bullets: [
+      '8 yard treatments, March–October',
+      'Targets adult mosquitoes and where they rest, to reduce their numbers',
+      'Free re-treatment between scheduled visits',
+    ],
+    cta: 'Get a mosquito quote',
   },
 ];
 
@@ -67,79 +69,68 @@ const BUSINESS_SERVICES = [
   { label: 'Builder pre-treatment', href: '/builders' },
 ];
 
-function initialServiceNote(plan: 'pest' | 'pestMosquito') {
-  const startup = PRICING.plans[plan].startup;
-  if (PRICING.initialServicePromo.active && PRICING.initialServicePromo.appliesTo.includes(plan)) {
-    return `$${PRICING.initialServiceRegular} standard initial pest service, currently $${startup} with our ${PRICING.initialServicePromo.percentOff}%-off offer for qualifying new pest customers.`;
+function initialServiceNote() {
+  const { startup } = PRICING.plans.pest;
+  const promo = PRICING.initialServicePromo;
+  if (promo.active) {
+    return `Initial pest service: $${PRICING.initialServiceRegular} standard, currently $${startup} with our ${promo.percentOff}%-off offer for qualifying new pest customers. The same offer applies to Pest + Mosquito.`;
   }
   return `$${startup} initial pest service.`;
 }
 
-function PlanPrice({ plan, mode }: { plan: Plan; mode: BillingMode }) {
-  if (plan.key === 'termite') {
+function PlanPrice({ plan, mode }: { plan: PlanKey; mode: BillingMode }) {
+  if (plan === 'termite') {
     return (
-      <span className={styles.priceGroup}>
+      <div className={styles.priceGroup}>
         <span className={styles.quotedPrice}>Priced after inspection</span>
-        <span className={styles.priceNote}>Start with a free termite inspection</span>
-      </span>
+        <span className={styles.priceNote}>Free termite protection inspection first</span>
+      </div>
     );
   }
 
-  if (plan.key === 'mosquito' && mode === 'perservice') {
+  if (plan === 'mosquito') {
     return (
-      <span className={styles.priceGroup}>
-        <span className={styles.quotedPrice}>Monthly plan only</span>
-        <span className={styles.priceNote}>${PRICING.addOns.mosquito.monthly}/month by ACH · average-size yard</span>
-      </span>
+      <div className={styles.priceGroup}>
+        <span className={styles.priceLine}><span className={styles.amount}>${PRICING.addOns.mosquito.monthly}</span><span className={styles.unit}>/month by ACH</span></span>
+        <span className={styles.priceNote}>{mode === 'perservice' && 'Monthly plan only · '}Average-size yard · 12-month agreement</span>
+      </div>
     );
   }
 
-  const monthly = mode === 'monthly';
-  const amount = plan.key === 'pest'
-    ? monthly ? PRICING.plans.pest.fromMonthly : PRICING.plans.pest.perVisit
-    : PRICING.addOns.mosquito.monthly;
-
+  const { perVisit, fromMonthly } = PRICING.plans.pest;
   return (
-    <span className={styles.priceGroup}>
-      <span className={styles.priceLine}>
-        {plan.key === 'pest' && monthly && <span className={styles.from}>From </span>}
-        <span className={styles.amount}>${amount}</span>
-        <span className={styles.unit}>/{monthly ? 'month' : 'visit'}</span>
-      </span>
-      <span className={styles.priceNote}>
-        {monthly ? `12-month agreement · ACH billing${plan.key === 'mosquito' ? ' · average-size yard' : ''}` : `${PRICING.plans.pest.visitsPerYear} visits a year · every other month`}
-      </span>
-    </span>
+    <div className={styles.priceGroup}>
+      {mode === 'monthly' ? (
+        <>
+          <span className={styles.priceLine}><span className={styles.from}>From </span><span className={styles.amount}>${fromMonthly}</span><span className={styles.unit}>/month by ACH</span></span>
+          <span className={styles.priceNote}>12-month agreement · or ${perVisit} per visit</span>
+        </>
+      ) : (
+        <>
+          <span className={styles.priceLine}><span className={styles.amount}>${perVisit}</span><span className={styles.unit}>/visit, every other month</span></span>
+          <span className={styles.priceNote}>Or from ${fromMonthly}/month by ACH · 12-month agreement</span>
+        </>
+      )}
+    </div>
   );
 }
 
-function PlanContent({ plan, mode }: { plan: Plan; mode: BillingMode }) {
+function PlanTerms({ plan }: { plan: PlanKey }) {
+  if (plan === 'termite') {
+    return (
+      <p className={styles.planNote}>
+        Up to $1,000,000 in termite damage repair coverage provided by EnviroCare on qualifying homes,
+        subject to inspection and approval and subject to the terms of the agreement.
+        Real estate WDO letters are a separate paid service.
+      </p>
+    );
+  }
+  if (plan === 'pest') return <p className={styles.planNote}>{initialServiceNote()}</p>;
   return (
-    <div className={styles.planContent}>
-      <ul className={styles.features}>
-        {plan.bullets.map(bullet => (
-          <li key={bullet}><span className={styles.check} aria-hidden="true">✓</span><span>{bullet}</span></li>
-        ))}
-      </ul>
-
-      {plan.key === 'termite' ? (
-        <p className={styles.coverage}>
-          Up to $1,000,000 in termite damage repair coverage provided by EnviroCare on qualifying homes,
-          subject to inspection and approval and subject to the terms of the agreement.
-        </p>
-      ) : plan.key === 'pest' ? (
-        <p className={styles.planNote}>{initialServiceNote('pest')}</p>
-      ) : (
-        <p className={styles.planNote}>
-          For an average-size yard; firm price after a free inspection. No startup fee.
-          {mode === 'monthly' && <> ${PRICING.addOns.mosquito.monthlyWithPestOnly}/month only when paired with pest control.</>}
-        </p>
-      )}
-
-      <Link href="/quote" className={styles.planCta} prefetch={false}>
-        {plan.cta}<span aria-hidden="true">↗</span>
-      </Link>
-    </div>
+    <p className={styles.planNote}>
+      Firm price after a free inspection. No startup fee. ACH spreads the season&apos;s cost over 12 monthly payments.
+      {' '}${PRICING.addOns.mosquito.monthlyWithPestOnly}/month only when paired with pest control.
+    </p>
   );
 }
 
@@ -150,68 +141,45 @@ export default function HomepagePricing() {
     <section className={styles.section} id="services-pricing" aria-labelledby="homepage-pricing-title">
       <div className={styles.inner}>
         <div className={styles.intro}>
-          <div>
-            <p className={styles.eyebrow}>Services &amp; pricing</p>
-            <h2 className={`${styles.heading} ec-section-h2`} id="homepage-pricing-title">Protection that fits your home.</h2>
-            <p className={styles.lead}>Compare your options, see what is included, and choose where to start.</p>
-          </div>
+          <h2 className={`${styles.heading} ec-section-h2`} id="homepage-pricing-title">Services &amp; pricing</h2>
           <div className={styles.billing}>
             <div className={styles.toggle} role="group" aria-label="Pricing display">
               <button type="button" aria-pressed={mode === 'perservice'} onClick={() => setMode('perservice')}>Per Service</button>
               <button type="button" aria-pressed={mode === 'monthly'} onClick={() => setMode('monthly')}>Monthly ACH</button>
             </div>
-            <p className={styles.billingNote}>
-              {mode === 'perservice' ? 'Pest control billed at each scheduled visit.' : 'Equal, averaged monthly payments.'}
-            </p>
           </div>
         </div>
 
-        {/* Native disclosures keep the complete plan copy in the initial HTML and
-            work before hydration. The desktop view is a static comparison grid;
-            CSS exposes only one view, avoiding viewport-driven layout changes. */}
-        <div className={styles.mobileList}>
+        <div className={styles.cardGrid}>
           {PLANS.map(plan => (
-            <details key={plan.key} name="homepage-service-plans" className={styles.mobileCard}>
-              <summary className={styles.summary}>
-                <span className={styles.summaryTop}>
-                  <span className={styles.mobileName}>{plan.name}</span>
-                  <span className={styles.disclosure} aria-hidden="true">+</span>
-                </span>
-                <PlanPrice plan={plan} mode={mode} />
-              </summary>
-              <PlanContent plan={plan} mode={mode} />
-            </details>
-          ))}
-        </div>
-
-        <div className={styles.desktopGrid}>
-          {PLANS.map((plan, index) => (
-            <article key={plan.key} className={styles.desktopCard} aria-labelledby={`homepage-plan-${plan.key}`}>
-              <div className={styles.cardHeading}>
-                <span className={styles.planNumber} aria-hidden="true">0{index + 1}</span>
-                <h3 className={styles.planName} id={`homepage-plan-${plan.key}`}>{plan.name}</h3>
-                <p className={styles.planDescription}>{plan.description}</p>
-                <PlanPrice plan={plan} mode={mode} />
-              </div>
-              <PlanContent plan={plan} mode={mode} />
+            <article key={plan.key} className={styles.card} aria-labelledby={`homepage-plan-${plan.key}`}>
+              <h3 className={styles.planName} id={`homepage-plan-${plan.key}`}><Link href={plan.href} prefetch={false}>{plan.name}</Link></h3>
+              <PlanPrice plan={plan.key} mode={mode} />
+              <ul className={styles.features}>
+                {plan.bullets.map(bullet => (
+                  <li key={bullet}><span className={styles.check} aria-hidden="true">✓</span><span>{bullet}</span></li>
+                ))}
+              </ul>
+              <PlanTerms plan={plan.key} />
+              <Link href={`/quote?service=${plan.key}`} className={styles.planCta} prefetch={false}>
+                {plan.cta}<span aria-hidden="true">→</span>
+              </Link>
             </article>
           ))}
         </div>
 
         <div className={styles.bundle}>
           <div className={styles.bundleCopy}>
-            <p className={styles.bundleEyebrow}>Pest + Mosquito</p>
-            <h3>One home. One monthly bill.</h3>
-            <p>Year-round pest control and seasonal mosquito service on one invoice.</p>
-            <p className={styles.bundleInitial}>{initialServiceNote('pestMosquito')}</p>
+            <h3>Pest + Mosquito</h3>
+            <p>Year-round pest control and seasonal mosquito service on one monthly bill. The initial pest service fee above applies.</p>
           </div>
           <div className={styles.bundleAction}>
             <p className={styles.bundlePrice}>From <strong>${PRICING.plans.pestMosquito.fromMonthly}</strong><span>/month by ACH</span></p>
-            <Link href="/quote" className={styles.bundleCta} prefetch={false}>Get a bundle quote<span aria-hidden="true">↗</span></Link>
+            <Link href="/quote?service=pest-mosquito" className={styles.bundleCta} prefetch={false}>Get a bundle quote<span aria-hidden="true">→</span></Link>
           </div>
         </div>
 
-        <p className={styles.achTerms}>{ACH_TERMS}</p>
+        <p className={styles.achTerms}>{ACH_TERMS} We use EPA-registered products and apply them per label directions.</p>
         <div className={styles.moreServices}>
           <div className={styles.serviceRow}>
             <span className={styles.serviceLabel}>Additional home services</span>
