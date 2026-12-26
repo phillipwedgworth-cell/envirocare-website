@@ -4,9 +4,12 @@
 // Why this exists (2026-11-26): BrightLocal's AI Insights for the Alabaster
 // location (run Oct 24 2026) listed these routes as under-linked — reachable
 // only from the footer and /service-areas, never from the homepage or the nav.
-// The homepage section and the header's "Local Services" menu both read this
-// list, so a new combo page only needs adding here (and to COMBO_SLUGS in
-// app/sitemap.ts) to be linked everywhere it should be.
+// 2026-12-26 (Phillip: "i dont like all this"): the full list came out of the
+// menu, homepage and footer. components/shared/LocalServicesRow.tsx now shows
+// each city its own links from this list, the statewide service pages link them
+// through nearYou in data/services.ts, and /service-areas is the complete list.
+// A new combo page needs adding here, to COMBO_SLUGS in app/sitemap.ts, to
+// /service-areas, and to nearYou.
 //
 // Anchor format: "{Service} in {City}, AL" — the same wording as the page title.
 // Every href must be an existing app/<slug>/page.tsx route.

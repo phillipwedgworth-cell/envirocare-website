@@ -32,6 +32,7 @@ import ScheduleRequest from '@/components/ScheduleRequest';
 
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
 import { termiteLinkForCity } from '@/lib/termite-pages';
+import LocalServicesRow from '@/components/shared/LocalServicesRow';
 /**
  * The eight hero scenes below were drawn WHITE-ON-DARK for a deep-green panel.
  * The panel is cream now (see .city-art-box), so every shape is re-tinted once,
@@ -419,6 +420,8 @@ export default function CityPage({ slug }: { slug: string }) {
       <CityDepth city={city} />
 
       <LocalExamples slug={city.slug} cityName={city.name} officeName={city.officeName} />
+
+      <LocalServicesRow city={city.name} />
 
       <section className="office-cta">
         <div className="office-cta-inner">

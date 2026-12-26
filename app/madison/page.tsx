@@ -18,6 +18,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EmojiIcon } from "@/components/shared/PestIcon";
 import LocalExamples from "@/components/shared/LocalExamples";
+import LocalServicesRow from "@/components/shared/LocalServicesRow";
 import { breadcrumbList } from '@/lib/seo/breadcrumbs';
 
 export const metadata: Metadata = {
@@ -724,6 +725,8 @@ export default function MadisonPage() {
       </section>
 
       {/* ── FINAL CTA ── */}
+      <LocalServicesRow city="Madison" />
+
       <section style={{
         background: `linear-gradient(135deg, ${D} 0%, #0b5a23 100%)`,
         color: "#fff",
