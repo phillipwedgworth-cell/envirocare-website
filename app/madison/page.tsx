@@ -395,7 +395,7 @@ export default function MadisonPage() {
                 "8 seasonal treatments",
                 "Barrier spray targets adults & breeding sites",
                 "Add tick/chigger coverage: $65/month",
-                "No year-round contract",
+                "Equal monthly ACH payments across the year",
                 "Treatments use EPA-registered products",
               ],
               cta: "/madison-mosquito-control",
