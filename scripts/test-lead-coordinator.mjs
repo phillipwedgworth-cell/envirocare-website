@@ -128,4 +128,15 @@ eq(responseMinutes({ ...base }), null, 'no recorded contact is not a fast respon
   eq(overdueAlertDecision(first.next, [], day).send, false, 'nothing overdue sends nothing');
 }
 
+// ── logs hold counts only; the morning report still reaches a person ───────
+{
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync('agents/lead-coordinator.mjs', 'utf8');
+  const logs = src.split('\n').filter((x) => /console\.(log|warn|error|info)\(/.test(x));
+  ok(logs.length > 0, 'the check found the log lines it guards');
+  ok(!logs.some((x) => /report\.text|name\(|phone|JSON\.stringify/.test(x)), 'logs hold counts only');
+  ok(/if \(isMorningRun\(\)\) \{\s*emailed = await sendEmail/.test(src), 'the morning report is still emailed');
+  ok(/else if \(ctx\.errors\.length\) \{\s*emailed = await sendEmail/.test(src), 'errors on later runs still reach a person');
+}
+
 console.log(`✓ lead coordinator: ${n} checks — Sameday parse (inbound + outbound), alerts, kind, deadlines (DST/weekend), status rules, flags`);

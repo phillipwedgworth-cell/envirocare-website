@@ -16,8 +16,10 @@
 // (lib/leads/core.ts, data/lead-owners.ts). A booking is "verified" only when the
 // Fieldster record is found, never because someone said so.
 //
-// Runs: .github/workflows/lead-coordinator.yml (weekdays). Full report on the
-// morning run; the midday/afternoon runs email only when something is overdue.
+// Runs: .github/workflows/lead-coordinator.yml (weekdays).
+// The morning run emails the full report. The midday and afternoon runs only email
+// when a run has errors (2026-12-26, Phillip: fewer repeat emails, keep the info).
+// LEAD_REPORT_EMAIL=all brings back the midday/afternoon overdue alerts.
 
 import { supabase, logAgentRun } from './lib/supabase.mjs';
 import { sendEmail } from './lib/notify.mjs';
@@ -29,6 +31,7 @@ import { officeForZip, isInServiceArea } from '../data/zip-to-office.ts';
 
 const AGENT = 'lead-coordinator';
 const MODE = process.env.LEAD_REPORT_MODE || 'auto';         // full | overdue-only | auto
+const REPEAT_ALERTS = process.env.LEAD_REPORT_EMAIL === 'all'; // off unless set, see above
 // Leads that arrived before the coordinator went live have no recorded outcome.
 // They are counted once as backlog, never flagged as overdue.
 const START = new Date(process.env.LEAD_COORDINATOR_START || '2026-10-06T00:00:00-05:00');
@@ -229,12 +232,15 @@ async function main() {
   ctx.samedayRecent = leads.some((l) => l.source === 'sameday' && Date.now() - new Date(l.received_at || l.created_at) < 3 * 86_400_000);
 
   const report = buildReport(leads, ctx);
-  console.log(report.text);
+  // Counts only. Details belong in the email, the leads table and /lead-desk.
+  console.log(`lead-coordinator: ${leads.length} read, ${ctx.assigned} assigned, ${report.overdue} overdue, ${report.flagged} flagged, ${ctx.errors.length} error(s). Details: Supabase leads table and /lead-desk.`);
 
   let emailed = false;
   if (isMorningRun()) {
     emailed = await sendEmail(`${report.overdue ? '⚠️' : '✅'} Leads: ${report.overdue} overdue · ${report.flagged} need attention · ${report.last7} this week`, report.text);
-  } else if (report.overdue > 0) {
+  } else if (ctx.errors.length) {
+    emailed = await sendEmail(`⚠️ Lead Coordinator: ${ctx.errors.length} error(s)`, report.text);
+  } else if (REPEAT_ALERTS && report.overdue > 0) {
     // A-4: one alert per Central day unless the overdue list changed (dedupe in agent_state).
     const ctDay = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
     const prev = await stateGet('lead-coordinator:overdue-alert').catch(() => null);
@@ -249,7 +255,7 @@ async function main() {
   const status = ctx.errors.length ? 'partial' : 'ok';
   await logAgentRun(AGENT, status, {
     mode: isMorningRun() ? 'full' : 'overdue-only', ct: ctNow(), leads: leads.length, assigned: ctx.assigned,
-    overdue: report.overdue, flagged: report.flagged, fieldster: ctx.verify, emailed, alert_gate: ctx.alertGate ?? null, errors: ctx.errors.slice(0, 5),
+    overdue: report.overdue, flagged: report.flagged, fieldster: ctx.verify, emailed, repeat_alerts: REPEAT_ALERTS, alert_gate: ctx.alertGate ?? null, errors: ctx.errors.slice(0, 5),
   });
 }
 
