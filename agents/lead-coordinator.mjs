@@ -17,14 +17,14 @@
 // Fieldster record is found, never because someone said so.
 //
 // Runs: .github/workflows/lead-coordinator.yml (weekdays).
-// The morning run emails the full report. The midday and afternoon runs only email
+// The first run each weekday emails the full report. Later runs that day only email
 // when a run has errors (2026-12-26, Phillip: fewer repeat emails, keep the info).
 // LEAD_REPORT_EMAIL=all brings back the midday/afternoon overdue alerts.
 
 import { supabase, logAgentRun } from './lib/supabase.mjs';
 import { sendEmail } from './lib/notify.mjs';
 import { stateGet, stateSet } from './lib/kv.mjs';
-import { overdueAlertDecision } from './lib/alert-dedupe.mjs';
+import { overdueAlertDecision, dailyReportDecision } from './lib/alert-dedupe.mjs';
 import { callbackDue, classifyInquiry, digitsOnly, flagsFor, responseMinutes, SLA_MIN_IN_HOURS, OPEN_STATUSES } from '../lib/leads/core.ts';
 import { ownerFor, isPlaceholderOwner } from '../data/lead-owners.ts';
 import { officeForZip, isInServiceArea } from '../data/zip-to-office.ts';
@@ -44,11 +44,15 @@ const ct = (s) => (s ? new Date(s).toLocaleString('en-US', { timeZone: 'America/
 const name = (l) => `${l.first_name ?? ''} ${l.last_name ?? ''}`.trim() || 'Unknown caller';
 const phone = (d) => (d && d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d || '—');
 
-function isMorningRun() {
-  if (MODE === 'full') return true;
-  if (MODE === 'overdue-only') return false;
-  const h = Number(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hour12: false }));
-  return h < 10;
+// GitHub often starts scheduled runs hours late (every weekday Dec 17-25 2026 the first run
+// began after noon), so "is it before 10 AM" sent no report at all on those days. The first run
+// on each Central weekday sends the full report, whatever the hour; dailyReportDecision keeps
+// it to one. A run between midnight and 5 AM is a late run from the day before: it stays quiet.
+async function shouldSendReport() {
+  if (MODE === 'full') return { send: true, reason: 'manual' };
+  if (MODE === 'overdue-only') return { send: false, reason: 'overdue-only' };
+  const prev = await stateGet('lead-coordinator:daily-report').catch(() => null);
+  return dailyReportDecision(prev, new Date());
 }
 
 // ── 1. Assign ────────────────────────────────────────────────────────────────
@@ -236,8 +240,11 @@ async function main() {
   console.log(`lead-coordinator: ${leads.length} read, ${ctx.assigned} assigned, ${report.overdue} overdue, ${report.flagged} flagged, ${ctx.errors.length} error(s). Details: Supabase leads table and /lead-desk.`);
 
   let emailed = false;
-  if (isMorningRun()) {
+  const daily = await shouldSendReport();
+  if (daily.send) {
     emailed = await sendEmail(`${report.overdue ? '⚠️' : '✅'} Leads: ${report.overdue} overdue · ${report.flagged} need attention · ${report.last7} this week`, report.text);
+    // Stored only once Resend accepts it, so a failed send is retried by the next run.
+    if (emailed && daily.next) await stateSet('lead-coordinator:daily-report', daily.next).catch(() => {});
   } else if (ctx.errors.length) {
     emailed = await sendEmail(`⚠️ Lead Coordinator: ${ctx.errors.length} error(s)`, report.text);
   } else if (REPEAT_ALERTS && report.overdue > 0) {
@@ -254,13 +261,13 @@ async function main() {
 
   const status = ctx.errors.length ? 'partial' : 'ok';
   await logAgentRun(AGENT, status, {
-    mode: isMorningRun() ? 'full' : 'overdue-only', ct: ctNow(), leads: leads.length, assigned: ctx.assigned,
+    mode: daily.send ? 'full' : 'quiet', report_gate: daily.reason, ct: ctNow(), leads: leads.length, assigned: ctx.assigned,
     overdue: report.overdue, flagged: report.flagged, fieldster: ctx.verify, emailed, repeat_alerts: REPEAT_ALERTS, alert_gate: ctx.alertGate ?? null, errors: ctx.errors.slice(0, 5),
   });
 }
 
 main().catch(async (e) => {
-  console.error(e);
+  console.error(e?.message ?? 'unknown error');
   await logAgentRun(AGENT, 'failed', { error: String(e?.message ?? e) });
   process.exit(1);
 });

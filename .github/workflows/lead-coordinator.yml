@@ -1,7 +1,7 @@
 name: Lead Coordinator
 # Every inquiry: one owner, a deadline, a verified outcome. agents/lead-coordinator.mjs
-# Weekdays. The 13:35 UTC run emails the full report (8:35 CDT / 7:35 CST);
-# 17:35 and 21:35 UTC assign and verify, and email only if a run has errors.
+# Weekdays. The first run each Central weekday emails the full report, however late GitHub
+# starts it. Later runs assign and verify, and email only if a run has errors.
 on:
   schedule:
     - cron: '35 13 * * 1-5'

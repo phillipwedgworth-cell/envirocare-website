@@ -9,7 +9,7 @@ import {
   validateStatusChange, flagsFor, responseMinutes, digitsOnly, alertsFor, autoOutcome,
 } from '../lib/leads/core.ts';
 import { ownerFor } from '../data/lead-owners.ts';
-import { overdueAlertDecision } from '../agents/lib/alert-dedupe.mjs';
+import { overdueAlertDecision, dailyReportDecision } from '../agents/lib/alert-dedupe.mjs';
 
 let n = 0;
 const ok = (cond, msg) => { assert.ok(cond, msg); n++; };
@@ -128,6 +128,19 @@ eq(responseMinutes({ ...base }), null, 'no recorded contact is not a fast respon
   eq(overdueAlertDecision(first.next, [], day).send, false, 'nothing overdue sends nothing');
 }
 
+// ── one full report per weekday, on the first run, however late GitHub is ──
+{
+  const at = (iso) => new Date(iso);
+  const late = dailyReportDecision({ day: '2026-12-22' }, at('2026-12-23T19:10:00Z'));
+  eq(late.send, true, 'THE DEFECT: a first run at 1:10 PM Central still sends the report');
+  eq(late.next.day, '2026-12-23', 'the Central day is stored');
+  eq(dailyReportDecision(late.next, at('2026-12-23T22:00:00Z')).send, false, 'a second run that day does not');
+  eq(dailyReportDecision(late.next, at('2026-12-24T06:44:00Z')).send, false, 'a 12:44 AM run is the day before running late');
+  eq(dailyReportDecision(late.next, at('2026-12-24T13:36:00Z')).send, true, 'the next morning sends again');
+  eq(dailyReportDecision(null, at('2026-12-26T18:00:00Z')).send, false, 'Saturday is quiet');
+  eq(dailyReportDecision(null, at('2026-07-06T13:36:00Z')).send, true, 'first ever run sends, daylight time too');
+}
+
 // ── logs hold counts only; the morning report still reaches a person ───────
 {
   const { readFileSync } = await import('node:fs');
@@ -135,7 +148,7 @@ eq(responseMinutes({ ...base }), null, 'no recorded contact is not a fast respon
   const logs = src.split('\n').filter((x) => /console\.(log|warn|error|info)\(/.test(x));
   ok(logs.length > 0, 'the check found the log lines it guards');
   ok(!logs.some((x) => /report\.text|name\(|phone|JSON\.stringify/.test(x)), 'logs hold counts only');
-  ok(/if \(isMorningRun\(\)\) \{\s*emailed = await sendEmail/.test(src), 'the morning report is still emailed');
+  ok(/if \(daily\.send\) \{\s*emailed = await sendEmail/.test(src), 'the daily report is still emailed');
   ok(/else if \(ctx\.errors\.length\) \{\s*emailed = await sendEmail/.test(src), 'errors on later runs still reach a person');
 }
 
