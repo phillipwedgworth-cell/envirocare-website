@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Check, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowDown, ArrowRight, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import HomepagePricing from '@/components/home/HomepagePricing';
 import HomepageZipFinder from '@/components/home/HomepageZipFinder';
 import { OFFICES, type OfficeId } from '@/data/offices';
@@ -15,13 +15,6 @@ const localOffices: { id: OfficeId; href: string }[] = [
   { id: 'birmingham', href: '/alabaster' },
   { id: 'huntsville', href: '/huntsville' },
   { id: 'lake-martin', href: '/alexander-city' },
-];
-const serviceLinks = [
-  ['Pest control', '/services/pest-control'], ['Termite protection', '/services/termite-control'],
-  ['Mosquito control', '/services/mosquito'], ['Tick control', '/services/tick-control'],
-  ['Fire ant control', '/services/fire-ant'], ['Flea control', '/services/flea'],
-  ['Commercial pest control', '/services/commercial'], ['Real estate / WDO letters', '/services/wdo-letters'],
-  ['Builder pre-treatment', '/builders'],
 ];
 // Retain the existing crawlable service-area destinations.
 const popularAreas = [
@@ -47,17 +40,18 @@ export default function Homepage() {
       <section className={styles.hero} aria-labelledby="home-heading">
         <div className={`${styles.container} ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Alabama pest, termite &amp; mosquito control</p>
-            <h1 id="home-heading">Alabama pest protection for <span>the home you love.</span></h1>
-            <p className={`${styles.heroIntro} ec-hero-sub`}>Your home. Your yard. One familiar local team. EnviroCare Pest Services is a fourth-generation Alabama family company providing pest, termite and mosquito care from offices in Birmingham, Alabaster, Huntsville and Alexander City / Lake Martin.</p>
+            <h1 id="home-heading">Alabama Pest, Termite &amp; Mosquito Control</h1>
+            <p className={`${styles.heroIntro} ec-hero-sub`}>EnviroCare Pest Services serves Birmingham, Alabaster, Huntsville and Alexander City / Lake Martin. The Wedgworth family has worked in Alabama pest control since 1958, spanning four generations.</p>
             <div className={styles.heroActions}>
-              <Link href="/quote" className={styles.primaryButton}>Get a free quote <ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link href="/quote" className={styles.primaryButton}>Get a Free Quote <ArrowRight size={18} aria-hidden="true" /></Link>
               <a href={mainOffice.phoneHref} className={styles.callButton} aria-label={`Call EnviroCare at ${mainOffice.phone}`}>
                 <Phone size={18} aria-hidden="true" /><span className={styles.mobileCall}>Call</span><span className={styles.desktopCall}>{mainOffice.phone}</span>
               </a>
             </div>
-            <p className={styles.heroProof}><ShieldCheck size={18} aria-hidden="true" />Licensed in Alabama <span aria-hidden="true">·</span> Family owned</p>
-            <a href="#home-plans" className={styles.exploreLink}>Explore services &amp; pricing <ArrowDown size={15} aria-hidden="true" /></a>
+            <div className={styles.heroMeta}>
+              <p className={styles.heroProof}><ShieldCheck size={18} aria-hidden="true" />Licensed in Alabama</p>
+              <a href="#home-plans" className={styles.exploreLink}>See services &amp; pricing <ArrowDown size={15} aria-hidden="true" /></a>
+            </div>
           </div>
           <figure className={styles.heroPhoto}>
             {/* Existing approved stock photograph; not an EnviroCare customer/job.
@@ -74,18 +68,12 @@ export default function Homepage() {
         </div>
       </section>
 
-      <nav className={styles.localBand} aria-label="Our local offices">
-        <div className={`${styles.container} ${styles.localBandInner}`}>
-          <span><MapPin size={17} aria-hidden="true" /> Local teams. Alabama roots.</span>
-          <div><Link href="/birmingham">Birmingham</Link><Link href="/alabaster">Alabaster</Link><Link href="/huntsville">Huntsville</Link><Link href="/alexander-city">Alexander City</Link></div>
-        </div>
-      </nav>
       <div id="home-plans" className={styles.anchorTarget}><HomepagePricing /></div>
 
       <section className={styles.reviewSection} aria-labelledby="home-reviews-heading">
         <div className={styles.container}>
           <div className={styles.sectionHead}>
-            <div><p className={styles.eyebrow}>The people behind the reviews</p><h2 id="home-reviews-heading">What our customers say.</h2></div>
+            <h2 id="home-reviews-heading">What our customers say.</h2>
             <Link href="/reviews" className={styles.textLink}>Read more reviews <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <div className={styles.reviewGrid}>{reviews.map(review => (
@@ -104,9 +92,8 @@ export default function Homepage() {
             <figcaption>The EnviroCare family team.</figcaption>
           </figure>
           <div className={styles.storyCopy}>
-            <p className={styles.eyebrow}>Our family. Your local team.</p>
-            <h2 id="home-story-heading">Four generations.<br /><span>Still family owned.</span></h2>
-            <p>Our family has been doing pest control in Alabama since 1958, with roots in Alexander City. Today, our local teams help care for homes across Central and North Alabama.</p>
+            <h2 id="home-story-heading">Four generations. <span>Alabama roots.</span></h2>
+            <p>The Wedgworth family&apos;s Alabama pest-control history began in Alexander City in 1958. Today, our local teams help care for homes across Central and North Alabama.</p>
             <p className={styles.storyQuote}>“No One Cares Like EnviroCare.”</p>
             <div className={styles.ownerRow}>
               <Image src="/kevin.jpg" alt="Kevin Wedgworth" width={52} height={52} sizes="52px" />
@@ -120,7 +107,7 @@ export default function Homepage() {
       <section className={styles.officeSection} aria-labelledby="home-offices-heading">
         <div className={styles.container}>
           <div className={styles.officeIntro}>
-            <div><p className={styles.eyebrow}>Four offices across Alabama</p><h2 id="home-offices-heading">Find your local team.</h2><p>Enter your ZIP code to find the office that serves your home.</p></div>
+            <h2 id="home-offices-heading">Find your local team.</h2>
             <HomepageZipFinder />
           </div>
           <div className={styles.officeGrid}>{localOffices.map(({ id, href }) => {
@@ -140,24 +127,12 @@ export default function Homepage() {
         </div>
       </section>
 
-      <section className={styles.serviceDirectory} aria-labelledby="home-services-heading">
-        <div className={styles.container}>
-          <div className={styles.sectionHead}>
-            <div><p className={styles.eyebrow}>One local company</p><h2 id="home-services-heading">Care for every corner.</h2></div>
-            <p>For your home, your business,<br className={styles.desktopBreak} /> and your next real-estate closing.</p>
-          </div>
-          <div className={styles.directoryGrid}>{serviceLinks.map(([name, href]) => (
-            <Link key={href} href={href}><Check size={17} aria-hidden="true" /><span>{name}</span><ArrowRight size={16} aria-hidden="true" /></Link>
-          ))}</div>
-        </div>
-      </section>
-
       <section className={styles.closingSection} aria-labelledby="home-close-heading">
         <div className={`${styles.container} ${styles.closingInner}`}>
-          <div><p className={styles.closingEyebrow}>Let’s take care of your home.</p><h2 id="home-close-heading">Good service starts<br />with a conversation.</h2></div>
+          <h2 id="home-close-heading">Ready to protect your home?</h2>
           <div className={styles.closingActions}>
-            <Link href="/quote" className={styles.primaryButton}>Get a free quote <ArrowRight size={18} aria-hidden="true" /></Link>
-            <a href={mainOffice.phoneHref}><Phone size={17} aria-hidden="true" /> {mainOffice.phone}</a>
+            <Link href="/quote" className={styles.primaryButton}>Get a Free Quote <ArrowRight size={18} aria-hidden="true" /></Link>
+            <a href={mainOffice.phoneHref}><Phone size={17} aria-hidden="true" /> Call Now: {mainOffice.phone}</a>
           </div>
         </div>
       </section>
