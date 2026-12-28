@@ -67,6 +67,12 @@ listLocalFalconGuardReports            → all locations still "Protected"
 (named biweekly, set to **weekly**, ~3,900/mo), *Birmingham - Weekly v2* (29 keywords,
 ~3,140/mo), *AI Visibility - Monthly*, *Huntsville v2*, *Lake Martin v2*.
 
+> **K9 note (2026-12-23):** for *AI Visibility - Monthly*, this Aug-9 line is **superseded** by the
+> 2026-10-11 decision. `8b7a79da2bc5e0c` "EnviroCare AI Visibility - Monthly (4 offices, 15kw)"
+> stays scheduled and is ingested via `LOCAL_FALCON_AI_CAMPAIGNS` in
+> `agents/lib/local-falcon-campaigns.mjs`. Do **not** pause it on the strength of this list.
+> Identify campaigns by key, never by name (K10).
+
 **Platform coverage:** Local Falcon supports `google, gaio, gemini, aimode, chatgpt,
 grok`. The gap tracker uses four — **`gemini` and `grok` are available and unused**
 (THE LIST item A14). Adding both costs ~2,340/mo. Only worth it if credits allow.
