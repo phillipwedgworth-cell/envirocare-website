@@ -128,7 +128,7 @@ function PlanTerms({ plan }: { plan: PlanKey }) {
   if (plan === 'pest') return <p className={styles.planNote}>{initialServiceNote()}</p>;
   return (
     <p className={styles.planNote}>
-      Firm price after a free inspection. No startup fee. ACH spreads the season&apos;s cost over 12 monthly payments.
+      Firm price after a free inspection. No startup fee. ACH spreads the cost evenly across the year.
       {' '}${PRICING.addOns.mosquito.monthlyWithPestOnly}/month only when paired with pest control.
     </p>
   );
