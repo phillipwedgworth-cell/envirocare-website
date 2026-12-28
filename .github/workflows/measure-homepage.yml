@@ -8,7 +8,7 @@ permissions:
   contents: read
 env:
   CONTROL: a888ccfe75e9de160196c4fe9e2d5620c4e5b3ce
-  CANDIDATE: 6de62ba0594ef888b2402a2074643ff944a74cec
+  CANDIDATE: 74fefa63b3f04bfbce336b6ec906d17fa2f0e065
   NEXT_TELEMETRY_DISABLED: "1"
 jobs:
   run:
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: ["checks", "lh mobile /", "lh desktop /", "lh mobile /birmingham", "lh mobile /huntsville", "lh mobile /birmingham-termite-control", "lh mobile /huntsville-termite-control"]
+        task: ["checks", "a11y", "lh mobile /", "lh desktop /", "lh mobile /birmingham", "lh mobile /huntsville", "lh mobile /birmingham-termite-control", "lh mobile /huntsville-termite-control"]
     steps:
       - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
@@ -42,4 +42,4 @@ jobs:
           for p in 3001 3002; do for i in $(seq 40); do curl -sf -o /dev/null localhost:$p/ && break; sleep 1; done; done
           cd ../tools
           set -- ${{ matrix.task }}
-          if [ "$1" = checks ]; then node checks.mjs; else node lh.mjs $2 $3; fi
+          if [ "$1" = checks ]; then node checks.mjs; elif [ "$1" = a11y ]; then for p in 3001 3002; do npx lighthouse http://localhost:$p/ --quiet --output=json --output-path=a.json --only-categories=accessibility,seo,best-practices --chrome-flags="--headless=new --no-sandbox"; node -e "const r=require('./a.json');console.log('RES a11y.$p',JSON.stringify({s:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])),fail:Object.values(r.audits).filter(a=>a.score!==null&&a.score<1).map(a=>[a.id,a.score])}))"; done; else node lh.mjs $2 $3; fi
