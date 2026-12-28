@@ -1,0 +1,45 @@
+name: Measure homepage (temporary)
+# Temporary branch, never merged. Builds the control and candidate commits on one
+# runner and compares them. Reads no secrets, submits no forms, writes nothing back.
+on:
+  push:
+    branches: [measure/homepage-phase2]
+permissions:
+  contents: read
+env:
+  CONTROL: a888ccfe75e9de160196c4fe9e2d5620c4e5b3ce
+  CANDIDATE: 6de62ba0594ef888b2402a2074643ff944a74cec
+  NEXT_TELEMETRY_DISABLED: "1"
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        task: ["checks", "lh mobile /", "lh desktop /", "lh mobile /birmingham", "lh mobile /huntsville", "lh mobile /birmingham-termite-control", "lh mobile /huntsville-termite-control"]
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Build both
+        run: |
+          git worktree add ../A $CONTROL && git worktree add ../B $CANDIDATE
+          (cd ../A && npm ci --no-audit --no-fund >/dev/null 2>&1)
+          cp -r ../A/node_modules ../B/node_modules
+          cmp ../A/package-lock.json ../B/package-lock.json
+          (cd ../A && npm run build > ../a.log 2>&1) & p1=$!
+          (cd ../B && npm run build > ../b.log 2>&1) & p2=$!
+          wait $p1 || { tail -40 ../a.log; exit 1; }
+          wait $p2 || { tail -40 ../b.log; exit 1; }
+          grep -E "^(┌|├) .* /( |$)" ../a.log ../b.log || true
+      - name: Tools
+        run: mkdir -p ../tools && cd ../tools && npm init -y >/dev/null && npm i --no-audit --no-fund playwright-core lighthouse >/dev/null 2>&1 && npm ls --depth=0 && google-chrome --version && cp $GITHUB_WORKSPACE/.measure/*.mjs .
+      - name: Measure
+        run: |
+          (cd ../A && npx next start -p 3001 > ../sa.log 2>&1 &) ; (cd ../B && npx next start -p 3002 > ../sb.log 2>&1 &)
+          for p in 3001 3002; do for i in $(seq 40); do curl -sf -o /dev/null localhost:$p/ && break; sleep 1; done; done
+          cd ../tools
+          set -- ${{ matrix.task }}
+          if [ "$1" = checks ]; then node checks.mjs; else node lh.mjs $2 $3; fi
