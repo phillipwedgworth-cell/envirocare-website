@@ -18,3 +18,18 @@ export function overdueAlertDecision(prev, ids, ctDay) {
   if (prev.fp !== fp) return { send: true, next, reason: "overdue list changed since the last alert" };
   return { send: false, next: prev, reason: "same overdue list already alerted today" };
 }
+
+/**
+ * One full report per Central weekday, on the first run that day.
+ * prev = { day } from the last report that was sent, or null. Pure: the caller stores `next`.
+ */
+export function dailyReportDecision(prev, now) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', hourCycle: 'h23',
+  }).formatToParts(now).map((p) => [p.type, p.value]));
+  const day = `${parts.year}-${parts.month}-${parts.day}`;
+  if (parts.weekday === 'Sat' || parts.weekday === 'Sun') return { send: false, reason: 'weekend', next: null };
+  if (Number(parts.hour) < 5) return { send: false, reason: 'late run from the day before', next: null };
+  if (prev && prev.day === day) return { send: false, reason: 'already sent today', next: null };
+  return { send: true, reason: 'first run of the day', next: { day } };
+}

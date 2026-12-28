@@ -26,7 +26,7 @@ const cfg: NeighborhoodConfig = {
   "parentCity": "Shelby County",
   "zipCodes": "35124",
   "heroTagline": "Indian Springs Village's family-owned pest, termite, and mosquito service",
-  "heroIntro": "Bi-monthly perimeter service, no-drilling Sentricon® termite protection, and seasonal Mosquito + Tick mosquito + tick treatment for every home on the ridge.",
+  "heroIntro": "Bi-monthly perimeter service, no-drilling Sentricon® termite protection, and seasonal Mosquito + Tick treatment for every home on the ridge.",
   "pressureHeadline": "Indian Springs Village's wooded ridge setting and large lot sizes drive serious mosquito, tick, and termite pressure year-round.",
   "pressureSubhead": "The six programs we run most on Indian Springs Village properties.",
   "pressureCards": [

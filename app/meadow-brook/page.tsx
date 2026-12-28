@@ -25,7 +25,7 @@ const cfg: NeighborhoodConfig = {
   "parentCity": "Hoover",
   "zipCodes": "35242",
   "heroTagline": "Meadow Brook's family-owned pest, termite, and mosquito service",
-  "heroIntro": "Bi-monthly perimeter service, no-drilling Sentricon® termite protection, and seasonal Mosquito + Tick mosquito + tick treatment for every Meadow Brook home along Highway 280 and the surrounding sections.",
+  "heroIntro": "Bi-monthly perimeter service, no-drilling Sentricon® termite protection, and seasonal Mosquito + Tick treatment for every Meadow Brook home along Highway 280 and the surrounding sections.",
   "pressureHeadline": "Meadow Brook's established neighborhoods and significant tree canopy drive consistent year-round pest pressure.",
   "pressureSubhead": "The six programs we run most on Meadow Brook properties.",
   "pressureCards": [

@@ -19,7 +19,7 @@ const cfg: NeighborhoodConfig = {
   "parentCity": "Hoover",
   "zipCodes": "35242",
   "heroTagline": "Brook Highland's family-owned pest, termite, and mosquito service",
-  "heroIntro": "Bi-monthly perimeter service, no-drilling Sentricon® termite protection, and seasonal Mosquito + Tick mosquito + tick treatment for every Brook Highland home — from the original sections to the newer custom areas.",
+  "heroIntro": "Bi-monthly perimeter service, no-drilling Sentricon® termite protection, and seasonal Mosquito + Tick treatment for every Brook Highland home — from the original sections to the newer custom areas.",
   "pressureHeadline": "Brook Highland's mix of mature wooded sections and newer custom lots creates a year-round pest pressure spectrum.",
   "pressureSubhead": "The six programs we run most on Brook Highland properties.",
   "pressureCards": [

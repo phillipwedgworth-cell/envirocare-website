@@ -18,6 +18,7 @@
 // ─────────────────────────────────────
 import type { Metadata } from "next";
 import Link from "next/link";
+import LocalServicesRow from "@/components/shared/LocalServicesRow";
 import PestIcon, { type PestIconName } from "@/components/shared/PestIcon";
 import LocalExamples from "@/components/shared/LocalExamples";
 import RefreshedContent from "@/components/RefreshedContent";
@@ -364,6 +365,8 @@ export default function BirminghamPage() {
             </div>
           </div>
         </section>
+
+        <LocalServicesRow city="Birmingham" />
 
         {/* Common pests — NeuronWriter term coverage for "pest control birmingham al" (added 2026-09-05).
             The page over-indexed on mosquito/tick and never said rodent, cockroach, wasp, infestation,

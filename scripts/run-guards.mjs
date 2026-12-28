@@ -15,7 +15,7 @@ const GUARDS = [
   "test:imagery", "test:zombies", "test:citynap", "test:cluster-office", "test:local-falcon", "test:spyfu", "test:neuronwriter", "test:editorial", "test:fieldster", "test:fleet-jobs", "test:earned-mentions", "test:seo-snapshot", "test:season", "test:watchdog-vercel", "test:nwqa-budget", "test:run-log", "test:run-status", "test:zip-routing", "test:service-area-directory",
   "test:breadcrumbs", "test:og", "test:brief", "test:leads", "test:lastmod", "test:lastmod-attribution", "test:tracking",
   "test:similarity", "test:page-refresh", "test:captivated-safety", "test:listings",
-  "test:site-critical", "test:contact-reliability", "test:api-auth", "test:lead-screen", "test:review-workflow",
+  "test:site-critical", "test:contact-reliability", "test:chat-leads", "test:api-auth", "test:lead-screen", "test:review-workflow",
   "test:lead-attribution", "test:repair-coverage", "test:local-termite", "test:service-guides", "test:competitor-alerts", "test:hand-drafts", "test:narrator-automerge", "test:collections-dnc",
 ];
 

@@ -78,7 +78,7 @@ const cfg: NeighborhoodConfig = {
     {"q":"What should I check if insects keep appearing in my Highland Lakes walkout basement?","a":"Note which side of the house gets wet after a storm. Outside, look at the downspout outlet, the bottom of the steps and the seal beneath the walkout door. Inside, photograph any wings or mud tubes before disturbing them. Tell us whether the sightings follow rain or continue through dry weather."},
     {
       "q": "How is pest pressure different in Highland Lakes than in the rest of 35242?",
-      "a": "Two things make Highland Lakes higher pressure: lake proximity (mosquitoes and the moisture chain that feeds them) and wooded perimeter / common areas (ticks, chiggers, and seasonal rodent migration). Most Highland Lakes homes do best on the Mosquito + Tick mosquito + tick plan rather than mosquito-only."
+      "a": "Two things make Highland Lakes higher pressure: lake proximity (mosquitoes and the moisture chain that feeds them) and wooded perimeter / common areas (ticks, chiggers, and seasonal rodent migration). Most Highland Lakes homes do best on the Mosquito + Tick plan rather than mosquito-only."
     },
     {
       "q": "Can you service homes with gate access?",

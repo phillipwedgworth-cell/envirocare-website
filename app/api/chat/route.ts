@@ -61,11 +61,11 @@ async function persistChatLead(
   messages: Message[],
   phone: string,
   lastReply: string,
-): Promise<void> {
+): Promise<boolean> {
   const sb = getSupabase();
   if (!sb) {
     console.error(`[chat] lead ${phone} NOT persisted: Supabase not configured`);
-    return;
+    return false;
   }
   try {
     const { error } = await sb.from("chat_sessions").insert({
@@ -75,12 +75,15 @@ async function persistChatLead(
       captured_phone: phone,
     });
     if (error) console.error(`[chat] lead ${phone} NOT persisted: ${error.message}`);
+    return !error;
   } catch (err) {
     console.error(`[chat] lead ${phone} NOT persisted:`, err);
+    return false;
   }
 }
 
-const PHONE_RE = /\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/;
+// The area code may be in parentheses: "(205) 555-0123" was never captured before 2026-12-25.
+const PHONE_RE = /(?:\(\d{3}\)\s?|\b(?:1[-.\s]?)?\d{3}[-.\s]?)\d{3}[-.\s]?\d{4}\b/;
 const LOG_KEY = "chatbot:conversations";
 const LOG_CAP = 500;
 
@@ -282,47 +285,54 @@ export async function POST(req: NextRequest) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30_000);
 
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": process.env.ANTHROPIC_API_KEY || "",
-        "anthropic-version": "2023-06-01",
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
-        model: "claude-sonnet-4-6",
-        max_tokens: 400,
-        system: systemBlocks,
-        messages: messages.slice(-12),
-      }),
-    });
-    clearTimeout(timeout);
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Claude API error:", errorText);
-      // Return 200 with a friendly fallback so the widget shows it
-      return NextResponse.json({
-        message:
-          "Sorry — I'm having a hiccup. Please call (205) 940-6360 and a real person will answer.",
+    // If the AI is down, over its limit or slow, keep going: the lead capture below
+    // must still run. It used to be skipped, so a visitor's number was lost
+    // (found 2026-12-25, when the Anthropic account hit its monthly limit).
+    let aiFailed = false;
+    let assistantMessage = "Sorry — I'm having a hiccup. Please call (205) 940-6360 and we'll help you directly.";
+    let cacheRead = 0;
+    let cacheWrite = 0;
+    try {
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": process.env.ANTHROPIC_API_KEY || "",
+          "anthropic-version": "2023-06-01",
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          model: "claude-sonnet-4-6",
+          max_tokens: 400,
+          system: systemBlocks,
+          messages: messages.slice(-12),
+        }),
       });
-    }
+      if (!response.ok) {
+        aiFailed = true;
+        console.error("Claude API error:", await response.text());
+      } else {
+        const data = await response.json();
+        assistantMessage =
+          data.content?.[0]?.text ||
+          "Sorry — I had trouble with that one. Please call (205) 940-6360 and we'll help you directly.";
 
-    const data = await response.json();
-    const assistantMessage: string =
-      data.content?.[0]?.text ||
-      "Sorry — I had trouble with that one. Please call (205) 940-6360 and we'll help you directly.";
-
-    // Cache visibility — confirm caching is hitting (Vercel → Logs).
-    // read = re-used at 0.1x · write = cached this turn at 1.25x.
-    const usage = data.usage ?? {};
-    const cacheRead = usage.cache_read_input_tokens ?? 0;
-    const cacheWrite = usage.cache_creation_input_tokens ?? 0;
-    if (cacheRead || cacheWrite) {
-      console.log(
-        `[chat] cache read=${cacheRead} write=${cacheWrite} input=${usage.input_tokens ?? 0} output=${usage.output_tokens ?? 0}`,
-      );
+        // Cache visibility — confirm caching is hitting (Vercel → Logs).
+        // read = re-used at 0.1x · write = cached this turn at 1.25x.
+        const usage = data.usage ?? {};
+        cacheRead = usage.cache_read_input_tokens ?? 0;
+        cacheWrite = usage.cache_creation_input_tokens ?? 0;
+        if (cacheRead || cacheWrite) {
+          console.log(
+            `[chat] cache read=${cacheRead} write=${cacheWrite} input=${usage.input_tokens ?? 0} output=${usage.output_tokens ?? 0}`,
+          );
+        }
+      }
+    } catch (error) {
+      aiFailed = true;
+      console.error("Claude API error:", error);
+    } finally {
+      clearTimeout(timeout);
     }
 
     // Lead capture: if the user's last message contains a phone number, alert
@@ -335,8 +345,7 @@ export async function POST(req: NextRequest) {
     //       template references, so the text stops showing raw {{placeholders}}.
     const lastUserMsg: Message | undefined = messages[messages.length - 1];
     if (lastUserMsg?.role === "user" && typeof lastUserMsg.content === "string") {
-      const phoneRegex = /\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/;
-      const phoneMatch = lastUserMsg.content.match(phoneRegex);
+      const phoneMatch = lastUserMsg.content.match(PHONE_RE);
       if (phoneMatch) {
         const transcript = (messages as Message[])
           .map((m) => `${m.role.toUpperCase()}: ${m.content}`)
@@ -364,12 +373,16 @@ export async function POST(req: NextRequest) {
         // hundred milliseconds is worth never losing a customer again.
         // The widget does not send a conversation id (the route parses only
         // `messages`), so mint one per captured callback: one row per lead.
-        await persistChatLead(
+        const leadSaved = await persistChatLead(
           globalThis.crypto.randomUUID(),
           messages as Message[],
           phone,
           message,
         );
+        if (aiFailed && leadSaved) {
+          assistantMessage =
+            "I'm having trouble chatting right now, but I saved your number for our team. If it can't wait, please call (205) 940-6360.";
+        }
 
         // (1) Direct email — Phillip + service (floor), plus any NOTIFY_EMAIL extras.
         if (process.env.RESEND_API_KEY) {
