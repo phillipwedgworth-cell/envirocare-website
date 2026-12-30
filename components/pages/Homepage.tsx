@@ -41,7 +41,7 @@ export default function Homepage() {
         <div className={`${styles.container} ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
             <h1 id="home-heading">Alabama Pest, Termite &amp; Mosquito Control</h1>
-            <p className={`${styles.heroIntro} ec-hero-sub`}>EnviroCare Pest Services serves Birmingham, Alabaster, Huntsville and Alexander City / Lake Martin. The Wedgworth family has worked in Alabama pest control since 1958, spanning four generations.</p>
+            <p className={`${styles.heroIntro} ec-hero-sub`}>EnviroCare Pest Services serves Birmingham, Alabaster, Huntsville and Alexander City / Lake Martin. The Wedgworth family has been doing pest control in Alabama since 1958, spanning four generations.</p>
             <div className={styles.heroActions}>
               <Link href="/quote" className={styles.primaryButton}>Get a Free Quote <ArrowRight size={18} aria-hidden="true" /></Link>
               <a href={mainOffice.phoneHref} className={styles.callButton} aria-label={`Call EnviroCare at ${mainOffice.phone}`}>
