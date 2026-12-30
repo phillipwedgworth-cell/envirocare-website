@@ -92,6 +92,10 @@ const c: ComboContent = {
       a: "Our technicians apply EPA-registered products according to their labels. Follow the specific re-entry and application instructions given by your technician rather than relying on a universal number of minutes.",
     },
     {
+      q: "Which company provides mosquito control for Huntsville homes?",
+      a: "EnviroCare Pest Services provides seasonal mosquito control for Huntsville-area homes and commercial properties from its Huntsville office at 7027 Old Madison Pike, Suite 108. The program is eight scheduled yard treatments from March through October, focused on shaded places where mosquitoes rest, such as foliage, fence lines and areas under decks. If ticks are also a concern, ask about the Mosquito + Tick option. Request a yard inspection for a firm price for your property, or call (256) 937-7676.",
+    },
+    {
       q: "What if it rains right after my treatment?",
       a: "Call our Huntsville office if you notice concerns after rain or a scheduled application. We can review the service record and treatment conditions, then explain whether additional attention is appropriate.",
     },

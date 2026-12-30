@@ -14,7 +14,11 @@
 // Anchor format: "{Service} in {City}, AL" — the same wording as the page title.
 // Every href must be an existing app/<slug>/page.tsx route.
 
-export type LocalServiceLink = { label: string; href: string };
+// skipInCityRow: leave this link out of the city's short row. Used where the row
+// would show "Pest Control" and "Exterminator" side by side as the same choice.
+// The page must still have a body link elsewhere (here: /madison-pest-control and
+// /service-areas).
+export type LocalServiceLink = { label: string; href: string; skipInCityRow?: boolean };
 export type LocalServiceGroup = { city: string; links: LocalServiceLink[] };
 
 export const LOCAL_SERVICE_GROUPS: LocalServiceGroup[] = [
@@ -49,7 +53,7 @@ export const LOCAL_SERVICE_GROUPS: LocalServiceGroup[] = [
       { label: 'Pest Control in Madison, AL', href: '/madison-pest-control' },
       { label: 'Termite Control in Madison, AL', href: '/madison-termite-control' },
       { label: 'Mosquito Control in Madison, AL', href: '/madison-mosquito-control' },
-      { label: 'Exterminator in Madison, AL', href: '/madison-exterminator' },
+      { label: 'Exterminator in Madison, AL', href: '/madison-exterminator', skipInCityRow: true },
       { label: 'Commercial Pest Control in Madison, AL', href: '/madison-commercial-pest-control' },
     ],
   },
