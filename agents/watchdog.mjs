@@ -137,6 +137,35 @@ async function anthropicCapCheck(lines, problems) {
   } catch (e) { lines.push(`anthropic skipped — ${e.message}`); }
 }
 
+// fleet-jobs-sync logs 'ok' even when Fieldster detail calls fail, on purpose:
+// the chemical checks and tech stops need an 'ok' row to run
+// (app/api/fleet/jobs/route.ts). It writes "HIGH DETAIL ERRORS" into its output
+// instead — but nothing read that text, so 12-21 to 12-30 (Josh 13/13, Kaleb
+// 11/12, Zane 6/6 unreadable) never reached this email. Read the latest row's
+// output; the status stays as the sync wrote it.
+export function fleetDetailFinding(row) {
+  const out = String(row?.output ?? '');
+  const i = out.indexOf('HIGH DETAIL ERRORS');
+  if (i < 0) return null;
+  const day = out.slice(0, 10);
+  const end = out.indexOf(';', i);
+  return `WARN     fleet-jobs-sync — ${/^\d{4}-\d{2}-\d{2}$/.test(day) ? `${day}: ` : ''}${out.slice(i, end < 0 ? i + 200 : end).trim()} (status "${row.status}"; open a Fieldster ticket, check those jobs by hand)`;
+}
+
+async function fleetDetailCheck(lines, problems) {
+  if (!supabase) return;
+  try {
+    const dayAgo = new Date(Date.now() - 24 * 3.6e6).toISOString();
+    const { data, error } = await supabase.from('agent_runs').select('status,output,created_at')
+      .eq('agent_name', 'fleet-jobs-sync').gte('created_at', dayAgo)
+      .order('created_at', { ascending: false }).limit(1);
+    if (error) { lines.push(`fleet    skipped — agent_runs read failed (${error.message})`); return; }
+    const line = fleetDetailFinding(data?.[0]);
+    if (line) { lines.push(line); problems.push('fleet-jobs-sync detail errors'); }
+    else if (data?.length) lines.push(`fleet    ok      — latest jobs sync has no high detail errors`);
+  } catch (e) { lines.push(`fleet    skipped — ${e.message}`); }
+}
+
 // ── Lead pipeline (the money path) ───────────────────────────────────────────
 // Everything else this watchdog checks is a reporting tool. THIS is revenue:
 // /api/quote stores every website lead in `leads` FIRST, then emails Phillip +
@@ -623,6 +652,7 @@ async function run() {
 
   await budgetCheck(lines, problems);
   await leadPipelineCheck(lines, problems);
+  await fleetDetailCheck(lines, problems);
   await vercelCheck(lines, problems);
   await ga4Check(lines, problems);
   await gscFreshnessCheck(lines, problems);
