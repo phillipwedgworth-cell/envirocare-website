@@ -66,7 +66,7 @@ const c: ComboContent = {
     ],
   },
   faqs: [
-    {"q":"Can I get a termite treatment quote for a Birmingham home with a finished basement?","a":"Yes. Show the inspector where the basement walls are finished and where the foundation is still visible, such as a utility room or garage. Ask which areas were accessible, where Sentricon® stations could go outside and whether any areas need a second look before coverage is approved."},
+    {"q":"Can I get a termite treatment quote for a Birmingham home with a finished basement?","a":"Yes. Show the inspector where the basement walls are finished and where the foundation is still visible, such as a utility room or garage. Ask which areas were accessible, where Sentricon® stations could go outside and whether any areas need a second look before treatment is quoted."},
     {
       q: "How do I know if my Birmingham home has termites?",
       a: "Mud tubes on the foundation, swarmers (flying termites) in spring, hollow-sounding wood, and bubbling paint are the classic signs — but most active colonies show nothing at all. The free inspection covers the foundation, crawlspace, and attic access.",
