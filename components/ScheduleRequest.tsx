@@ -38,6 +38,7 @@ const PRESELECT: Record<string, string[]> = {
   termite: ["termite"],
   mosquito: ["mosquito"],
   tick: ["tick"],
+  "pest-mosquito": ["pest", "mosquito"],
   complete: ["pest", "termite", "mosquito"],
 };
 
