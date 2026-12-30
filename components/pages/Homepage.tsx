@@ -26,13 +26,6 @@ const popularAreas = [
   ['Alexander City', '/alexander-city'], ['Alex City / Lake Martin', '/lake-martin'],
   ['Auburn', '/auburn'], ['Huntsville', '/huntsville'], ['Madison', '/madison'], ['Decatur', '/decatur'],
 ];
-// Existing published selections, not a live feed or independently verified sample.
-const reviews = [
-  { name: 'Jessica M.', city: 'Huntsville, AL', text: 'My husband and I love the service and technicians. Could not recommend more!' },
-  { name: 'Ann S.', city: 'Hoover, AL', text: 'Very professional, schedules with us, and is always on time.' },
-  { name: 'Dariel S.', city: 'Madison, AL', text: 'No other pest control company can top the service from EnviroCare!!!' },
-  { name: 'Janet H.', city: 'Birmingham, AL', text: 'The technician was friendly and careful of our things. Five stars without hesitation.' },
-];
 
 export default function Homepage() {
   return (
@@ -72,16 +65,13 @@ export default function Homepage() {
 
       <section className={styles.reviewSection} aria-labelledby="home-reviews-heading">
         <div className={styles.container}>
-          <div className={styles.sectionHead}>
-            <h2 id="home-reviews-heading">What our customers say.</h2>
-            <Link href="/reviews" className={styles.textLink}>Read more reviews <ArrowRight size={17} aria-hidden="true" /></Link>
+          <div className={styles.reviewPanel}>
+            <div>
+              <h2 id="home-reviews-heading">Read our reviews on Google.</h2>
+              <p>Choose an EnviroCare office to see what customers have written on its Google profile.</p>
+            </div>
+            <Link href="/reviews" className={styles.primaryButton}>See Google reviews <ArrowRight size={18} aria-hidden="true" /></Link>
           </div>
-          <div className={styles.reviewGrid}>{reviews.map(review => (
-            <figure key={review.name} className={styles.reviewCard}>
-              <span className={styles.quoteMark} aria-hidden="true">“</span><blockquote>{review.text}</blockquote>
-              <figcaption><strong>{review.name}</strong><span>{review.city}</span></figcaption>
-            </figure>
-          ))}</div>
         </div>
       </section>
 

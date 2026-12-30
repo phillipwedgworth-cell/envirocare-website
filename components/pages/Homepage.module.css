@@ -28,17 +28,11 @@
 .captionMark { color:#d68b00; font-size:32px; line-height:1; }
 .anchorTarget { scroll-margin-top:140px; }
 .reviewSection { padding:52px 0; background:#f5f5ef; }
-.sectionHead { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:28px; }
+.reviewPanel { display:flex; align-items:center; justify-content:space-between; gap:32px; }
+.reviewPanel p { color:#5b685f; font-size:16px; line-height:1.6; margin-top:10px; }
+.reviewPanel .primaryButton { flex-shrink:0; }
 .textLink { display:inline-flex; gap:9px; align-items:center; color:#07642b; font-size:14px; font-weight:700; min-height:44px; }
 .textLink:hover { text-decoration:underline; text-underline-offset:4px; }
-.reviewGrid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
-.reviewCard { margin:0; padding:24px 22px; background:#fffefa; border:1px solid #e0e5db; border-radius:12px; display:flex; flex-direction:column; }
-.quoteMark { font-family:Georgia,serif; font-size:44px; line-height:.8; color:#bc830d; margin:3px 0 12px; }
-.reviewCard blockquote { font-size:15px; line-height:1.65; margin:0 0 24px; flex:1; color:#35483b; }
-.reviewCard figcaption { border-top:1px solid #e8ece3; padding-top:15px; }
-.reviewCard figcaption strong,.reviewCard figcaption span { display:block; }
-.reviewCard figcaption strong { font-size:13px; }
-.reviewCard figcaption span { color:#667468; font-size:12px; margin-top:2px; }
 .storySection { padding:56px 0; background:#fffefa; }
 .storyGrid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
 .teamPhoto { margin:0; }
@@ -80,7 +74,7 @@
   .desktopCall { display:none; }
   .mobileCall { display:inline; }
   .heroPhoto { aspect-ratio:1 / 1; }
-  .reviewGrid,.officeGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .officeGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .storyGrid { gap:36px; }
   .officeIntro { grid-template-columns:1fr; gap:24px; }
 }
@@ -100,11 +94,7 @@
   .captionMark { font-size:25px; }
   .home h2 { font-size:30px; }
   .reviewSection,.officeSection { padding:40px 0; }
-  .sectionHead { display:block; margin-bottom:20px; }
-  .sectionHead>.textLink { margin-top:10px; }
-  .reviewGrid { gap:12px; }
-  .reviewCard { padding:20px 16px; }
-  .reviewCard blockquote { font-size:14px; margin-bottom:18px; }
+  .reviewPanel { flex-direction:column; align-items:stretch; gap:20px; }
   .storySection { padding:40px 0; }
   .storyGrid { grid-template-columns:1fr; gap:26px; }
   .storyCopy { grid-row:1; }
@@ -127,5 +117,5 @@
   .container { width:calc(100% - 32px); }
   .heroCopy h1 { font-size:34px; }
   .heroActions .primaryButton { padding-inline:12px; font-size:14px; }
-  .officeGrid,.reviewGrid { grid-template-columns:1fr; }
+  .officeGrid { grid-template-columns:1fr; }
 }
