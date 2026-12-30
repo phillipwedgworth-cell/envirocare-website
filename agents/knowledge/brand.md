@@ -42,6 +42,7 @@
 - Crawlspace encapsulation is KILLED — EnviroCare does NOT offer it
 - No bed bug, wildlife, raccoon, or lawn services
 - Carpenter bees = existing customers only, never marketed
+- Liquid termite treatment = existing liquid customers only (Phillip, 2026-11-23); new termite customers get Sentricon only
 - "Bundle & Save" language is banned — bundling is convenience, never a discount
 - No fabricated reviews or testimonials
 - AI-generated images that could be mistaken for real photos must carry a visible "Illustration" label
