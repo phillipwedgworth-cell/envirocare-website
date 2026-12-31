@@ -65,7 +65,9 @@
     "test:service-guides": "node scripts/test-service-guides.mjs",
     "test:hand-drafts": "node scripts/test-hand-drafts.mjs",
     "test:narrator-automerge": "node scripts/test-narrator-automerge.mjs",
-    "test:collections-dnc": "node scripts/test-collections-dnc.mjs"
+    "test:collections-dnc": "node scripts/test-collections-dnc.mjs",
+    "test:notify": "node scripts/test-notify-recipients.mjs",
+    "test:watchdog-fleet": "node --no-warnings scripts/test-watchdog-fleet-detail.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.96.0",
