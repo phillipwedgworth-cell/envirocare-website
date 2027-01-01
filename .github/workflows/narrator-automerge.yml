@@ -77,7 +77,7 @@ jobs:
         with:
           ref: main
           sparse-checkout: scripts
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
       - name: Merge green draft-only PRs

@@ -70,7 +70,7 @@ jobs:
       MODE: "${{ (github.event_name == 'schedule' && github.event.schedule == '0 13 * * 1') && 'score' || (github.event_name == 'workflow_dispatch' && inputs.mode) || 'fill' }}"
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "20"
       - name: Test editorial gates (no credentials or network)
