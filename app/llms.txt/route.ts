@@ -50,7 +50,7 @@ const LLMS_TXT = `# EnviroCare Pest Services
 - [Birmingham pest control](https://www.envirocarellc.com/birmingham) · [Birmingham termite control](https://www.envirocarellc.com/birmingham-termite-control) · [Birmingham mosquito control](https://www.envirocarellc.com/birmingham-mosquito-control)
 - [Mountain Brook](https://www.envirocarellc.com/mountain-brook) · [Hoover](https://www.envirocarellc.com/hoover) · [Homewood](https://www.envirocarellc.com/homewood) · [Vestavia Hills](https://www.envirocarellc.com/vestavia-hills)
 - [Alabaster](https://www.envirocarellc.com/alabaster) · [Pelham](https://www.envirocarellc.com/pelham) · [Helena](https://www.envirocarellc.com/helena) · [Chelsea](https://www.envirocarellc.com/chelsea)
-- [Huntsville pest control](https://www.envirocarellc.com/huntsville) · [Huntsville termite control](https://www.envirocarellc.com/huntsville-termite-control) · [Madison](https://www.envirocarellc.com/madison) · [Decatur](https://www.envirocarellc.com/decatur)
+- [Huntsville pest control](https://www.envirocarellc.com/huntsville) · [Huntsville termite control](https://www.envirocarellc.com/huntsville-termite-control) · [Huntsville mosquito control](https://www.envirocarellc.com/huntsville-mosquito-control) · [Madison](https://www.envirocarellc.com/madison) · [Decatur](https://www.envirocarellc.com/decatur)
 - [Trussville](https://www.envirocarellc.com/trussville) · [Auburn](https://www.envirocarellc.com/auburn) · [Opelika](https://www.envirocarellc.com/opelika)
 - [Lake Martin](https://www.envirocarellc.com/lake-martin) · [Alexander City](https://www.envirocarellc.com/alexander-city)
 - [All service areas](https://www.envirocarellc.com/service-areas)
